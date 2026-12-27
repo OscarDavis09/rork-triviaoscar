@@ -1,0 +1,27 @@
+1|Which company makes the iPhone?|Apple|Samsung|Nokia|Sony|The first iPhone was unveiled in January 2007.
+1|What does 'CEO' stand for?|Chief Executive Officer|Central Executive Office|Chief Economic Official|Company Executive Owner|The CEO is usually the most senior manager and reports to the board.
+1|What is the currency of Japan?|Yen|Won|Yuan|Ringgit|The yen was adopted in 1871.
+1|Which fast-food chain is known for its Golden Arches?|McDonald's|Burger King|KFC|Subway|The arches began as part of the restaurant buildings' architecture.
+1|Which company owns the Windows operating system?|Microsoft|Google|IBM|Oracle|Bill Gates and Paul Allen founded Microsoft in 1975.
+1|What is money left over after all costs are paid called?|Profit|Revenue|Turnover|Capital|Revenue is what comes in; profit is what remains after expenses.
+1|Which currency is used in most of the European Union?|Euro|Franc|Mark|Krone|Euro notes and coins entered circulation in 2002.
+1|Which company's logo is a 'swoosh'?|Nike|Adidas|Puma|Reebok|Design student Carolyn Davidson created it in 1971 for a fee of 35 dollars.
+1|IKEA was founded in which country?|Sweden|Denmark|Germany|Finland|Ingvar Kamprad founded it in 1943 at the age of 17.
+2|What does 'IPO' stand for?|Initial Public Offering|Internal Profit Order|International Purchase Option|Initial Payment Obligation|An IPO is the first sale of a company's shares to the public.
+2|Who founded Amazon?|Jeff Bezos|Elon Musk|Larry Page|Jack Ma|Amazon started as an online bookshop in 1994.
+2|A market in which share prices are rising strongly is known as what?|Bull market|Bear market|Stag market|Flat market|A bull thrusts its horns upwards, while a bear swipes downwards.
+2|What is the general rise in prices over time called?|Inflation|Deflation|Recession|Depreciation|Many central banks aim for inflation of about 2 percent a year.
+2|Which company did Google's founders reorganise it under in 2015?|Alphabet|Meta|Waymo|Sundar Holdings|Alphabet became the parent of Google and its sister ventures.
+2|What does 'B2B' mean?|Business to business|Back to basics|Buyer to broker|Brand to buyer|It describes companies that sell mainly to other companies.
+2|Which financial statement shows assets and liabilities at a point in time?|Balance sheet|Income statement|Cash flow statement|Budget|Assets always equal liabilities plus shareholders' equity.
+2|Toyota is headquartered in which country?|Japan|South Korea|China|United States|Toyota grew out of a maker of automatic looms.
+2|What is the London index of 100 large listed companies called?|FTSE 100|Dow Jones|DAX|Nikkei|The index began in 1984 with a base level of 1,000.
+3|What does 'EBITDA' measure earnings before?|Interest, taxes, depreciation and amortisation|Income, trading, dividends and assets|Inflation, tariffs, debt and accruals|Investment, turnover, deductions and audit|It is often used to compare operating performance between firms.
+3|Which is the oldest stock exchange still operating in the modern sense, founded in the early 1600s?|Amsterdam|London|New York|Tokyo|It grew up around trading shares of the Dutch East India Company.
+3|The 'invisible hand' is a metaphor associated with which economist?|Adam Smith|John Maynard Keynes|Karl Marx|Milton Friedman|Smith's The Wealth of Nations appeared in 1776.
+3|What is a company valued at over one billion dollars, and still privately held, called?|Unicorn|Phoenix|Blue chip|Cash cow|Investor Aileen Lee popularised the term in 2013.
+3|Which economic term means the value of the next best alternative given up?|Opportunity cost|Sunk cost|Marginal cost|Fixed cost|Every choice with limited time or money carries one.
+3|In which year did Lehman Brothers file for bankruptcy?|2008|2001|2011|1999|It remains the largest bankruptcy filing in US history.
+3|What is a market dominated by a small number of large sellers called?|Oligopoly|Monopoly|Monopsony|Cartel-free market|A monopoly has one seller; a monopsony has one buyer.
+3|Which Scottish-born industrialist built a US steel empire and funded thousands of libraries?|Andrew Carnegie|John D. Rockefeller|J. P. Morgan|Henry Ford|Carnegie gave away most of his fortune.
+3|Warren Buffett is most closely associated with which holding company?|Berkshire Hathaway|BlackRock|Vanguard|Goldman Sachs|Berkshire began as a textile mill business.

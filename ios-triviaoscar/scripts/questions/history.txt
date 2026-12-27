@@ -1,0 +1,27 @@
+1|In which year did the Second World War end?|1945|1944|1946|1939|Germany surrendered in May 1945 and Japan formally surrendered on 2 September 1945.
+1|Which ancient civilisation built the pyramids at Giza?|Egyptians|Romans|Greeks|Persians|The Great Pyramid was built for the pharaoh Khufu around 4,500 years ago.
+1|Who was the first President of the United States?|George Washington|Thomas Jefferson|Abraham Lincoln|John Adams|Washington took office in 1789 and served two terms.
+1|Which ship sank after hitting an iceberg in April 1912?|Titanic|Lusitania|Britannic|Mauretania|Titanic was on her maiden voyage from Southampton to New York.
+1|Which wall, a symbol of the Cold War, fell in 1989?|Berlin Wall|Hadrian's Wall|Western Wall|Great Wall|The border opened on 9 November 1989, and Germany reunified less than a year later.
+1|Who was the first person to walk on the Moon?|Neil Armstrong|Buzz Aldrin|Yuri Gagarin|Michael Collins|Armstrong stepped onto the surface during Apollo 11 in July 1969.
+1|Which queen reigned over the United Kingdom from 1837 to 1901?|Victoria|Elizabeth I|Anne|Mary II|Her reign of more than 63 years gave its name to the Victorian era.
+1|The Colosseum was built in which city?|Rome|Athens|Istanbul|Cairo|It opened in AD 80 and could hold tens of thousands of spectators.
+1|Which seafaring people from Scandinavia raided Europe from the late 8th century?|Vikings|Huns|Moors|Goths|Their longships had shallow hulls that could travel up rivers.
+2|In which year was the Battle of Hastings fought?|1066|1215|1415|966|William of Normandy's victory led to the Norman Conquest of England.
+2|What document did King John agree to at Runnymede in 1215?|Magna Carta|Domesday Book|Bill of Rights|Act of Union|It established that the king was not above the law.
+2|In which year did the French Revolution begin?|1789|1776|1804|1815|The storming of the Bastille on 14 July 1789 is now France's national day.
+2|Who was the first woman to win a Nobel Prize?|Marie Curie|Florence Nightingale|Rosalind Franklin|Ada Lovelace|Curie won in physics in 1903 and again in chemistry in 1911.
+2|Which empire was ruled by Genghis Khan?|Mongol Empire|Ottoman Empire|Mughal Empire|Byzantine Empire|It grew into the largest contiguous land empire in history.
+2|Who sailed across the Atlantic to the Americas in 1492 under the Spanish crown?|Christopher Columbus|Vasco da Gama|Ferdinand Magellan|John Cabot|His first voyage reached the Bahamas with three ships.
+2|In which year did the Great Fire of London occur?|1666|1605|1707|1588|The fire began in a bakery on Pudding Lane.
+2|Which city was buried by the eruption of Vesuvius in AD 79?|Pompeii|Carthage|Sparta|Troy|Volcanic ash preserved streets, homes and even loaves of bread.
+2|Who became South Africa's first Black president in 1994?|Nelson Mandela|Desmond Tutu|Thabo Mbeki|F. W. de Klerk|Mandela had spent 27 years in prison before his release in 1990.
+3|In which year did Constantinople fall to the Ottomans?|1453|1492|1204|1517|The conquest by Mehmed II ended the Byzantine Empire.
+3|Which treaty formally ended the First World War with Germany?|Treaty of Versailles|Treaty of Utrecht|Treaty of Paris|Treaty of Tordesillas|It was signed on 28 June 1919, five years after the assassination in Sarajevo.
+3|Who was the first Emperor of Rome?|Augustus|Julius Caesar|Nero|Tiberius|Octavian received the title Augustus in 27 BC; Caesar was never emperor.
+3|Which was the first self-governing country to give women the right to vote in parliamentary elections?|New Zealand|Finland|United Kingdom|United States|New Zealand did so in 1893.
+3|The Hundred Years' War was fought mainly between England and which country?|France|Spain|Scotland|The Netherlands|It actually lasted 116 years, from 1337 to 1453.
+3|Which Chinese dynasty built much of the Great Wall that survives today?|Ming|Han|Tang|Qin|The Ming rebuilt it in brick and stone between the 14th and 17th centuries.
+3|Who was the British Prime Minister when the United Kingdom entered the First World War?|H. H. Asquith|David Lloyd George|Winston Churchill|Arthur Balfour|Lloyd George replaced Asquith in December 1916.
+3|The Rosetta Stone helped scholars decipher which writing system?|Egyptian hieroglyphs|Cuneiform|Linear B|Mayan script|Jean-François Champollion announced his breakthrough in 1822.
+3|In which year did the Russian Revolution bring the Bolsheviks to power?|1917|1905|1921|1914|The Bolsheviks seized power in the October Revolution, which fell in November by today's calendar.

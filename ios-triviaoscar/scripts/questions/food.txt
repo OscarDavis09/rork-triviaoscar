@@ -1,0 +1,27 @@
+1|What is the main ingredient in guacamole?|Avocado|Pea|Courgette|Green pepper|The name comes from an Aztec word meaning 'avocado sauce'.
+1|Which country is the origin of sushi as we know it today?|Japan|China|Thailand|Korea|Modern hand-pressed sushi developed in 19th-century Edo, now Tokyo.
+1|What is dried grape called?|Raisin|Prune|Date|Fig|A prune is a dried plum.
+1|Which drink is made from roasted beans and contains caffeine?|Coffee|Cider|Lemonade|Root beer|Coffee 'beans' are actually the seeds of a fruit.
+1|What is the main ingredient of traditional hummus, along with tahini?|Chickpeas|Lentils|Broad beans|White beans|Hummus is the Arabic word for chickpea.
+1|Which grain is used to make a classic risotto?|Rice|Barley|Wheat|Oats|Arborio and Carnaroli rice release starch that makes risotto creamy.
+1|Which fruit is dried or pressed to make traditional cider?|Apple|Pear|Grape|Cherry|The pear equivalent is usually called perry.
+1|What is tofu made from?|Soya beans|Rice|Milk|Chickpeas|Soya milk is curdled and pressed, much like making cheese.
+1|Which Italian dish is layered with flat sheets of pasta?|Lasagne|Risotto|Gnocchi|Carbonara|Gnocchi are small dumplings, often made with potato.
+2|Which spice comes from the dried stigmas of a crocus flower?|Saffron|Turmeric|Paprika|Sumac|Each flower yields only three threads, which explains its price.
+2|Which country does paella come from?|Spain|Portugal|Mexico|Italy|It originated in the Valencia region.
+2|What type of pastry is used to make profiteroles?|Choux|Puff|Shortcrust|Filo|Steam from the wet dough puffs it into a hollow shell.
+2|Sparkling wine can only be labelled Champagne if it comes from which French region?|Champagne|Burgundy|Provence|Loire|The Champagne region in north-eastern France must also follow strict production rules.
+2|What is the main alcoholic ingredient in a mojito?|White rum|Vodka|Gin|Tequila|A mojito also uses lime, mint, sugar and soda.
+2|Which cheese is traditionally used on a Greek salad?|Feta|Halloumi|Ricotta|Gouda|Feta is a protected product made from sheep's milk, sometimes with goat's milk.
+2|Which vitamin are citrus fruits especially known for?|Vitamin C|Vitamin D|Vitamin B12|Vitamin K|A lack of vitamin C causes scurvy, once common among sailors.
+2|Kimchi is a fermented dish from which country?|Korea|Vietnam|Japan|Philippines|Napa cabbage and radish are the most common bases.
+2|What plant is tequila made from?|Blue agave|Sugar cane|Maize|Prickly pear|Tequila must be made in designated parts of Mexico.
+3|Which nut is used to make traditional marzipan?|Almond|Hazelnut|Cashew|Pistachio|Marzipan is a paste of ground almonds and sugar.
+3|What is the French term for preparing and arranging ingredients before cooking?|Mise en place|Amuse-bouche|Bain-marie|Julienne|It means 'put in its place'.
+3|On the Scoville scale, what is being measured?|Heat of chillies|Sweetness of fruit|Acidity of wine|Strength of coffee|Wilbur Scoville devised the test in 1912.
+3|Which of the five basic tastes was identified by Japanese chemist Kikunae Ikeda?|Umami|Sour|Bitter|Salty|He linked it to glutamate in kombu broth in 1908.
+3|Which country is the largest producer of coffee?|Brazil|Vietnam|Colombia|Ethiopia|Brazil has led world production for well over a century.
+3|Apricot kernels are traditionally used to give which Italian liqueur its bitter almond flavour?|Amaretto|Limoncello|Campari|Aperol|Despite the almond-like taste, most amaretto is made with apricot kernels rather than almonds.
+3|Which pulse is traditionally used to make the South Asian flour 'besan'?|Chickpea|Mung bean|Red lentil|Pigeon pea|Besan, or gram flour, is the base of pakora batter.
+3|What is the Italian term for pasta cooked so it remains firm to the bite?|Al dente|Al forno|Al fresco|Al burro|It literally means 'to the tooth'.
+3|Which of these is botanically a berry?|Banana|Strawberry|Raspberry|Blackberry|A banana develops from a single ovary; strawberries do not.

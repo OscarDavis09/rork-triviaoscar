@@ -1,0 +1,27 @@
+1|Which singer is nicknamed 'Queen B'?|Beyoncé|Britney Spears|Billie Eilish|Bebe Rexha|Beyoncé first found fame with Destiny's Child.
+1|Which actor, nicknamed 'The Rock', began his fame in wrestling?|Dwayne Johnson|Vin Diesel|John Cena|Jason Statham|Johnson wrestled for years before becoming a film star.
+1|Which footballer is known as CR7?|Cristiano Ronaldo|Carlos Roa|Casemiro|César Rodríguez|The nickname joins his initials and shirt number.
+1|Who did Prince William marry in 2011?|Catherine Middleton|Meghan Markle|Zara Phillips|Chelsy Davy|The wedding took place at Westminster Abbey.
+1|Which TV host is famous for her long-running talk show and book club, and is known by one name?|Oprah|Ellen|Tyra|Wendy|The Oprah Winfrey Show ran for 25 seasons.
+1|Which pop star's fans are known as 'Swifties'?|Taylor Swift|Olivia Rodrigo|Ariana Grande|Dua Lipa|Her Eras Tour ran from 2023 to 2024.
+1|Which British chef is famous for 'Hell's Kitchen'?|Gordon Ramsay|Jamie Oliver|Heston Blumenthal|Rick Stein|Ramsay played youth football before turning to cooking.
+1|Which tennis-playing sisters are named Venus and Serena?|Williams|Radwańska|Plíšková|Kournikova|Together they have won 14 Grand Slam women's doubles titles.
+1|Which singer performs songs such as 'Shape of You'?|Ed Sheeran|Sam Smith|Harry Styles|Lewis Capaldi|The song appears on his 2017 album Divide.
+2|Which actress became Princess of Monaco in 1956?|Grace Kelly|Audrey Hepburn|Rita Hayworth|Ingrid Bergman|She married Prince Rainier III and left acting.
+2|What is the stage name of Stefani Germanotta?|Lady Gaga|Sia|Halsey|Lorde|The name was inspired by Queen's song 'Radio Ga Ga'.
+2|Which actor co-founded the Newman's Own food company, giving profits to charity?|Paul Newman|Robert Redford|Clint Eastwood|Steve McQueen|Newman founded it in 1982 with writer A. E. Hotchner.
+2|Harry Styles rose to fame in which boy band?|One Direction|Take That|Westlife|The Wanted|The group was formed on The X Factor in 2010.
+2|Which model and TV presenter famously led 'America's Next Top Model'?|Tyra Banks|Heidi Klum|Naomi Campbell|Kate Moss|Banks created the show, which debuted in 2003.
+2|Which singer's real name is Robyn Fenty?|Rihanna|Nicki Minaj|Cardi B|SZA|She was born in Barbados and founded the Fenty Beauty brand.
+2|Which actor played Iron Man and became one of the faces of the Marvel films?|Robert Downey Jr.|Chris Evans|Chris Hemsworth|Mark Ruffalo|Iron Man (2008) launched the Marvel Cinematic Universe.
+2|Which actress was a UNICEF Goodwill Ambassador and starred in 'Breakfast at Tiffany's'?|Audrey Hepburn|Marilyn Monroe|Elizabeth Taylor|Sophia Loren|Hepburn devoted her later life to UNICEF work.
+2|Which former Spice Girl married footballer David Beckham?|Victoria|Emma|Geri|Melanie C|Victoria Beckham went on to build a fashion label.
+3|What was Marilyn Monroe's birth name?|Norma Jeane|Frances Gumm|Margarita Cansino|Diana Fluck|She was born Norma Jeane Mortenson in Los Angeles in 1926.
+3|Which entertainer's real name was Reginald Dwight?|Elton John|Cliff Richard|Tom Jones|Rod Stewart|He combined names from two bandmates.
+3|Which comedian and actor created the characters Ali G and Borat?|Sacha Baron Cohen|Ricky Gervais|Steve Coogan|Matt Lucas|Baron Cohen studied history at Cambridge.
+3|Which Hollywood actress co-invented a frequency-hopping radio system in the 1940s?|Hedy Lamarr|Bette Davis|Greta Garbo|Joan Crawford|Her idea anticipated techniques used in modern wireless communication.
+3|Who was the first entertainer widely cited as completing the 'EGOT'?|Richard Rodgers|Audrey Hepburn|Mel Brooks|John Legend|Rodgers had won an Emmy, Grammy, Oscar and Tony by 1962.
+3|What was Judy Garland's birth name?|Frances Gumm|Norma Jeane|Doris Kappelhoff|Lucille LeSueur|She performed with her sisters as a child.
+3|Which actor's birth name was Archibald Leach?|Cary Grant|James Stewart|Gregory Peck|Clark Gable|Born in Bristol, he began in a travelling acrobatic troupe.
+3|Which magician and entertainer was born Erik Weisz?|Harry Houdini|David Copperfield|Penn Jillette|David Blaine|Born in Budapest, Houdini became famous for escapes.
+3|Which singer and actress is the daughter of Judy Garland and director Vincente Minnelli?|Liza Minnelli|Carrie Fisher|Melanie Griffith|Isabella Rossellini|Liza Minnelli won an Academy Award for 'Cabaret'.

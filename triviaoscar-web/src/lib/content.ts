@@ -1,0 +1,50 @@
+// Editable game wording: defaults live here in code; owner edits made on the hidden /edit page
+// are stored on the server and merged over these defaults.
+export type SiteContentData = {
+  gameTitle: string;
+  dailyTitle: string;
+  dailyButtonText: string;
+  dailyDoneText: string;
+  categoriesHeading: string;
+  categoriesHint: string;
+  footerLine: string;
+  aboutHeading: string;
+  aboutPara1: string;
+  aboutPara2: string;
+  howHeading: string;
+  howPara: string;
+  progressHeading: string;
+  progressPara: string;
+};
+
+export const DEFAULT_CONTENT: SiteContentData = {
+  gameTitle: "Oscar\u2019s Trivia",
+  dailyTitle: "Daily\nChallenge",
+  dailyButtonText: "Play tonight\u2019s 10",
+  dailyDoneText: "correct. Back tomorrow.",
+  categoriesHeading: "Your categories",
+  categoriesHint: "Tap to choose. Daily Challenge always mixes everything.",
+  footerLine: "15 seconds a question \u00b7 speed and streak bonuses \u00b7",
+  aboutHeading: "About Oscar\u2019s Trivia",
+  aboutPara1:
+    "Oscar\u2019s Trivia is a free game-show trivia game you play in your browser \u2014 no downloads, no account and nothing to install. Oscar the owl hosts every show from a dark theatre stage, with marquee lights, sound effects and confetti. The built-in bank has",
+  aboutPara2:
+    "hand-written questions with an explanation after every answer, across 22 categories: General Knowledge, History, Geography, Science, Sport, Music, Movies & TV, Business, Politics, Food & Drink, Celebrity & Entertainment, Nature, Books, Art & Design, Myths & Legends, British Life, Words, Technology, Video Games, Space, Transport and Inventions. You are shown questions you have not seen before until you have been through your chosen categories. Each category has easy, medium and hard questions, so a game can mix everything or focus on just your favourite subjects.",
+  howHeading: "How to play",
+  howPara:
+    "You get four answers and 15 seconds per question. Correct answers score base points for the difficulty (100 to 200), plus a speed bonus of up to 100 points for answering quickly and a streak bonus of 25 points for each consecutive correct answer after your first. After every question the correct answer is revealed with a short \u201cDid you know?\u201d explanation. Classic mode is 10 questions from easy to hard. Endless ends at your first wrong answer or timeout. Survival gives you three lives while the clock tightens at higher levels. The Daily Challenge is the same 10 questions for everyone on that date, with one scored attempt per day.",
+  progressHeading: "Progress, badges and rankings",
+  progressPara:
+    "Your high scores, accuracy by category, daily streak and 14 achievement badges are saved in this browser on your device, so they are still here next visit. The Stats tab shows your accuracy and average answering time, Awards tracks every badge, and Ranks lists your best scores in each mode. Online leaderboards are planned for a later version.",
+};
+
+export function mergeContent(overrides: unknown): SiteContentData {
+  if (typeof overrides !== "object" || overrides === null || Array.isArray(overrides)) return { ...DEFAULT_CONTENT };
+  const out: SiteContentData = { ...DEFAULT_CONTENT };
+  const rec = overrides as Record<string, unknown>;
+  (Object.keys(DEFAULT_CONTENT) as (keyof SiteContentData)[]).forEach((key) => {
+    const v = rec[key];
+    if (typeof v === "string") out[key] = v;
+  });
+  return out;
+}

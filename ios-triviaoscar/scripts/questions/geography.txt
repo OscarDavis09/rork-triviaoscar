@@ -1,0 +1,27 @@
+1|What is the capital of France?|Paris|Lyon|Marseille|Nice|Paris grew up around an island in the Seine, the Île de la Cité.
+1|Which is the largest ocean on Earth?|Pacific|Atlantic|Indian|Arctic|The Pacific is larger than all of Earth's land area combined.
+1|Which country is shaped like a boot?|Italy|Greece|Portugal|Chile|The 'boot' appears to kick the island of Sicily.
+1|What is the capital of Japan?|Tokyo|Kyoto|Osaka|Hiroshima|Tokyo was called Edo until 1868.
+1|On which continent is the Sahara Desert?|Africa|Asia|Australia|South America|It is the largest hot desert in the world.
+1|What is the capital of Australia?|Canberra|Sydney|Melbourne|Perth|Canberra was purpose-built as a compromise between Sydney and Melbourne.
+1|Which river flows through London?|Thames|Severn|Mersey|Trent|The Thames is tidal as far upstream as Teddington.
+1|Which is the smallest continent by land area?|Australia|Europe|Antarctica|South America|Geographers often call the wider region Oceania.
+1|What is the capital of Spain?|Madrid|Barcelona|Seville|Valencia|Madrid sits near the geographic centre of the Iberian Peninsula.
+2|Which is the longest river that flows through Europe?|Volga|Danube|Rhine|Dnieper|The Volga runs about 3,500 km to the Caspian Sea, several hundred kilometres longer than the Danube.
+2|What is the capital of Canada?|Ottawa|Toronto|Montreal|Vancouver|Queen Victoria chose Ottawa as the capital in 1857.
+2|Which country has the most natural lakes?|Canada|Russia|United States|Finland|Canada has more lake area and more lakes than any other country.
+2|Mount Kilimanjaro is in which country?|Tanzania|Kenya|Uganda|Ethiopia|It is the highest mountain in Africa at about 5,895 metres.
+2|Which strait separates Spain from Morocco?|Strait of Gibraltar|Strait of Hormuz|Bosphorus|Strait of Malacca|At its narrowest it is only about 14 km wide.
+2|What is the capital of New Zealand?|Wellington|Auckland|Christchurch|Dunedin|Wellington is often described as the world's southernmost capital of a sovereign state.
+2|Which is the largest country in South America?|Brazil|Argentina|Peru|Colombia|Brazil covers nearly half of the continent.
+2|The ancient city of Petra is in which country?|Jordan|Egypt|Lebanon|Iraq|Its famous buildings are carved directly into rose-coloured sandstone.
+2|Which mountain range separates France from Spain?|Pyrenees|Alps|Apennines|Carpathians|The tiny country of Andorra sits within the range.
+3|What is the capital of Mongolia?|Ulaanbaatar|Astana|Bishkek|Tashkent|Its name means 'Red Hero'.
+3|Which is the deepest lake in the world?|Lake Baikal|Lake Tanganyika|Caspian Sea|Lake Superior|Baikal in Siberia is more than 1,600 metres deep.
+3|Which African country was formerly known as Abyssinia?|Ethiopia|Sudan|Ghana|Zimbabwe|Ethiopia uses its own calendar with thirteen months.
+3|What is the smallest country in the world by area?|Vatican City|Monaco|San Marino|Nauru|Vatican City covers less than half a square kilometre.
+3|Which country has the longest total coastline?|Canada|Indonesia|Russia|Australia|Its many Arctic islands give Canada over 200,000 km of coast.
+3|Most of the Atacama Desert, one of the driest places on Earth, lies in which country?|Chile|Peru|Bolivia|Argentina|The Atacama stretches through northern Chile along the Pacific coast.
+3|What is the capital of Bhutan?|Thimphu|Kathmandu|Dhaka|Vientiane|Thimphu is known for having no conventional traffic lights.
+3|Which is the only sea without a land coastline?|Sargasso Sea|Coral Sea|Arabian Sea|Tasman Sea|The Sargasso Sea is bounded by ocean currents in the North Atlantic.
+3|Lesotho is completely surrounded by which country?|South Africa|Botswana|Namibia|Mozambique|It is the only country lying entirely above 1,000 metres.

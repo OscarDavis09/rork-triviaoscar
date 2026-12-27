@@ -1,0 +1,27 @@
+1|How many rings are on the Olympic flag?|Five|Four|Six|Seven|The five interlocking rings represent the five inhabited continents - Africa, the Americas, Asia, Europe and Oceania.
+1|In which sport would you perform a slam dunk?|Basketball|Volleyball|Tennis|Handball|A standard basketball hoop is 10 feet, about 3.05 metres, high.
+1|Which sport is played at Wimbledon?|Tennis|Golf|Cricket|Rowing|The Championships, first held in 1877, are played on grass.
+1|What is the maximum score with a single dart on a standard dartboard?|60|50|20|100|A treble 20 scores 60, more than the bullseye's 50.
+1|How many holes are there in a standard round of golf?|18|9|12|21|St Andrews helped establish the 18-hole standard in the 18th century.
+1|In football, which card sends a player off the pitch?|Red|Yellow|Blue|Black|Two yellow cards in one match also lead to a red.
+1|Which sport uses a shuttlecock?|Badminton|Squash|Table tennis|Lacrosse|A shuttlecock can leave the racket at over 400 km per hour in a smash.
+1|Which country hosted the 2016 Summer Olympics?|Brazil|China|United Kingdom|Japan|Rio de Janeiro was the first South American city to host the Games.
+1|In which sport do competitors use a 'butterfly' stroke?|Swimming|Rowing|Canoeing|Surfing|Butterfly grew out of breaststroke and became a separate event in the 1950s.
+2|How long is a marathon in kilometres, to one decimal place?|42.2|40.0|38.6|45.0|The 26 miles 385 yards distance, first run at the 1908 London Games, was adopted as the standard distance in 1921.
+2|Which country won the first FIFA World Cup in 1930?|Uruguay|Brazil|Argentina|Italy|Uruguay hosted and beat Argentina 4–2 in the final.
+2|How many players does a rugby union team have on the field?|15|13|11|18|Rugby league, by contrast, fields 13 a side.
+2|In tennis, what is the score called at 40–40?|Deuce|Love|Advantage|Break|A player must then win two points in a row to take the game.
+2|Which golf term means one stroke under par on a hole?|Birdie|Eagle|Bogey|Albatross|An eagle is two under par and an albatross three under.
+2|How many Olympic gold medals did Usain Bolt officially finish his career with?|8|9|6|11|He won nine, but a 2008 relay gold was later annulled because a teammate tested positive.
+2|The Tour de France is a race in which sport?|Cycling|Motor racing|Sailing|Running|The overall leader wears the yellow jersey.
+2|In cricket, how many legal deliveries make up a standard over?|Six|Five|Eight|Ten|Some countries used eight-ball overs in the past.
+2|Which country won the 2022 FIFA World Cup?|Argentina|France|Croatia|Morocco|Argentina beat France on penalties after a 3–3 draw in Qatar.
+3|What is the maximum break in snooker without any free ball?|147|155|167|137|It requires 15 reds each followed by the black, then all six colours.
+3|In which city were the first modern Olympic Games held in 1896?|Athens|Paris|London|Rome|Athens honoured the Games' ancient Greek origins.
+3|How high is a tennis net at its centre, in feet?|3 feet|2 feet 6 inches|3 feet 6 inches|4 feet|The net is 3 feet 6 inches at the posts and dips to 3 feet in the middle.
+3|Which boxer was born Cassius Clay?|Muhammad Ali|Joe Frazier|George Foreman|Sugar Ray Leonard|He adopted the name Muhammad Ali in 1964.
+3|In which sport is the Stanley Cup awarded?|Ice hockey|Baseball|American football|Basketball|It is the oldest trophy still contested by professional sports teams in North America.
+3|Who was the first man to run a mile in under four minutes?|Roger Bannister|John Landy|Sebastian Coe|Paavo Nurmi|Bannister ran 3:59.4 in Oxford in 1954.
+3|How many points is a try worth in rugby union?|5|4|3|6|The value rose from four to five points in 1992.
+3|Which country has won the most men's FIFA World Cups?|Brazil|Germany|Italy|Argentina|Brazil has five titles: 1958, 1962, 1970, 1994 and 2002.
+3|In fencing, which three weapons are used in Olympic competition?|Foil, épée and sabre|Rapier, foil and sabre|Épée, cutlass and foil|Sabre, broadsword and rapier|Each weapon has its own target area and scoring rules.

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://rork.com/schema/rork.json",
+  "apps": [
+    {
+      "name": "TriviaOscar",
+      "path": "ios-triviaoscar",
+      "framework": "swift",
+      "settings": {
+        "swiftSibling": false
+      }
+    },
+    {
+      "name": "TriviaOscar",
+      "path": "triviaoscar-web",
+      "framework": "web"
+    },
+    {
+      "name": "Oscar Interactive",
+      "path": "oscar-interactive",
+      "framework": "web"
+    }
+  ]
+}

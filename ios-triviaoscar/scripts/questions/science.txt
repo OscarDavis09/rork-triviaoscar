@@ -1,0 +1,27 @@
+1|What is the chemical formula for water?|H2O|CO2|O2|NaCl|Each molecule has two hydrogen atoms bonded to one oxygen atom.
+1|Which planet is known as the Red Planet?|Mars|Venus|Jupiter|Mercury|Iron oxide, essentially rust, gives Mars its colour.
+1|Which gas do plants absorb from the air during photosynthesis?|Carbon dioxide|Oxygen|Nitrogen|Hydrogen|Plants use light energy to turn carbon dioxide and water into sugar, releasing oxygen.
+1|What force keeps us on the ground?|Gravity|Magnetism|Friction|Buoyancy|Gravity on the Moon is about one sixth of Earth's.
+1|Which organ pumps blood around the human body?|Heart|Liver|Lungs|Kidneys|An adult heart beats around 100,000 times a day.
+1|What is the closest star to Earth?|The Sun|Proxima Centauri|Sirius|Polaris|Sunlight takes a little over eight minutes to reach us.
+1|At sea level, at what temperature does pure water boil in Celsius?|100|90|120|80|At high altitude, lower air pressure makes water boil at a lower temperature.
+1|Which is the largest planet in our Solar System?|Jupiter|Saturn|Neptune|Earth|Jupiter is more than twice as massive as all the other planets combined.
+1|How many legs does an insect have?|Six|Eight|Four|Ten|Spiders have eight legs, so they are arachnids rather than insects.
+2|What is the chemical symbol for gold?|Au|Ag|Gd|Go|Au comes from the Latin word aurum.
+2|What is the hardest naturally occurring mineral on the Mohs scale?|Diamond|Corundum|Quartz|Topaz|Diamond scores 10; corundum, which includes ruby and sapphire, scores 9.
+2|Which part of the cell contains most of its DNA?|Nucleus|Ribosome|Membrane|Cytoplasm|A small amount of DNA is also held in mitochondria.
+2|Which gas makes up most of Earth's atmosphere?|Nitrogen|Oxygen|Carbon dioxide|Argon|Nitrogen is about 78 percent of dry air.
+2|How many bones does a typical adult human have?|206|186|226|306|Babies are born with around 270 bones, many of which later fuse.
+2|What is the SI unit of electrical resistance?|Ohm|Volt|Ampere|Watt|It is named after the German physicist Georg Ohm.
+2|Who proposed the theory of general relativity?|Albert Einstein|Isaac Newton|Niels Bohr|Galileo Galilei|Einstein presented it in 1915, describing gravity as curved spacetime.
+2|What type of animal is a dolphin?|Mammal|Fish|Amphibian|Reptile|Dolphins breathe air through a blowhole and nurse their young.
+2|Which vitamin does the skin make when exposed to sunlight?|Vitamin D|Vitamin C|Vitamin A|Vitamin K|Vitamin D helps the body absorb calcium.
+3|What is the atomic number of carbon?|6|8|12|14|Carbon has six protons; its most common isotope also has six neutrons.
+3|What is the approximate speed of light in a vacuum?|300,000 km per second|150,000 km per second|30,000 km per second|1,000,000 km per second|The exact value, 299,792,458 metres per second, now defines the metre.
+3|Which planet has the shortest day?|Jupiter|Mercury|Mars|Neptune|Jupiter spins once in just under ten hours.
+3|What is the most abundant element in the universe?|Hydrogen|Helium|Oxygen|Carbon|Hydrogen makes up roughly three quarters of ordinary matter by mass.
+3|Which subatomic particle carries no electric charge?|Neutron|Proton|Electron|Positron|James Chadwick discovered the neutron in 1932.
+3|What is the powerhouse organelle that produces most of a cell's ATP?|Mitochondrion|Golgi apparatus|Lysosome|Chloroplast|Mitochondria are thought to descend from free-living bacteria.
+3|Which metal is liquid at standard room temperature?|Mercury|Lead|Tin|Zinc|Bromine is the only non-metal element that is also liquid at room temperature.
+3|What is the name for the change from solid directly to gas?|Sublimation|Condensation|Deposition|Evaporation|Dry ice, which is frozen carbon dioxide, sublimes at normal pressure.
+3|Who is credited with discovering penicillin in 1928?|Alexander Fleming|Louis Pasteur|Joseph Lister|Edward Jenner|Fleming noticed mould killing bacteria on a culture plate.

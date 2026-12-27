@@ -1,0 +1,15 @@
+# Oscar’s Trivia
+
+> Oscar’s Trivia is a free game-show trivia game that plays in any web browser. Oscar the owl hosts timed questions across 22 categories, with explanations, streaks, badges and a daily challenge. No account or download is needed; progress is saved in the player's browser.
+
+## Play
+
+- [Play Oscar’s Trivia](https://triviaoscar.rork.app/): Classic (10 questions), Endless (sudden death), Survival (three lives) and Daily Challenge (one attempt per day, the same 10 questions for everyone on that date).
+
+## Categories
+
+General Knowledge, History, Geography, Science, Sport, Music, Movies & TV, Business, Politics, Food & Drink, Celebrity & Entertainment, Nature, Books, Art & Design, Myths & Legends, British Life, Words, Technology, Video Games, Space, Transport and Inventions — 1,000+ questions in easy, medium and hard levels, each with a "Did you know?" explanation.
+
+## Scoring
+
+Base points by difficulty (100–200), a speed bonus up to 100 for fast answers within 15 seconds, and a streak bonus of 25 per consecutive correct answer after the first.

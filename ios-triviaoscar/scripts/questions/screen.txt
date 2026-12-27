@@ -1,0 +1,27 @@
+1|Which film features a clownfish searching for his son?|Finding Nemo|Shark Tale|Luca|The Little Mermaid|Marlin's journey takes him from the Great Barrier Reef to Sydney.
+1|In 'Toy Story', what is the name of the cowboy doll?|Woody|Buzz|Rex|Andy|Toy Story (1995) was the first feature film animated entirely by computer.
+1|What is the name of the wizard school in the Harry Potter films?|Hogwarts|Narnia|Camelot|Rivendell|Its four houses are Gryffindor, Hufflepuff, Ravenclaw and Slytherin.
+1|Which TV family lives in Springfield and has a son named Bart?|The Simpsons|The Griffins|The Flintstones|The Belchers|The Simpsons began as a full series in 1989.
+1|In 'Frozen', what is the name of Elsa's sister?|Anna|Ariel|Moana|Rapunzel|The story was loosely inspired by Andersen's 'The Snow Queen'.
+1|Which film series features a character called Darth Vader?|Star Wars|Star Trek|Dune|Alien|The first film was released in 1977.
+1|Which sitcom follows six friends in New York who gather at Central Perk?|Friends|Seinfeld|Cheers|Frasier|It ran for ten seasons from 1994 to 2004.
+1|Who directed the 1993 film 'Jurassic Park'?|Steven Spielberg|James Cameron|George Lucas|Ridley Scott|The film was based on a novel by Michael Crichton.
+1|What kind of animal is Simba in 'The Lion King'?|Lion|Tiger|Leopard|Cheetah|Simba means 'lion' in Swahili.
+2|Which 1997 film was the first movie to gross over one billion dollars worldwide?|Titanic|Avatar|Men in Black|The Fifth Element|Titanic crossed one billion dollars in 1998, passing the previous record set by Jurassic Park, and held the record until Avatar.
+2|Who played Jack Sparrow in 'Pirates of the Caribbean'?|Johnny Depp|Orlando Bloom|Geoffrey Rush|Brad Pitt|The films were inspired by a Disney theme park ride.
+2|In 'Breaking Bad', what subject did Walter White teach?|Chemistry|Physics|Biology|Maths|The show ran for five seasons from 2008 to 2013.
+2|Which director made 'Inception' and 'Interstellar'?|Christopher Nolan|Denis Villeneuve|David Fincher|Quentin Tarantino|Nolan is known for favouring practical effects and large-format film.
+2|In 'The Matrix', which colour pill does Neo take?|Red|Blue|Green|White|The blue pill would have returned him to his old life.
+2|Which series is set largely in the fictional land of Westeros?|Game of Thrones|The Witcher|Vikings|The Wheel of Time|It was adapted from George R. R. Martin's novels.
+2|What is the name of the coffee-loving FBI agent in 'Twin Peaks'?|Dale Cooper|Fox Mulder|Clarice Starling|Seeley Booth|Kyle MacLachlan played the role for David Lynch.
+2|Which film won the Best Picture Academy Award for 2019, the first non-English-language winner?|Parasite|Roma|1917|Joker|Bong Joon-ho's Korean thriller won four Academy Awards.
+2|Who played the title role in the 1994 film 'Forrest Gump'?|Tom Hanks|Robin Williams|Kevin Costner|Tom Cruise|Hanks won his second consecutive Best Actor award for it.
+3|What was the first full-length animated feature from Walt Disney?|Snow White and the Seven Dwarfs|Pinocchio|Fantasia|Bambi|It premiered in December 1937.
+3|Who directed 'Psycho' (1960)?|Alfred Hitchcock|Orson Welles|Billy Wilder|Stanley Kubrick|Hitchcock asked cinemas not to admit latecomers.
+3|In 'Citizen Kane', what is the mysterious dying word?|Rosebud|Xanadu|Snowfall|Susan|The answer is revealed only to the audience in the closing moments.
+3|Which film was the first to be released with synchronised spoken dialogue as a feature?|The Jazz Singer|Metropolis|City Lights|Sunrise|The 1927 film mixed spoken and sung sequences with silent scenes.
+3|Which Japanese director made 'Seven Samurai'?|Akira Kurosawa|Yasujiro Ozu|Hayao Miyazaki|Kenji Mizoguchi|The 1954 epic inspired 'The Magnificent Seven'.
+3|Which studio made 'Spirited Away'?|Studio Ghibli|Toei Animation|Madhouse|Kyoto Animation|It won the Academy Award for Best Animated Feature.
+3|What is the name of the computer in '2001: A Space Odyssey'?|HAL 9000|Skynet|Mother|WOPR|HAL calmly refuses to open the pod bay doors.
+3|Which British sci-fi series, first broadcast in 1963, features the TARDIS?|Doctor Who|Blake's 7|Red Dwarf|The Prisoner|The TARDIS looks like a 1960s police box.
+3|Which actor has played both Professor Xavier and Captain Jean-Luc Picard?|Patrick Stewart|Ian McKellen|James McAvoy|William Shatner|Stewart was a Royal Shakespeare Company actor before both roles.

@@ -1,0 +1,27 @@
+1|How many days are there in a leap year?|366|365|364|367|The extra day, 29 February, keeps the calendar in step with Earth's orbit of about 365.24 days.
+1|What colour do you get by mixing blue and yellow paint?|Green|Orange|Purple|Brown|In paint mixing, blue and yellow pigments together reflect mostly green light.
+1|How many sides does a hexagon have?|Six|Five|Seven|Eight|Honeybees build hexagonal cells, a shape that stores a lot of honey using little wax.
+1|Which is the largest animal known to live on Earth today?|Blue whale|African elephant|Whale shark|Giraffe|A blue whale can exceed 25 metres long, and its heart weighs about 180 kilograms.
+1|How many players from one team are on the pitch at the start of a football (soccer) match?|11|9|10|12|Each side starts with eleven players, one of whom must be the goalkeeper.
+1|What is the name of a baby kangaroo?|Joey|Cub|Kit|Calf|A newborn joey is about the size of a jelly bean and finishes developing in the pouch.
+1|Which instrument has 88 keys in its standard modern form?|Piano|Accordion|Harpsichord|Organ|A standard piano has 52 white keys and 36 black keys.
+1|What do bees collect from flowers to make honey?|Nectar|Sap|Dew|Resin|Bees reduce nectar's water content by fanning it until it thickens into honey.
+1|How many minutes are there in a full day?|1,440|1,240|1,640|2,400|Twenty-four hours of sixty minutes each gives 1,440 minutes.
+2|In the NATO phonetic alphabet, which word stands for the letter Q?|Quebec|Queen|Quartz|Quito|The alphabet was designed so words stay distinct over poor radio links.
+2|What is the only even prime number?|2|4|6|8|Every other even number is divisible by two as well as by one and itself.
+2|Which Roman numeral represents 500?|D|C|L|M|L is 50, C is 100, D is 500 and M is 1,000.
+2|What is the fear of spiders called?|Arachnophobia|Ophidiophobia|Acrophobia|Agoraphobia|The name comes from Arachne, a weaver turned into a spider in Greek myth.
+2|Which language has the most native speakers in the world?|Mandarin Chinese|English|Hindi|Arabic|Mandarin has over 900 million native speakers, though English leads when second-language speakers are counted.
+2|How many squares are there on a standard chessboard's grid, counting only the smallest ones?|64|49|81|100|The board is an 8 by 8 grid; counting squares of every size gives 204.
+2|What gemstone is the traditional birthstone for May?|Emerald|Ruby|Sapphire|Topaz|Emerald is a green variety of the mineral beryl.
+2|What does the 'www' stand for in a web address?|World Wide Web|World Web Wire|Wide World Web|Web World Window|Tim Berners-Lee proposed the World Wide Web at CERN in 1989.
+2|Which shape has the greatest area for a given perimeter?|Circle|Square|Triangle|Pentagon|This is the classic isoperimetric result - for the same perimeter, a circle encloses more area than any other shape.
+3|What is a group of crows traditionally called?|A murder|A parliament|A gaggle|A pride|A 'parliament' is the traditional term for owls.
+3|How many time zones does China officially use?|One|Three|Five|Seven|The whole of China officially keeps Beijing Time, UTC+8.
+3|What is the dot over a lowercase 'i' or 'j' called?|Tittle|Serif|Cedilla|Umlaut|The older phrase 'to a tittle', meaning exactly, is probably the source of 'to a T'.
+3|Which is the only letter that does not appear in any US state name?|Q|J|X|Z|J appears in New Jersey, X in Texas and Z in Arizona, but no state contains a Q.
+3|What is the word for a sentence that uses every letter of the alphabet?|Pangram|Palindrome|Anagram|Lipogram|'The quick brown fox jumps over the lazy dog' is the best-known English pangram.
+3|How many keys does a full QWERTY layout place in its top letter row?|10|9|11|12|The top row runs Q, W, E, R, T, Y, U, I, O, P.
+3|What is the Japanese art of paper folding called?|Origami|Ikebana|Kintsugi|Bonsai|The word joins 'ori' (folding) and 'kami' (paper).
+3|In heraldry, which colour is described as 'gules'?|Red|Blue|Green|Black|Blue is azure, green is vert and black is sable.
+3|On a standard six-sided die, opposite faces add up to seven. How many spots are on the face opposite the one?|6|5|4|3|The face opposite 1 is 6, and the other opposite pairs are 2 and 5, and 3 and 4.

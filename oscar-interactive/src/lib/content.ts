@@ -1,0 +1,135 @@
+// Editable site content: defaults live here in code; owner edits made on the hidden /edit page
+// are stored on the server and merged over these defaults.
+export type MetricSet = { stb: number; mtro: number; arbb: number };
+export type StatItem = { label: string; value: string; sub: string };
+export type TableRow = { label: string; stb: string; mtro: string; arbb: string };
+export type RecItem = { title: string; body: string };
+
+export type SiteContentData = {
+  hubTriviaSummary: string;
+  hubBankSummary: string;
+  homeHeroIntro: string;
+  homeProjectsIntro: string;
+  comingSoonText: string;
+  aboutPara1: string;
+  aboutPara2Before: string;
+  aboutPara2After: string;
+  aboutBankBefore: string;
+  aboutBankAfter: string;
+  heroIntro: string;
+  verdict: string;
+  stats: StatItem[];
+  deepPara1: string;
+  deepPara2: string;
+  aimingPara: string;
+  targetValues: string[];
+  risks: string[];
+  metroParas: string[];
+  arbbParas: string[];
+  recs: RecItem[];
+  metrics: { nim: MetricSet; cir: MetricSet; cet1: MetricSet };
+  table: TableRow[];
+};
+
+export const DEFAULT_CONTENT: SiteContentData = {
+  hubTriviaSummary:
+    "A game-show trivia night hosted by Oscar the owl. Race the 15-second clock, build a streak, and learn something from the explanation after every answer — across Classic, Endless, Survival and a Daily Challenge.",
+  hubBankSummary:
+    "An independent review of three small listed UK banks — Secure Trust, Metro and Arbuthnot — compared on margin, costs, capital and returns. Includes a Secure Trust deep dive, five recommendations, a what-if profitability tool and linked sources for every figure.",
+  homeHeroIntro:
+    "The home of Oscar’s digital experiences and interactive projects. Each project has its own box below with a short summary — pick one, and you’re in. Everything runs in your browser: no downloads and no accounts.",
+  homeProjectsIntro:
+    "A short summary on every box — press a box, or its button, to jump in.",
+  comingSoonText:
+    "Something new is in the works at Oscar Interactive. When it’s ready, it will get its own box right here — a short summary up top, and a button to jump straight in.",
+  aboutPara1:
+    "Oscar Interactive is an independent project creating short games and interactive experiences for the web. This page is the one place to find them all: every project gets its own box above, with a brief summary and a button to jump in.",
+  aboutPara2Before:
+    "Everything runs in your browser on a phone, tablet or computer — no downloads, no accounts and no fuss. The first project in the collection is",
+  aboutPara2After:
+    ", a timed trivia game hosted by Oscar the owl, and new projects will join it here as they are ready. Bookmark oscarinteractive.com and you’ll always know where to find what’s new.",
+  aboutBankBefore:
+    "Oscar Interactive is not only games. It also publishes independent research — most recently",
+  aboutBankAfter:
+    ", a close look at three small listed UK banks — Secure Trust, Metro and Arbuthnot — compared on margin, costs, capital and returns, with a source linked for every figure. It is analysis of published information, not financial advice, and it sits in its own box above like everything else here.",
+  heroIntro:
+    "Three small listed UK banks, one deep dive. Secure Trust Bank earns like a specialist and spends like a big bank; Metro Bank is trying to sell itself at exactly the moment its turnaround starts to show; Arbuthnot is safe, private — and expensive to run. Here is the evidence, in plain English.",
+  verdict:
+    "Secure Trust Bank is the strongest of the three today. In 2025 it turned a 4.7% margin and a 45.2% cost-to-income ratio into a 14.3% return on equity, then simplified itself by selling its vehicle-finance business. Its question is whether lending can grow about 10% a year without bad loans rising. Metro Bank has the cheapest deposits and a credible path to much higher returns, but it has opened a formal sale process, so its future is uncertain by choice. Arbuthnot is solidly capitalised, yet an 87% cost-to-income ratio leaves it little room when rates fall.",
+  stats: [
+    { label: "Return on average equity", value: "14.3%", sub: "2025, continuing" },
+    { label: "Net interest margin", value: "4.7%", sub: "Held despite falling rates" },
+    { label: "Cost-to-income ratio", value: "45.2%", sub: "Down from 47.4%" },
+    { label: "CET1 capital ratio", value: "12.9%", sub: "14.7% pro forma after sale*" },
+  ],
+  deepPara1:
+    "Secure Trust lends where big banks often will not. Retail Finance (the V12 business) provides point-of-sale credit so customers can buy furniture, kitchens and appliances in instalments — new business there grew to a 15.5% market share in 2025. Business Finance lends against property (real-estate finance up 9.4%) and to businesses through commercial finance. A savings division gathers the deposits: £3.5 billion by the end of 2025, up 8.2% in a year.",
+  deepPara2:
+    "The standout decision of 2025 was leaving consumer vehicle finance. The bank stopped new lending, sold the business (completed 25 February 2026), released capital, and cut costs. By June 2026 CET1 had risen to 14.3%, net lending was £3.5 billion (+4.9% in the half year), adjusted profit before tax was £31.3m (+9.4%), and a £10m share buyback was under way. Cost savings were running at about £15m a year. New retail partners signed in 2026 include Magnet and Centrica British Gas, and Retail Finance app registrations passed 660,000.",
+  aimingPara:
+    "First-half 2026 evidence is encouraging but not finished: lending grew, the risk-adjusted margin held at 4.2%, and the cost of risk eased to 0.9%. October 2026 trading news said the bank was on track for its full-year guidance and its 2028 targets. The honest caveat: the adjusted cost-to-income ratio ticked up to 46.5% in the half year, against 45.5% a year earlier — savings are arriving, but income needs to do the heavy lifting.",
+  targetValues: ["c. 10% a year", "Above 16%", "35–40% ambition", "c. 13.0%"],
+  risks: [
+    "Bad loans rose in 2025. Cost of risk went from 0.8% to 1.0%, driven by three specific cases in Business Finance and normalising retail charges. Growth must not repeat this.",
+    "Consumer credit is cyclical. Retail Finance lends to households; in a downturn, arrears rise first and margins come second.",
+    "Property exposure. Real-estate finance is the fastest-growing book, so a weak property market would be felt quickly.",
+    "Rate pressure. Holding a 4.7% margin while base rates fall needs pricing discipline every quarter, not one good year.",
+  ],
+  metroParas: [
+    "Metro finally made real money in 2025: underlying profit before tax of £98m, its highest yet, with return on tangible equity up to 6.4%. The engine is balance-sheet rotation — shrinking low-yield run-off books and growing corporate, commercial, SME and specialist mortgage lending. By Q3 2026 target lending was up 37% year on year at £6.6bn, exit margin reached 3.45%, and management says it has the lowest cost of deposits of any UK high-street bank.",
+    "Then, on 12 November 2026, the board opened a formal sale process with Morgan Stanley while continuing the standalone plan — guidance of above 13% RoTE in Q4 2026, 15% in 2027 and 18% in 2028 was reaffirmed a week earlier. No offer is guaranteed. For a business reader the lesson is timing: the sale process begins when results improve, not when they recover fully.",
+  ],
+  arbbParas: [
+    "Arbuthnot Latham is a private bank for wealthy clients, plus a leasing business, inside a listed group. Its 4.7% average margin looks strong until costs enter: £147.2m of operating expenses against £169.5m of operating income is an 86.9% cost-to-income ratio, and profit before tax fell from £35.1m to £24.2m in 2025 as Bank Rate cuts squeezed lending income.",
+    "Its defence is balance-sheet prudence: a 13.3% CET1 ratio and £1.42bn of surplus liquidity, with excess cash parked in short-dated gilts to delay the effect of rate cuts by three to twelve months. Safe, certainly — but safety that earns little is a strategic choice, not an accident. Its dividend rose even as profit fell.",
+  ],
+  recs: [
+    { title: "Put surplus capital to work — visibly.", body: "With CET1 around 14% against a c.13% ambition, the buyback already under way is the right tool. Keep returning capital shareholders do not need for 10% lending growth, rather than hoarding a buffer that drags returns." },
+    { title: "Grow at the speed credit quality allows.", body: "The 2025 cost-of-risk rise came from three Business Finance cases. Approve growth market by market, publish segment-level arrears, and be willing to slow a product whose losses move first." },
+    { title: "Make the savings permanent.", body: "About £15m of annual savings should show up as a falling cost-to-income ratio by 2027 (guidance: c.47% for 2026, ambition 35–40% medium term). If the ratio stalls near 46%, the strategy story weakens." },
+    { title: "Defend the risk-adjusted margin, not just the margin.", body: "Price for expected losses as rates fall. A stable 4.2% risk-adjusted margin with low losses beats a higher headline margin that arrives with impairments a year later." },
+    { title: "Report the rewired bank clearly.", body: "With vehicle finance gone, segment disclosure for Retail Finance, Business Finance and Savings should let an outsider track growth, margin and losses per division every half year. Clarity is cheap credibility." },
+  ],
+  metrics: {
+    nim: { stb: 4.7, mtro: 2.98, arbb: 4.7 },
+    cir: { stb: 45.2, mtro: 72.5, arbb: 86.9 },
+    cet1: { stb: 12.9, mtro: 12.5, arbb: 13.3 },
+  },
+  table: [
+    { label: "Profit before tax, FY2025", stb: "£59.3m (continuing)", mtro: "£98.1m (underlying)", arbb: "£24.2m" },
+    { label: "Lending book", stb: "£3,296m net lending", mtro: "£8,823m loans", arbb: "Private banking + leasing" },
+    { label: "Customer deposits", stb: "£3,510m", mtro: "£13,445m", arbb: "£1.42bn surplus liquidity*" },
+    { label: "Net interest margin", stb: "4.7%", mtro: "2.98% (exit 3.17%)", arbb: "4.7% average" },
+    { label: "Cost-to-income ratio", stb: "45.2%", mtro: "2026 guidance 70–75%", arbb: "86.9% (calculated)" },
+    { label: "Cost of risk", stb: "1.0%", mtro: "0.16%", arbb: "£2.5m impairments" },
+    { label: "CET1 ratio", stb: "12.9%", mtro: "12.5%", arbb: "13.3%" },
+    { label: "Return measure", stb: "ROAE 14.3%", mtro: "RoTE 6.4%", arbb: "EPS 109.1p" },
+    { label: "2026 headline", stb: "On track; >16% ROAE target", mtro: "Formal sale process opened", arbb: "Margin squeezed by rate cuts" },
+  ],
+};
+
+function isRecord(v: unknown): v is Record<string, unknown> {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+
+function mergeInto(base: unknown, override: unknown): unknown {
+  if (Array.isArray(base)) {
+    if (!Array.isArray(override)) return base;
+    return base.map((item, i) => (i < override.length ? mergeInto(item, override[i]) : item));
+  }
+  if (isRecord(base)) {
+    if (!isRecord(override)) return base;
+    const out: Record<string, unknown> = { ...base };
+    for (const key of Object.keys(base)) {
+      if (key in override) out[key] = mergeInto(base[key], override[key]);
+    }
+    return out;
+  }
+  if (typeof base === "string") return typeof override === "string" ? override : base;
+  if (typeof base === "number") return typeof override === "number" && Number.isFinite(override) ? override : base;
+  return base;
+}
+
+export function mergeContent(overrides: unknown): SiteContentData {
+  return mergeInto(DEFAULT_CONTENT, overrides) as SiteContentData;
+}
