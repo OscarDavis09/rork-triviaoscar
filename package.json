@@ -1,0 +1,11 @@
+{
+  "name": "project",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run dev --prefix oscar-interactive",
+    "build": "npm run build --prefix oscar-interactive",
+    "preview": "npm run preview --prefix oscar-interactive",
+    "test": "npm test --prefix oscar-interactive"
+  }
+}

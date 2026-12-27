@@ -2,8 +2,8 @@
 
 ## Product intent & audience
 
-- Workspace contains two web apps — `triviaoscar-web` (trivia game site) and `oscar-interactive` (editorial/interactive site) — plus an iOS app.
-- `oscar-interactive` is an active focus: it hosts editorial pieces (e.g. a UK banks article with real FY2025 figures) as highly interactive long-form pages with embedded mini-games/visual tools.
+- Workspace contains two web apps — `triviaoscar-web` (trivia game site) and `oscar-interactive` (editorial/interactive site) — plus an iOS app, all in a single root folder.
+- `oscar-interactive` is the active focus: it hosts editorial pieces (e.g. a UK banks article with real FY2025 figures) as highly interactive long-form pages with embedded mini-games/visual tools.
 - Site has been rebranded: "Oscar Interactive" → **Interactive Education**, and the home hero "Oscar's Projects" → **Project Centre**. "Oscar's Trivia" and the "Oscar the owl" mascot remain unchanged.
 
 ## Brand personality & voice
@@ -23,9 +23,11 @@
 - Run type checks after wiring in new components.
 - Rebrand scope was site name + projects title only; leave mascot and trivia branding intact.
 - SEO surfaces (page titles, descriptions, structured data/organization name, `llms.txt`, footer, hidden editor page, header on all pages) must stay in sync with any name change.
+- **Preview/infra fix (resolved):** "No preview available" was caused by the workspace root lacking a package file — preview tooling failed with "could not read package.json" when installing/starting from root. Fixed by adding a root package file that launches the `oscar-interactive` (Interactive Education) dev server, the primary app. Site code was verified untouched (type check + production build pass). If the preview fails again after reload, suspect the platform, not project files.
+- `oscar-interactive` is confirmed as the primary app for preview purposes.
 
 ## Open questions & assumptions
 
-- Assumed `oscar-interactive` is now the primary app; unconfirmed for `triviaoscar-web` and the iOS app's scope.
 - Whether the user wants the interactive-game pattern applied to other articles/pages.
 - Whether further rebranding (e.g. domain, repo names, trivia site naming) is desired to match the new "Interactive Education" / "Project Centre" identity.
+- Scope of `triviaoscar-web` and the iOS app in the user's plans remains unclear.
