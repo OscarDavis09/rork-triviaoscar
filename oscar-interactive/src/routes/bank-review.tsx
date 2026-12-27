@@ -9,8 +9,8 @@ const structuredData = {
   headline: "Small banks, big questions: Secure Trust Bank, Metro Bank and Arbuthnot compared",
   description:
     "An independent review comparing three small listed UK banks on margin, costs, capital and returns, with a deep dive on Secure Trust Bank, recommendations and a what-if profitability tool.",
-  author: { "@type": "Organization", name: "Oscar Interactive" },
-  publisher: { "@type": "Organization", name: "Oscar Interactive" },
+  author: { "@type": "Organization", name: "Interactive Education" },
+  publisher: { "@type": "Organization", name: "Interactive Education" },
   datePublished: "2026-12-27",
   isAccessibleForFree: true,
 };
@@ -18,11 +18,11 @@ const structuredData = {
 export const Route = createFileRoute("/bank-review")({
   head: (ctx) => ({
     meta: seo(ctx, {
-      title: "Small banks, big questions — Secure Trust, Metro and Arbuthnot compared | Oscar Interactive",
+      title: "Small banks, big questions — Secure Trust, Metro and Arbuthnot compared | Interactive Education",
       description:
         "Three small listed UK banks compared on margin, costs, capital and returns: a Secure Trust Bank deep dive, Metro Bank's sale process, Arbuthnot's cost problem, a what-if tool and five recommendations.",
       image: "/og-image.jpg",
-      imageAlt: "Oscar Interactive — Small banks, big questions",
+      imageAlt: "Interactive Education — Small banks, big questions",
       type: "article",
     }).meta,
     scripts: [{ type: "application/ld+json", children: JSON.stringify(structuredData) }],

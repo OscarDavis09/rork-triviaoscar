@@ -1,6 +1,6 @@
-# Oscar Interactive
+# Interactive Education
 
-> Oscar Interactive is the main website and home of Oscar the owl's games — short, polished browser games with a bit of showbiz. Every game Oscar Interactive makes is listed and linked here. Games play in any web browser with no downloads and no accounts.
+> Interactive Education is the main website and home of Oscar the owl's games — short, polished browser games with a bit of showbiz. Every game Interactive Education makes is listed and linked here. Games play in any web browser with no downloads and no accounts.
 
 ## Games
 
@@ -8,4 +8,4 @@
 
 ## Coming soon
 
-New Oscar Interactive games will be listed on the home page as they are ready.
+New Interactive Education games will be listed on the Project Centre page as they are ready.

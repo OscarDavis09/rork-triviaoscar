@@ -46,7 +46,7 @@ function BrandMark() {
   return (
     <span className="flex items-center gap-2.5">
       <img src="/icon.png" alt="" aria-hidden="true" className="h-8 w-8 rounded-lg shadow-sm" />
-      <span className="text-[17px] font-bold tracking-tight text-[#17181C]">Oscar Interactive</span>
+      <span className="text-[17px] font-bold tracking-tight text-[#17181C]">Interactive Education</span>
     </span>
   );
 }
@@ -120,9 +120,9 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
       <main className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         {/* hero */}
         <section className="mx-auto max-w-3xl pb-14 pt-16 text-center sm:pt-24">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8A5E0B]">Oscar Interactive</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8A5E0B]">Interactive Education</p>
           <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight text-[#17181C] sm:text-6xl">
-            Oscar&apos;s Projects
+            Project Centre
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#5C5F66]">{content?.homeHeroIntro ?? "The home of Oscar’s digital experiences and interactive projects. Each project has its own box below with a short summary — pick one, and you’re in. Everything runs in your browser: no downloads and no accounts."}</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -130,7 +130,7 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
               Browse the projects<ArrowDown className="h-4 w-4" />
             </a>
             <a href="#about" className="inline-flex items-center gap-1.5 rounded-full border border-[#D8D3C6] bg-white px-5 py-3 font-medium text-[#17181C] transition hover:border-[#17181C]">
-              About Oscar Interactive<ArrowRight className="h-4 w-4" />
+              About Interactive Education<ArrowRight className="h-4 w-4" />
             </a>
           </div>
         </section>
@@ -155,7 +155,7 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
                 <Gamepad2 className="h-5 w-5" />
               </span>
               <h3 className="mt-4 text-xl font-bold tracking-tight text-[#17181C]">The next project</h3>
-              <p className="mt-2 flex-1 leading-relaxed text-[#5C5F66]">{content?.comingSoonText ?? "Something new is in the works at Oscar Interactive. When it’s ready, it will get its own box right here — a short summary up top, and a button to jump straight in."}</p>
+              <p className="mt-2 flex-1 leading-relaxed text-[#5C5F66]">{content?.comingSoonText ?? "Something new is in the works at Interactive Education. When it’s ready, it will get its own box right here — a short summary up top, and a button to jump straight in."}</p>
               <p className="mt-5">
                 <span className="inline-flex cursor-default items-center rounded-full bg-[#F1EFE8] px-3 py-1.5 text-sm font-medium text-[#8A8D94]" aria-disabled="true">
                   Coming soon
@@ -168,15 +168,15 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
         {/* about */}
         <section id="about" className="scroll-mt-6 border-t border-[#E4E1D8] py-12" aria-labelledby="about-heading">
           <div className="grid gap-6 sm:grid-cols-[0.4fr_0.6fr]">
-            <h2 id="about-heading" className="text-2xl font-bold tracking-tight">About Oscar Interactive</h2>
+            <h2 id="about-heading" className="text-2xl font-bold tracking-tight">About Interactive Education</h2>
             <div className="space-y-4 leading-relaxed text-[#4B4E57]">
-              <p>{content?.aboutPara1 ?? "Oscar Interactive is an independent project creating short games and interactive experiences for the web. This page is the one place to find them all: every project gets its own box above, with a brief summary and a button to jump in."}</p>
+              <p>{content?.aboutPara1 ?? "Interactive Education is an independent project creating short games and interactive experiences for the web. This page is the one place to find them all: every project gets its own box above, with a brief summary and a button to jump in."}</p>
               <p>
                 {content?.aboutPara2Before ?? "Everything runs in your browser on a phone, tablet or computer — no downloads, no accounts and no fuss. The first project in the collection is"}{" "}
                 <a href={TRIVIA_URL} className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">Oscar’s Trivia</a>{content?.aboutPara2After ?? ", a timed trivia game hosted by Oscar the owl, and new projects will join it here as they are ready. Bookmark oscarinteractive.com and you’ll always know where to find what’s new."}
               </p>
               <p>
-                {content?.aboutBankBefore ?? "Oscar Interactive is not only games. It also publishes independent research — most recently"}{" "}
+                {content?.aboutBankBefore ?? "Interactive Education is not only games. It also publishes independent research — most recently"}{" "}
                 <a href="/bank-review" className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">Small banks, big questions</a>{content?.aboutBankAfter ?? ", a close look at three small listed UK banks — Secure Trust, Metro and Arbuthnot — compared on margin, costs, capital and returns, with a source linked for every figure. It is analysis of published information, not financial advice, and it sits in its own box above like everything else here."}
               </p>
             </div>
@@ -186,7 +186,7 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
 
       <footer className="border-t border-[#E4E1D8] bg-white">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-[#8A8D94] sm:px-6">
-          <p>© {year} Oscar Interactive. All projects in one place.</p>
+          <p>© {year} Interactive Education. All projects in one place.</p>
           <a href="#projects" className="inline-flex items-center gap-1.5 font-medium text-[#4B4E57] transition hover:text-[#17181C]">
             Back to the projects<ArrowRight className="h-4 w-4" />
           </a>

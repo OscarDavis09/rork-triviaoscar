@@ -8,22 +8,22 @@ const structuredData = {
   "@graph": [
     {
       "@type": "Organization",
-      name: "Oscar Interactive",
+      name: "Interactive Education",
       description:
-        "Oscar Interactive is the home of Oscar's digital experiences and interactive projects. Every project is listed here with a brief summary and a Play button, starting with Oscar’s Trivia.",
+        "Interactive Education is the home of Oscar's digital experiences and interactive projects. Every project is listed here with a brief summary and a Play button, starting with Oscar’s Trivia.",
       logo: "/icon.png",
     },
     {
       "@type": "WebSite",
-      name: "Oscar Interactive",
+      name: "Interactive Education",
       url: "https://oscarinteractive.com/",
       description:
-        "The main website for Oscar Interactive: every project listed in its own box with a brief summary and a Play button, starting with Oscar’s Trivia.",
-      publisher: { "@type": "Organization", name: "Oscar Interactive" },
+        "The main website for Interactive Education: every project listed in its own box with a brief summary and a Play button, starting with Oscar’s Trivia.",
+      publisher: { "@type": "Organization", name: "Interactive Education" },
     },
     {
       "@type": "ItemList",
-      name: "Oscar Interactive games",
+      name: "Interactive Education games",
       itemListElement: [
         {
           "@type": "ListItem",
@@ -59,11 +59,11 @@ const structuredData = {
 export const Route = createFileRoute("/")({
   head: (ctx) => ({
     meta: seo(ctx, {
-      title: "Oscar Interactive — Oscar's projects, games and experiments",
+      title: "Interactive Education — Project Centre: games and experiments",
       description:
-        "Oscar Interactive is the home of Oscar's digital experiences and interactive projects. Every project has its own box — pick one and press play.",
+        "Interactive Education is the home of Oscar's digital experiences and interactive projects. Every project has its own box — pick one and press play.",
       image: "/og-image.jpg",
-      imageAlt: "Oscar Interactive — home of Oscar's digital experiences and interactive projects",
+      imageAlt: "Interactive Education — home of Oscar's digital experiences and interactive projects",
     }).meta,
     scripts: [{ type: "application/ld+json", children: JSON.stringify(structuredData) }],
   }),

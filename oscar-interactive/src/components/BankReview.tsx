@@ -160,14 +160,14 @@ export default function BankReview({ content = DEFAULT_CONTENT }: { content?: Si
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <span className="flex items-center gap-2.5">
             <img src="/icon.png" alt="" aria-hidden="true" className="h-8 w-8 rounded-lg" />
-            <span className="text-[17px] font-bold tracking-tight">Oscar Interactive</span>
+            <span className="text-[17px] font-bold tracking-tight">Interactive Education</span>
           </span>
           <a href={MAIN_PAGE} className="inline-flex items-center gap-1.5 rounded-full border border-white/35 px-4 py-2 text-sm font-semibold transition hover:bg-white hover:text-[#10243E]">
             <ArrowLeft className="h-4 w-4" /> Return to main page
           </a>
         </div>
         <div className="mx-auto w-full max-w-5xl px-4 pb-14 pt-8 sm:px-6 sm:pt-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#7FC8C7]">Oscar Interactive · Business research</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#7FC8C7]">Interactive Education · Business research</p>
           <h1 className="mt-4 max-w-3xl font-serif text-4xl font-bold leading-[1.1] sm:text-5xl">Small banks, big questions</h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#C3CFE0]">{content.heroIntro}</p>
           <p className="mt-4 text-sm text-[#8FA3BC]">Independent analysis · December 2026 · Figures from the banks own published results · Not investment advice</p>
@@ -336,7 +336,7 @@ export default function BankReview({ content = DEFAULT_CONTENT }: { content?: Si
           </ul>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#10243E] p-6 text-white">
             <p className="max-w-xl text-sm leading-relaxed text-[#C3CFE0]">
-              Oscar Interactive is an independent research project. This review is analysis of published information, not investment advice,
+              Interactive Education is an independent research project. This review is analysis of published information, not investment advice,
               and is not affiliated with any bank mentioned.
             </p>
             <a href={MAIN_PAGE} className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#10243E] transition hover:bg-[#E8EDF3]">
@@ -348,7 +348,7 @@ export default function BankReview({ content = DEFAULT_CONTENT }: { content?: Si
 
       <footer className="border-t border-[#D9DEE6] bg-white">
         <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-[#71809A] sm:px-6">
-          <p>© Oscar Interactive · Small banks, big questions · December 2026</p>
+          <p>© Interactive Education · Small banks, big questions · December 2026</p>
           <a href={MAIN_PAGE} className="font-medium text-[#10243E] underline-offset-4 hover:underline">oscarinteractive.com</a>
         </div>
       </footer>

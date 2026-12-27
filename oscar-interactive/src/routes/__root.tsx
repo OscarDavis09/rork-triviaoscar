@@ -22,8 +22,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1.0" },
         { name: "twitter:card", content: "summary" },
-        ...seo(ctx, { title: "Oscar Interactive" }).meta,
-        { property: "og:site_name", content: "Oscar Interactive" },
+        ...seo(ctx, { title: "Interactive Education" }).meta,
+        { property: "og:site_name", content: "Interactive Education" },
         ...(url === undefined ? [] : [{ property: "og:url", content: url }]),
       ],
       links: [

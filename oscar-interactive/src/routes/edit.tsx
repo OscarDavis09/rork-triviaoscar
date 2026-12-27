@@ -6,7 +6,7 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/edit")({
   head: (ctx) => ({
     meta: [
-      ...seo(ctx, { title: "Editor — Oscar Interactive" }).meta,
+      ...seo(ctx, { title: "Editor — Interactive Education" }).meta,
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

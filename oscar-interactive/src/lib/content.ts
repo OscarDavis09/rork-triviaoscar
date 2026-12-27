@@ -41,15 +41,15 @@ export const DEFAULT_CONTENT: SiteContentData = {
   homeProjectsIntro:
     "A short summary on every box — press a box, or its button, to jump in.",
   comingSoonText:
-    "Something new is in the works at Oscar Interactive. When it’s ready, it will get its own box right here — a short summary up top, and a button to jump straight in.",
+    "Something new is in the works at Interactive Education. When it’s ready, it will get its own box right here — a short summary up top, and a button to jump straight in.",
   aboutPara1:
-    "Oscar Interactive is an independent project creating short games and interactive experiences for the web. This page is the one place to find them all: every project gets its own box above, with a brief summary and a button to jump in.",
+    "Interactive Education is an independent project creating short games and interactive experiences for the web. This page is the one place to find them all: every project gets its own box above, with a brief summary and a button to jump in.",
   aboutPara2Before:
     "Everything runs in your browser on a phone, tablet or computer — no downloads, no accounts and no fuss. The first project in the collection is",
   aboutPara2After:
     ", a timed trivia game hosted by Oscar the owl, and new projects will join it here as they are ready. Bookmark oscarinteractive.com and you’ll always know where to find what’s new.",
   aboutBankBefore:
-    "Oscar Interactive is not only games. It also publishes independent research — most recently",
+    "Interactive Education is not only games. It also publishes independent research — most recently",
   aboutBankAfter:
     ", a close look at three small listed UK banks — Secure Trust, Metro and Arbuthnot — compared on margin, costs, capital and returns, with a source linked for every figure. It is analysis of published information, not financial advice, and it sits in its own box above like everything else here.",
   heroIntro:
