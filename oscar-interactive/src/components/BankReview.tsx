@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowUpRight, Landmark, ShieldAlert, TrendingUp } from "lucide-react";
 
+import { MiniGames } from "@/components/bank-games";
+
 import { DEFAULT_CONTENT, type SiteContentData } from "@/lib/content";
 
 const MAIN_PAGE = "/";
@@ -288,6 +290,16 @@ export default function BankReview({ content = DEFAULT_CONTENT }: { content?: Si
             less to bad loans (cost of risk). Drag the sliders — the defaults are roughly Secure Trust in 2025.
           </p>
           <div className="mt-5"><WhatIfTool /></div>
+        </section>
+
+        {/* mini-games */}
+        <section aria-labelledby="games-heading" className="mt-14">
+          <h2 id="games-heading" className="font-serif text-3xl font-bold text-[#10243E]">Play the numbers: four mini-games</h2>
+          <p className="mt-3 max-w-3xl leading-relaxed text-[#3D4A5E]">
+            Reading a bank review is one thing; making the calls yourself is another. Each game below uses the real 2025 figures
+            from the comparison above — no tricks, just the trade-offs the banks actually face.
+          </p>
+          <div className="mt-5"><MiniGames /></div>
         </section>
 
         {/* recommendations */}
