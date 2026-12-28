@@ -43,7 +43,7 @@ const makeQuestion = (
     subject: "Maths",
     examBoard: "AQA",
     specificationCode: "8300",
-    specificationVersion: "Current AQA GCSE Mathematics 8300 specification; verify before release",
+    specificationVersion: "AQA GCSE Mathematics 8300 online specification; checked 28 December 2026",
     topic: draft.topic,
     subtopic: draft.subtopic,
     tier: draft.tier,
