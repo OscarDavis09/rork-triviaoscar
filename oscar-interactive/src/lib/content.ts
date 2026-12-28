@@ -5,6 +5,8 @@ export type StatItem = { label: string; value: string; sub: string };
 export type TableRow = { label: string; stb: string; mtro: string; arbb: string };
 export type RecItem = { title: string; body: string };
 
+export type ContentJsonValue = string | number | boolean | null | ContentJsonValue[] | { [key: string]: ContentJsonValue };
+
 export type SiteContentData = {
   hubTriviaSummary: string;
   hubExamRaceSummary: string;
@@ -31,7 +33,7 @@ export type SiteContentData = {
   recs: RecItem[];
   metrics: { nim: MetricSet; cir: MetricSet; cet1: MetricSet };
   table: TableRow[];
-  triviaContent: Record<string, unknown>;
+  triviaContent: { [key: string]: ContentJsonValue };
 };
 
 export const DEFAULT_CONTENT: SiteContentData = {
