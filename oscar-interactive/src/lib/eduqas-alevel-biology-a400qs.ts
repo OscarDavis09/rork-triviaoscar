@@ -111,7 +111,19 @@ const sets=[
 ["A founder effect occurs when","a new population is formed by a small number of individuals","a population doubles every generation","all individuals migrate away","mutation stops completely","A founder group carries only a sample of the original gene pool."],
 ["Biodiversity includes variation","within species, between species and between ecosystems","only the number of animals","only genetic variation","only the number of habitats","Biodiversity can be considered at genetic, species and ecosystem levels."]
 ]]
-];
+] as const;
+for(const row of [
+ ["An antibody binds to an antigen because","its variable region has a complementary shape","its constant region changes into DNA","it destroys every cell it contacts","it is identical to every antigen","Antibody variable regions have binding sites complementary to specific antigens."],
+ ["A plasma cell is specialised to","secrete large quantities of antibodies","engulf pathogens by phagocytosis","present oxygen to tissues","produce red blood cells","Plasma cells are differentiated B lymphocytes that secrete antibodies."],
+ ["A memory B cell contributes to","a faster and stronger secondary immune response","the first barrier against infection","the production of platelets","the breakdown of glucose","Memory cells persist and respond rapidly on subsequent exposure."],
+ ["Phagocytosis involves","engulfing and digesting a pathogen","producing antibodies","releasing insulin","replicating viral DNA","Phagocytes engulf pathogens into vesicles and digest them with enzymes."],
+ ["An antigen is","a molecule recognised by components of the immune system","an antibody secreted by a plasma cell","a type of red blood cell","an enzyme that digests bacteria","Antigens are recognised as targets by immune receptors and antibodies."],
+ ["Vaccination provides protection by","stimulating an immune response and formation of memory cells","causing the disease in every recipient","destroying all lymphocytes","preventing antigen recognition","Vaccines expose the immune system to antigen and can establish immunological memory."],
+ ["A pathogen is","an organism or agent that causes disease","a cell that always benefits its host","a type of antibody","a normal digestive enzyme","Pathogens cause disease in a host."],
+ ["Antibiotics are ineffective against viruses because","viruses do not have the bacterial structures and metabolic processes targeted by antibiotics","viruses are larger than bacteria","viruses contain no genetic material","antibiotics only act outside the body","Antibiotics target bacterial processes such as cell-wall synthesis or bacterial ribosomes."],
+ ["Herd immunity occurs when","enough individuals are immune to reduce transmission through a population","every individual has the same antibody concentration","a pathogen becomes harmless","all individuals are infected simultaneously","High population immunity reduces opportunities for a pathogen to spread."],
+ ["An autoimmune disease occurs when","the immune system attacks the body's own cells or tissues","the immune system cannot recognise any pathogen","antibodies are never produced","a bacterium becomes resistant to antibiotics","Autoimmunity involves an immune response against self-antigens."]
+])add("Immunity and disease","immune-response-and-pathogens",row[0],row[1],row[2],row[3],row[4],row[5]);
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const EDUQAS_ALEVEL_BIOLOGY_A400QS_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
