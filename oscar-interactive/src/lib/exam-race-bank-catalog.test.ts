@@ -60,8 +60,8 @@ describe("Exam Race bank catalogue", () => {
   });
 
   it("separates confirmed qualification availability from bank readiness", () => {
-    expect(EXAM_RACE_CATALOG_READY).toBe(2);
-    expect(EXAM_RACE_CATALOG_REMAINING).toBe(66);
+    expect(EXAM_RACE_CATALOG_READY).toBe(3);
+    expect(EXAM_RACE_CATALOG_REMAINING).toBe(65);
     expect(EXAM_RACE_CATALOG_NOT_OFFERED).toBe(4);
     expect(EXAM_RACE_CATALOG_ELIGIBLE).toBe(68);
     expect(EXAM_RACE_CATALOG_AVAILABILITY_CONFIRMED).toBe(54);
@@ -73,6 +73,11 @@ describe("Exam Race bank catalogue", () => {
     });
     expect(getExamRaceCatalogEntry("GCSE", "Maths", "Pearson Edexcel")).toMatchObject({
       specificationCodes: ["1MA1"],
+      availability: "confirmed",
+      status: "ready",
+    });
+    expect(getExamRaceCatalogEntry("GCSE", "Maths", "OCR")).toMatchObject({
+      specificationCodes: ["J560"],
       availability: "confirmed",
       status: "ready",
     });
