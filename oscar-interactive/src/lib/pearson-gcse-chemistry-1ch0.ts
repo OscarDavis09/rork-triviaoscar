@@ -148,7 +148,7 @@ const rates = [
 ] as const;
 for (let i=0;i<10;i++) {
  const [factor,correct,d1,d2,d3]=rates[i];
- add("Rates of reaction and energy changes","rates-energy-and-equilibrium","Pearson 1CH0 Topic 7: rates of reaction and energy changes (7.1–7.16)","Explain reaction rates, energy profiles and equilibrium changes.",
+ add(i >= 7 ? "Extracting metals and equilibria" : "Rates of reaction and energy changes",i >= 7 ? "reversible-reactions-and-equilibrium" : "rates-and-energy-changes",i >= 7 ? "Pearson 1CH0 Topic 4: extracting metals and equilibria (4.13–4.17)" : "Pearson 1CH0 Topic 7: rates of reaction and energy changes (7.1–7.16)","Explain reaction rates, energy profiles and equilibrium changes.",
   `A chemist considers ${factor}. Which explanation is scientifically correct?`,correct,[d1,d2,d3],
   `${correct.charAt(0).toUpperCase()+correct.slice(1)}.`);
 }
@@ -186,7 +186,7 @@ const separate = [
 ] as const;
 for (let i=0;i<10;i++) {
  const [context,correct,d1,d2,d3]=separate[i];
- add("Separate chemistry 1 and 2","analysis-core-practicals-and-specialist-chemistry","Pearson 1CH0 Topics 5 and 9: separate chemistry and chemical analysis (5.1C–5.9C; 9.1–9.28C)","Apply analytical tests, core practical techniques and separate-chemistry concepts.",
+ add(i === 0 ? "Separate chemistry 1" : "Separate chemistry 2",i === 0 ? "titration-and-core-practical" : "chemical-analysis-and-specialist-chemistry",i === 0 ? "Pearson 1CH0 Topic 5: separate chemistry 1 (5.1C–5.9C)" : "Pearson 1CH0 Topic 9: separate chemistry 2 (9.1–9.28C)","Apply analytical tests, core practical techniques and separate-chemistry concepts.",
   `In a GCSE Chemistry investigation involving ${context}, which statement is correct?`,correct,[d1,d2,d3],
   `${correct.charAt(0).toUpperCase()+correct.slice(1)}.`);
 }
