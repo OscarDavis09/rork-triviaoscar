@@ -112,6 +112,18 @@ const sets=[
 ["A pure substance in chromatography usually produces","one spot under a suitable solvent system","no spot","exactly three spots","a continuous smear in every case","A single component generally gives one spot if the method resolves it."]
 ]]
 ] as const;
+for(const row of [
+ ["A primary amine contains","a nitrogen atom bonded to one carbon group and two hydrogen atoms","a carbonyl group bonded to oxygen","a nitrogen atom bonded to three carbon groups only","a carboxyl group","A primary amine has the general structure RNH₂."],
+ ["Amines behave as bases because","the nitrogen lone pair can accept a proton","the nitrogen atom releases a proton easily","they contain a carbonyl group","they are always negatively charged","The lone pair on nitrogen can accept H+ to form an ammonium ion."],
+ ["An amide contains","a carbonyl group bonded to nitrogen","a hydroxyl group bonded to carbon","a carbon-carbon double bond","a carboxylate ion only","Amides contain the -CONH- functional group or a related substituted form."],
+ ["An acyl chloride reacts with water to form","a carboxylic acid and hydrogen chloride","an alcohol and oxygen","an alkane and chlorine","an aldehyde and hydrogen","Hydrolysis of an acyl chloride produces a carboxylic acid and HCl."],
+ ["An acyl chloride reacts with an alcohol to form","an ester and hydrogen chloride","a ketone and water","an alkene and hydrogen","an amine and oxygen","Alcohols undergo nucleophilic addition-elimination with acyl chlorides to form esters."],
+ ["An acyl chloride reacts with ammonia to form","an amide and hydrogen chloride","an ester and water","a carboxylic acid and oxygen","an alkane and nitrogen","Ammonia acts as a nucleophile and produces an amide."],
+ ["The product of reducing a nitrile is","a primary amine","a carboxylic acid","an ester","an alkene","Reduction of a nitrile converts the C≡N group into a primary amine."],
+ ["A primary alcohol can be dehydrated to form","an alkene","a carboxylic acid","an amide","an aldehyde only","Elimination of water from an alcohol can produce a carbon-carbon double bond."],
+ ["Amino acids can act as both acids and bases because they contain","an amino group and a carboxyl group","two carbonyl groups","only a hydroxyl group","a halogen and an alkene","Amino acids contain acidic carboxyl and basic amino functional groups."],
+ ["A zwitterion has","both a positive and a negative formal charge but an overall neutral charge","only a positive charge","only a negative charge","no charged groups","Proton transfer within an amino acid can form NH₃⁺ and COO⁻ groups."]
+])add("Organic chemistry","amines-amides-and-acyl-chemistry",row[0],row[1],row[2],row[3],row[4],row[5]);
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const WJEC_ALEVEL_CHEMISTRY_1410QS_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
