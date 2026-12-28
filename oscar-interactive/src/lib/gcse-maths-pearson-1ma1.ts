@@ -67,7 +67,7 @@ for (let i = 1; i <= 20; i += 1) {
   number("Algebra", "sequences", `A linear sequence begins ${firstTerm}, ${firstTerm + difference}, ${firstTerm + 2 * difference}, ${firstTerm + 3 * difference}. Find the nth term.`, `${difference}n + ${firstTerm - difference}`, [`${difference}n + ${firstTerm}`, `${difference + 1}n + ${firstTerm - difference}`, `${difference}n − ${firstTerm}`], `The common difference is ${difference}, so the nth term starts ${difference}n. Adjust the constant to make the first term ${firstTerm}: ${difference} + (${firstTerm - difference}) = ${firstTerm}.`, "Find the nth term of a linear sequence.", "Pearson 1MA1 Algebra: sequences");
 
   const factorA = i % 5 + 1;
-  const factorB = i % 7 + 2;
+  const factorB = i + 2;
   number("Algebra", "factorising-quadratics", `Factorise x² + ${factorA + factorB}x + ${factorA * factorB}.`, `(x + ${factorA})(x + ${factorB})`, [`(x − ${factorA})(x − ${factorB})`, `(x + ${factorA})(x − ${factorB})`, `(x + ${factorA + 2})(x + ${factorB + 2})`], `The two numbers are ${factorA} and ${factorB}: they add to ${factorA + factorB} and multiply to ${factorA * factorB}. So the factorisation is (x + ${factorA})(x + ${factorB}).`, "Factorise a monic quadratic expression.", "Pearson 1MA1 Algebra: factorising quadratics", "Higher", "Challenging");
 
   // Ratio, proportion and rates of change
