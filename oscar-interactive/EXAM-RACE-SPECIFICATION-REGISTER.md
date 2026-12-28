@@ -207,3 +207,12 @@ A combination remains unavailable for board-specific play until:
 
 
 **Pearson GCSE English Language 2.0 (1EN2):** this is a separate Pearson qualification, not a replacement for 1EN0. Its 100-question bank is connected through a specification selector so students can choose 1EN0 or 1EN2 explicitly. The 1EN2 bank covers Paper 1 non-fiction reading and transactional writing, Paper 2 contemporary fiction and literary non-fiction, imaginative writing, and spoken-language knowledge. Seen-question history is stored separately for the two specification codes. Source: Pearson official 1EN2 Issue 3 (October 2025): https://qualifications.pearson.com/content/dam/pdf/GCSE/English%20Language/2021/specification-and-sample-assessment/9781446966709-gcse-2021-l12-eng-lang-2-0.pdf
+
+
+## AQA GCSE Biology 8461
+
+- Specification: AQA GCSE Biology 8461.
+- The 100-question bank covers the seven subject topics: cell biology; organisation; infection and response; bioenergetics; homeostasis and response; inheritance, variation and evolution; and ecology.
+- It also includes required-practical and working-scientifically questions.
+- The bank is connected to the AQA GCSE Biology selector and gated by the 100-question readiness check.
+- Source: AQA GCSE Biology 8461 specification and subject resources: https://www.aqa.org.uk/subjects/science/gcse/biology-8461
