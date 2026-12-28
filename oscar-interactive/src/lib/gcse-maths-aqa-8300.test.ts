@@ -107,19 +107,46 @@ describe("AQA GCSE Maths question bank", () => {
   });
 
 
-  it("presents probability fractions in their simplest form", () => {
-    for (const question of AQA_GCSE_MATHS_QUESTIONS.filter(
+  it("calculates basic and dependent probabilities correctly in simplest form", () => {
+    const probabilityQuestions = AQA_GCSE_MATHS_QUESTIONS.filter(
       (item) => ["basic-probability", "dependent-events"].includes(item.subtopic),
-    )) {
+    );
+    for (const question of probabilityQuestions) {
       const answer = question.answers[question.correctAnswerIndex];
-      const match = answer.match(/^(\d+)\/(\d+)$/);
-      expect(match).not.toBeNull();
-      const numerator = Number(match?.[1]);
-      const denominator = Number(match?.[2]);
-      let a = numerator;
-      let b = denominator;
+      const answerMatch = answer.match(/^(\d+)\/(\d+)$/);
+      expect(answerMatch).not.toBeNull();
+      const actualNumerator = Number(answerMatch?.[1]);
+      const actualDenominator = Number(answerMatch?.[2]);
+      let a = actualNumerator;
+      let b = actualDenominator;
       while (b !== 0) [a, b] = [b, a % b];
       expect(a).toBe(1);
+
+      if (question.subtopic === "basic-probability") {
+        const values = question.question.match(/fair (\d+)-sided spinner has (\d+) red sections/);
+        const total = Number(values?.[1]);
+        const red = Number(values?.[2]);
+        let numerator = red;
+        let denominator = total;
+        let divisorA = numerator;
+        let divisorB = denominator;
+        while (divisorB !== 0) [divisorA, divisorB] = [divisorB, divisorA % divisorB];
+        numerator /= divisorA;
+        denominator /= divisorA;
+        expect(answer).toBe(`${numerator}/${denominator}`);
+      } else {
+        const values = question.question.match(/contains (\d+) red counters and (\d+) blue counters/);
+        const red = Number(values?.[1]);
+        const blue = Number(values?.[2]);
+        let numerator = red * (red - 1);
+        let denominator = (red + blue) * (red + blue - 1);
+        let divisorA = numerator;
+        let divisorB = denominator;
+        while (divisorB !== 0) [divisorA, divisorB] = [divisorB, divisorA % divisorB];
+        numerator /= divisorA;
+        denominator /= divisorA;
+        expect(answer).toBe(`${numerator}/${denominator}`);
+      }
     }
   });
 
