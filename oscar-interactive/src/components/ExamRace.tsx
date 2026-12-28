@@ -663,7 +663,7 @@ export default function ExamRace() {
                   </>
                 )}
                 {selected !== -1 && selected !== current.correct && (
-                  <p className="mb-2 text-sm text-slate-400">No points this time — there is no penalty beyond missing this question.</p>
+                  <p className="mb-2 text-sm text-slate-400">No points for this question. Your streak resets, but your total score is not reduced.</p>
                 )}
                 <p className="text-sm leading-relaxed text-slate-300">{current.explanation}</p>
                 {current.learningObjective && (
