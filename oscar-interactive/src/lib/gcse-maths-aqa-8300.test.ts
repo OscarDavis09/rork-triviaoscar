@@ -24,7 +24,10 @@ describe("AQA GCSE Maths question bank", () => {
     const positions = new Set(
       AQA_GCSE_MATHS_QUESTIONS.map((question) => question.correctAnswerIndex),
     );
-    expect(positions.size).toBe(4);
+    expect(positions).toEqual(new Set([0, 1, 2, 3]));
+    for (const position of positions) {
+      expect(AQA_GCSE_MATHS_QUESTIONS.filter((question) => question.correctAnswerIndex === position)).toHaveLength(100);
+    }
   });
 
   it("tags every question to AQA GCSE Mathematics 8300 with revision metadata", () => {
@@ -33,6 +36,9 @@ describe("AQA GCSE Maths question bank", () => {
       expect(question.subject).toBe("Maths");
       expect(question.examBoard).toBe("AQA");
       expect(question.specificationCode).toBe("8300");
+      expect(question.specificationVersion).toContain("checked 28 December 2026");
+      expect(question.specificationReference.trim().length).toBeGreaterThan(0);
+      expect(["Foundation", "Standard", "Challenging"]).toContain(question.difficulty);
       expect(question.topic.length).toBeGreaterThan(0);
       expect(question.subtopic.length).toBeGreaterThan(0);
       expect(question.learningObjective.length).toBeGreaterThan(0);
