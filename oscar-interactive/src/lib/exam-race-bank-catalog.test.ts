@@ -4,6 +4,7 @@ import {
   EXAM_RACE_CATALOG_REMAINING,
   EXAM_RACE_CATALOG_READY,
   EXAM_RACE_CATALOG_TOTAL,
+  EXAM_RACE_CATALOG_AVAILABILITY_CONFIRMED,
   EXAM_RACE_SUBJECTS,
   EXAM_RACE_BOARDS,
   EXAM_RACE_QUALIFICATIONS,
@@ -28,14 +29,21 @@ describe("Exam Race bank catalogue", () => {
     expect(new Set(keys).size).toBe(keys.length);
   });
 
-  it("marks only the existing verified AQA GCSE Maths bank as ready", () => {
+  it("separates confirmed qualification availability from bank readiness", () => {
     expect(EXAM_RACE_CATALOG_READY).toBe(1);
     expect(EXAM_RACE_CATALOG_REMAINING).toBe(71);
-    expect(
-      getExamRaceCatalogEntry("GCSE", "Maths", "AQA")?.specificationCode,
-    ).toBe("8300");
-    expect(
-      getExamRaceCatalogEntry("GCSE", "Biology", "OCR")?.status,
-    ).toBe("awaiting-specification-review");
+    expect(EXAM_RACE_CATALOG_AVAILABILITY_CONFIRMED).toBe(24);
+
+    expect(getExamRaceCatalogEntry("GCSE", "Maths", "AQA")).toMatchObject({
+      specificationCodes: ["8300"],
+      availability: "confirmed",
+      status: "ready",
+    });
+    expect(getExamRaceCatalogEntry("A-level", "English Literature", "AQA")?.specificationCodes)
+      .toEqual(["7712", "7717"]);
+    expect(getExamRaceCatalogEntry("GCSE", "Biology", "OCR")?.specificationCodes)
+      .toEqual(["J247", "J257"]);
+    expect(getExamRaceCatalogEntry("GCSE", "Biology", "CCEA")?.availability)
+      .toBe("awaiting-confirmation");
   });
 });
