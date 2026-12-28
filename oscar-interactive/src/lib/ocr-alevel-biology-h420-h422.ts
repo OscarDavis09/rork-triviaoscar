@@ -110,6 +110,18 @@ const sets=[
 ["A standard deviation describes","the spread of values around the mean","the number of samples","the difference between maximum and minimum only","the slope of a regression line","Standard deviation quantifies variation around the mean."],
 ["A valid investigation should","measure the intended variable while controlling relevant confounding factors","change several variables without recording them","exclude repeated measurements","select only results that support the hypothesis","Validity depends on measuring what the investigation is intended to measure."],
 ["A chi-squared test is commonly used to compare","observed and expected frequencies","two means from paired samples only","two correlation coefficients","the slope of a line","Chi-squared tests whether differences between observed and expected category frequencies are significant."]
+]],
+["Reproduction and development","sexual-reproduction-and-development",[
+["Meiosis produces cells that are","haploid and genetically varied","diploid and genetically identical","tetraploid","identical clones","Meiosis halves chromosome number and generates genetic variation."],
+["Crossing over occurs during","prophase I of meiosis","metaphase II","mitosis","telophase II","Homologous chromosomes exchange sections between non-sister chromatids in prophase I."],
+["Independent assortment results from","random orientation of homologous chromosome pairs at metaphase I","DNA replication during cytokinesis","random splitting in mitosis","fertilisation occurring twice","Different orientations produce varied combinations of maternal and paternal chromosomes."],
+["The acrosome in a sperm cell contains","enzymes that help it penetrate the egg's outer layers","haemoglobin for oxygen transport","mitochondrial DNA only","hormones that trigger ovulation","Acrosomal enzymes help the sperm penetrate the zona pellucida."],
+["The cortical reaction after fertilisation helps to","prevent polyspermy","trigger meiosis in every cell","form the placenta immediately","increase sperm production","Cortical granules modify the egg envelope to prevent additional sperm entry."],
+["A blastocyst consists of","an outer trophoblast and an inner cell mass around a cavity","a single undivided cell","only a placenta","a mature embryo with all organs","The blastocyst has a trophoblast, inner cell mass and fluid-filled cavity."],
+["The placenta enables","exchange of gases, nutrients and waste between maternal and fetal blood","direct mixing of all maternal and fetal blood","the fetus to breathe air","digestion of food in the uterus","The placenta provides a large exchange surface while the circulations usually remain separate."],
+["Progesterone during pregnancy helps to","maintain the endometrium","trigger menstruation","cause ovulation each month","destroy the corpus luteum immediately","Progesterone maintains the uterine lining and supports pregnancy."],
+["In flowering plants, pollen grains are produced in the","anther","stigma","ovary","style","Anthers contain pollen sacs where pollen grains develop."],
+["After fertilisation in a flowering plant, the ovule develops into","a seed","a fruit","a pollen grain","a stigma","The ovule develops into a seed containing the embryo."]
 ]]
 ] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
