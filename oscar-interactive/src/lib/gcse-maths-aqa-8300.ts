@@ -32,7 +32,11 @@ const makeQuestion = (
     if (!unique.includes(candidate)) unique.push(candidate);
     offset += 1;
   }
-  const answers = unique.slice(0, 4) as [string, string, string, string];
+  const unshuffled = unique.slice(0, 4);
+  // Rotate options deterministically so the correct answer is not always A.
+  const rotation = id % 4;
+  const rotated = [...unshuffled.slice(rotation), ...unshuffled.slice(0, rotation)];
+  const answers = rotated as [string, string, string, string];
   const correctAnswerIndex = answers.indexOf(String(draft.answer)) as 0 | 1 | 2 | 3;
   return {
     id: `AQA-8300-${String(id).padStart(3, "0")}`,
@@ -78,7 +82,7 @@ for (let i = 0; i < 20; i += 1) {
   // Number: percentages, operations, fractions and powers.
   drafts.push({
     topic: numberTopic, subtopic: "percentages", tier: "Foundation",
-    difficulty: "Foundation", spec: "N12; N13",
+    difficulty: "Foundation", spec: "AQA 8300 section 3.1 Number: percentages",
     objective: "Calculate a percentage of an amount.",
     question: `What is ${percent}% of £${base}?`,
     answer: base * percent / 100,
@@ -87,7 +91,7 @@ for (let i = 0; i < 20; i += 1) {
   });
   drafts.push({
     topic: numberTopic, subtopic: "four-operations", tier: "Foundation",
-    difficulty: "Foundation", spec: "N2",
+    difficulty: "Foundation", spec: "AQA 8300 section 3.1 Number: four operations",
     objective: "Use the four operations with positive and negative integers.",
     question: `Work out ${a} - (${b} × 2).`,
     answer: a - b * 2,
@@ -96,7 +100,7 @@ for (let i = 0; i < 20; i += 1) {
   });
   drafts.push({
     topic: numberTopic, subtopic: "fractions", tier: "Foundation",
-    difficulty: "Standard", spec: "N2; N9",
+    difficulty: "Standard", spec: "AQA 8300 section 3.1 Number: fractions",
     objective: "Find a fraction of an amount.",
     question: `What is ${x}/${x + 2} of ${(x + 2) * m}?`,
     answer: x * m,
@@ -105,7 +109,7 @@ for (let i = 0; i < 20; i += 1) {
   });
   drafts.push({
     topic: numberTopic, subtopic: "powers-roots", tier: "Higher",
-    difficulty: "Standard", spec: "N6",
+    difficulty: "Standard", spec: "AQA 8300 section 3.1 Number: powers and indices",
     objective: "Apply the index law for multiplying powers with the same base.",
     question: `Simplify ${k}³ × ${k}².`,
     answer: `${k}⁵`,
@@ -116,7 +120,7 @@ for (let i = 0; i < 20; i += 1) {
   // Algebra: substitution, simplifying, equations and sequences.
   drafts.push({
     topic: algebraTopic, subtopic: "linear-equations", tier: "Foundation",
-    difficulty: "Foundation", spec: "A17",
+    difficulty: "Foundation", spec: "AQA 8300 section 3.2 Algebra: solving equations",
     objective: "Solve a one-step linear equation.",
     question: `Solve ${x}x + ${x * 2} = ${x * 5}.`,
     answer: 3,
@@ -125,7 +129,7 @@ for (let i = 0; i < 20; i += 1) {
   });
   drafts.push({
     topic: algebraTopic, subtopic: "simplifying-expressions", tier: "Foundation",
-    difficulty: "Foundation", spec: "A4",
+    difficulty: "Foundation", spec: "AQA 8300 section 3.2 Algebra: simplifying and expanding expressions",
     objective: "Collect like terms in an algebraic expression.",
     question: `Simplify ${x}a + ${y}a - ${b}a.`,
     answer: x + y - b,
@@ -143,7 +147,7 @@ for (let i = 0; i < 20; i += 1) {
   });
   drafts.push({
     topic: algebraTopic, subtopic: "sequences", tier: "Foundation",
-    difficulty: "Standard", spec: "A_patterns",
+    difficulty: "Standard", spec: "AQA 8300 section 3.2 Algebra: sequences",
     objective: "Continue an arithmetic sequence.",
     question: `A sequence starts ${n}, ${n + 4}, ${n + 8}, ${n + 12}. What is the next term?`,
     answer: n + 16,
@@ -154,7 +158,7 @@ for (let i = 0; i < 20; i += 1) {
   // Ratio and proportion.
   drafts.push({
     topic: ratioTopic, subtopic: "ratio-sharing", tier: "Foundation",
-    difficulty: "Standard", spec: "R1",
+    difficulty: "Standard", spec: "AQA 8300 section 3.3 Ratio, proportion and rates of change: ratio",
     objective: "Share an amount in a given ratio.",
     question: `£${(x + y) * 10} is shared in the ratio ${x}:${y}. How much is the first share?`,
     answer: x * 10,
@@ -163,7 +167,7 @@ for (let i = 0; i < 20; i += 1) {
   });
   drafts.push({
     topic: ratioTopic, subtopic: "best-buys", tier: "Foundation",
-    difficulty: "Foundation", spec: "R9",
+    difficulty: "Foundation", spec: "AQA 8300 section 3.3 Ratio, proportion and rates of change: unit pricing and financial contexts",
     objective: "Calculate and compare unit prices.",
     question: `${m} identical notebooks cost £${m * 2}. What is the cost of one notebook?`,
     answer: 2,
@@ -172,7 +176,7 @@ for (let i = 0; i < 20; i += 1) {
   });
   drafts.push({
     topic: ratioTopic, subtopic: "speed-density-pressure", tier: "Foundation",
-    difficulty: "Standard", spec: "R-measures",
+    difficulty: "Standard", spec: "AQA 8300 section 3.3 Ratio, proportion and rates of change: compound measures",
     objective: "Use the relationship speed = distance ÷ time.",
     question: `A cyclist travels ${(i + 2) * 6} km in ${i + 2} hours. What is the average speed in km/h?`,
     answer: 6,
@@ -183,7 +187,7 @@ for (let i = 0; i < 20; i += 1) {
   // Geometry and measures.
   drafts.push({
     topic: geometryTopic, subtopic: "perimeter-area", tier: "Foundation",
-    difficulty: "Foundation", spec: "G16",
+    difficulty: "Foundation", spec: "AQA 8300 section 3.4 Geometry and measures: area and volume",
     objective: "Calculate the area of a rectangle.",
     question: `A rectangle is ${x + 2} cm long and ${y + 2} cm wide. What is its area in cm²?`,
     answer: (x + 2) * (y + 2),
@@ -192,7 +196,7 @@ for (let i = 0; i < 20; i += 1) {
   });
   drafts.push({
     topic: geometryTopic, subtopic: "angles", tier: "Foundation",
-    difficulty: "Foundation", spec: "G3",
+    difficulty: "Foundation", spec: "AQA 8300 section 3.4 Geometry and measures: angle facts",
     objective: "Use the angle sum of a triangle.",
     question: `Two angles in a triangle are ${30 + i}° and ${60 + (i % 10)}°. What is the third angle?`,
     answer: 180 - (30 + i) - (60 + (i % 10)),
@@ -210,7 +214,7 @@ for (let i = 0; i < 20; i += 1) {
   });
   drafts.push({
     topic: geometryTopic, subtopic: "pythagoras", tier: "Higher",
-    difficulty: "Standard", spec: "G20",
+    difficulty: "Standard", spec: "AQA 8300 section 3.4 Geometry and measures: Pythagoras theorem",
     objective: "Use Pythagoras' theorem to find the hypotenuse.",
     question: `A right-angled triangle has shorter sides ${3 * (i + 1)} cm and ${4 * (i + 1)} cm. Find the hypotenuse.`,
     answer: 5 * (i + 1),
@@ -221,7 +225,7 @@ for (let i = 0; i < 20; i += 1) {
   // Probability and statistics.
   drafts.push({
     topic: probabilityTopic, subtopic: "basic-probability", tier: "Foundation",
-    difficulty: "Foundation", spec: "P1",
+    difficulty: "Foundation", spec: "AQA 8300 section 3.5 Probability: basic probability",
     objective: "Calculate probability from equally likely outcomes.",
     question: `A fair ${n}-sided spinner has ${k} red sections. What is the probability of landing on red?`,
     answer: `${k}/${n}`,
@@ -230,7 +234,7 @@ for (let i = 0; i < 20; i += 1) {
   });
   drafts.push({
     topic: probabilityTopic, subtopic: "relative-frequency", tier: "Foundation",
-    difficulty: "Standard", spec: "P2",
+    difficulty: "Standard", spec: "AQA 8300 section 3.5 Probability: relative frequency",
     objective: "Estimate an outcome using relative frequency.",
     question: `A biased coin lands on heads ${12 + i} times in ${20 + i} throws. What is the relative frequency of heads? (Give your answer to 2 decimal places.)`,
     answer: ((12 + i) / (20 + i)).toFixed(2),
@@ -239,7 +243,7 @@ for (let i = 0; i < 20; i += 1) {
   });
   drafts.push({
     topic: statisticsTopic, subtopic: "averages-spread", tier: "Foundation",
-    difficulty: "Foundation", spec: "S1",
+    difficulty: "Foundation", spec: "AQA 8300 section 3.6 Statistics: averages",
     objective: "Calculate the mean of a small data set.",
     question: `Find the mean of ${2 + i}, ${4 + i}, ${6 + i} and ${8 + i}.`,
     answer: 5 + i,
@@ -248,7 +252,7 @@ for (let i = 0; i < 20; i += 1) {
   });
   drafts.push({
     topic: statisticsTopic, subtopic: "charts-diagrams", tier: "Foundation",
-    difficulty: "Foundation", spec: "S2",
+    difficulty: "Foundation", spec: "AQA 8300 section 3.6 Statistics: range and data",
     objective: "Find the range of a data set.",
     question: `A data set has a minimum of ${i + 2} and a maximum of ${i + 14}. What is its range?`,
     answer: 12,
