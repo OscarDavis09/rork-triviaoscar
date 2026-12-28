@@ -123,7 +123,7 @@ const sets=[
 ["Why should a biological investigation include a risk assessment?","to identify hazards and reduce the chance of harm","to increase the number of variables","to make results more dramatic","to remove the need for supervision","Risk assessment identifies hazards and suitable control measures."],
 ["A scientific conclusion should be based on","the evidence collected and the limitations of the method","the researcher's preferred outcome","one unsupported opinion","the hypothesis alone","Conclusions should interpret results and acknowledge uncertainty or limitations."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const OCR_GCSE_BIOLOGY_J247_J257_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
