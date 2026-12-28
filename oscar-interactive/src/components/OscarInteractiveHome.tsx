@@ -189,7 +189,9 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
                       ? (content?.hubTriviaSummary ?? project.summary)
                       : project.title === "Small banks, big questions"
                         ? (content?.hubBankSummary ?? project.summary)
-                        : project.summary,
+                        : project.title === "Exam Race"
+                          ? (content?.hubExamRaceSummary ?? project.summary)
+                          : project.summary,
                 }}
               />
             ))}

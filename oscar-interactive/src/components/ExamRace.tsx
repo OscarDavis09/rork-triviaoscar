@@ -1,5 +1,6 @@
 
 import { useEffect, useMemo, useState } from "react";
+import type { SiteContentData } from "@/lib/content";
 import { AQA_GCSE_MATHS_QUESTIONS } from "@/lib/gcse-maths-aqa-8300";
 import { PEARSON_GCSE_MATHS_1MA1_QUESTIONS } from "@/lib/gcse-maths-pearson-1ma1";
 import { PEARSON_ALEVEL_CHEMISTRY_9CH0_QUESTIONS } from "@/lib/pearson-alevel-chemistry-9ch0";
@@ -495,7 +496,8 @@ const createRivalProfiles = (): RivalProfile[] => RIVALS.map((name) => ({
 
 type Stage = "setup" | "playing" | "feedback" | "results";
 
-export default function ExamRace() {
+export default function ExamRace({ content }: { content?: SiteContentData }) {
+  const copy = (key: string, fallback: string) => content?.examRaceCopy?.[key] || fallback;
   const [level, setLevel] = useState<"GCSE" | "A-level">("GCSE");
   const [subject, setSubject] = useState("Maths");
   const [examBoard, setExamBoard] = useState("AQA");
@@ -776,15 +778,15 @@ export default function ExamRace() {
   return (
     <main className="min-h-screen bg-slate-950 px-4 py-8 text-white">
       <div className="mx-auto max-w-3xl">
-        <a href="/" className="text-sm text-cyan-400 hover:text-cyan-300">← Back to projects</a>
+        <a href="/" className="text-sm text-cyan-400 hover:text-cyan-300">{copy("backLink", "← Back to projects")}</a>
 
         <header className="mb-8 mt-6 text-center">
           <div className="mb-3 text-5xl">🏁</div>
           <h1 className="text-4xl font-black tracking-tight sm:text-5xl">
-            EXAM <span className="text-cyan-400">RACE</span>
+            {copy("title", "EXAM RACE")}
           </h1>
           <p className="mt-3 text-slate-400">
-            20 competitors. Up to 10 questions. One winner. Can you beat all 19 practice rivals?
+            {copy("tagline", "20 competitors. Up to 10 questions. One winner. Can you beat all 19 practice rivals?")}
           </p>
         </header>
 
@@ -809,7 +811,7 @@ export default function ExamRace() {
 
             <div className="mb-6 rounded-2xl border border-slate-700 bg-slate-800/70 p-4" aria-live="polite">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="font-bold text-white">Board-specific bank development</p>
+                <p className="font-bold text-white">{copy("bankHeading", "Board-specific bank development")}</p>
                 <p className="text-sm font-semibold text-cyan-300">{EXAM_RACE_CATALOG_READY} / {EXAM_RACE_CATALOG_ELIGIBLE} eligible combinations completed</p>
               </div>
               <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-700" role="progressbar" aria-label="Tracked Exam Race combinations with completed question banks" aria-valuemin={0} aria-valuemax={EXAM_RACE_CATALOG_ELIGIBLE} aria-valuenow={EXAM_RACE_CATALOG_READY}>
@@ -823,7 +825,7 @@ export default function ExamRace() {
               </p>
             </div>
 
-            <h2 className="mb-3 text-lg font-bold">Choose your subject</h2>
+            <h2 className="mb-3 text-lg font-bold">{copy("chooseSubject", "Choose your subject")}</h2>
             <div className="mb-7 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {SUBJECTS.map((item) => (
                 <button
@@ -885,10 +887,10 @@ export default function ExamRace() {
 
             <div className="mb-6 rounded-2xl bg-slate-800 p-5">
               <div className="mb-3 flex items-center justify-between">
-                <span className="font-bold">Your practice rivals</span>
-                <span className="text-cyan-300">You + 19 computer rivals</span>
+                <span className="font-bold">{copy("rivalsHeading", "Your practice rivals")}</span>
+                <span className="text-cyan-300">{copy("rivalsCount", "You + 19 computer rivals")}</span>
               </div>
-              <p className="mb-3 text-xs text-slate-400">Practice mode · computer-controlled opponents, not live players</p>
+              <p className="mb-3 text-xs text-slate-400">{copy("practiceNote", "Practice mode · computer-controlled opponents, not live players")}</p>
               <div className="flex flex-wrap gap-2">
                 {RIVALS.map((name) => (
                   <span key={name} className="rounded-full bg-slate-700 px-3 py-1 text-xs text-slate-300">
@@ -917,10 +919,10 @@ export default function ExamRace() {
               disabled={availableQuestionCount === 0}
               className="w-full rounded-xl bg-cyan-400 py-4 text-lg font-black text-slate-950 transition hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              START THE RACE →
+              {copy("startButton", "START THE RACE →")}
             </button>
             <p className="mt-3 text-center text-xs text-slate-500">
-              10 questions per race · 30 seconds each · No repeats until your selected bank has been exhausted
+              {copy("raceRules", "10 questions per race · 30 seconds each · No repeats until your selected bank has been exhausted")}
             </p>
           </section>
         )}
@@ -945,15 +947,15 @@ export default function ExamRace() {
 
             <div className="mb-6 flex items-center justify-between rounded-2xl bg-slate-800 p-4">
               <div>
-                <p className="text-xs uppercase tracking-wider text-slate-400">Your score</p>
+                <p className="text-xs uppercase tracking-wider text-slate-400">{copy("score", "Your score")}</p>
                 <p className="text-2xl font-black text-cyan-300">{score.toLocaleString()}</p>
               </div>
               <div className="text-center">
-                <p className="text-xs uppercase tracking-wider text-slate-400">Current streak</p>
+                <p className="text-xs uppercase tracking-wider text-slate-400">{copy("streak", "Current streak")}</p>
                 <p className="text-2xl font-black text-amber-300">{streak} 🔥</p>
               </div>
               <div className="text-right">
-                <p className="text-xs uppercase tracking-wider text-slate-400">Time available</p>
+                <p className="text-xs uppercase tracking-wider text-slate-400">{copy("time", "Time available")}</p>
                 <p className="text-3xl font-black tabular-nums text-white">
                   {stage === "feedback" ? "—" : `${timeLeft}s`}
                 </p>
@@ -1047,9 +1049,9 @@ export default function ExamRace() {
                 You got {answers.filter(Boolean).length} out of {questions.length} questions correct and beat {20 - position} rivals.
               </p>
               <div className="mt-6 grid grid-cols-2 gap-3 text-left sm:grid-cols-3">
-                <div className="rounded-xl bg-slate-800 p-4"><p className="text-xs text-slate-400">Accuracy</p><p className="mt-1 text-2xl font-black">{Math.round((answers.filter(Boolean).length / Math.max(questions.length, 1)) * 100)}%</p></div>
-                <div className="rounded-xl bg-slate-800 p-4"><p className="text-xs text-slate-400">Best streak</p><p className="mt-1 text-2xl font-black">{bestStreak} 🔥</p></div>
-                <div className="col-span-2 rounded-xl bg-slate-800 p-4 sm:col-span-1"><p className="text-xs text-slate-400">Average answer time</p><p className="mt-1 text-2xl font-black">{Math.round(raceTime / Math.max(answers.length, 1))}s</p></div>
+                <div className="rounded-xl bg-slate-800 p-4"><p className="text-xs text-slate-400">{copy("accuracy", "Accuracy")}</p><p className="mt-1 text-2xl font-black">{Math.round((answers.filter(Boolean).length / Math.max(questions.length, 1)) * 100)}%</p></div>
+                <div className="rounded-xl bg-slate-800 p-4"><p className="text-xs text-slate-400">{copy("bestStreak", "Best streak")}</p><p className="mt-1 text-2xl font-black">{bestStreak} 🔥</p></div>
+                <div className="col-span-2 rounded-xl bg-slate-800 p-4 sm:col-span-1"><p className="text-xs text-slate-400">{copy("averageTime", "Average answer time")}</p><p className="mt-1 text-2xl font-black">{Math.round(raceTime / Math.max(answers.length, 1))}s</p></div>
               </div>
             </div>
 
@@ -1057,8 +1059,8 @@ export default function ExamRace() {
               <div className="mt-8 rounded-2xl border border-amber-400/30 bg-amber-400/5 p-5">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h3 className="text-xl font-bold">Review your answers</h3>
-                    <p className="mt-1 text-xs text-slate-400">Every question includes the correct answer and an explanation.</p>
+                    <h3 className="text-xl font-bold">{copy("reviewHeading", "Review your answers")}</h3>
+                    <p className="mt-1 text-xs text-slate-400">{copy("reviewNote", "Every question includes the correct answer and an explanation.")}</p>
                   </div>
                   <span className="rounded-full bg-amber-400/15 px-3 py-1 text-sm font-bold text-amber-300">
                     {questionReviews.filter((item) => !item.isCorrect).length} to revisit
@@ -1070,15 +1072,15 @@ export default function ExamRace() {
                       <div className="mb-2 flex items-start justify-between gap-3">
                         <p className="font-semibold">{i + 1}. {item.question}</p>
                         <span className={`shrink-0 text-xs font-bold ${item.isCorrect ? "text-green-300" : "text-amber-300"}`}>
-                          {item.isCorrect ? "CORRECT" : item.skipped ? "SKIPPED" : item.timedOut ? "TIME UP" : "INCORRECT"}
+                          {item.isCorrect ? copy("correct", "CORRECT") : item.skipped ? copy("skipped", "SKIPPED") : item.timedOut ? copy("timedOut", "TIME UP") : copy("incorrect", "INCORRECT")}
                         </span>
                       </div>
                       {(item.topic || item.subtopic) && (
                         <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-cyan-300">{item.topic}{item.subtopic ? ` · ${item.subtopic.replaceAll("-", " ")}` : ""}</p>
                       )}
-                      <p className="mt-2 text-sm text-slate-300">Your answer: {item.chosenAnswer}</p>
+                      <p className="mt-2 text-sm text-slate-300">{copy("yourAnswer", "Your answer:")} {item.chosenAnswer}</p>
                       {!item.isCorrect && (
-                        <p className="mt-1 text-sm font-semibold text-green-300">Correct answer: {item.correctAnswer}</p>
+                        <p className="mt-1 text-sm font-semibold text-green-300">{copy("correctAnswer", "Correct answer:")} {item.correctAnswer}</p>
                       )}
                       <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.explanation}</p>
                       {item.learningObjective && <p className="mt-2 text-xs text-slate-400">Skill focus: {item.learningObjective}</p>}
@@ -1089,7 +1091,7 @@ export default function ExamRace() {
             )}
 
             <div className="mt-8">
-              <h3 className="mb-4 text-xl font-bold">Final leaderboard</h3>
+              <h3 className="mb-4 text-xl font-bold">{copy("leaderboard", "Final leaderboard")}</h3>
               <div className="space-y-2">
                 {leaderboard.map((player, i) => (
                   <div
@@ -1115,7 +1117,7 @@ export default function ExamRace() {
                 onClick={startRetryRace}
                 className="mt-7 w-full rounded-xl border border-amber-400/50 bg-amber-400/10 py-4 font-black text-amber-200 hover:bg-amber-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
               >
-                RETRY {answers.filter((answer) => !answer).length} MISSED QUESTION{answers.filter((answer) => !answer).length === 1 ? "" : "S"} →
+                {copy("retryButton", "RETRY MISSED QUESTIONS →").replace("MISSED QUESTIONS", `MISSED QUESTION${answers.filter((answer) => !answer).length === 1 ? "" : "S"}`)}
               </button>
             )}
 
@@ -1123,7 +1125,7 @@ export default function ExamRace() {
               onClick={() => setStage("setup")}
               className="mt-7 w-full rounded-xl bg-cyan-400 py-4 font-black text-slate-950 hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
             >
-              RACE AGAIN →
+              {copy("raceAgain", "RACE AGAIN →")}
             </button>
           </section>
         )}
