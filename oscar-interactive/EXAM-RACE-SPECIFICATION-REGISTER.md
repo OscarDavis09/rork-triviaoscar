@@ -359,3 +359,11 @@ A combination remains unavailable for board-specific play until:
 - Questions focus on transferable literary analysis rather than assuming a particular centre's set-text choices.
 - The bank is connected to the AQA A-level English Literature selector and gated by the common 100-question readiness check.
 - Sources: AQA A-level English Literature A 7712 and English Literature B 7717 specifications: https://www.aqa.org.uk/subjects/english/as-and-a-level/english-literature-a-7712 and https://www.aqa.org.uk/subjects/english/as-and-a-level/english-literature-b-7717
+
+
+## WJEC A-level Mathematics 1300QS
+
+- Specification: WJEC A-level Mathematics 1300QS.
+- The 100-question bank covers algebra and functions, coordinate geometry, sequences and series, trigonometry, differentiation, integration, exponentials and logarithms, vectors, statistics, probability and mechanics.
+- The bank is connected to the WJEC A-level Mathematics selector and gated by the common 100-question readiness check.
+- Source: WJEC A-level Mathematics 1300QS specification: https://www.wjec.co.uk/qualifications/mathematics/
