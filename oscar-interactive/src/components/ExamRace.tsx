@@ -293,8 +293,9 @@ export default function ExamRace() {
             <div className="mb-6 rounded-2xl bg-slate-800 p-5">
               <div className="mb-3 flex items-center justify-between">
                 <span className="font-bold">Your practice rivals</span>
-                <span className="text-cyan-300">20 players</span>
+                <span className="text-cyan-300">You + 19 computer rivals</span>
               </div>
+              <p className="mb-3 text-xs text-slate-400">Practice mode · computer-controlled opponents, not live players</p>
               <div className="flex flex-wrap gap-2">
                 {RIVALS.map((name) => (
                   <span key={name} className="rounded-full bg-slate-700 px-3 py-1 text-xs text-slate-300">
@@ -338,7 +339,7 @@ export default function ExamRace() {
             <div className="mb-6 h-2 overflow-hidden rounded-full bg-slate-700">
               <div
                 className="h-full rounded-full bg-cyan-400 transition-all"
-                style={{ width: `${(index / questions.length) * 100}%` }}
+                style={{ width: `${((index + (stage === "feedback" ? 1 : 0)) / questions.length) * 100}%` }}
               />
             </div>
 
