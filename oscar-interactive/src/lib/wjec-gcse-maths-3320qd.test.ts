@@ -20,9 +20,11 @@ describe("WJEC GCSE Mathematics and Numeracy 3320QD",()=>{
    expect(new Set(q.answers).size).toBe(4);
    expect(q.correctAnswerIndex).toBeGreaterThanOrEqual(0);
    expect(q.correctAnswerIndex).toBeLessThan(4);
-   expect(q.explanation.length).toBeGreaterThan(10);
-   expect(q.learningObjective.length).toBeGreaterThan(0);
-   expect(q.specificationReference).toContain("WJEC 3320QD");
+   expect(q.explanation, q.id).toBeTruthy();
+   expect(q.explanation.length, q.id).toBeGreaterThan(10);
+   expect(q.learningObjective, q.id).toBeTruthy();
+   expect(q.learningObjective.length, q.id).toBeGreaterThan(0);
+   expect(q.specificationReference, q.id).toContain("WJEC 3320QD");
   }
  });
  it("passes the common 100-question readiness gate",()=>{
