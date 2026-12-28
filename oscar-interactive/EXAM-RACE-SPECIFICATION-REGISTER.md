@@ -326,3 +326,11 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers atomic structure and amount of substance, bonding and intermolecular forces, energetics, kinetics and equilibria, redox and electrode potentials, periodicity and Group 2, Group 7 and transition metals, organic mechanisms, functional groups and reactions, polymers and synthesis.
 - The bank is connected to the AQA A-level Chemistry selector and gated by the common 100-question readiness check.
 - Source: AQA A-level Chemistry 7405 specification: https://www.aqa.org.uk/subjects/chemistry/a-level/chemistry-7405
+
+
+## AQA A-level Physics 7408
+
+- Specification: AQA A-level Physics 7408.
+- The 100-question bank covers measurements and mechanics, materials, particles and radiation, nuclear physics, waves, electricity, capacitors and electric fields, magnetic fields, gravitational fields and astrophysics.
+- The bank is connected to the AQA A-level Physics selector and gated by the common 100-question readiness check.
+- Source: AQA A-level Physics 7408 specification: https://www.aqa.org.uk/subjects/physics/a-level/physics-7408
