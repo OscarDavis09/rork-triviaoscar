@@ -1,5 +1,7 @@
 // Editable game wording: defaults live here in code; owner edits made on the hidden /edit page
 // The gameCopy group also supplies shared labels for tabs, statistics, awards, rankings and confirmation dialogs.
+import { QUESTIONS } from "@/game/bank";
+import type { Question } from "@/game/trivia";
 // are stored on the server and merged over these defaults.
 export type ContentJsonValue = string | number | boolean | null | ContentJsonValue[] | { [key: string]: ContentJsonValue };
 
@@ -20,6 +22,7 @@ export type SiteContentData = {
   progressPara: string;
   gameCopy: Record<string, string>;
   gameData: { [key: string]: ContentJsonValue };
+  questionBank: Question[];
 };
 
 export const DEFAULT_CONTENT: SiteContentData = {
@@ -115,7 +118,7 @@ export function mergeContent(overrides: unknown): SiteContentData {
   (Object.keys(DEFAULT_CONTENT) as (keyof SiteContentData)[]).forEach((key) => {
     const v = rec[key];
     if (typeof v === "string") (out as Record<string, unknown>)[key] = v;
-    else if (key === "gameData" && typeof v === "object" && v !== null && !Array.isArray(v)) {
+    else if (key === "questionBank" && Array.isArray(v)) {\n      out.questionBank = v as Question[];\n    }\n    else if (key === "gameData" && typeof v === "object" && v !== null && !Array.isArray(v)) {
       out.gameData = { ...DEFAULT_CONTENT.gameData };
       for (const [groupKey, groupValue] of Object.entries(v)) {
         const baseGroup = out.gameData[groupKey];
