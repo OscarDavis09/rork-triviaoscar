@@ -139,6 +139,21 @@ const practical=[
 for(let i=0;i<10;i++){const [term,correct,d1,d2,d3]=practical[i];const topics=["Energy","Electricity","Particle model of matter","Forces","Waves","Energy","Electricity","Forces","Waves","Atomic structure"];const refs=["Topic 1: energy","Topic 2: electricity","Topic 3: particle model of matter","Topic 5: forces","Topic 6: waves","AQA Physics: working scientifically","AQA Physics: working scientifically","AQA Physics: working scientifically","AQA Physics: working scientifically","AQA Physics: working scientifically"];add(topics[i],"required-practicals-and-working-scientifically",`AQA 8463 ${refs[i]}`,"Apply practical methods, variables, data handling and evaluation.",
  `In a physics investigation involving ${term}, which approach is most appropriate?`,correct,[d1,d2,d3],`${correct.charAt(0).toUpperCase()+correct.slice(1)}.`);}
 
+const calculations=[
+ ["a 2 kg object raised 5 m (take g = 10 N/kg)","has 100 J of gravitational potential energy","has 10 J of gravitational potential energy","has 25 J of gravitational potential energy","has 50 J of gravitational potential energy","GPE = mass × gravitational field strength × height = 2 × 10 × 5 = 100 J.","Energy"],
+ ["a 4 kg object moving at 3 m/s","has 18 J of kinetic energy","has 12 J of kinetic energy","has 36 J of kinetic energy","has 6 J of kinetic energy","Kinetic energy = ½mv² = 0.5 × 4 × 3² = 18 J.","Energy"],
+ ["a device transfers 600 J in 20 s","has a power of 30 W","has a power of 120 W","has a power of 12 W","has a power of 0.03 W","Power = energy transferred ÷ time = 600 ÷ 20 = 30 W.","Energy"],
+ ["a machine transfers 200 J usefully from 500 J supplied","has an efficiency of 40%","has an efficiency of 60%","has an efficiency of 250%","has an efficiency of 2.5%","Efficiency = useful output ÷ total input × 100 = 200 ÷ 500 × 100 = 40%.","Energy"],
+ ["a sample has mass 150 g and volume 50 cm³","has a density of 3 g/cm³","has a density of 7.5 g/cm³","has a density of 0.33 g/cm³","has a density of 200 g/cm³","Density = mass ÷ volume = 150 ÷ 50 = 3 g/cm³.","Particle model of matter"],
+ ["a 12 V supply drives a current of 3 A","has a resistance of 4 Ω","has a resistance of 36 Ω","has a resistance of 9 Ω","has a resistance of 0.25 Ω","Resistance = potential difference ÷ current = 12 ÷ 3 = 4 Ω.","Electricity"],
+ ["a current of 0.5 A flows for 20 s","transfers 10 C of charge","transfers 40 C of charge","transfers 0.025 C of charge","transfers 20.5 C of charge","Charge = current × time = 0.5 × 20 = 10 C.","Electricity"],
+ ["a wave has frequency 5 Hz and wavelength 2 m","travels at 10 m/s","travels at 2.5 m/s","travels at 7 m/s","travels at 0.4 m/s","Wave speed = frequency × wavelength = 5 × 2 = 10 m/s.","Waves"],
+ ["a 3 kg object moves at 4 m/s","has momentum of 12 kg m/s","has momentum of 7 kg m/s","has momentum of 1.33 kg m/s","has momentum of 36 kg m/s","Momentum = mass × velocity = 3 × 4 = 12 kg m/s.","Forces"],
+ ["a resultant force of 30 N acts on a 5 kg object","produces an acceleration of 6 m/s²","produces an acceleration of 150 m/s²","produces an acceleration of 25 m/s²","produces an acceleration of 0.17 m/s²","Newton's second law: acceleration = force ÷ mass = 30 ÷ 5 = 6 m/s².","Forces"],
+] as const;
+for(let i=0;i<10;i++){const [context,correct,d1,d2,d3,why,topic]=calculations[i];add(topic,"equation-use-and-quantitative-skills",`AQA 8463 Topic: ${topic.toLowerCase()}`,"Select and apply the correct physics equation with consistent units.",
+ `A student considers ${context}. Which result is correct?`,correct,[d1,d2,d3],why);}
+
 const toQuestion=(draft:Draft,index:number):ExamRaceQuestion=>{
  const options=[draft.answer,...draft.distractors],shift=index%4;
  const answers=[...options.slice(shift),...options.slice(0,shift)] as [string,string,string,string];
