@@ -123,7 +123,7 @@ const sets=[
 ["Rf is calculated as","distance travelled by substance divided by distance travelled by solvent front","distance travelled by solvent divided by substance distance","mass divided by volume","peak area divided by time","Rf is the ratio of spot distance to solvent-front distance."],
 ["A pure substance generally gives","one spot in a suitable chromatography system","no spot","exactly three spots","a continuous smear in every case","A single component normally produces one spot if the method resolves it."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const PEARSON_ALEVEL_CHEMISTRY_9CH0_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
