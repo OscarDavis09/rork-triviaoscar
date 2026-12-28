@@ -4,6 +4,7 @@ import {
   compactContentForStorage,
   EDITOR_DEFAULT_CONTENT,
   mergeEditorContent,
+  stripEditorOnlyContent,
 } from "./content-editor-defaults";
 
 describe("editor content storage", () => {
@@ -13,6 +14,13 @@ describe("editor content storage", () => {
     expect(stored.examRaceQuestionBanks).toBeUndefined();
     expect(stored.examRaceGeneralQuestions).toBeUndefined();
     expect(stored.triviaContent).toBeUndefined();
+  });
+
+  it("keeps the large question banks out of public-page content", () => {
+    const publicContent = stripEditorOnlyContent(EDITOR_DEFAULT_CONTENT);
+    expect(publicContent.examRaceQuestionBanks).toBeUndefined();
+    expect(publicContent.examRaceGeneralQuestions).toBeUndefined();
+    expect(publicContent.triviaContent).toBeUndefined();
   });
 
   it("stores only changed question fields and restores them over defaults", () => {
