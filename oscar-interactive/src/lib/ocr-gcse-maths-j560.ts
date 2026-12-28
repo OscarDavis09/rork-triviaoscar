@@ -43,7 +43,7 @@ for (let i = 1; i <= 10; i += 1) {
 
   const decimalValue = (i + 2) / 10;
   const decimalProduct = Number((decimalValue * 0.4).toFixed(2));
-  add("Fractions, decimals and percentages", "decimal-calculations", `Calculate ${decimalValue.toFixed(1)} × 0.4.`, decimalProduct.toFixed(2), [(decimalValue * 0.5).toFixed(2), (decimalValue + 0.4).toFixed(2), (decimalValue - 0.4).toFixed(2)], `${decimalValue.toFixed(1)} × 4 ÷ 10 = ${decimalProduct.toFixed(2)}.`, "Multiply decimal numbers.", "OCR J560 Topic 2: decimal fractions");
+  add("Fractions, decimals and percentages", "decimal-calculations", `Calculate ${decimalValue.toFixed(1)} × 0.4.`, decimalProduct.toFixed(2), [(decimalValue * 0.5).toFixed(2), (decimalValue + 0.4).toFixed(2), (decimalValue + 0.2).toFixed(2)], `${decimalValue.toFixed(1)} × 4 ÷ 10 = ${decimalProduct.toFixed(2)}.`, "Multiply decimal numbers.", "OCR J560 Topic 2: decimal fractions");
 
   const percentAmount = (i + 3) * 40;
   const percentRate = 10 + 5 * (i % 5);
@@ -159,7 +159,7 @@ for (let i = 1; i <= 10; i += 1) {
   const cylinderRadius = i + 1;
   const cylinderHeight = i + 3;
   const cylinderCoefficient = cylinderRadius * cylinderRadius * cylinderHeight;
-  add("Mensuration", "cylinder-volume", `A cylinder has radius ${cylinderRadius} cm and height ${cylinderHeight} cm. Find its volume in terms of π.`, `${cylinderCoefficient}π`, [`${cylinderRadius * cylinderHeight}π`, `${3 * cylinderRadius * cylinderHeight}π`, `${cylinderCoefficient + 1}π`], `Volume = πr²h = π × ${cylinderRadius}² × ${cylinderHeight} = ${cylinderCoefficient}π cm³.`, "Calculate the volume of a cylinder.", "OCR J560 Topic 10: volume calculations");
+  add("Mensuration", "cylinder-volume", `A cylinder has radius ${cylinderRadius} cm and height ${cylinderHeight} cm. Find its volume in terms of π.`, `${cylinderCoefficient}π`, [`${cylinderRadius * cylinderHeight}π`, `${cylinderRadius * cylinderHeight + 1}π`, `${cylinderCoefficient + 1}π`], `Volume = πr²h = π × ${cylinderRadius}² × ${cylinderHeight} = ${cylinderCoefficient}π cm³.`, "Calculate the volume of a cylinder.", "OCR J560 Topic 10: volume calculations");
 
   const transformX = i + 2;
   const transformY = i + 3;
