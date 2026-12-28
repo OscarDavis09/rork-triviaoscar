@@ -58,12 +58,17 @@ describe("Exam Race bank catalogue", () => {
   });
 
   it("separates confirmed qualification availability from bank readiness", () => {
-    expect(EXAM_RACE_CATALOG_READY).toBe(1);
-    expect(EXAM_RACE_CATALOG_REMAINING).toBe(71);
+    expect(EXAM_RACE_CATALOG_READY).toBe(2);
+    expect(EXAM_RACE_CATALOG_REMAINING).toBe(70);
     expect(EXAM_RACE_CATALOG_AVAILABILITY_CONFIRMED).toBe(54);
 
     expect(getExamRaceCatalogEntry("GCSE", "Maths", "AQA")).toMatchObject({
       specificationCodes: ["8300"],
+      availability: "confirmed",
+      status: "ready",
+    });
+    expect(getExamRaceCatalogEntry("GCSE", "Maths", "Pearson Edexcel")).toMatchObject({
+      specificationCodes: ["1MA1"],
       availability: "confirmed",
       status: "ready",
     });
