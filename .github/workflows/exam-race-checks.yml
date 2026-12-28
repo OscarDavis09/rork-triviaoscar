@@ -12,6 +12,10 @@ on:
       - "oscar-interactive/**"
       - ".github/workflows/exam-race-checks.yml"
 
+concurrency:
+  group: exam-race-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
