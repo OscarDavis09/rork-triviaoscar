@@ -109,7 +109,18 @@ const sets=[
 ["In a chemical test, hydrogen gas is identified by","a squeaky pop with a lit splint","turning limewater milky","relighting a glowing splint","bleaching damp litmus paper","Hydrogen burns with a characteristic squeaky pop."],
 ["Carbon dioxide is identified because it","turns limewater cloudy","relights a glowing splint","makes a squeaky pop","turns blue cobalt chloride paper pink","Carbon dioxide reacts with limewater to form insoluble calcium carbonate."],
 ["Why should a practical investigation repeat measurements?","To improve reliability and identify anomalous results.","To guarantee the expected result.","To change the independent variable each time.","To remove the need for controls.","Repeats help assess consistency and reveal unusual measurements."],
-["A fair test changes","one independent variable while controlling other relevant factors","all variables at once","only the measured result","no variables","Changing one factor at a time helps identify its effect."]
+["A fair test changes","one independent variable while controlling other relevant factors","all variables at once","only the measured result","no variables","Changing one factor at a time helps identify its effect."],
+["Quantitative chemistry","formulae-and-amounts",[
+["Relative formula mass is calculated by","adding the relative atomic masses of all atoms in the formula","multiplying the atomic numbers","subtracting the number of neutrons","dividing the formula by its charge","Relative formula mass is the sum of the relative atomic masses in a formula unit."],
+["The relative formula mass of CO2 is","44","28","32","12","Carbon contributes 12 and two oxygen atoms contribute 32, giving 44."],
+["The number of moles in a sample is calculated using","mass divided by relative formula mass","mass multiplied by relative formula mass","volume divided by mass","relative formula mass divided by concentration","Amount in moles equals mass divided by molar mass."],
+["What is the mass of 2 moles of water if Mr = 18?","36 g","9 g","18 g","20 g","Mass equals amount in moles multiplied by molar mass."],
+["The empirical formula shows","the simplest whole-number ratio of atoms","the actual number of atoms in one molecule","the structure of every bond","the mass of one mole","Empirical formula gives the simplest whole-number atom ratio."],
+["A solution contains 5 g of solute in 0.5 dm3. Its concentration is","10 g dm−3","2.5 g dm−3","0.1 g dm−3","5.5 g dm−3","Concentration is mass divided by volume: 5 ÷ 0.5 = 10."],
+["How many dm3 are in 250 cm3?","0.25 dm3","2.5 dm3","25 dm3","2500 dm3","Divide cubic centimetres by 1000 to convert to cubic decimetres."],
+["Percentage yield is calculated by","actual yield divided by theoretical yield, multiplied by 100","theoretical yield divided by actual yield","actual yield plus theoretical yield","mass of reactants divided by time","Percentage yield compares the actual product with the theoretical maximum."],
+["Atom economy measures","the proportion of reactant atoms incorporated into the desired product","the speed of a reaction","the percentage of product lost during filtration","the mass of a catalyst","Atom economy compares desired-product Mr with the total Mr of products."],
+["Why must a chemical equation be balanced?","To obey conservation of atoms and mass.","To make the products heavier.","To ensure all reactions release heat.","To make the coefficients equal.","A balanced equation has the same number of each atom on both sides."]
 ]]
 ] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
