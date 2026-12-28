@@ -267,3 +267,11 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers atomic structure, bonding, quantitative chemistry, chemical changes, energy changes, rates and equilibrium, organic chemistry, chemical analysis, the atmosphere and resources.
 - The bank is connected to the WJEC GCSE Chemistry selector and gated by the 100-question readiness check.
 - Source: WJEC GCSE Chemistry 3410QS specification and subject resources: https://www.wjec.co.uk/qualifications/chemistry-gcse/
+
+
+## WJEC GCSE Physics 3420QS
+
+- Specification: WJEC GCSE Physics 3420QS.
+- The 100-question bank covers energy, electricity, the particle model, radioactivity, forces and motion, waves, magnetism and electromagnetism, energy resources, and practical skills.
+- The bank is connected to the WJEC GCSE Physics selector and gated by the 100-question readiness check.
+- Source: WJEC GCSE Physics 3420QS specification and subject resources: https://www.wjec.co.uk/qualifications/physics-gcse/
