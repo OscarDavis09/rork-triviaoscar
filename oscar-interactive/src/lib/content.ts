@@ -53,7 +53,7 @@ export const DEFAULT_CONTENT: SiteContentData = {
     catalogProgressAria: "Tracked Exam Race combinations with completed question banks", qualificationConfirmed: "Qualification codes confirmed so far:", qualificationSuffix: "combinations. This is separate from completed question banks.",
     examBoardLabel: "Exam board", specificationLabel: "Specification", tierLabel: "Exam tier", foundationTier: "Foundation", higherTier: "Higher",
     generalBankNote: "General revision practice for now. This selection's board-specific question bank is still being built and will not be presented as exam-board-verified.",
-    youLabel: "YOU", questionsLeftBoard: "unseen questions left", questionsLeftGeneral: "unseen general revision questions left",
+    youLabel: "YOU", questionsLeftBoard: "unseen questions left", allBoardQuestionsDone: "questions completed · fresh shuffled cycle ready", questionsLeftGeneral: "unseen general revision questions left",
     allQuestionsDone: "questions completed · fresh shuffled cycle ready", nextRaceLabel: "Next race:", questionWord: "question", questionPlural: "questions",
     questionLabel: "Question", questionOf: "of", skipButton: "SKIP THIS QUESTION",
     feedbackTimeUp: "Time is up. Take a look at the explanation.", feedbackSkipped: "Question skipped. Take a look at the explanation.",
