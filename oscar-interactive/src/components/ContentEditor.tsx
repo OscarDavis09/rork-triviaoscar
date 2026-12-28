@@ -64,7 +64,10 @@ function collectLeaves(value: unknown, path: string[], out: Leaf[]) {
   } else if (Array.isArray(value)) {
     value.forEach((item, i) => collectLeaves(item, [...path, String(i)], out));
   } else if (typeof value === "object" && value !== null) {
-    Object.entries(value).forEach(([k, v]) => {\n      if (path.includes("questionBank") && ["id", "category", "difficulty"].includes(k)) return;\n      collectLeaves(v, [...path, k], out);\n    });
+    Object.entries(value).forEach(([k, v]) => {
+      if (path.includes("questionBank") && ["id", "category", "difficulty"].includes(k)) return;
+      collectLeaves(v, [...path, k], out);
+    });
   }
 }
 
@@ -77,7 +80,11 @@ function leafLabel(path: string[]): string {
     .join(" · ");
 }
 
-function getByPath(root: unknown, path: string[]): unknown {\n  return path.reduce<unknown>((value, key) => value && typeof value === "object" ? (value as Record<string, unknown>)[key] : undefined, root);\n}\n\nfunction setByPath(rootObj: SiteContentData, path: string[], raw: string, isNumber: boolean) {
+function getByPath(root: unknown, path: string[]): unknown {
+  return path.reduce<unknown>((value, key) => value && typeof value === "object" ? (value as Record<string, unknown>)[key] : undefined, root);
+}
+
+function setByPath(rootObj: SiteContentData, path: string[], raw: string, isNumber: boolean) {
   let cur: unknown = rootObj;
   for (let i = 0; i < path.length - 1; i++) {
     const seg = path[i] as string;
