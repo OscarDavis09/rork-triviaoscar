@@ -561,3 +561,12 @@ A combination remains unavailable for board-specific play until:
 - The bank is connected to the OCR A-level Physics selector and gated by the common 100-question readiness check.
 - H556 and H557 use different module structures and H557 has a stronger context-led emphasis. This shared bank covers overlapping physics concepts and should not be described as complete route-specific coverage; a future selector for Physics A versus Physics B would allow dedicated banks.
 - Official sources: https://www.ocr.org.uk/qualifications/as-and-a-level-gce/physics-a-h156-h556-from-2015/ and https://www.ocr.org.uk/qualifications/as-and-a-level/physics-b-advancing-physics-h157-h557-from-2015/
+
+
+## OCR A-level Mathematics A (H240) and Mathematics B (MEI) H640
+
+- Specifications: OCR A-level Mathematics A H240 and Mathematics B (MEI) H640.
+- The 100-question bank covers shared pure mathematics, statistics and mechanics foundations: algebra and functions, proof and sequences, coordinate geometry and vectors, trigonometry and logarithms, differentiation and integration, numerical methods, sampling and distributions, hypothesis testing, kinematics, forces and moments.
+- The bank is connected to the OCR A-level Mathematics selector and gated by the common 100-question readiness check.
+- H240 and H640 share much of the mathematical content but differ in structure and assessment approach. The bank does not include cohort-specific pre-release data-set questions or H640 comprehension-passage questions; those require separate contextual material.
+- Official sources: https://www.ocr.org.uk/qualifications/as-and-a-level/mathematics-a-h230-h240-from-2017/ and https://www.ocr.org.uk/qualifications/as-and-a-level/mathematics-b-mei-h630-h640-from-2017/
