@@ -9,7 +9,7 @@ describe("AQA A-level Physics 7408",()=>{
   expect(new Set(AQA_ALEVEL_PHYSICS_7408_QUESTIONS.map(q=>q.question)).size).toBe(100);
  });
  it("covers the principal A-level Physics domains",()=>{
-  expect(new Set(AQA_ALEVEL_PHYSICS_7408_QUESTIONS.map(q=>q.topic))).toEqual(new Set(["Measurements and mechanics","Particles and radiation","Waves","Electricity","Fields and astrophysics"]));
+  expect(new Set(AQA_ALEVEL_PHYSICS_7408_QUESTIONS.map(q=>q.topic))).toEqual(new Set(["Measurements and mechanics","Particles and radiation","Waves","Electricity","Fields and astrophysics","Thermal physics"]));
  });
  it("has valid answer options and specification metadata",()=>{
   for(const q of AQA_ALEVEL_PHYSICS_7408_QUESTIONS){
