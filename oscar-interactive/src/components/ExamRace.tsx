@@ -562,6 +562,7 @@ export default function ExamRace() {
                   <button
                     key={answer}
                     disabled={stage !== "playing"}
+                    aria-pressed={isSelected}
                     onClick={() => chooseAnswer(i)}
                     className={`rounded-xl border p-4 text-left font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 ${style}`}
                   >
