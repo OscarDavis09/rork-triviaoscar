@@ -424,3 +424,11 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers atomic structure and moles, bonding and intermolecular forces, energetics, kinetics, equilibrium and acids, redox and electrochemistry, periodicity and transition metals, organic mechanisms, functional groups and synthesis, and analytical chemistry.
 - The bank is connected to the Eduqas A-level Chemistry selector and gated by the common 100-question readiness check.
 - Source: Eduqas A-level Chemistry A410QS specification and subject resources: https://www.eduqas.co.uk/qualifications/chemistry-as-a-level/
+
+
+## Eduqas A-level Physics A420QS
+
+- Specification: Eduqas A-level Physics A420QS.
+- The 100-question bank covers mechanics, circular motion and gravitation, waves and interference, refraction and electromagnetic radiation, electric circuits, capacitors and magnetic fields, nuclear physics, fields and astrophysics, thermal physics and materials, and quantum physics.
+- The bank is connected to the Eduqas A-level Physics selector and gated by the common 100-question readiness check.
+- Source: Eduqas A-level Physics A420QS specification and subject resources: https://www.eduqas.co.uk/qualifications/physics-as-a-level/
