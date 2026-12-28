@@ -5,6 +5,7 @@
   "main": "./src/server.ts",
   "compatibility_date": "2026-08-06",
   "compatibility_flags": ["nodejs_compat"],
+  "previews": {},
   "assets": { "binding": "ASSETS" },
   "durable_objects": {
     "bindings": [{ "name": "SITE_CONTENT", "class_name": "SiteContent" }]
