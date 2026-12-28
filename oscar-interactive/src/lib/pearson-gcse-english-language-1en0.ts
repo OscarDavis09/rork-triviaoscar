@@ -1,4 +1,4 @@
-import type { ExamRaceQuestion } from "./exam-race-question-bank";
+import { selectHundredQuestionSample, type ExamRaceQuestion } from "./exam-race-question-bank";
 
 /** Original Pearson Edexcel 1EN0 English Language practice: 40 families x 10 variants. */
 type Draft = { topic: string; subtopic: string; reference: string; objective: string; question: string; answer: string; distractors: string[]; explanation: string; difficulty: "Foundation" | "Standard" | "Challenging" };
@@ -77,5 +77,5 @@ const toQuestion = (draft: Draft, index: number): ExamRaceQuestion => {
   };
 };
 
-export const PEARSON_GCSE_ENGLISH_LANGUAGE_1EN0_QUESTIONS: ExamRaceQuestion[] = drafts.map(toQuestion).filter((_, index) => index % 4 === 0);
+export const PEARSON_GCSE_ENGLISH_LANGUAGE_1EN0_QUESTIONS: ExamRaceQuestion[] = selectHundredQuestionSample(drafts.map(toQuestion));
 export const PEARSON_GCSE_ENGLISH_LANGUAGE_1EN0_QUESTION_COUNT = PEARSON_GCSE_ENGLISH_LANGUAGE_1EN0_QUESTIONS.length;
