@@ -12,12 +12,12 @@ const questions = Array.from({ length: 25 }, (_, index) => ({
 describe("Exam Race round selection", () => {
   it("uses ten questions per race by default", () => {
     expect(EXAM_RACE_QUESTIONS_PER_ROUND).toBe(10);
-    expect(selectExamRaceRound(questions, [], () => 0)).toHaveLength(10);
+    expect(selectExamRaceRound(questions, [], () => 0.999999)).toHaveLength(10);
   });
 
   it("selects unseen questions before any previously seen question", () => {
     const seen = questions.slice(0, 20).map((question) => question.id);
-    const round = selectExamRaceRound(questions, seen, () => 0);
+    const round = selectExamRaceRound(questions, seen, () => 0.999999);
     expect(round.map((question) => question.id)).toEqual([
       "q-21", "q-22", "q-23", "q-24", "q-25",
     ]);
@@ -25,13 +25,13 @@ describe("Exam Race round selection", () => {
 
   it("does not refill a nearly exhausted bank with repeats", () => {
     const seen = questions.slice(0, 23).map((question) => question.id);
-    const round = selectExamRaceRound(questions, seen, () => 0);
+    const round = selectExamRaceRound(questions, seen, () => 0.999999);
     expect(round.map((question) => question.id)).toEqual(["q-24", "q-25"]);
   });
 
   it("starts a new shuffled cycle only after every question has been seen", () => {
     const seen = questions.map((question) => question.id);
-    const round = selectExamRaceRound(questions, seen, () => 0);
+    const round = selectExamRaceRound(questions, seen, () => 0.999999);
     expect(round).toHaveLength(10);
     expect(round.every((question) => questions.includes(question))).toBe(true);
   });
