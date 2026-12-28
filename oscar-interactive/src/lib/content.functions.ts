@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { env } from "cloudflare:workers";
 
 import { mergeContent, type SiteContentData } from "@/lib/content";
+import { compactContentForStorage, getExamRaceOverrides, mergeEditorContent, stripEditorOnlyContent } from "@/lib/content-editor-defaults";
 
 type StoreStub = { fetch(input: string, init?: { method?: string; body?: string }): Promise<Response> };
 
@@ -51,9 +52,26 @@ async function checkPassword(password: unknown): Promise<{ configured: boolean; 
 
 export const getContent = createServerFn({ method: "GET" }).handler(async (): Promise<SiteContentData> => {
   try {
-    return mergeContent(await doCall("/get"));
+    return mergeContent(stripEditorOnlyContent(await doCall("/get")));
   } catch {
     return mergeContent(null);
+  }
+});
+
+export const getExamRaceContent = createServerFn({ method: "GET" }).handler(async (): Promise<SiteContentData> => {
+  try {
+    const stored = await doCall("/get");
+    return { ...mergeContent(stripEditorOnlyContent(stored)), ...getExamRaceOverrides(stored) };
+  } catch {
+    return mergeContent(null);
+  }
+});
+
+export const getEditorContent = createServerFn({ method: "GET" }).handler(async (): Promise<SiteContentData> => {
+  try {
+    return mergeEditorContent(await doCall("/get"));
+  } catch {
+    return mergeEditorContent(null);
   }
 });
 
@@ -71,7 +89,7 @@ export const saveContent = createServerFn({ method: "POST" })
     if (check.locked) return { ok: false, error: "Too many wrong tries — wait a minute and try again." };
     if (!check.ok) return { ok: false, error: "Wrong password." };
     if (store() === undefined) return { ok: false, error: "Storage is not available." };
-    await doCall("/save", { method: "POST", body: JSON.stringify(mergeContent(data.content)) });
+    await doCall("/save", { method: "POST", body: JSON.stringify(compactContentForStorage(mergeEditorContent(data.content))) });
     return { ok: true, error: "" };
   });
 
