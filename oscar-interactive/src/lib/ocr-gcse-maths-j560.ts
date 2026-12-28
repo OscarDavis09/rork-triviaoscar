@@ -126,7 +126,7 @@ for (let i = 1; i <= 10; i += 1) {
   const changeAmount = 80 + 10 * i;
   const changePercent = 10 + 5 * (i % 4);
   const isIncrease = i % 2 === 1;
-  const changeTotal = changeAmount * (isIncrease ? 1 + changePercent / 100 : 1 - changePercent / 100);
+  const changeTotal = Number((changeAmount * (isIncrease ? 1 + changePercent / 100 : 1 - changePercent / 100)).toFixed(2));
   const changeAction = isIncrease ? "increases" : "decreases";
   const reverseTotal = changeAmount * (isIncrease ? 1 - changePercent / 100 : 1 + changePercent / 100);
   add("Ratio, proportion and rates of change", "percentage-change", `A jacket costs £${changeAmount}. Its price ${changeAction} by ${changePercent}%. Find the new price.`, changeTotal, [reverseTotal, changeAmount, changeTotal + (isIncrease ? 10 : -10)], `Apply the multiplier ${isIncrease ? 1 + changePercent / 100 : 1 - changePercent / 100}. The new price is £${changeTotal}.`, "Calculate a percentage increase or decrease.", "OCR J560 Topic 5: discrete growth and decay");
