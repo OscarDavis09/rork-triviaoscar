@@ -447,9 +447,9 @@ function Home({ content, data, onPlay, onToggle, onMixAll }: {
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const dateLabel = `${WEEKDAYS[today.getDay()]} ${today.getDate()} ${MONTHS[today.getMonth()]}`;
   const tileDetail = (mode: GameModeId): string => {
-    if (mode === "classic") return bestScore(data, "classic") > 0 ? `Best ${fmt(bestScore(data, "classic"))}` : "10 questions";
-    if (mode === "endless") return data.bestEndlessRun > 0 ? `Best ${data.bestEndlessRun}` : "Sudden death";
-    return data.bestSurvivalLevel > 0 ? `Level ${data.bestSurvivalLevel}` : "3 lives";
+    if (mode === "classic") return bestScore(data, "classic") > 0 ? `Best ${fmt(bestScore(data, "classic"))}` : `10 ${content.gameCopy.questionsLabel || "questions"}`;
+    if (mode === "endless") return data.bestEndlessRun > 0 ? `Best ${data.bestEndlessRun}` : (content.gameCopy.suddenDeath || "Sudden death");
+    return data.bestSurvivalLevel > 0 ? `${content.gameCopy.levelLabel || "Level"} ${data.bestSurvivalLevel}` : `3 ${content.gameCopy.livesLabel || "lives"}`;
   };
   return (
     <div className="space-y-5">
@@ -459,7 +459,7 @@ function Home({ content, data, onPlay, onToggle, onMixAll }: {
           <div className="mt-1.5 h-[3px] w-[120px] rounded bg-gradient-to-r from-[#FFD876] to-[#EDAE33]" />
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C98F22]/25 px-3 py-2 text-sm font-semibold text-[#F4C453]">
-          <Flame className="h-4 w-4" />{streak === 0 ? "Start a streak" : `${streak} day streak`}
+          <Flame className="h-4 w-4" />{streak === 0 ? (content.gameCopy.startStreak || "Start a streak") : `${streak} ${content.gameCopy.dayStreakLabel || "day streak"}`}
         </span>
       </header>
 
@@ -471,7 +471,7 @@ function Home({ content, data, onPlay, onToggle, onMixAll }: {
           <div className="mt-4">
             {record ? (
               <div>
-                <p className="inline-flex items-center gap-1.5 font-headline font-bold text-[#35D49A]"><CheckCircle2 className="h-5 w-5" />{fmt(record.score)} points</p>
+                <p className="inline-flex items-center gap-1.5 font-headline font-bold text-[#35D49A]"><CheckCircle2 className="h-5 w-5" />{fmt(record.score)} {content.gameCopy.pointsLabel || "points"}</p>
                 <p className="mt-1 text-xs text-[#A39DB0]">{record.marks.filter(Boolean).length}/10 {content.dailyDoneText}</p>
               </div>
             ) : (
@@ -483,7 +483,7 @@ function Home({ content, data, onPlay, onToggle, onMixAll }: {
           className="absolute -right-3 bottom-0 h-[230px] w-[200px] object-contain object-bottom" />
       </section>
 
-      <section className="grid grid-cols-3 gap-2.5" aria-label="Game modes">
+      <section className="grid grid-cols-3 gap-2.5" aria-label={content.gameCopy.gameModes || "Game modes"}>
         {(["classic", "endless", "survival"] as GameModeId[]).map((mode) => {
           const def = modeById(mode); const Icon = MODE_ICON[mode];
           const modeTitle = gameDataText(content, "modes", mode, "title", def.title);
@@ -706,7 +706,7 @@ function Ranks({ data, copy, content }: { data: PlayerData; copy: Record<string,
                   {new Date(e.date).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}{" "}
                   <span className="font-normal text-[#A39DB0]">{new Date(e.date).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</span>
                 </span>
-                <span className="block text-xs text-[#A39DB0]">{e.correct}/{e.answered} correct</span>
+                <span className="block text-xs text-[#A39DB0]">{e.correct}/{e.answered} {copy.correctCountLabel || "correct"}</span>
               </span>
               <span className="font-mono text-lg font-bold tabular-nums text-[#F4C453]">{fmt(e.score)}</span>
             </Card>
@@ -738,8 +738,8 @@ function GameHeader({ game, onClose, copy }: { game: GameState; onClose: () => v
           </div>
         </div>
       ) : game.mode === "survival" ? (
-        <div className="flex flex-1 items-center gap-1" aria-label={`Level ${survivalLevel(game.index)}, ${game.lives} lives left`}>
-          <span className="mr-1 text-sm font-semibold">Level {survivalLevel(game.index)}</span>
+        <div className="flex flex-1 items-center gap-1" aria-label={`${copy.levelLabel || "Level"} ${survivalLevel(game.index)}, ${game.lives} ${copy.livesLeft || "lives left"}`}>
+          <span className="mr-1 text-sm font-semibold">{copy.levelLabel || "Level"} {survivalLevel(game.index)}</span>
           {Array.from({ length: SURVIVAL_LIVES }, (_, i) => (
             <Heart key={i} className={`h-5 w-5 ${i < game.lives ? "fill-[#FF5A5F] text-[#FF5A5F]" : "text-white/25"}`} />
           ))}
@@ -747,19 +747,19 @@ function GameHeader({ game, onClose, copy }: { game: GameState; onClose: () => v
       ) : (
         <p className="flex-1 text-sm font-semibold">{copy.question || "Question"} {game.index + 1}</p>
       )}
-      <p className="shrink-0 font-mono text-lg font-bold tabular-nums text-[#F4C453]" aria-label={`Score ${game.score}`}>{fmt(game.score)}</p>
+      <p className="shrink-0 font-mono text-lg font-bold tabular-nums text-[#F4C453]" aria-label={`${copy.scoreLabel || "Score"} ${game.score}`}>{fmt(game.score)}</p>
     </div>
   );
 }
 
-function CountdownRing({ remaining, limit }: { remaining: number; limit: number }) {
+function CountdownRing({ remaining, limit, copy }: { remaining: number; limit: number; copy: Record<string, string> }) {
   const bulbs = 20;
   const lit = Math.max(0, Math.ceil((remaining / limit) * bulbs));
   const urgent = remaining <= 5;
   const color = urgent ? "#FF5A5F" : "#F4C453";
   const size = 158;
   return (
-    <div className="relative mx-auto" style={{ width: size, height: size }} role="img" aria-label={`${Math.ceil(remaining)} seconds left`}>
+    <div className="relative mx-auto" style={{ width: size, height: size }} role="img" aria-label={`${Math.ceil(remaining)} ${copy.secondsLeft || "seconds left"}`}>
       {Array.from({ length: bulbs }, (_, i) => {
         const on = i < lit;
         return (
@@ -780,7 +780,7 @@ function CountdownRing({ remaining, limit }: { remaining: number; limit: number 
 }
 
 type RowState = "open" | "correct" | "wrong" | "dimmed";
-function AnswerRow({ index, text, state, compact = false, shake = false }: { index: number; text: string; state: RowState; compact?: boolean; shake?: boolean }) {
+function AnswerRow({ index, text, state, compact = false, shake = false, copy = {} }: { index: number; text: string; state: RowState; compact?: boolean; shake?: boolean; copy?: Record<string, string> }) {
   const accent = state === "correct" ? "#35D49A" : state === "wrong" ? "#FF5A5F" : "#F4C453";
   const marked = state === "correct" || state === "wrong";
   return (
@@ -795,13 +795,13 @@ function AnswerRow({ index, text, state, compact = false, shake = false }: { ind
         {LETTERS[index % 4]}
       </span>
       <span className="min-w-0 flex-1 text-[15px] font-semibold leading-snug">{text}</span>
-      {state === "correct" && <CheckCircle2 className="h-7 w-7 shrink-0 text-[#35D49A]" aria-label="Correct answer" />}
-      {state === "wrong" && <XCircle className="h-7 w-7 shrink-0 text-[#FF5A5F]" aria-label="Your answer, wrong" />}
+      {state === "correct" && <CheckCircle2 className="h-7 w-7 shrink-0 text-[#35D49A]" aria-label={copy.correctAnswerAria || "Correct answer"} />}
+      {state === "wrong" && <XCircle className="h-7 w-7 shrink-0 text-[#FF5A5F]" aria-label={copy.wrongAnswerAria || "Your answer, wrong"} />}
     </div>
   );
 }
 
-function CategoryChip({ category, streak }: { category: CategoryId; streak: number }) {
+function CategoryChip({ category, streak, content, copy }: { category: CategoryId; streak: number; content: GameContentData; copy: Record<string, string> }) {
   const def = categoryById(category); const Icon = CATEGORY_ICON[category];
   return (
     <div className="flex flex-wrap items-center justify-center gap-2.5">
@@ -816,13 +816,13 @@ function CategoryChip({ category, streak }: { category: CategoryId; streak: numb
     </div>
   );
 }
-function GameScreen({ game, now, onAnswer, onAdvance, onClose, onPlayAgain, onDone, gameTitle, copy }: {
-  game: GameState; now: number; gameTitle: string; copy: Record<string, string>;
+function GameScreen({ game, now, onAnswer, onAdvance, onClose, onPlayAgain, onDone, gameTitle, copy, content }: {
+  game: GameState; now: number; gameTitle: string; copy: Record<string, string>; content: GameContentData;
   onAnswer: (i: number) => void; onAdvance: () => void; onClose: () => void;
   onPlayAgain: (() => void) | null; onDone: () => void;
 }) {
   if (game.phase === "finished" && game.result) {
-    return <Results result={game.result} onPlayAgain={onPlayAgain} onDone={onDone} gameTitle={gameTitle} copy={copy} />;
+    return <Results result={game.result} onPlayAgain={onPlayAgain} onDone={onDone} gameTitle={gameTitle} copy={copy} content={content} />;
   }
   const current = game.current;
   if (!current) {
@@ -845,21 +845,21 @@ function GameScreen({ game, now, onAnswer, onAdvance, onClose, onPlayAgain, onDo
       <main className="space-y-3.5 px-4 pb-4 pt-2">
         {game.phase === "question" ? (
           <>
-            <CountdownRing remaining={remaining} limit={game.timeLimit} />
-            <CategoryChip category={current.question.category} streak={game.streak} />
-            <p className="sr-only">Difficulty {current.question.difficulty} of 3</p>
+            <CountdownRing remaining={remaining} limit={game.timeLimit} copy={copy} />
+            <CategoryChip category={current.question.category} streak={game.streak} content={content} copy={copy} />
+            <p className="sr-only">{copy.difficultyLabel || "Difficulty"} {current.question.difficulty} of 3</p>
             <div className="flex items-center gap-1.5" aria-hidden="true">
               {[1, 2, 3].map((d) => (
                 <span key={d} className={`h-1.5 flex-1 rounded-full ${d <= current.question.difficulty ? "bg-[#F4C453]" : "bg-white/15"}`} />
               ))}
-              <span className="ml-1 text-xs text-[#A39DB0]">{["Easy", "Medium", "Hard"][current.question.difficulty - 1]}</span>
+              <span className="ml-1 text-xs text-[#A39DB0]">{[copy.difficultyEasy || "Easy", copy.difficultyMedium || "Medium", copy.difficultyHard || "Hard"][current.question.difficulty - 1]}</span>
             </div>
             <h2 className="text-[22px] font-bold leading-snug">{current.question.text}</h2>
             <div className="space-y-2.5 pt-1">
               {current.options.map((option, i) => (
                 <button key={`${game.index}-${i}`} type="button" onClick={() => onAnswer(i)}
-                  className="block w-full text-left transition hover:border-[#F4C453]/60 active:scale-[0.98]" aria-label={`Answer ${LETTERS[i]}: ${option}`}>
-                  <AnswerRow index={i} text={option} state="open" />
+                  className="block w-full text-left transition hover:border-[#F4C453]/60 active:scale-[0.98]" aria-label={`${copy.answerLabel || "Answer"} ${LETTERS[i]}: ${option}`}>
+                  <AnswerRow index={i} text={option} state="open" copy={copy} />
                 </button>
               ))}
             </div>
@@ -878,8 +878,8 @@ function Reveal({ game, current, outcome, onAdvance, copy }: {
   const stateFor = (i: number): RowState =>
     i === current.correctIndex ? "correct" : i === outcome.chosen ? "wrong" : "dimmed";
   const limit = modeById(game.mode).limit;
-  const breakdown = [`${outcome.base} answer`, `+${outcome.speed} speed`,
-    ...(outcome.streakBonus > 0 ? [`+${outcome.streakBonus} streak`] : [])].join("   ");
+  const breakdown = [`${outcome.base} ${copy.answerPoints || "answer"}`, `+${outcome.speed} ${copy.speedPoints || "speed"}`,
+    ...(outcome.streakBonus > 0 ? [`+${outcome.streakBonus} ${copy.streakPoints || "streak"}`] : [])].join("   ");
   return (
     <div className="relative">
       {outcome.isCorrect && <Confetti />}
@@ -892,7 +892,7 @@ function Reveal({ game, current, outcome, onAdvance, copy }: {
           {outcome.isCorrect ? (
             <p className="mt-2 text-[13px] font-semibold">{breakdown}</p>
           ) : game.mode === "survival" ? (
-            <p className="mt-2 text-[13px] font-semibold text-[#A39DB0]">{game.lives === 1 ? "1 life left" : `${game.lives} lives left`}</p>
+            <p className="mt-2 text-[13px] font-semibold text-[#A39DB0]">{game.lives === 1 ? (copy.lifeLeft || "1 life left") : `${game.lives} ${copy.livesLeft || "lives left"}`}</p>
           ) : null}
         </div>
         <img src={outcome.isCorrect ? "/images/owl_applaud.png" : "/images/owl_present.png"} alt="" aria-hidden="true"
@@ -900,7 +900,7 @@ function Reveal({ game, current, outcome, onAdvance, copy }: {
       </div>
       <div className="mt-3 space-y-2.5">
         {current.options.map((option, i) => (
-          <AnswerRow key={i} index={i} text={option} state={stateFor(i)} compact
+          <AnswerRow key={i} index={i} text={option} state={stateFor(i)} compact copy={copy}
             shake={i === outcome.chosen && !outcome.isCorrect} />
         ))}
       </div>
@@ -917,7 +917,7 @@ function Reveal({ game, current, outcome, onAdvance, copy }: {
   );
 }
 
-function Results({ result, onPlayAgain, onDone, gameTitle, copy }: { result: GameResult; onPlayAgain: (() => void) | null; onDone: () => void; gameTitle: string; copy: Record<string, string> }) {
+function Results({ result, onPlayAgain, onDone, gameTitle, copy, content }: { result: GameResult; onPlayAgain: (() => void) | null; onDone: () => void; gameTitle: string; copy: Record<string, string>; content: GameContentData }) {
   const [shown, setShown] = useState(0);
   const [copied, setCopied] = useState(false);
   useEffect(() => {
@@ -935,7 +935,7 @@ function Results({ result, onPlayAgain, onDone, gameTitle, copy }: { result: Gam
     : result.answered > 0 && result.correct === result.answered ? (copy.flawless || "A flawless show")
     : result.mode === "daily" ? (copy.tonightScore || "Tonight’s score")
     : result.correct >= result.answered * 0.6 ? (copy.bravo || "Bravo!") : (copy.curtainCall || "Curtain call");
-  const shareText = `I scored ${fmt(result.score)} in ${gameTitle} ${modeById(result.mode).title}: ${result.correct}/${result.answered} correct.`;
+  const shareText = `${copy.shareIntro || "I scored"} ${fmt(result.score)} ${copy.inMode || "in"} ${gameTitle} ${gameDataText(content, "modes", result.mode, "title", modeById(result.mode).title)}: ${result.correct}/${result.answered} ${copy.correctCountLabel || "correct"}.`;
 
   const share = async () => {
     try {
