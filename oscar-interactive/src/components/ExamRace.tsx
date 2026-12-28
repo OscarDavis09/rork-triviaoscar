@@ -170,6 +170,13 @@ const RIVALS = [
 ];
 
 type QuestionReview = { question: string; chosenAnswer: string; correctAnswer: string; explanation: string; isCorrect: boolean; timedOut: boolean; topic?: string; subtopic?: string; learningObjective?: string };
+type RivalProfile = { name: string; speed: number; accuracy: number };
+
+const createRivalProfiles = (): RivalProfile[] => RIVALS.map((name) => ({
+  name,
+  speed: 0.6 + Math.random() * 0.38,
+  accuracy: 0.62 + Math.random() * 0.32,
+}));
 
 type Stage = "setup" | "playing" | "feedback" | "results";
 
@@ -190,6 +197,7 @@ export default function ExamRace() {
   const [bestStreak, setBestStreak] = useState(0);
   const [lastPoints, setLastPoints] = useState(0);
   const [questionReviews, setQuestionReviews] = useState<QuestionReview[]>([]);
+  const [rivalProfiles, setRivalProfiles] = useState<RivalProfile[]>(createRivalProfiles);
 
   const current = questions[index];
   const usesAqaMathsBank = level === "GCSE" && subject === "Maths" && examBoard === "AQA";
@@ -266,6 +274,7 @@ export default function ExamRace() {
     setBestStreak(0);
     setLastPoints(0);
     setQuestionReviews([]);
+    setRivalProfiles(createRivalProfiles());
     setStage("playing");
   };
 
@@ -309,15 +318,11 @@ export default function ExamRace() {
 
   const rivalScores = useMemo(() => {
     const completedQuestions = index + (stage === "feedback" || stage === "results" ? 1 : 0);
-    return RIVALS.map((name, rivalIndex) => {
-      const pace = 0.58 + ((rivalIndex * 17) % 39) / 100;
-      const pointsPerQuestion = 520 + ((rivalIndex * 73) % 430);
-      return {
-        name,
-        score: Math.round(completedQuestions * pointsPerQuestion * pace),
-      };
-    }).sort((a, b) => b.score - a.score);
-  }, [stage, index]);
+    return rivalProfiles.map((rival) => ({
+      name: rival.name,
+      score: Math.round(completedQuestions * (500 + rival.speed * 350) * rival.accuracy),
+    })).sort((a, b) => b.score - a.score);
+  }, [stage, index, rivalProfiles]);
 
   const leaderboard = [
     ...rivalScores,
