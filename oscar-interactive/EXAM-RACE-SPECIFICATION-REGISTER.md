@@ -350,3 +350,12 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers child language acquisition, language and the brain, social groups, occupation, power and gender, language change, standardisation, World Englishes, language investigation methods and linguistic analysis.
 - The bank is connected to the AQA A-level English Language selector and gated by the common 100-question readiness check.
 - Source: AQA A-level English Language 7702 specification: https://www.aqa.org.uk/subjects/english/as-and-a-level/english-language-7702
+
+
+## AQA A-level English Literature 7712/7717
+
+- Specifications: AQA A-level English Literature A 7712 and English Literature B 7717.
+- The 100-question bank covers literary form and genre, poetic structure, narrative voice, drama and stagecraft, figurative language, literary contexts, critical approaches, comparative methods and independent/unseen analysis.
+- Questions focus on transferable literary analysis rather than assuming a particular centre's set-text choices.
+- The bank is connected to the AQA A-level English Literature selector and gated by the common 100-question readiness check.
+- Sources: AQA A-level English Literature A 7712 and English Literature B 7717 specifications: https://www.aqa.org.uk/subjects/english/as-and-a-level/english-literature-a-7712 and https://www.aqa.org.uk/subjects/english/as-and-a-level/english-literature-b-7717
