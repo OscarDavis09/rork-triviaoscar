@@ -972,7 +972,7 @@ function Results({ result, onPlayAgain, onDone, gameTitle, copy, content }: { re
           );
         })}
       </div>
-      {result.mode === "survival" && <p className="mt-3 text-center font-headline font-semibold text-[#A39DB0]">You reached level {result.level}</p>}
+      {result.mode === "survival" && <p className="mt-3 text-center font-headline font-semibold text-[#A39DB0]">{copy.youReachedLevel || "You reached level"} {result.level}</p>}
       <div className="mt-3 space-y-2.5">
         {result.unlocked.map((id) => (
           <Card key={id} className="flex items-center gap-4 p-3.5">
@@ -987,7 +987,7 @@ function Results({ result, onPlayAgain, onDone, gameTitle, copy, content }: { re
       <div className="mt-5 space-y-2">
         {onPlayAgain && (
           <GoldButton onClick={onPlayAgain} className="flex w-full items-center justify-center gap-2">
-            <Play className="h-5 w-5 fill-current" />Play again
+            <Play className="h-5 w-5 fill-current" />{copy.playAgain || "Play again"}
           </GoldButton>
         )}
         <button type="button" onClick={() => void share()}
@@ -996,7 +996,7 @@ function Results({ result, onPlayAgain, onDone, gameTitle, copy, content }: { re
         </button>
         <button type="button" onClick={onDone}
           className="flex w-full items-center justify-center gap-2 rounded-full py-2.5 font-headline font-bold hover:bg-white/5">
-          <RotateCcw className="h-5 w-5" />Back to stage
+          <RotateCcw className="h-5 w-5" />{copy.backToStage || "Back to stage"}
         </button>
       </div>
     </div>
