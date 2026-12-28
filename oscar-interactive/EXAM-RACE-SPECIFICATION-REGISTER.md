@@ -334,3 +334,11 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers measurements and mechanics, materials, particles and radiation, nuclear physics, waves, electricity, capacitors and electric fields, magnetic fields, gravitational fields and astrophysics.
 - The bank is connected to the AQA A-level Physics selector and gated by the common 100-question readiness check.
 - Source: AQA A-level Physics 7408 specification: https://www.aqa.org.uk/subjects/physics/a-level/physics-7408
+
+
+## AQA A-level Mathematics 7357
+
+- Specification: AQA A-level Mathematics 7357.
+- The 100-question bank covers algebra and functions, polynomials, coordinate geometry, sequences and series, trigonometry, exponentials and logarithms, differentiation, integration, statistics, probability and mechanics.
+- The bank is connected to the AQA A-level Mathematics selector and gated by the common 100-question readiness check.
+- Source: AQA A-level Mathematics 7357 specification: https://www.aqa.org.uk/subjects/mathematics/as-and-a-level/mathematics-7357
