@@ -111,7 +111,7 @@ for(let i=0;i<10;i++){
 }
 
 const force=[
- ["a 2 kg trolley","a resultant force of 10 N acts on it","a resultant force of 5 N acts on it","a resultant force of 20 N acts on it","no force acts on it"],
+ ["a 2 kg trolley accelerating at 5 m/s²","a resultant force of 10 N acts on it","a resultant force of 5 N acts on it","a resultant force of 20 N acts on it","a resultant force of 2.5 N acts on it"],
  ["a 5 kg object","a resultant force of 15 N produces an acceleration of 3 m/s²","a resultant force of 3 N produces an acceleration of 15 m/s²","a resultant force of 75 N produces an acceleration of 1 m/s²","a resultant force of 0 N produces an acceleration of 3 m/s²"],
  ["a falling object at terminal velocity","weight is balanced by air resistance, so resultant force is zero","weight is zero and air resistance is zero","weight is greater than air resistance","the object is no longer moving"],
  ["a seat belt","increases the time taken for the passenger's momentum to change, reducing the average force","increases the passenger's momentum during a collision","reduces the passenger's mass to zero","makes the collision time shorter"],
