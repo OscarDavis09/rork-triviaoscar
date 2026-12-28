@@ -78,4 +78,32 @@ describe("AQA GCSE Maths question bank", () => {
     }
   });
 
+
+  it("keeps every standard-form answer in the required coefficient range", () => {
+    const standardFormQuestions = AQA_GCSE_MATHS_QUESTIONS.filter(
+      (question) => question.subtopic === "standard-form",
+    );
+    expect(standardFormQuestions).toHaveLength(10);
+    for (const question of standardFormQuestions) {
+      const match = question.answers[question.correctAnswerIndex].match(/^([0-9.]+) × 10\^(-?\d+)$/);
+      expect(match).not.toBeNull();
+      const coefficient = Number(match?.[1]);
+      expect(coefficient).toBeGreaterThanOrEqual(1);
+      expect(coefficient).toBeLessThan(10);
+    }
+  });
+
+  it("keeps AQA additional-Foundation and Higher-only topics in the correct tier", () => {
+    for (const question of AQA_GCSE_MATHS_QUESTIONS.filter(
+      (item) => ["simultaneous-equations", "dependent-events"].includes(item.subtopic),
+    )) {
+      expect(question.tier).toBe("Foundation");
+    }
+    for (const question of AQA_GCSE_MATHS_QUESTIONS.filter(
+      (item) => ["powers-roots", "rounding-estimation", "decimals", "quadratics", "congruence-similarity", "histograms"].includes(item.subtopic),
+    )) {
+      expect(question.tier).toBe("Higher");
+    }
+  });
+
 });
