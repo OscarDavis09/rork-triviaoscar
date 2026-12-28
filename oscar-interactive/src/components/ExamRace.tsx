@@ -694,7 +694,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
                       : "border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-500"
                   }`}
                 >
-                  {item}
+                  {displayLevel(item)}
                 </button>
               ))}
             </div>
@@ -728,7 +728,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
                       : "border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-500"
                   }`}
                 >
-                  {item}
+                  {displaySubject(item)}
                 </button>
               ))}
             </div>
@@ -742,7 +742,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
                   className="mt-2 w-full rounded-xl border border-slate-600 bg-slate-800 p-3 text-white"
                 >
                   {EXAM_BOARDS.map((board) => (
-                    <option key={board} value={board}>{board}</option>
+                    <option key={board} value={board}>{displayBoard(board)}</option>
                   ))}
                 </select>
               </label>
@@ -769,7 +769,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
                 </label>
               ) : null}
               <p className="text-xs leading-relaxed text-slate-400 sm:col-span-2">
-                {usesBoardSpecificBank ? copy("verifiedBankTemplate", "Verified board-specific bank · {board} {qualification} {subject}.").replace("{board}", examBoard).replace("{qualification}", level).replace("{subject}", subject) : copy("generalBankNote", "General revision practice for now. This selection's board-specific question bank is still being built and will not be presented as exam-board-verified.")}
+                {usesBoardSpecificBank ? copy("verifiedBankTemplate", "Verified board-specific bank · {board} {qualification} {subject}.").replace("{board}", displayBoard(examBoard)).replace("{qualification}", displayLevel(level)).replace("{subject}", displaySubject(subject)) : copy("generalBankNote", "General revision practice for now. This selection's board-specific question bank is still being built and will not be presented as exam-board-verified.")}
               </p>
             </div>
 
