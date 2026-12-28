@@ -96,10 +96,10 @@ const statistics=[
  ["Find the range of 12, 18, 9, 21 and 15.","12","9","15","21","Range = maximum − minimum = 21 − 9 = 12."],
  ["Which average is most affected by an extreme value?","mean","median","mode","range is an average","The mean uses every value, so an unusually high or low value can change it substantially."],
  ["A scatter graph shows points close to a rising straight line. What correlation is shown?","strong positive correlation","strong negative correlation","no correlation","weak negative correlation","The points cluster closely around an upward trend, indicating strong positive correlation."],
- ["A sample is selected by choosing every tenth person on a list. Which method is this?","systematic sampling","simple random sampling","quota sampling","stratified sampling"],
- ["A frequency table shows a value occurs 7 times out of 20. What is its relative frequency?","0.35","0.7","0.07","2.85"],
- ["A pie chart sector represents 25% of the data. Find its angle.","90°","45°","120°","180°"],
- ["A grouped frequency table gives class frequencies. What does the total frequency represent?","the total number of data values","the largest data value","the range of the data","the number of classes"],
+ ["A sample is selected by choosing every tenth person on a list. Which method is this?","systematic sampling","simple random sampling","quota sampling","stratified sampling","Systematic sampling selects participants at a fixed interval from an ordered list."],
+ ["A frequency table shows a value occurs 7 times out of 20. What is its relative frequency?","0.35","0.7","0.07","2.85","Relative frequency = frequency ÷ total = 7 ÷ 20 = 0.35."],
+ ["A pie chart sector represents 25% of the data. Find its angle.","90°","45°","120°","180°","The sector angle is 25% of 360°, which is 90°."],
+ ["A grouped frequency table gives class frequencies. What does the total frequency represent?","the total number of data values","the largest data value","the range of the data","the number of classes","The total frequency is the sum of all class frequencies and gives the number of observations."],
 ] as const;
 for(let i=0;i<10;i++){const [q,a,d1,d2,d3,why]=statistics[i];add("Foundation","Statistics","averages-data-presentation-and-sampling","WJEC 3320QD: statistics","Calculate averages and interpret data, graphs and sampling.",q,a,[d1,d2,d3],why);}
 
