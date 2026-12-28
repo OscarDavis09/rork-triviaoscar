@@ -2,7 +2,7 @@ import type { ExamRaceQuestion } from "./exam-race-question-bank";
 
 /**
  * Original OCR GCSE Mathematics J560 practice bank.
- * Forty question families with ten parameter variations each (400 questions).
+ * Forty question families with ten parameter variations each (100 questions).
  * Topic allocation follows OCR published Foundation/Higher content weightings
  * as closely as a fixed-size practice bank allows.
  * Specification: OCR GCSE (9-1) Mathematics J560.
@@ -226,5 +226,5 @@ const toQuestion = (draft: Draft, index: number): ExamRaceQuestion => {
   };
 };
 
-export const OCR_GCSE_MATHS_J560_QUESTIONS: ExamRaceQuestion[] = drafts.map(toQuestion);
+export const OCR_GCSE_MATHS_J560_QUESTIONS: ExamRaceQuestion[] = drafts.map(toQuestion).filter((_, index) => index % 4 === 0);
 export const OCR_GCSE_MATHS_J560_QUESTION_COUNT = OCR_GCSE_MATHS_J560_QUESTIONS.length;
