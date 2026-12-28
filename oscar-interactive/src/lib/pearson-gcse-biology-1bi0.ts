@@ -159,6 +159,14 @@ for (let i = 0; i < 10; i += 1) {
     ecology[1], ecology.slice(2),
     `${ecology[0][0].toUpperCase() + ecology[0].slice(1)} ${ecology[1]}.`,
     "Describe ecological sampling methods, feeding relationships and material cycles.", "Pearson 1BI0 Topic 9: ecosystems and material cycles");
+
+  const testPh = 3 + i;
+  add("Key concepts in biology", "core-practical-variables",
+    `A student investigates how pH affects amylase activity, testing a buffer at pH ${testPh}. Which variable should be kept constant to make the comparison fair?`,
+    "Temperature of the reaction mixture",
+    ["The pH of the buffer", "The time allowed for the reaction", "The concentration of the enzyme if it is being investigated"],
+    "Temperature should be controlled so that any change in reaction rate can be attributed to pH rather than a second changing variable.",
+    "Identify control variables when investigating the effect of pH on enzyme activity.", "Pearson 1BI0 Topic 1: key concepts in biology and core practical skills");
 }
 
 const toQuestion = (draft: Draft, index: number): ExamRaceQuestion => {
