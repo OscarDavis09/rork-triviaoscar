@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, Lock, RotateCcw, Save, LogOut } from "lucide-react";
+import { ArrowLeft, Lock, RotateCcw, Save, LogOut, Search, ChevronDown, ChevronRight } from "lucide-react";
 
 import { DEFAULT_CONTENT, type SiteContentData } from "@/lib/content";
 import { getContent, resetContent, saveContent, verifyPassword } from "@/lib/content.functions";
@@ -79,6 +79,8 @@ export default function ContentEditor() {
   const [draft, setDraft] = useState<SiteContentData | null>(null);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [search, setSearch] = useState("");
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
 
   async function tryPassword(pw: string): Promise<boolean> {
     const res = await verifyPassword({ data: { password: pw } });
@@ -190,13 +192,17 @@ export default function ContentEditor() {
   const sections = Object.keys(DEFAULT_CONTENT).map((key) => {
     const leaves: Leaf[] = [];
     if (draft) collectLeaves(draft[key as keyof SiteContentData], [key], leaves);
-    return { key, leaves };
-  });
+    const title = SECTION_TITLES[key] ?? key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (c) => c.toUpperCase());
+    const filtered = search.trim()
+      ? leaves.filter((leaf) => `${title} ${leafLabel(leaf.path.slice(1))} ${leaf.text}`.toLowerCase().includes(search.toLowerCase()))
+      : leaves;
+    return { key, title, leaves: filtered, total: leaves.length };
+  }).filter((section) => section.leaves.length > 0);
 
   return (
     <div className="min-h-[100dvh] bg-[#F6F7F9] font-sans text-[#1B2A3F]">
       <header className="bg-[#10243E] text-white">
-        <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <p className="font-bold">Site editor <span className="ml-2 text-sm font-normal text-[#8FA3BC]">only you can see this page</span></p>
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <a href="https://oscarinteractive.com/" className="inline-flex items-center gap-1.5 rounded-full border border-white/35 px-3 py-1.5 font-semibold transition hover:bg-white hover:text-[#10243E]"><ArrowLeft className="h-4 w-4" /> Main page</a>
@@ -206,17 +212,28 @@ export default function ContentEditor() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
         <p className="leading-relaxed text-[#3D4A5E]">
           Change any wording or number below, then press <strong>Save changes</strong>. The live site updates straight away.
           Tip: save your edits, then open the page you changed in another tab to check it looks right.
         </p>
         {message && <p className="mt-4 rounded-xl bg-[#E9F4F3] px-4 py-3 text-sm font-medium text-[#0B4F4E]" role="status">{message}</p>}
 
-        {draft && sections.map(({ key, leaves }) => (
-          <section key={key} className="mt-8 rounded-2xl border border-[#D9DEE6] bg-white p-5">
-            <h2 className="font-bold text-[#10243E]">{SECTION_TITLES[key] ?? key}</h2>
-            <div className="mt-4 space-y-4">
+        {draft && (
+          <div className="mt-6 rounded-2xl border border-[#D9DEE6] bg-white p-4">
+            <label htmlFor="editor-search" className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#10243E]"><Search className="h-4 w-4" /> Search every editable field</label>
+            <input id="editor-search" type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search wording, headings, figures…" className="w-full rounded-xl border border-[#D9DEE6] px-4 py-3 outline-none focus:border-[#0E7C7B]" />
+            <p className="mt-2 text-xs text-[#71809A]">Showing {sections.reduce((sum, section) => sum + section.leaves.length, 0)} matching fields across {sections.length} sections.</p>
+          </div>
+        )}
+
+        {draft && sections.map(({ key, title, leaves, total }) => (
+          <section key={key} className="mt-5 overflow-hidden rounded-2xl border border-[#D9DEE6] bg-white">
+            <button type="button" onClick={() => setExpanded((prev) => ({ ...prev, [key]: !(prev[key] ?? !search.trim()) }))} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-[#F8FAFC]">
+              <span><span className="block font-bold text-[#10243E]">{title}</span><span className="mt-1 block text-xs text-[#71809A]">{search ? `${leaves.length} matching` : `${total} editable fields`}</span></span>
+              {(expanded[key] ?? !search.trim()) ? <ChevronDown className="h-5 w-5 shrink-0" /> : <ChevronRight className="h-5 w-5 shrink-0" />}
+            </button>
+            {(expanded[key] ?? !search.trim()) && <div className="space-y-4 border-t border-[#E7EBF0] p-5">
               {leaves.map((leaf) => {
                 const label = leafLabel(leaf.path.slice(1));
                 const id = leaf.path.join(".");
@@ -246,9 +263,10 @@ export default function ContentEditor() {
                   </div>
                 );
               })}
-            </div>
+            </div>}
           </section>
         ))}
+        {draft && sections.length === 0 && <p className="mt-6 rounded-xl bg-white p-5 text-sm text-[#71809A]">No editable fields match that search.</p>}
 
         <div className="sticky bottom-4 mt-8 flex flex-wrap items-center gap-3 rounded-2xl border border-[#D9DEE6] bg-white p-4 shadow-lg">
           <button type="button" onClick={() => void onSave()} disabled={busy || !draft} className="inline-flex items-center gap-2 rounded-full bg-[#0E7C7B] px-5 py-2.5 font-semibold text-white transition hover:bg-[#0B6564] disabled:opacity-50">
