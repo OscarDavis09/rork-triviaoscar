@@ -334,7 +334,7 @@ for (let i = 0; i < 10; i += 1) {
     topic: algebraTopic, subtopic: "simultaneous-equations", tier: "Foundation",
     difficulty: "Standard", spec: "AQA 8300 A19: simultaneous linear equations (additional Foundation content)",
     objective: "Solve two simultaneous linear equations by elimination.",
-    question: `Solve x + y = ${10 + 2 * i} and x − y = 2.`,
+    question: `Find the ordered pair (x, y) if x + y = ${10 + 2 * i} and x − y = 2.`,
     answer: `${i + 6}, ${i + 4}`,
     distractors: [`${i + 4}, ${i + 6}`, `${i + 5}, ${i + 5}`, `${i + 6}, ${i + 6}`],
     explanation: `Add the equations to get 2x = ${12 + 2 * i}, so x = ${i + 6}. Then y = ${10 + 2 * i} − ${i + 6} = ${i + 4}.`,
