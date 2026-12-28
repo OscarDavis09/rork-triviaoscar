@@ -275,3 +275,12 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers energy, electricity, the particle model, radioactivity, forces and motion, waves, magnetism and electromagnetism, energy resources, and practical skills.
 - The bank is connected to the WJEC GCSE Physics selector and gated by the 100-question readiness check.
 - Source: WJEC GCSE Physics 3420QS specification and subject resources: https://www.wjec.co.uk/qualifications/physics-gcse/
+
+
+## WJEC GCSE Mathematics and Numeracy Double Award 3320QD
+
+- Specification: WJEC GCSE Mathematics and Numeracy Double Award 3320QD.
+- The 100-question bank covers number, ratio and proportion, algebra, geometry and measures, statistics and probability.
+- It contains 70 Foundation questions and 30 Higher questions. Foundation selections use the Foundation bank; Higher selections can include both Foundation and Higher questions.
+- The bank is connected to the WJEC GCSE Maths selector with a Foundation/Higher tier control and the 100-question readiness check.
+- Source: WJEC GCSE Mathematics and Numeracy 3320QD specification and subject resources: https://www.wjec.co.uk/qualifications/mathematics-gcse/
