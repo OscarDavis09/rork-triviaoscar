@@ -22,6 +22,7 @@ const SECTION_TITLES: Record<string, string> = {
   progressHeading: "Game \u2014 Progress heading",
   progressPara: "Game \u2014 Progress paragraph",
   gameCopy: "Game — gameplay buttons, tabs, stats, awards and rankings",
+  gameData: "Game — categories, game modes and achievement names/descriptions",
 };
 
 const KEY_LABELS: Record<string, string> = {
@@ -35,6 +36,9 @@ const KEY_LABELS: Record<string, string> = {
   value: "Value",
   sub: "Note underneath",
   title: "Heading",
+  short: "Short label",
+  rules: "Mode rules",
+  detail: "Description",
   body: "Text",
 };
 

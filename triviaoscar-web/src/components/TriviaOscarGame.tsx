@@ -19,6 +19,15 @@ import { markSeen, migrateData,
 import { DEFAULT_CONTENT, type SiteContentData as GameContentData } from "@/lib/content";
 
 const STORAGE_KEY = "triviaoscar.web.v1";
+
+function gameDataText(content: GameContentData, group: string, id: string, field: string, fallback: string): string {
+  const groups = content.gameData?.[group];
+  if (!groups || typeof groups !== "object" || Array.isArray(groups)) return fallback;
+  const item = (groups as Record<string, unknown>)[id];
+  if (!item || typeof item !== "object" || Array.isArray(item)) return fallback;
+  const value = (item as Record<string, unknown>)[field];
+  return typeof value === "string" ? value : fallback;
+}
 const MAIN_PAGE_URL = "https://oscarinteractive.com/";
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -278,9 +287,9 @@ export default function TriviaOscarGame({ content }: { content?: GameContentData
                 <Home content={c} data={data} onPlay={startGame} onToggle={toggleCategory}
                   onMixAll={() => { const n = cloneData(dataRef.current); n.selected = CATEGORIES.map((c) => c.id); persist(n); buzz(10); }} />
               )}
-              {tab === "stats" && <Stats copy={c.gameCopy} data={data} onReset={() => setConfirmReset(true)} onToggleSound={(v) => { const n = cloneData(dataRef.current); n.soundOn = v; persist(n); }} onToggleHaptics={(v) => { const n = cloneData(dataRef.current); n.hapticsOn = v; persist(n); }} />}
-              {tab === "awards" && <Awards copy={c.gameCopy} data={data} />}
-              {tab === "ranks" && <Ranks copy={c.gameCopy} data={data} />}
+              {tab === "stats" && <Stats content={c} copy={c.gameCopy} data={data} onReset={() => setConfirmReset(true)} onToggleSound={(v) => { const n = cloneData(dataRef.current); n.soundOn = v; persist(n); }} onToggleHaptics={(v) => { const n = cloneData(dataRef.current); n.hapticsOn = v; persist(n); }} />}
+              {tab === "awards" && <Awards content={c} copy={c.gameCopy} data={data} />}
+              {tab === "ranks" && <Ranks content={c} copy={c.gameCopy} data={data} />}
             </main>
             <TabBar tab={tab} setTab={setTab} copy={c.gameCopy} />
           </>
@@ -477,12 +486,14 @@ function Home({ content, data, onPlay, onToggle, onMixAll }: {
       <section className="grid grid-cols-3 gap-2.5" aria-label="Game modes">
         {(["classic", "endless", "survival"] as GameModeId[]).map((mode) => {
           const def = modeById(mode); const Icon = MODE_ICON[mode];
+          const modeTitle = gameDataText(content, "modes", mode, "title", def.title);
+          const modeRules = gameDataText(content, "modes", mode, "rules", def.rules);
           return (
-            <button key={mode} type="button" onClick={() => onPlay(mode)} title={def.rules}
+            <button key={mode} type="button" onClick={() => onPlay(mode)} title={modeRules}
               className="transition hover:-translate-y-0.5 active:scale-95">
               <Card className="p-3 text-center">
                 <span className="flex justify-center"><IconTile icon={Icon} color={def.color} size={48} /></span>
-                <span className="mt-2 block truncate text-[15px] font-bold">{def.title}</span>
+                <span className="mt-2 block truncate text-[15px] font-bold">{modeTitle}</span>
                 <span className="block truncate text-xs text-[#A39DB0]">{tileDetail(mode)}</span>
               </Card>
             </button>
@@ -503,12 +514,12 @@ function Home({ content, data, onPlay, onToggle, onMixAll }: {
             const on = data.selected.includes(c.id);
             const picked = on && !mixingAll;
             return (
-              <button key={c.id} type="button" onClick={() => onToggle(c.id)} aria-pressed={on} aria-label={c.title}
+              <button key={c.id} type="button" onClick={() => onToggle(c.id)} aria-pressed={on} aria-label={gameDataText(content, "categories", c.id, "title", c.title)}
                 className="flex flex-col items-center gap-1.5 transition active:scale-90">
                 <span className={picked ? "rounded-[26%] ring-[3px] ring-[#F4C453] ring-offset-2 ring-offset-[#0F0C14]" : ""}>
                   <IconTile icon={CATEGORY_ICON[c.id]} color={c.color} dim={!on} />
                 </span>
-                <span className={`max-w-full truncate text-xs font-semibold ${on ? "" : "text-[#A39DB0]"}`}>{c.short}</span>
+                <span className={`max-w-full truncate text-xs font-semibold ${on ? "" : "text-[#A39DB0]"}`}>{gameDataText(content, "categories", c.id, "short", c.short)}</span>
               </button>
             );
           })}
@@ -548,8 +559,8 @@ function Toggle({ label, icon: Icon, on, onChange }: { label: string; icon: Luci
   );
 }
 
-function Stats({ data, onReset, onToggleSound, onToggleHaptics, copy }: {
-  data: PlayerData; onReset: () => void; onToggleSound: (v: boolean) => void; onToggleHaptics: (v: boolean) => void; copy: Record<string, string>;
+function Stats({ data, onReset, onToggleSound, onToggleHaptics, copy, content }: {
+  data: PlayerData; onReset: () => void; onToggleSound: (v: boolean) => void; onToggleHaptics: (v: boolean) => void; copy: Record<string, string>; content: GameContentData;
 }) {
   const accuracy = data.totals.answered > 0 ? Math.round((data.totals.correct / data.totals.answered) * 100) : null;
   const avg = data.totals.answered > 0 ? (data.totalSeconds / data.totals.answered).toFixed(1) + "s" : "—";
@@ -566,7 +577,7 @@ function Stats({ data, onReset, onToggleSound, onToggleHaptics, copy }: {
           {accuracy === null ? "—" : `${accuracy}%`}
         </p>
         <p className="mt-1 text-sm text-[#A39DB0]">
-          {accuracy === null ? "Play a game to see your accuracy" : `accuracy over ${data.totals.answered} questions`}
+          {accuracy === null ? (copy.playToSeeAccuracy || "Play a game to see your accuracy") : `${copy.accuracyOver || "accuracy over"} ${data.totals.answered} questions`}
         </p>
       </Card>
       <div className="grid grid-cols-2 gap-2.5">
@@ -586,9 +597,9 @@ function Stats({ data, onReset, onToggleSound, onToggleHaptics, copy }: {
               <IconTile icon={CATEGORY_ICON[c.id]} color={c.color} size={36} />
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="truncate text-sm font-semibold">{c.title}</span>
+                  <span className="truncate text-sm font-semibold">{gameDataText(content, "categories", c.id, "title", c.title)}</span>
                   <span className="shrink-0 font-mono text-xs tabular-nums text-[#A39DB0]">
-                    {t.answered > 0 ? `${pct}% · ${t.correct}/${t.answered}` : "Not played"}
+                    {t.answered > 0 ? `${pct}% · ${t.correct}/${t.answered}` : (copy.notPlayed || "Not played")}
                   </span>
                 </div>
                 <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/10">
@@ -628,7 +639,7 @@ function MedalBadge({ id, unlocked, size = 72 }: { id: AchievementId; unlocked: 
   );
 }
 
-function Awards({ data, copy }: { data: PlayerData; copy: Record<string, string> }) {
+function Awards({ data, copy, content }: { data: PlayerData; copy: Record<string, string>; content: GameContentData }) {
   const count = ACHIEVEMENTS.filter((a) => data.unlocked[a.id]).length;
   return (
     <div className="space-y-4">
@@ -641,8 +652,8 @@ function Awards({ data, copy }: { data: PlayerData; copy: Record<string, string>
           return (
             <Card key={a.id} className="flex flex-col items-center p-3.5 text-center">
               <MedalBadge id={a.id} unlocked={unlocked} />
-              <p className="mt-2 font-bold leading-tight">{a.title}</p>
-              <p className="mt-1 min-h-10 text-xs leading-snug text-[#A39DB0]">{a.detail}</p>
+              <p className="mt-2 font-bold leading-tight">{gameDataText(content, "achievements", a.id, "title", a.title)}</p>
+              <p className="mt-1 min-h-10 text-xs leading-snug text-[#A39DB0]">{gameDataText(content, "achievements", a.id, "detail", a.detail)}</p>
               {unlocked ? (
                 <p className="text-xs font-bold text-[#F4C453]">{copy.unlocked || "Unlocked"}</p>
               ) : (
@@ -662,7 +673,7 @@ function Awards({ data, copy }: { data: PlayerData; copy: Record<string, string>
 }
 
 /* ============================== Ranks ============================== */
-function Ranks({ data, copy }: { data: PlayerData; copy: Record<string, string> }) {
+function Ranks({ data, copy, content }: { data: PlayerData; copy: Record<string, string>; content: GameContentData }) {
   const [mode, setMode] = useState<GameModeId>("classic");
   const entries = useMemo(() =>
     data.scores.filter((s) => s.mode === mode).sort((a, b) => b.score - a.score).slice(0, 10), [data, mode]);
@@ -673,7 +684,7 @@ function Ranks({ data, copy }: { data: PlayerData; copy: Record<string, string> 
         {MODES.map((m) => (
           <button key={m.id} type="button" role="tab" aria-selected={mode === m.id} onClick={() => setMode(m.id)}
             className={`rounded-full px-1 py-2 text-[13px] font-semibold transition active:scale-95 ${mode === m.id ? "bg-[#EDAE33] text-[#0F0C14]" : "text-[#A39DB0] hover:text-white"}`}>
-            {m.id === "daily" ? "Daily" : m.title}
+            {gameDataText(content, "modes", m.id, "title", m.id === "daily" ? "Daily" : m.title)}
           </button>
         ))}
       </div>
@@ -681,7 +692,7 @@ function Ranks({ data, copy }: { data: PlayerData; copy: Record<string, string> 
         <Card className="p-8 text-center">
           <Trophy className="mx-auto h-10 w-10 text-[#F4C453]" />
           <p className="mt-3 font-bold">{copy.noScores || "No scores yet"}</p>
-          <p className="mt-1 text-sm text-[#A39DB0]">{copy.finishModePrompt || "Finish a"} {modeById(mode).title} {copy.toTakeFirst || "game to take first place."}</p>
+          <p className="mt-1 text-sm text-[#A39DB0]">{copy.finishModePrompt || "Finish a"} {gameDataText(content, "modes", mode, "title", modeById(mode).title)} {copy.toTakeFirst || "game to take first place."}</p>
         </Card>
       ) : (
         <div className="space-y-2.5">

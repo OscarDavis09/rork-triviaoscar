@@ -1,6 +1,8 @@
 // Editable game wording: defaults live here in code; owner edits made on the hidden /edit page
 // The gameCopy group also supplies shared labels for tabs, statistics, awards, rankings and confirmation dialogs.
 // are stored on the server and merged over these defaults.
+export type ContentJsonValue = string | number | boolean | null | ContentJsonValue[] | { [key: string]: ContentJsonValue };
+
 export type SiteContentData = {
   gameTitle: string;
   dailyTitle: string;
@@ -17,6 +19,7 @@ export type SiteContentData = {
   progressHeading: string;
   progressPara: string;
   gameCopy: Record<string, string>;
+  gameData: { [key: string]: ContentJsonValue };
 };
 
 export const DEFAULT_CONTENT: SiteContentData = {
@@ -58,6 +61,43 @@ export const DEFAULT_CONTENT: SiteContentData = {
     ranksTitle: "Ranks", modeLabel: "Mode",
     finishModePrompt: "Finish a", toTakeFirst: "game to take first place.",
   },
+  gameData: {
+    categories: {
+      general: { title: "General Knowledge", short: "General" }, history: { title: "History", short: "History" },
+      geography: { title: "Geography", short: "Geography" }, science: { title: "Science", short: "Science" },
+      sport: { title: "Sport", short: "Sport" }, music: { title: "Music", short: "Music" },
+      screen: { title: "Movies & TV", short: "Movies & TV" }, business: { title: "Business", short: "Business" },
+      politics: { title: "Politics", short: "Politics" }, food: { title: "Food & Drink", short: "Food" },
+      celebrity: { title: "Celebrity & Entertainment", short: "Celebrity" }, nature: { title: "Nature & Animals", short: "Nature" },
+      literature: { title: "Books & Literature", short: "Books" }, art: { title: "Art & Design", short: "Art" },
+      mythology: { title: "Myths & Legends", short: "Myths" }, britain: { title: "British Life", short: "Britain" },
+      words: { title: "Words & Language", short: "Words" }, technology: { title: "Technology", short: "Tech" },
+      gaming: { title: "Video Games", short: "Gaming" }, space: { title: "Space", short: "Space" },
+      transport: { title: "Cars & Transport", short: "Transport" }, inventions: { title: "Inventions & Discoveries", short: "Inventions" },
+    },
+    modes: {
+      classic: { title: "Classic", rules: "10 questions, easy to hard" },
+      endless: { title: "Endless", rules: "One wrong answer ends it" },
+      daily: { title: "Daily Challenge", rules: "Tonight's 10, one attempt" },
+      survival: { title: "Survival", rules: "Three lives, faster clock" },
+    },
+    achievements: {
+      debut: { title: "Opening Night", detail: "Finish your first game" },
+      quickThinker: { title: "Quick Thinker", detail: "5 correct answers within 3 seconds in one game" },
+      hotStreak: { title: "Hot Streak", detail: "Answer 5 in a row" },
+      unstoppable: { title: "Unstoppable", detail: "Answer 10 in a row" },
+      perfectTen: { title: "Perfect Ten", detail: "Score 10/10 in Classic or Daily" },
+      bigScore: { title: "Headliner", detail: "Score 2,000 points in one game" },
+      marathon: { title: "Marathon Mind", detail: "20 correct in one Endless run" },
+      survivor: { title: "Survivor", detail: "Reach level 5 in Survival" },
+      dailyDebut: { title: "Tonight's Guest", detail: "Finish a Daily Challenge" },
+      threeNights: { title: "Encore", detail: "Play 3 days in a row" },
+      fullWeek: { title: "Full Week Run", detail: "Play 7 days in a row" },
+      century: { title: "Century", detail: "100 correct answers" },
+      scholar: { title: "Scholar", detail: "500 correct answers" },
+      allRounder: { title: "All-Rounder", detail: "A correct answer in all 22 categories" },
+    },
+  },
 };
 
 export function mergeContent(overrides: unknown): SiteContentData {
@@ -67,6 +107,15 @@ export function mergeContent(overrides: unknown): SiteContentData {
   (Object.keys(DEFAULT_CONTENT) as (keyof SiteContentData)[]).forEach((key) => {
     const v = rec[key];
     if (typeof v === "string") (out as Record<string, unknown>)[key] = v;
+    else if (key === "gameData" && typeof v === "object" && v !== null && !Array.isArray(v)) {
+      out.gameData = { ...DEFAULT_CONTENT.gameData };
+      for (const [groupKey, groupValue] of Object.entries(v)) {
+        const baseGroup = out.gameData[groupKey];
+        if (typeof groupValue === "object" && groupValue !== null && !Array.isArray(groupValue) && typeof baseGroup === "object" && baseGroup !== null && !Array.isArray(baseGroup)) {
+          out.gameData[groupKey] = { ...baseGroup, ...groupValue } as ContentJsonValue;
+        }
+      }
+    }
     else if (key === "gameCopy" && typeof v === "object" && v !== null && !Array.isArray(v)) {
       out.gameCopy = { ...DEFAULT_CONTENT.gameCopy };
       for (const [copyKey, copyValue] of Object.entries(v)) if (typeof copyValue === "string" && copyKey in out.gameCopy) out.gameCopy[copyKey] = copyValue;
