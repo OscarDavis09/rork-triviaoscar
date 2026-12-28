@@ -46,6 +46,17 @@ describe("Exam Race bank catalogue", () => {
       .toBe("awaiting-confirmation");
   });
 
+  it("marks explicitly unavailable Eduqas routes separately from unverified routes", () => {
+    for (const subject of ["Biology", "Chemistry", "Physics"]) {
+      expect(getExamRaceCatalogEntry("GCSE", subject, "Eduqas")?.availability)
+        .toBe("not-offered");
+    }
+    expect(getExamRaceCatalogEntry("A-level", "Maths", "Eduqas")?.availability)
+      .toBe("not-offered");
+    expect(getExamRaceCatalogEntry("A-level", "English Language", "CCEA")?.availability)
+      .toBe("awaiting-confirmation");
+  });
+
   it("separates confirmed qualification availability from bank readiness", () => {
     expect(EXAM_RACE_CATALOG_READY).toBe(1);
     expect(EXAM_RACE_CATALOG_REMAINING).toBe(71);
