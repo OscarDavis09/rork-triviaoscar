@@ -111,7 +111,19 @@ const sets=[
 ["The variance of X ~ B(n, p) is","np(1 − p)","np","n²p","p/n","The binomial variance is npq."],
 ["A Type I error occurs when","a true null hypothesis is rejected","a false null hypothesis is not rejected","the sample mean is calculated incorrectly","the significance level is zero","A Type I error is a false positive."]
 ]]
-];
+] as const;
+for(const row of [
+ ["A particle accelerates uniformly from 3 m s⁻¹ at 4 m s⁻² for 5 seconds. Its final speed is","23 m s⁻¹","20 m s⁻¹","12 m s⁻¹","35 m s⁻¹","Use v = u + at."],
+ ["A 7 kg object experiences a resultant force of 21 N. Its acceleration is","3 m s⁻²","14 m s⁻²","28 m s⁻²","0.33 m s⁻²","Newton's second law gives acceleration as force divided by mass."],
+ ["The weight of a 4 kg mass when g = 9.8 m s⁻² is","39.2 N","4 N","9.8 N","49 N","Weight equals mass multiplied by gravitational field strength."],
+ ["The component of a weight mg down a smooth plane inclined at angle θ is","mg sin θ","mg cos θ","mg tan θ","mg/sin θ","Resolve weight parallel to the inclined plane."],
+ ["A particle moves in a circle at constant speed. Its acceleration is directed","towards the centre","away from the centre","along its velocity","opposite gravity in every case","Centripetal acceleration is directed towards the centre."],
+ ["The moment of a force is calculated using","force multiplied by perpendicular distance from pivot","force divided by distance","mass multiplied by acceleration","work divided by time","Moment equals force multiplied by perpendicular distance."],
+ ["A particle is in equilibrium when","the resultant force is zero","its speed is constant only","its acceleration is maximum","its momentum is zero in every case","Equilibrium requires zero resultant force."],
+ ["The coefficient of friction is the ratio of","limiting friction to normal reaction","normal reaction to weight","friction to mass","force to acceleration","The coefficient of friction is limiting friction divided by normal reaction."],
+ ["A 2 kg object moving at 6 m s⁻¹ has kinetic energy","36 J","12 J","72 J","18 J","Kinetic energy is one half mass times speed squared."],
+ ["The power delivered by a constant force F moving at speed v in its direction is","Fv","F/v","v/F","Fv²","Power is the rate of doing work, equal to force times velocity."]
+])add("Statistics and mechanics","mechanics-and-kinematics",row[0],row[1],row[2],row[3],row[4],row[5]);
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const PEARSON_ALEVEL_MATHS_9MA0_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
