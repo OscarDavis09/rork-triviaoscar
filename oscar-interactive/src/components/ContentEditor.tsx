@@ -295,6 +295,31 @@ export default function ContentEditor() {
     setMessage("");
   }
 
+  const sections = useMemo(() => {
+    const specs = Object.keys(draft ?? {}).flatMap((key) => {
+      if (key === "triviaContent" && draft?.triviaContent && typeof draft.triviaContent === "object") {
+        return Object.keys(draft.triviaContent).map((subkey) => ({ key: key + "." + subkey, path: [key, subkey] }));
+      }
+      if (key === "examRaceQuestionBanks" && draft?.examRaceQuestionBanks && typeof draft.examRaceQuestionBanks === "object") {
+        return Object.keys(draft.examRaceQuestionBanks).map((subkey) => ({ key: key + "." + subkey, path: [key, subkey] }));
+      }
+      return [{ key, path: [key] }];
+    });
+    return specs.map(({ key, path }) => {
+      const leaves: Leaf[] = [];
+      if (draft) collectLeaves(getByPath(draft, path), path, leaves);
+      const title = SECTION_TITLES[key] ?? (path[0] === "examRaceQuestionBanks"
+        ? "Exam Race — " + path[1].split("-").map((part) => ["gcse", "aqa", "ocr", "wjec"].includes(part.toLowerCase()) ? part.toUpperCase() : part.charAt(0).toUpperCase() + part.slice(1)).join(" ")
+        : path.length > 1
+          ? "Oscar’s Trivia — " + path[1].replace(/([a-z])([A-Z])/g, "$1 $2")
+          : key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (c) => c.toUpperCase()));
+      const filtered = search.trim()
+        ? leaves.filter((leaf) => `${title} ${leafLabel(leaf.path.slice(path.length))} ${leaf.text}`.toLowerCase().includes(search.toLowerCase()))
+        : leaves;
+      return { key, path, title, leaves: filtered, total: leaves.length };
+    }).filter((section) => section.leaves.length > 0);
+  }, [draft, search]);
+
   if (!authed) {
     return (
       <div className="flex min-h-[100dvh] items-center justify-center bg-[#10243E] px-4 font-sans">
@@ -324,30 +349,7 @@ export default function ContentEditor() {
     );
   }
 
-  const sections = useMemo(() => {
-    const specs = Object.keys(draft ?? {}).flatMap((key) => {
-      if (key === "triviaContent" && draft?.triviaContent && typeof draft.triviaContent === "object") {
-        return Object.keys(draft.triviaContent).map((subkey) => ({ key: key + "." + subkey, path: [key, subkey] }));
-      }
-      if (key === "examRaceQuestionBanks" && draft?.examRaceQuestionBanks && typeof draft.examRaceQuestionBanks === "object") {
-        return Object.keys(draft.examRaceQuestionBanks).map((subkey) => ({ key: key + "." + subkey, path: [key, subkey] }));
-      }
-      return [{ key, path: [key] }];
-    });
-    return specs.map(({ key, path }) => {
-      const leaves: Leaf[] = [];
-      if (draft) collectLeaves(getByPath(draft, path), path, leaves);
-      const title = SECTION_TITLES[key] ?? (path[0] === "examRaceQuestionBanks"
-        ? "Exam Race — " + path[1].split("-").map((part) => ["gcse", "aqa", "ocr", "wjec"].includes(part.toLowerCase()) ? part.toUpperCase() : part.charAt(0).toUpperCase() + part.slice(1)).join(" ")
-        : path.length > 1
-          ? "Oscar’s Trivia — " + path[1].replace(/([a-z])([A-Z])/g, "$1 $2")
-          : key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (c) => c.toUpperCase()));
-      const filtered = search.trim()
-        ? leaves.filter((leaf) => `${title} ${leafLabel(leaf.path.slice(path.length))} ${leaf.text}`.toLowerCase().includes(search.toLowerCase()))
-        : leaves;
-      return { key, path, title, leaves: filtered, total: leaves.length };
-    }).filter((section) => section.leaves.length > 0);
-  }, [draft, search]);
+
 
   return (
     <div className="min-h-[100dvh] bg-[#F6F7F9] font-sans text-[#1B2A3F]">
