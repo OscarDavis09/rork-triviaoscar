@@ -148,7 +148,7 @@ for(let i=0;i<10;i++){
  const topic=i<8?"Electricity and circuits":"Static electricity";
  add(topic,i<8?"current-voltage-resistance-and-circuit-rules":"electrical-safety-and-charge","Pearson 1PH0 Topic 10: electricity and circuits; Topic 11: static electricity","Use circuit equations and explain series, parallel and electrical safety.",
   `In a physics problem involving ${context}, which answer or statement is correct?`,correct,[d1,d2,d3],
-  `${correct.charAt(0).toUpperCase()+correct.slice(1)}.`);
+  `${correct.charAt(0).toUpperCase()+correct.slice(1)}. Use the relevant equation or physical principle to justify the result under the stated conditions.`);
 }
 
 const magnetism=[
