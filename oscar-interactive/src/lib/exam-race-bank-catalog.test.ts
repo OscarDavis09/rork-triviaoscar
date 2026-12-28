@@ -87,6 +87,11 @@ describe("Exam Race bank catalogue", () => {
       availability: "confirmed",
       status: "ready",
     });
+    expect(getExamRaceCatalogEntry("GCSE", "English Language", "Pearson Edexcel")).toMatchObject({
+      specificationCodes: ["1EN0", "1EN2"],
+      availability: "confirmed",
+      status: "ready",
+    });
     expect(getExamRaceCatalogEntry("GCSE", "English Language", "OCR")).toMatchObject({
       specificationCodes: ["J351"],
       availability: "confirmed",
