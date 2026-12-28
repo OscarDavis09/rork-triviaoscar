@@ -70,7 +70,7 @@ export const DEFAULT_CONTENT: SiteContentData = {
     answerPoints: "answer", speedPoints: "speed", streakPoints: "streak",
     difficultyLabel: "Difficulty", difficultyEasy: "Easy", difficultyMedium: "Medium", difficultyHard: "Hard",
     answerLabel: "Answer", correctAnswerAria: "Correct answer", wrongAnswerAria: "Your answer, wrong",
-    shareIntro: "I scored", inMode: "in",
+    shareIntro: "I scored", inMode: "in", youReachedLevel: "You reached level",
   },
   gameData: {
     categories: {
