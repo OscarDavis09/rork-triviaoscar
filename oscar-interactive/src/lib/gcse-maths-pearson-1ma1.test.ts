@@ -7,6 +7,12 @@ import { getVerifiedBankStatus } from "./exam-race-question-bank";
 
 describe("Pearson Edexcel GCSE Maths 1MA1 question bank", () => {
   it("contains 400 uniquely identified and uniquely worded questions", () => {
+    const occurrences = new Map<string, string[]>();
+    for (const question of PEARSON_GCSE_MATHS_1MA1_QUESTIONS) {
+      occurrences.set(question.question, [...(occurrences.get(question.question) ?? []), question.id]);
+    }
+    const duplicates = [...occurrences.entries()].filter(([, ids]) => ids.length > 1);
+    expect(duplicates).toEqual([]);
     expect(PEARSON_GCSE_MATHS_1MA1_QUESTION_COUNT).toBe(400);
     expect(new Set(PEARSON_GCSE_MATHS_1MA1_QUESTIONS.map((q) => q.id)).size).toBe(400);
     expect(new Set(PEARSON_GCSE_MATHS_1MA1_QUESTIONS.map((q) => q.question)).size).toBe(400);
