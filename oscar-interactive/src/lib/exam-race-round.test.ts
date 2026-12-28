@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   EXAM_RACE_QUESTIONS_PER_ROUND,
   selectExamRaceRound,
+  selectIncorrectQuestions,
 } from "./exam-race-round";
 
 const questions = Array.from({ length: 25 }, (_, index) => ({
@@ -60,6 +61,17 @@ describe("Exam Race round selection", () => {
     const played = [...first, ...second, ...third].map((question) => question.id);
     expect(new Set(played).size).toBe(25);
     expect(third).toHaveLength(5);
+  });
+
+
+  it("returns only incorrect and unanswered questions for a retry round", () => {
+    const sample = questions.slice(0, 5);
+    const missed = selectIncorrectQuestions(sample, [true, false, true, false]);
+    expect(missed.map((question) => question.id)).toEqual(["q-2", "q-4", "q-5"]);
+  });
+
+  it("returns no retry questions when every answer was correct", () => {
+    expect(selectIncorrectQuestions(questions.slice(0, 3), [true, true, true])).toEqual([]);
   });
 
 });
