@@ -408,3 +408,11 @@ A combination remains unavailable for board-specific play until:
 - Questions focus on transferable literary analysis rather than assuming a particular centre's set-text choices.
 - The bank is connected to the WJEC A-level English Literature selector and gated by the common 100-question readiness check.
 - Source: WJEC A-level English Literature 1720QS specification and subject resources: https://www.wjec.co.uk/qualifications/english-literature/
+
+
+## Eduqas A-level Biology A400QS
+
+- Specification: Eduqas A-level Biology A400QS.
+- The 100-question bank covers cell structure and membranes, biological molecules, gene expression, inheritance and evolution, circulation and gas exchange, kidney function and homeostasis, photosynthesis and plant transport, respiration, ecology and immunity.
+- The bank is connected to the Eduqas A-level Biology selector and gated by the common 100-question readiness check.
+- Source: Eduqas A-level Biology A400QS specification and subject resources: https://www.eduqas.co.uk/qualifications/biology-as-a-level/
