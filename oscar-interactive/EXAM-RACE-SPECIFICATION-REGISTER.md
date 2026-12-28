@@ -63,7 +63,7 @@ Sources:
 |---|---|---|
 | GCSE | Maths | 1MA1 |
 
-**Question-bank progress:** Pearson GCSE Maths 1MA1 now has an initial 400-record bank in `src/lib/gcse-maths-pearson-1ma1.ts`, split across all six specification content areas. Automated integrity tests are being used to catch repeated stems, invalid options and metadata issues before the bank is treated as release-ready. The current generator uses 20 question families with varied values; this is an initial bank build, not a substitute for a full subject-expert review.
+**Question-bank progress:** Pearson GCSE Maths 1MA1 now has an initial 400-record bank in `src/lib/gcse-maths-pearson-1ma1.ts`, split across all six specification content areas. Automated integrity tests are being used to catch repeated stems, invalid options and metadata issues before the bank is treated as release-ready. The current generator uses 40 question families with 10 parameter variations each. Automated checks cover 400 unique stems, four distinct options per question, answer-position balance, tier metadata and one worked example from every family. This is an initial bank build, not a substitute for a full subject-expert review.
 | GCSE | English Language | 1EN0 (also check the 1EN2 English Language 2.0 route separately) |
 | GCSE | English Literature | 1ET0 |
 | GCSE | Biology | 1BI0 |
