@@ -222,11 +222,16 @@ export default function ExamRace() {
   };
 
   const rivalScores = useMemo(() => {
-    return RIVALS.map((name, rivalIndex) => ({
-      name,
-      score: Math.max(0, Math.round(score * (0.55 + ((rivalIndex * 37 + index * 13) % 91) / 100))),
-    })).sort((a, b) => b.score - a.score);
-  }, [score, stage, index]);
+    const completedQuestions = index + (stage === "feedback" || stage === "results" ? 1 : 0);
+    return RIVALS.map((name, rivalIndex) => {
+      const pace = 0.58 + ((rivalIndex * 17) % 39) / 100;
+      const pointsPerQuestion = 520 + ((rivalIndex * 73) % 430);
+      return {
+        name,
+        score: Math.round(completedQuestions * pointsPerQuestion * pace),
+      };
+    }).sort((a, b) => b.score - a.score);
+  }, [stage, index]);
 
   const leaderboard = [
     ...rivalScores,
@@ -246,7 +251,7 @@ export default function ExamRace() {
             EXAM <span className="text-cyan-400">RACE</span>
           </h1>
           <p className="mt-3 text-slate-400">
-            20 players. One winner. Can you beat all 19 rivals?
+            20 competitors. One winner. Can you beat all 19 practice rivals?
           </p>
         </header>
 
@@ -287,7 +292,7 @@ export default function ExamRace() {
 
             <div className="mb-6 rounded-2xl bg-slate-800 p-5">
               <div className="mb-3 flex items-center justify-between">
-                <span className="font-bold">Your competition</span>
+                <span className="font-bold">Your practice rivals</span>
                 <span className="text-cyan-300">20 players</span>
               </div>
               <div className="flex flex-wrap gap-2">
