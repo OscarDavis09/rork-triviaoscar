@@ -313,7 +313,11 @@ export default function ContentEditor() {
     setMessage("");
   }
 
-  // Defer the expensive 5,600-question index while the user is typing.\n  const deferredDraft = useDeferredValue(draft);\n  const deferredSearch = useDeferredValue(search);\n\n  const sections = useMemo(() => {
+  // Defer the expensive 5,600-question index while the user is typing.
+  const deferredDraft = useDeferredValue(draft);
+  const deferredSearch = useDeferredValue(search);
+
+  const sections = useMemo(() => {
     const specs = Object.keys(deferredDraft ?? {}).flatMap((key) => {
       if (key === "triviaContent" && deferredDraft?.triviaContent && typeof deferredDraft.triviaContent === "object") {
         return Object.keys(deferredDraft.triviaContent).map((subkey) => ({ key: key + "." + subkey, path: [key, subkey] }));
@@ -331,8 +335,8 @@ export default function ContentEditor() {
         : path.length > 1
           ? "Oscar’s Trivia — " + path[1].replace(/([a-z])([A-Z])/g, "$1 $2")
           : key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (c) => c.toUpperCase()));
-      const filtered = search.trim()
-        ? leaves.filter((leaf) => `${title} ${leafLabel(leaf.path.slice(path.length))} ${leaf.text}`.toLowerCase().includes(search.toLowerCase()))
+      const filtered = deferredSearch.trim()
+        ? leaves.filter((leaf) => `${title} ${leafLabel(leaf.path.slice(path.length))} ${leaf.text}`.toLowerCase().includes(deferredSearch.toLowerCase()))
         : leaves;
       return { key, path, title, leaves: filtered, total: leaves.length };
     }).filter((section) => section.leaves.length > 0);
@@ -422,7 +426,9 @@ export default function ContentEditor() {
               {leaves.map((leaf) => {
                 const label = leafLabel(leaf.path.slice(path.length));
                 const id = leaf.path.join(".");
-                const currentValue = getByPath(draft, leaf.path);\n                const currentText = String(currentValue ?? "");\n                const long = !leaf.isNumber && currentText.length > 90;
+                const currentValue = getByPath(draft, leaf.path);
+                const currentText = String(currentValue ?? "");
+                const long = !leaf.isNumber && currentText.length > 90;
                 const answerIndexField = ["answer", "correct", "correctAnswerIndex"].includes(leaf.path[leaf.path.length - 1] ?? "");
                 return (
                   <div key={id}>
