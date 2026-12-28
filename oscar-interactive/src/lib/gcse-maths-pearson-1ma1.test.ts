@@ -67,11 +67,15 @@ describe("Pearson Edexcel GCSE Maths 1MA1 question bank", () => {
     }).ready).toBe(true);
   });
 
-  it("checks representative calculations against their worked answers", () => {
+  it("checks one worked example from every question family", () => {
     const questions = PEARSON_GCSE_MATHS_1MA1_QUESTIONS;
-    expect(questions[0].answers[questions[0].correctAnswerIndex]).toBe("85");
-    expect(questions[1].answers[questions[1].correctAnswerIndex]).toBe("12");
-    expect(questions[2].answers[questions[2].correctAnswerIndex]).toBe("12");
-    expect(questions[3].answers[questions[3].correctAnswerIndex]).toBe("1.3 × 10^4");
+    const expectedAnswers = [
+      "85", "12", "12", "1.3 × 10^4", "6x + 5",
+      "4", "3x + 9", "3n − 1", "(x + 2)(x + 3)", "9",
+      "28", "6", "20", "88", "60", "20", "2/5", "9/64", "5", "12",
+    ];
+    for (const [index, expected] of expectedAnswers.entries()) {
+      expect(questions[index].answers[questions[index].correctAnswerIndex]).toBe(expected);
+    }
   });
 });
