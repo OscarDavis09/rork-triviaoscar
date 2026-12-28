@@ -218,6 +218,7 @@ describe("AQA GCSE Maths question bank", () => {
     })).toEqual({
       total: 400,
       unique: 400,
+      uniqueQuestionText: 400,
       verified: 400,
       target: 400,
       ready: true,
