@@ -34,6 +34,7 @@ const SECTION_TITLES: Record<string, string> = {
   table: "Bank review — comparison table",
   triviaContent: "Oscar’s Trivia — all registered wording",
   homeCopy: "Main page — navigation, headings, project cards and footer",
+  bankCopy: "Bank review — headings, chart labels, explanations and navigation",
 };
 
 const KEY_LABELS: Record<string, string> = {
