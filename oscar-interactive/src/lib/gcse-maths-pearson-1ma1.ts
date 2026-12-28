@@ -1,4 +1,4 @@
-import type { ExamRaceQuestion } from "./exam-race-question-bank";
+import { selectHundredQuestionSample, type ExamRaceQuestion } from "./exam-race-question-bank";
 
 /**
  * Original Pearson Edexcel GCSE Mathematics (1MA1) practice bank.
@@ -236,5 +236,5 @@ const toQuestion = (draft: Draft, index: number): ExamRaceQuestion => {
   };
 };
 
-export const PEARSON_GCSE_MATHS_1MA1_QUESTIONS = drafts.map(toQuestion).filter((_, index) => index % 4 === 0);
+export const PEARSON_GCSE_MATHS_1MA1_QUESTIONS = selectHundredQuestionSample(drafts.map(toQuestion));
 export const PEARSON_GCSE_MATHS_1MA1_QUESTION_COUNT = PEARSON_GCSE_MATHS_1MA1_QUESTIONS.length;
