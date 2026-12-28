@@ -375,3 +375,11 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers cell structure and membranes, biological molecules and enzymes, DNA and protein synthesis, meiosis and inheritance, circulation and gas exchange, kidney function and homeostasis, photosynthesis and plant transport, respiration, populations and ecosystems.
 - The bank is connected to the WJEC A-level Biology selector and gated by the common 100-question readiness check.
 - Source: WJEC A-level Biology 1400QS specification and subject resources: https://www.wjec.co.uk/qualifications/biology/
+
+
+## WJEC A-level Chemistry 1410QS
+
+- Specification: WJEC A-level Chemistry 1410QS.
+- The 100-question bank covers atomic structure and amount of substance, bonding and structure, energetics and kinetics, redox and electrochemistry, periodicity and Group 2, halogens and transition elements, organic mechanisms, functional groups and synthesis, and analytical chemistry.
+- The bank is connected to the WJEC A-level Chemistry selector and gated by the common 100-question readiness check.
+- Source: WJEC A-level Chemistry 1410QS specification and subject resources: https://www.wjec.co.uk/qualifications/chemistry/
