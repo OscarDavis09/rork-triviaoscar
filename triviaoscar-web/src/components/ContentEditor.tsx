@@ -21,6 +21,7 @@ const SECTION_TITLES: Record<string, string> = {
   howPara: "Game \u2014 How to play paragraph",
   progressHeading: "Game \u2014 Progress heading",
   progressPara: "Game \u2014 Progress paragraph",
+  gameCopy: "Game — gameplay buttons, tabs, stats, awards and rankings",
 };
 
 const KEY_LABELS: Record<string, string> = {
