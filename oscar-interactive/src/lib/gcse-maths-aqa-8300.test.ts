@@ -39,4 +39,37 @@ describe("AQA GCSE Maths question bank", () => {
       expect(question.explanation.length).toBeGreaterThan(0);
     }
   });
+
+  it("covers all six GCSE Mathematics topic areas", () => {
+    const topics = new Set(AQA_GCSE_MATHS_QUESTIONS.map((question) => question.topic));
+    expect(topics).toEqual(new Set([
+      "Number",
+      "Algebra",
+      "Ratio, proportion and rates of change",
+      "Geometry and measures",
+      "Probability",
+      "Statistics",
+    ]));
+  });
+
+  it("keeps Foundation and Higher eligibility explicit", () => {
+    const foundation = AQA_GCSE_MATHS_QUESTIONS.filter((question) => question.tier === "Foundation");
+    const higher = AQA_GCSE_MATHS_QUESTIONS.filter((question) => question.tier === "Higher");
+    expect(foundation).toHaveLength(320);
+    expect(higher).toHaveLength(80);
+    expect(foundation.length + higher.length).toBe(AQA_GCSE_MATHS_QUESTIONS.length);
+  });
+
+  it("contains readable, non-empty options and explanations without duplicate options", () => {
+    for (const question of AQA_GCSE_MATHS_QUESTIONS) {
+      const normalizedAnswers = question.answers.map((answer) => answer.trim().toLocaleLowerCase());
+      expect(normalizedAnswers.every(Boolean)).toBe(true);
+      expect(new Set(normalizedAnswers).size).toBe(4);
+      expect(question.question.trim().length).toBeGreaterThan(10);
+      expect(question.explanation.trim().length).toBeGreaterThan(10);
+      expect(question.learningObjective.trim().length).toBeGreaterThan(0);
+      expect(question.originalityChecked).toBe(true);
+    }
+  });
+
 });
