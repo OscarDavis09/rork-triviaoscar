@@ -177,3 +177,12 @@ A combination remains unavailable for board-specific play until:
 3. The bank contains 100 distinct, original questions with four unique options, a correct answer and a useful explanation.
 4. Coverage, answer correctness, duplication, metadata and difficulty are checked.
 5. The automated tests and production build pass.
+
+
+## Pearson Edexcel GCSE Chemistry 1CH0
+
+- Specification: Pearson Edexcel GCSE Chemistry 1CH0, Issue 4 (March 2024).
+- Official structure: two papers; Topic 1 is common to both, Topics 2–5 are assessed on Paper 1, and Topics 6–9 on Paper 2.
+- The 100-question bank is split across atomic structure/bonding/calculations, mixtures and separation, acids and electrolysis, periodic trends, rates and energy changes, extracting metals and equilibria, fuels and Earth science, and separate-chemistry analysis/core practicals.
+- The bank is connected to the Pearson Edexcel GCSE Chemistry selector and gated by the 100-question readiness check.
+- Source: Pearson official specification, Issue 4, March 2024: https://qualifications.pearson.com/content/dam/pdf/GCSE/Science/2016/Specification/gcse-chemistry-spec.pdf
