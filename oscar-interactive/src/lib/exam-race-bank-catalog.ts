@@ -167,6 +167,7 @@ export const EXAM_RACE_BANK_CATALOG: readonly ExamRaceCatalogEntry[] =
           (qualification === "A-level" && subject === "Chemistry" && examBoard === "Pearson Edexcel") ||
           (qualification === "A-level" && subject === "Physics" && examBoard === "Pearson Edexcel") ||
           (qualification === "A-level" && subject === "Biology" && examBoard === "Pearson Edexcel") ||
+          (qualification === "A-level" && subject === "Maths" && examBoard === "Pearson Edexcel") ||
           (qualification === "A-level" && subject === "English Language" && examBoard === "Eduqas") ||
           (qualification === "A-level" && subject === "English Literature" && examBoard === "Eduqas") ||
           (qualification === "GCSE" &&
