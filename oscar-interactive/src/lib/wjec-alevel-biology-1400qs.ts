@@ -112,6 +112,18 @@ const sets=[
 ["An ecosystem's carrying capacity is","the maximum population size that available resources can sustain","the total number of species in a habitat","the rate of mutation","the number of predators only","Carrying capacity depends on resource availability and environmental constraints."]
 ]]
 ] as const;
+for(const row of [
+ ["A population's allele frequency can change over generations through","natural selection, genetic drift, mutation and gene flow","mitosis alone","the environment changing an individual's DNA on demand","random fertilisation without inheritance","Evolutionary mechanisms alter allele frequencies across generations."],
+ ["Gene flow occurs when","alleles move between populations through migration and reproduction","a gene is switched off in one cell","a mutation is removed from a chromosome","all individuals become homozygous","Migration of breeding individuals transfers alleles between populations."],
+ ["Speciation is more likely when populations","become reproductively isolated and accumulate genetic differences","exchange genes continuously","remain genetically identical","stop undergoing mutation","Reproductive isolation allows populations to diverge genetically."],
+ ["A selective pressure is","an environmental factor that affects survival or reproductive success","a mutation that always benefits every organism","a neutral feature with no effect","the number of chromosomes in a gamete","Selection pressures influence which heritable variations affect reproductive success."],
+ ["Stabilising selection favours","intermediate phenotypes and selects against extremes","both extreme phenotypes","one extreme phenotype only","all phenotypes equally","Stabilising selection reduces variation around an intermediate optimum."],
+ ["Directional selection occurs when","one extreme phenotype has greater reproductive success","intermediate phenotypes are favoured","both extremes are favoured equally","all genotypes reproduce equally","Directional selection shifts the population distribution towards one extreme."],
+ ["A genetic bottleneck occurs when","a population is sharply reduced in size, reducing genetic variation","a population gains unlimited new alleles","two species merge into one","mutation stops completely","A bottleneck leaves a smaller, often unrepresentative sample of the original gene pool."],
+ ["A founder population may have allele frequencies that differ from the source population because","the founding individuals carry only a sample of the original variation","all alleles are equally represented by definition","natural selection is impossible in small groups","genes cannot be inherited","Founder effects arise from sampling a small number of individuals."],
+ ["A molecular clock estimates evolutionary divergence using","the accumulation of genetic differences over time","the mass of fossils only","the rate of photosynthesis","the number of offspring in one season","Genetic changes can accumulate at an approximate rate and help estimate divergence times."],
+ ["Homologous structures provide evidence for","common ancestry","identical ecological niches","the absence of evolution","independent origin in every species","Homologous structures share an underlying pattern inherited from a common ancestor."]
+])add("Genetics and inheritance","evolution-and-population-genetics",row[0],row[1],row[2],row[3],row[4],row[5]);
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const WJEC_ALEVEL_BIOLOGY_1400QS_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
