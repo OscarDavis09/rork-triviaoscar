@@ -102,6 +102,7 @@ const CONFIRMED_SPECIFICATIONS: Partial<Record<CombinationKey, readonly string[]
   "A-level|Biology|WJEC": ["1400QS"],
   "A-level|Chemistry|WJEC": ["1410QS"],
   "A-level|Physics|WJEC": ["1420QS"],
+  "GCSE|Maths|WJEC": ["3320QD"],
   "GCSE|Biology|WJEC": ["3400QS"],
   "GCSE|Chemistry|WJEC": ["3410QS"],
   "GCSE|Physics|WJEC": ["3420QS"],
