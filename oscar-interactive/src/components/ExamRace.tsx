@@ -256,7 +256,7 @@ export default function ExamRace() {
   const chooseAnswer = (answer: number) => {
     if (stage !== "playing") return;
     setSelected(answer);
-    markQuestionSeen(level, subject, current.question);
+    markQuestionSeen(level, subject, bankBoard, current);
     const correct = answer === current.correct;
     const nextStreak = correct ? streak + 1 : 0;
     const points = correct ? 500 + Math.round((timeLeft / 30) * 500) + Math.min(streak * 50, 250) : 0;
