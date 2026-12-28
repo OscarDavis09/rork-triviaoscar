@@ -473,7 +473,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
       const source = bankKey ? getEditableExamRaceQuestionBank(bankKey, content?.examRaceQuestionBanks) : defaultSource;
       return source
         ? source.filter((q) => !isGcseMathsSelection || tier === "Higher" || q.tier === "Foundation").map((q) => ({
-            id: q.id, subject: q.subject, level: q.qualification, examBoard: q.examBoard,
+            id: q.id, subject: q.subject, level: q.qualification, examBoard: q.examBoard, specificationCode: q.specificationCode,
             topic: q.topic, subtopic: q.subtopic, tier: q.tier, difficulty: q.difficulty,
             learningObjective: q.learningObjective, question: q.question, answers: q.answers,
             correct: q.correctAnswerIndex, explanation: q.explanation,
