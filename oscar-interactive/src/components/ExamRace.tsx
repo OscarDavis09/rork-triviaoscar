@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AQA_GCSE_MATHS_QUESTIONS } from "@/lib/gcse-maths-aqa-8300";
 import { PEARSON_GCSE_MATHS_1MA1_QUESTIONS } from "@/lib/gcse-maths-pearson-1ma1";
 import { OCR_GCSE_MATHS_J560_QUESTIONS } from "@/lib/ocr-gcse-maths-j560";
+import { AQA_GCSE_ENGLISH_LANGUAGE_8700_QUESTIONS } from "@/lib/aqa-gcse-english-language-8700";
 import { getVerifiedBankStatus } from "@/lib/exam-race-question-bank";
 import { EXAM_RACE_QUESTIONS_PER_ROUND, selectExamRaceRound, selectIncorrectQuestions } from "@/lib/exam-race-round";
 import { calculateExamRaceScore } from "@/lib/exam-race-scoring";
@@ -209,6 +210,12 @@ const OCR_GCSE_MATHS_BANK_READY = getVerifiedBankStatus(OCR_GCSE_MATHS_J560_QUES
   examBoard: "OCR",
 }).ready;
 
+const AQA_GCSE_ENGLISH_LANGUAGE_BANK_READY = getVerifiedBankStatus(AQA_GCSE_ENGLISH_LANGUAGE_8700_QUESTIONS, {
+  qualification: "GCSE",
+  subject: "English Language",
+  examBoard: "AQA",
+}).ready;
+
 const RIVALS = [
   "QuizMaster", "EinsteinJr", "Brainiac", "RapidRev", "The Scholar",
   "AlphaMind", "FlashThink", "TopOfClass", "Nova", "The Professor",
@@ -254,21 +261,22 @@ export default function ExamRace() {
   const usesAqaMathsBank = isGcseMathsSelection && examBoard === "AQA" && AQA_GCSE_MATHS_BANK_READY;
   const usesPearsonMathsBank = isGcseMathsSelection && examBoard === "Pearson Edexcel" && PEARSON_GCSE_MATHS_BANK_READY;
   const usesOcrMathsBank = isGcseMathsSelection && examBoard === "OCR" && OCR_GCSE_MATHS_BANK_READY;
-  const usesBoardSpecificMathsBank = usesAqaMathsBank || usesPearsonMathsBank || usesOcrMathsBank;
-  const bankBoard = usesAqaMathsBank ? "AQA" : usesPearsonMathsBank ? "Pearson Edexcel" : usesOcrMathsBank ? "OCR" : "General";
+  const usesAqaEnglishLanguageBank = level === "GCSE" && subject === "English Language" && examBoard === "AQA" && AQA_GCSE_ENGLISH_LANGUAGE_BANK_READY;
+  const usesBoardSpecificBank = usesAqaMathsBank || usesPearsonMathsBank || usesOcrMathsBank || usesAqaEnglishLanguageBank;
+  const bankBoard = usesAqaMathsBank || usesAqaEnglishLanguageBank ? "AQA" : usesPearsonMathsBank ? "Pearson Edexcel" : usesOcrMathsBank ? "OCR" : "General";
   const selectedBankQuestions: Question[] = useMemo(
     () => {
-      const source = usesAqaMathsBank ? AQA_GCSE_MATHS_QUESTIONS : usesPearsonMathsBank ? PEARSON_GCSE_MATHS_1MA1_QUESTIONS : usesOcrMathsBank ? OCR_GCSE_MATHS_J560_QUESTIONS : null;
+      const source = usesAqaMathsBank ? AQA_GCSE_MATHS_QUESTIONS : usesPearsonMathsBank ? PEARSON_GCSE_MATHS_1MA1_QUESTIONS : usesOcrMathsBank ? OCR_GCSE_MATHS_J560_QUESTIONS : usesAqaEnglishLanguageBank ? AQA_GCSE_ENGLISH_LANGUAGE_8700_QUESTIONS : null;
       return source
-        ? source.filter((q) => tier === "Higher" || q.tier === "Foundation").map((q) => ({
-            id: q.id, subject: "Maths", level: "GCSE", examBoard: q.examBoard,
+        ? source.filter((q) => !isGcseMathsSelection || tier === "Higher" || q.tier === "Foundation").map((q) => ({
+            id: q.id, subject: q.subject, level: "GCSE", examBoard: q.examBoard,
             topic: q.topic, subtopic: q.subtopic, tier: q.tier, difficulty: q.difficulty,
             learningObjective: q.learningObjective, question: q.question, answers: q.answers,
             correct: q.correctAnswerIndex, explanation: q.explanation,
           }))
         : GENERAL_EXAM_RACE_QUESTIONS.filter((q) => q.level === level && (q.subject === subject || (q.subject === "English" && (subject === "English Language" || subject === "English Literature"))));
     },
-    [usesAqaMathsBank, usesPearsonMathsBank, usesOcrMathsBank, tier, level, subject],
+    [usesAqaMathsBank, usesPearsonMathsBank, usesOcrMathsBank, usesAqaEnglishLanguageBank, isGcseMathsSelection, tier, level, subject],
   );
   const availableQuestionCount = selectedBankQuestions.length;
   const seenQuestionIds = useMemo(() => new Set(seenQuestionKeys), [seenQuestionKeys]);
@@ -548,8 +556,8 @@ export default function ExamRace() {
                 </label>
               ) : null}
               <p className="text-xs leading-relaxed text-slate-400 sm:col-span-2">
-                {usesBoardSpecificMathsBank
-                  ? usesAqaMathsBank ? "Verified board-specific bank · AQA GCSE Maths (8300)." : usesPearsonMathsBank ? "Verified board-specific bank · Pearson Edexcel GCSE Maths (1MA1)." : "Verified board-specific bank · OCR GCSE Maths (J560)."
+                {usesBoardSpecificBank
+                  ? usesAqaEnglishLanguageBank ? "Verified board-specific bank · AQA GCSE English Language (8700)." : usesAqaMathsBank ? "Verified board-specific bank · AQA GCSE Maths (8300)." : usesPearsonMathsBank ? "Verified board-specific bank · Pearson Edexcel GCSE Maths (1MA1)." : "Verified board-specific bank · OCR GCSE Maths (J560)."
                   : "General revision practice for now. This selection's board-specific question bank is still being built and will not be presented as exam-board-verified."}
               </p>
             </div>
@@ -574,7 +582,7 @@ export default function ExamRace() {
 
             <div className="mb-4 rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-3 text-center">
               <p className="text-2xl font-black text-cyan-300">{unseenQuestionCount > 0 ? unseenQuestionCount : availableQuestionCount}</p>
-              <p className="text-xs text-slate-400">{usesBoardSpecificMathsBank
+              <p className="text-xs text-slate-400">{usesBoardSpecificBank
                 ? unseenQuestionCount > 0
                   ? `${unseenQuestionCount} unseen ${examBoard} ${tier} questions left`
                   : `All ${availableQuestionCount} questions completed · fresh shuffled cycle ready`
@@ -600,7 +608,7 @@ export default function ExamRace() {
           <section className="rounded-3xl border border-slate-700 bg-slate-900 p-6 shadow-xl sm:p-8">
             <div className="mb-6 flex items-center justify-between gap-3">
               <span className="rounded-full bg-cyan-400/15 px-3 py-2 text-sm font-bold text-cyan-300">
-                {level} · {subject}{usesBoardSpecificMathsBank ? (usesAqaMathsBank ? ` · AQA 8300 · ${tier}` : usesPearsonMathsBank ? ` · Pearson Edexcel 1MA1 · ${tier}` : ` · OCR J560 · ${tier}`) : " · General revision"}
+                {level} · {subject}{usesBoardSpecificBank ? (usesAqaEnglishLanguageBank ? " · AQA 8700" : usesAqaMathsBank ? ` · AQA 8300 · ${tier}` : usesPearsonMathsBank ? ` · Pearson Edexcel 1MA1 · ${tier}` : ` · OCR J560 · ${tier}`) : " · General revision"}
               </span>
               <span className="text-sm text-slate-400">
                 Question {index + 1} of {questions.length}
@@ -710,7 +718,7 @@ export default function ExamRace() {
             <div className="text-center">
               <div className="mb-3 text-6xl">{position === 1 ? "🏆" : position <= 5 ? "🥈" : "🏁"}</div>
               <h2 className="text-3xl font-black">RACE COMPLETE!</h2>
-              <p className="mt-2 text-slate-400">{level} · {subject}{usesBoardSpecificMathsBank ? (usesAqaMathsBank ? ` · AQA 8300 · ${tier}` : ` · Pearson Edexcel 1MA1 · ${tier}`) : " · General revision"}</p>
+              <p className="mt-2 text-slate-400">{level} · {subject}{usesBoardSpecificBank ? (usesAqaEnglishLanguageBank ? " · AQA 8700" : usesAqaMathsBank ? ` · AQA 8300 · ${tier}` : usesPearsonMathsBank ? ` · Pearson Edexcel 1MA1 · ${tier}` : ` · OCR J560 · ${tier}`) : " · General revision"}</p>
               <p className="mt-6 text-5xl font-black text-cyan-300">{position}{position === 1 ? "st" : position === 2 ? "nd" : position === 3 ? "rd" : "th"}</p>
               <p className="mt-1 text-slate-400">out of 20 players</p>
               <p className="mt-5 text-2xl font-bold">{score.toLocaleString()} points</p>
