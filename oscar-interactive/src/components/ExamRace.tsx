@@ -908,7 +908,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
               <p className="text-xs text-slate-400">{usesBoardSpecificBank
                 ? unseenQuestionCount > 0
                   ? `${unseenQuestionCount} ${copy("questionsLeftBoard", "unseen questions left")} ${examBoard} ${tier}`
-                  : `All ${availableQuestionCount} questions completed · fresh shuffled cycle ready`
+                  : `All ${availableQuestionCount} ${copy("allBoardQuestionsDone", "questions completed · fresh shuffled cycle ready")}`
                 : unseenQuestionCount > 0
                   ? `${unseenQuestionCount} ${copy("questionsLeftGeneral", "unseen general revision questions left")}`
                   : `All ${availableQuestionCount} general ${copy("allQuestionsDone", "questions completed · fresh shuffled cycle ready")}`}</p>
@@ -1103,7 +1103,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
                     <div className="flex items-center gap-3">
                       <span className="w-7 font-bold text-slate-400">{i + 1}.</span>
                       <span className={`font-semibold ${player.name === "YOU" ? "text-cyan-300" : ""}`}>
-                        {player.name}
+                        {player.name === "YOU" ? copy("youLabel", "YOU") : player.name}
                       </span>
                     </div>
                     <span className="font-bold">{player.score.toLocaleString()}</span>
