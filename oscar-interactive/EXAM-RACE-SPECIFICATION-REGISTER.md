@@ -534,3 +534,12 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers phonetics, phonology and prosodics; lexis and semantics; grammar and morphology; pragmatics; discourse; child language acquisition; language variation and identity; language in the media and power; language change; and independent research methods.
 - The bank is connected to the OCR A-level English Language selector and gated by the common 100-question readiness check.
 - Official source: https://www.ocr.org.uk/qualifications/as-a-level-gce/english-language-h070-h470-from-2015/
+
+
+## OCR A-level Biology A (H420) and Biology B (H422)
+
+- Specifications: OCR A-level Biology A H420 (Version 4.1, 2026) and Biology B (Advancing Biology) H422 (Version 3.0, 2025).
+- The 100-question bank covers shared advanced biology foundations: cell structure and microscopy, biological molecules and enzymes, membrane transport, exchange and transport systems, immunity and biodiversity, homeostasis and communication, photosynthesis and respiration, genetics and gene technologies, reproduction and development, ecology and practical methods.
+- The bank is connected to the OCR A-level Biology selector and gated by the common 100-question readiness check.
+- H420 and H422 have distinct module structures and some route-specific content. This shared bank covers overlapping concepts and should not be described as complete route-specific coverage; a future selector for Biology A versus Biology B would allow dedicated banks.
+- Official sources: https://www.ocr.org.uk/qualifications/as-and-a-level/biology-a-h020-h420-from-2015/ and https://www.ocr.org.uk/qualifications/as-and-a-level/biology-b-advancing-biology-h022-h422-from-2015/
