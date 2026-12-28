@@ -82,6 +82,29 @@ const CONFIRMED_SPECIFICATIONS: Partial<Record<CombinationKey, readonly string[]
   "A-level|Biology|OCR": ["H420", "H422"],
   "A-level|Chemistry|OCR": ["H432", "H433"],
   "A-level|Physics|OCR": ["H556", "H557"],
+
+  "GCSE|Maths|Pearson Edexcel": ["1MA1"],
+  "GCSE|English Language|Pearson Edexcel": ["1EN0"],
+  "GCSE|English Literature|Pearson Edexcel": ["1ET0"],
+  "GCSE|Biology|Pearson Edexcel": ["1BI0"],
+  "GCSE|Chemistry|Pearson Edexcel": ["1CH0"],
+  "GCSE|Physics|Pearson Edexcel": ["1PH0"],
+  "A-level|Maths|Pearson Edexcel": ["9MA0"],
+  "A-level|English Language|Pearson Edexcel": ["9EN0"],
+  "A-level|English Literature|Pearson Edexcel": ["9ET0"],
+  "A-level|Biology|Pearson Edexcel": ["9BI0", "9BN0"],
+  "A-level|Chemistry|Pearson Edexcel": ["9CH0"],
+  "A-level|Physics|Pearson Edexcel": ["9PH0"],
+
+  "A-level|Maths|WJEC": ["1300QS"],
+  "A-level|English Language|WJEC": ["1700QS"],
+  "A-level|English Literature|WJEC": ["1720QS"],
+  "A-level|Biology|WJEC": ["1400QS"],
+  "A-level|Chemistry|WJEC": ["1410QS"],
+  "A-level|Physics|WJEC": ["1420QS"],
+  "GCSE|Biology|WJEC": ["3400QS"],
+  "GCSE|Chemistry|WJEC": ["3410QS"],
+  "GCSE|Physics|WJEC": ["3420QS"],
 };
 
 export const EXAM_RACE_BANK_CATALOG: readonly ExamRaceCatalogEntry[] =
