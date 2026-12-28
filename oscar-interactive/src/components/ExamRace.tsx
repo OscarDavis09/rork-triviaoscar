@@ -10,6 +10,27 @@ type Question = {
   explanation: string;
 };
 
+const seenQuestionsStorageKey = (level: Question["level"], subject: string) =>
+  `exam-race-seen-v1:${level}:${subject}`;
+
+const readSeenQuestions = (level: Question["level"], subject: string): string[] => {
+  try {
+    return JSON.parse(localStorage.getItem(seenQuestionsStorageKey(level, subject)) || "[]");
+  } catch {
+    return [];
+  }
+};
+
+const markQuestionSeen = (level: Question["level"], subject: string, question: string) => {
+  try {
+    const seen = new Set(readSeenQuestions(level, subject));
+    seen.add(question);
+    localStorage.setItem(seenQuestionsStorageKey(level, subject), JSON.stringify([...seen]));
+  } catch {
+    // The game remains playable if browser storage is unavailable.
+  }
+};
+
 const QUESTIONS: Question[] = [
   // GCSE
   { subject: "Maths", level: "GCSE", question: "What is 15% of 200?", answers: ["20", "25", "30", "35"], correct: 2, explanation: "15% of 200 = 0.15 × 200 = 30." },
@@ -164,6 +185,7 @@ export default function ExamRace() {
   useEffect(() => {
     if (stage !== "playing") return;
     if (timeLeft <= 0) {
+      markQuestionSeen(level, subject, current.question);
       setSelected(-1);
       setLastPoints(0);
       setStreak(0);
@@ -180,13 +202,16 @@ export default function ExamRace() {
     }
     const timer = window.setTimeout(() => setTimeLeft((t) => t - 1), 1000);
     return () => window.clearTimeout(timer);
-  }, [stage, timeLeft]);
+  }, [stage, timeLeft, current, level, subject]);
 
   const startRace = () => {
     const available = QUESTIONS.filter(
       (q) => q.level === level && q.subject === subject
     );
-    const shuffled = [...available];
+    const seen = new Set(readSeenQuestions(level, subject));
+    const unseen = available.filter((q) => !seen.has(q.question));
+    // Exhaust the unseen questions before starting a fresh shuffled cycle.
+    const shuffled = [...(unseen.length > 0 ? unseen : available)];
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
@@ -208,6 +233,7 @@ export default function ExamRace() {
   const chooseAnswer = (answer: number) => {
     if (stage !== "playing") return;
     setSelected(answer);
+    markQuestionSeen(level, subject, current.question);
     const correct = answer === current.correct;
     const nextStreak = correct ? streak + 1 : 0;
     const points = correct ? 500 + Math.round((timeLeft / 30) * 500) + Math.min(streak * 50, 250) : 0;
