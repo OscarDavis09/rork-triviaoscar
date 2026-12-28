@@ -49,9 +49,63 @@ Sources:
 | A-level | Chemistry | H432, H433 (A and B routes) |
 | A-level | Physics | H556, H557 (A and B routes) |
 
+## Pearson Edexcel
+
+Official Pearson qualification and entry-code sources confirm these GCSE and A-level routes. Biology has two distinct A-level specifications (Biology A / Salters-Nuffield and Biology B), which must not be mixed in one bank.
+
+Sources:
+- GCSE qualifications directory: https://qualifications.pearson.com/en/qualifications/edexcel-gcses.html
+- GCSE sciences specifications: https://qualifications.pearson.com/en/qualifications/edexcel-gcses/sciences-2016.html
+- A-level qualifications directory: https://qualifications.pearson.com/en/qualifications/edexcel-a-levels.html
+- A-level entry codes: https://qualifications.pearson.com/en/support/support-for-you/exam-officers-administrators/entries-information-manual.html?CourseCode=UK&QualFamily=A+Level+and+AS+Level&subject=Chemistry
+
+| Qualification | Subject | Specification code(s) |
+|---|---|---|
+| GCSE | Maths | 1MA1 |
+| GCSE | English Language | 1EN0 (also check the 1EN2 English Language 2.0 route separately) |
+| GCSE | English Literature | 1ET0 |
+| GCSE | Biology | 1BI0 |
+| GCSE | Chemistry | 1CH0 |
+| GCSE | Physics | 1PH0 |
+| A-level | Maths | 9MA0 |
+| A-level | English Language | 9EN0 |
+| A-level | English Literature | 9ET0 |
+| A-level | Biology | 9BN0 (Biology A / Salters-Nuffield), 9BI0 (Biology B) |
+| A-level | Chemistry | 9CH0 |
+| A-level | Physics | 9PH0 |
+
+## WJEC (Wales)
+
+The following WJEC A-level specifications and separate-science GCSEs are confirmed from WJEC's qualification pages. The GCSE science specifications were updated for teaching from September 2026, so question writing must use the updated versions, not legacy content.
+
+Sources:
+- GCSE Biology: https://www.wjec.co.uk/qualifications/biology-gcse/
+- GCSE Chemistry: https://www.wjec.co.uk/qualifications/chemistry-gcse
+- GCSE Physics: https://www.wjec.co.uk/qualifications/physics-gcse/
+- A-level Mathematics: https://www.wjec.co.uk/qualifications/mathematics-aas-level
+- A-level Biology: https://www.wjec.co.uk/qualifications/biology-asa-level/
+- A-level Chemistry: https://www.wjec.co.uk/qualifications/chemistry-asa-level/
+- A-level Physics: https://www.wjec.co.uk/qualifications/physics-asa-level/
+- A-level English Language: https://www.wjec.co.uk/qualifications/english-language-asa-level/
+- A-level English Literature: https://www.wjec.co.uk/qualifications/english-literature-asa-level/
+
+| Qualification | Subject | Specification code(s) |
+|---|---|---|
+| GCSE | Biology | 3400QS |
+| GCSE | Chemistry | 3410QS |
+| GCSE | Physics | 3420QS |
+| A-level | Maths | 1300QS |
+| A-level | English Language | 1700QS |
+| A-level | English Literature | 1720QS |
+| A-level | Biology | 1400QS |
+| A-level | Chemistry | 1410QS |
+| A-level | Physics | 1420QS |
+
+**Important WJEC qualification transition:** standalone GCSE English Language (3700QS) and English Literature (3720QS) are legacy qualifications; new Year 10 cohorts from September 2025 move to GCSE English Language and Literature (single/double award). Legacy GCSE Maths (3300QS / 3310QS) is also being replaced by the new GCSE Mathematics and Numeracy (Double Award). The catalogue therefore does not mark those legacy routes as current standalone GCSE availability. The new combined awards need their own modelling before separate English Language/Literature or Maths banks can be offered.
+
 ## Still to verify
 
-Do not infer availability or specification codes for Pearson Edexcel, WJEC, Eduqas or CCEA from another awarding body's syllabus. Their current qualification pages and the relevant jurisdiction's regulatory arrangements must be checked separately. WJEC and Eduqas are separate routes and must not be merged.
+Eduqas and WJEC must remain separate awarding-body routes even though both are part of the WJEC Group. CCEA's qualification codes and current specification versions still need direct verification. Do not infer any unverified route from another awarding body's syllabus.
 
 ## Release rule
 
