@@ -106,6 +106,15 @@ const CONFIRMED_SPECIFICATIONS: Partial<Record<CombinationKey, readonly string[]
   "GCSE|Biology|WJEC": ["3400QS"],
   "GCSE|Chemistry|WJEC": ["3410QS"],
   "GCSE|Physics|WJEC": ["3420QS"],
+
+  "GCSE|Maths|Eduqas": ["C300QS"],
+  "GCSE|English Language|Eduqas": ["C700QS"],
+  "GCSE|English Literature|Eduqas": ["C720QS"],
+  "A-level|English Language|Eduqas": ["A700QS"],
+  "A-level|English Literature|Eduqas": ["A720QS"],
+  "A-level|Biology|Eduqas": ["A400QS"],
+  "A-level|Chemistry|Eduqas": ["A410QS"],
+  "A-level|Physics|Eduqas": ["A420QS"],
 };
 
 export const EXAM_RACE_BANK_CATALOG: readonly ExamRaceCatalogEntry[] =
