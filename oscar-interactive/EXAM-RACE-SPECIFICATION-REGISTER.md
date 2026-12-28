@@ -432,3 +432,11 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers mechanics, circular motion and gravitation, waves and interference, refraction and electromagnetic radiation, electric circuits, capacitors and magnetic fields, nuclear physics, fields and astrophysics, thermal physics and materials, and quantum physics.
 - The bank is connected to the Eduqas A-level Physics selector and gated by the common 100-question readiness check.
 - Source: Eduqas A-level Physics A420QS specification and subject resources: https://www.eduqas.co.uk/qualifications/physics-as-a-level/
+
+
+## Eduqas A-level English Language A700QS
+
+- Specification: Eduqas A-level English Language A700QS.
+- The 100-question bank covers child language acquisition, social and regional variation, gender and identity, historical change, standardisation and World Englishes, institutional power, spoken discourse, research ethics, corpus methods and textual analysis.
+- The bank is connected to the Eduqas A-level English Language selector and gated by the common 100-question readiness check.
+- Source: Eduqas A-level English Language A700QS specification and subject resources: https://www.eduqas.co.uk/qualifications/english-language-as-a-level/
