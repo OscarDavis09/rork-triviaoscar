@@ -1,6 +1,7 @@
 
 import { createFileRoute } from "@tanstack/react-router";
 import ExamRace from "@/components/ExamRace";
+import { getContent } from "@/lib/content.functions";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/exam-race")({
@@ -13,9 +14,11 @@ export const Route = createFileRoute("/exam-race")({
       imageAlt: "Exam Race — GCSE and A-level revision game",
     }).meta,
   }),
+  loader: async () => ({ content: await getContent() }),
   component: ExamRacePage,
 });
 
 function ExamRacePage() {
-  return <ExamRace />;
+  const { content } = Route.useLoaderData();
+  return <ExamRace content={content} />;
 }
