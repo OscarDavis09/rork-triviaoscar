@@ -307,7 +307,7 @@ for (let i = 0; i < 10; i += 1) {
     explanation: `A two-digit recurring block over and over has denominator 99, so 0.(${i + 10}) = ${i + 10}/99.`,
   });
   drafts.push({
-    topic: numberTopic, subtopic: "percentages", tier: "Foundation",
+    topic: ratioTopic, subtopic: "compound-growth-decay", tier: "Foundation",
     difficulty: "Standard", spec: "AQA 8300 R16: compound percentage growth and decay",
     objective: "Calculate compound percentage growth over two periods.",
     question: `An investment of £${100 + 10 * i} increases by 10% each year. What is its value after two years?`,
