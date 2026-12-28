@@ -108,7 +108,7 @@ const sets=[
 ["Nitration of benzene uses","concentrated nitric acid and concentrated sulfuric acid","dilute hydrochloric acid and water","bromine water and UV light","sodium hydroxide and ethanol","The acid mixture generates the nitronium ion electrophile."],
 ["Addition polymerisation involves","opening carbon-carbon double bonds and linking monomers","loss of water from every monomer","forming peptide bonds","joining amino acids only","Alkene monomers link as their double bonds open."],
 ["Condensation polymerisation releases","a small molecule such as water or HCl","no by-product in every case","only oxygen","free electrons","Condensation links monomers while eliminating a small molecule."],
-["Atom economy measures","the proportion of reactant atoms incorporated into the desired product","percentage yield only","reaction rate","product cost","Atom economy compares desired product formula mass with total reactant formula mass."],
+["A synthetic route has improved atom economy when","a greater proportion of reactant atoms enter the desired product","the percentage yield alone increases","the reaction rate decreases","more solvent is used","Atom economy measures the proportion of reactant atoms incorporated into the desired product."],
 ["A high percentage yield means","actual product is close to the theoretical maximum","atom economy must be high","no purification is needed","the reaction is always fast","Percentage yield compares actual and theoretical product amounts."]
 ]],
 ["Analytical chemistry","spectroscopy-and-chromatography",[
