@@ -125,3 +125,22 @@ export const GENERAL_EXAM_RACE_QUESTIONS: GeneralExamRaceQuestion[] = [
   { subject: "Physics", level: "A-level", question: "What does the area under a force-displacement graph represent?", answers: ["Power", "Work done", "Momentum", "Acceleration"], correct: 1, explanation: "Work done by a force is the area under a force-displacement graph." },
 
 ];
+
+export function isEditableGeneralExamRaceBank(value: unknown): value is GeneralExamRaceQuestion[] {
+  return Array.isArray(value) && value.length > 0 && value.every((item) => {
+    if (!item || typeof item !== "object" || Array.isArray(item)) return false;
+    const question = item as Record<string, unknown>;
+    const answers = question.answers;
+    const correct = question.correct;
+    return typeof question.subject === "string"
+      && (question.level === "GCSE" || question.level === "A-level")
+      && typeof question.question === "string"
+      && typeof question.explanation === "string"
+      && Array.isArray(answers) && answers.length === 4 && answers.every((answer) => typeof answer === "string")
+      && typeof correct === "number" && Number.isInteger(correct) && correct >= 0 && correct < 4;
+  });
+}
+
+export function getEditableGeneralExamRaceBank(value: unknown): GeneralExamRaceQuestion[] {
+  return isEditableGeneralExamRaceBank(value) ? value : GENERAL_EXAM_RACE_QUESTIONS;
+}
