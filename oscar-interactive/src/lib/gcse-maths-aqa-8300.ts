@@ -63,9 +63,9 @@ for (let i = 0; i < 20; i += 1) {
   const b = 4 + (i % 7);
   const percent = 10 + (i % 8) * 5;
   const base = 80 + i * 10;
-  const x = 2 + (i % 9);
-  const y = 3 + (i % 6);
-  const k = 2 + (i % 5);
+  const x = 2 + i;
+  const y = 3 + i;
+  const k = 2 + i;
   const n = 3 + (i % 8);
   const m = 5 + i;
   const numberTopic = "Number";
