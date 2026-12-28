@@ -142,5 +142,18 @@ export function isEditableGeneralExamRaceBank(value: unknown): value is GeneralE
 }
 
 export function getEditableGeneralExamRaceBank(value: unknown): GeneralExamRaceQuestion[] {
-  return isEditableGeneralExamRaceBank(value) ? value : GENERAL_EXAM_RACE_QUESTIONS;
+  if (!Array.isArray(value)) return GENERAL_EXAM_RACE_QUESTIONS;
+  const merged = GENERAL_EXAM_RACE_QUESTIONS.map((question, index) => {
+    const item = value[index];
+    if (!item || typeof item !== "object" || Array.isArray(item)) return question;
+    const fields = item as Record<string, unknown>;
+    const answerOverrides = fields.answers;
+    const answers = Array.isArray(answerOverrides)
+      ? question.answers.map((answer, answerIndex) => typeof answerOverrides[answerIndex] === "string" ? answerOverrides[answerIndex] as string : answer)
+      : question.answers;
+    const otherFields = { ...fields };
+    delete otherFields.answers;
+    return { ...question, ...otherFields, answers };
+  });
+  return isEditableGeneralExamRaceBank(merged) ? merged : GENERAL_EXAM_RACE_QUESTIONS;
 }
