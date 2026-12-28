@@ -123,7 +123,7 @@ const sets=[
 ["Why should measurements include units?","Units show the physical quantity and scale being reported.","Units make values larger.","Units replace significant figures.","Units guarantee accuracy.","A numerical measurement is incomplete without its unit."],
 ["A risk assessment is used to","identify hazards and decide how to reduce risk","increase the number of variables","ensure the hypothesis is correct","remove the need for safe procedures","Risk assessments identify hazards and appropriate control measures."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const OCR_GCSE_PHYSICS_J249_J259_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
