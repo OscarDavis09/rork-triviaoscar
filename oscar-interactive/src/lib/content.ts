@@ -117,7 +117,7 @@ export const DEFAULT_CONTENT: SiteContentData = {
     browseButton: "Browse the projects", aboutButton: "About Interactive Education",
     projectsHeading: "Projects", projectsAvailable: "3 available · more coming soon",
     nextProjectTitle: "The next project", comingSoonLabel: "Coming soon",
-    aboutHeading: "About Interactive Education", footerCopyright: "Interactive Education. All projects in one place.",
+    aboutHeading: "About Interactive Education", aboutTriviaLink: "Oscar’s Trivia", aboutBankLink: "Small banks, big questions", footerCopyright: "Interactive Education. All projects in one place.",
     footerBack: "Back to the projects",
     triviaTitle: "Oscar’s Trivia", triviaKind: "Game · Trivia",
     triviaChips: ["1,000+ questions", "22 categories", "4 game modes", "Daily Challenge", "Free · no downloads"],
