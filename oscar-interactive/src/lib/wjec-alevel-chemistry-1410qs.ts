@@ -111,7 +111,7 @@ const sets=[
 ["The Rf value is calculated as","distance travelled by substance divided by distance travelled by solvent front","distance travelled by solvent divided by distance travelled by substance","mass divided by volume","peak area divided by retention time","Rf is the ratio of spot distance to solvent-front distance."],
 ["A pure substance in chromatography usually produces","one spot under a suitable solvent system","no spot","exactly three spots","a continuous smear in every case","A single component generally gives one spot if the method resolves it."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const WJEC_ALEVEL_CHEMISTRY_1410QS_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
