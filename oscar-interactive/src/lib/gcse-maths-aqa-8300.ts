@@ -96,7 +96,7 @@ for (let i = 0; i < 10; i += 1) {
     objective: "Use the four operations with positive and negative integers.",
     question: `Work out ${a} - (${b} × 2).`,
     answer: a - b * 2,
-    distractors: [a - b, (a - b) * 2, a + b * 2],
+    distractors: [a - b, (a - b) * 2, a + b + 1],
     explanation: `Do the multiplication first: ${b} × 2 = ${b * 2}. Then ${a} − ${b * 2} = ${a - b * 2}.`,
   });
   drafts.push({
@@ -105,7 +105,7 @@ for (let i = 0; i < 10; i += 1) {
     objective: "Find a fraction of an amount.",
     question: `What is ${x}/${x + 2} of ${(x + 2) * m}?`,
     answer: x * m,
-    distractors: [(x + 2) * m / x, x * (x + 2) * m, m],
+    distractors: [m + 1, x * (x + 2) * m, m],
     explanation: `Divide ${(x + 2) * m} by ${x + 2}, then multiply by ${x}: the answer is ${x * m}.`,
   });
   drafts.push({
@@ -190,7 +190,7 @@ for (let i = 0; i < 10; i += 1) {
     objective: "Solve a direct proportion problem using a unitary method.",
     question: `If ${i + 2} identical notebooks cost £${(i + 2) * (i + 3)}, how much do ${i + 5} notebooks cost?`,
     answer: (i + 5) * (i + 3),
-    distractors: [(i + 2) * (i + 5), (i + 5) + (i + 3), (i + 2) * (i + 3) + (i + 5)],
+    distractors: [(i + 2) * (i + 5), (i + 5) + (i + 3), (i + 2) * (i + 3) + 7],
     explanation: `One notebook costs £${i + 3}. Multiply by ${i + 5}: ${i + 5} × £${i + 3} = £${(i + 5) * (i + 3)}.`,
   });
 
