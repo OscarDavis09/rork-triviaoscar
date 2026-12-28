@@ -82,7 +82,7 @@ for (let i = 0; i < 10; i += 1) {
   // Number: percentages, operations, fractions and powers.
   drafts.push({
     topic: numberTopic, subtopic: "percentages", tier: "Foundation",
-    difficulty: "Foundation", spec: "AQA 8300 section 3.1 Number: percentages",
+    difficulty: "Foundation", spec: "AQA 8300 N12 and R9: percentages as operators",
     objective: "Calculate a percentage of an amount.",
     question: `What is ${percent}% of £${base}?`,
     answer: base * percent / 100,
@@ -91,7 +91,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: numberTopic, subtopic: "four-operations", tier: "Foundation",
-    difficulty: "Foundation", spec: "AQA 8300 section 3.1 Number: four operations",
+    difficulty: "Foundation", spec: "AQA 8300 N2: four operations with integers",
     objective: "Use the four operations with positive and negative integers.",
     question: `Work out ${a} - (${b} × 2).`,
     answer: a - b * 2,
@@ -100,7 +100,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: numberTopic, subtopic: "fractions", tier: "Foundation",
-    difficulty: "Standard", spec: "AQA 8300 section 3.1 Number: fractions",
+    difficulty: "Standard", spec: "AQA 8300 N12: fractions as operators",
     objective: "Find a fraction of an amount.",
     question: `What is ${x}/${x + 2} of ${(x + 2) * m}?`,
     answer: x * m,
@@ -120,7 +120,7 @@ for (let i = 0; i < 10; i += 1) {
   // Algebra: substitution, simplifying, equations and sequences.
   drafts.push({
     topic: algebraTopic, subtopic: "linear-equations", tier: "Foundation",
-    difficulty: "Foundation", spec: "AQA 8300 section 3.2 Algebra: solving equations",
+    difficulty: "Foundation", spec: "AQA 8300 A17: solving linear equations",
     objective: "Solve a one-step linear equation.",
     question: `Solve ${x}x + ${x * 2} = ${x * 5}.`,
     answer: 3,
@@ -129,7 +129,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: algebraTopic, subtopic: "simplifying-expressions", tier: "Foundation",
-    difficulty: "Foundation", spec: "AQA 8300 section 3.2 Algebra: simplifying and expanding expressions",
+    difficulty: "Foundation", spec: "AQA 8300 A4: simplifying algebraic expressions",
     objective: "Collect like terms in an algebraic expression.",
     question: `Simplify ${x}a + ${y}a - ${b}a.`,
     answer: x + y - b,
@@ -138,7 +138,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: algebraTopic, subtopic: "expanding-factorising", tier: "Foundation",
-    difficulty: "Standard", spec: "AQA 8300 section 3.2 Algebra: expanding expressions",
+    difficulty: "Standard", spec: "AQA 8300 A4: expanding a single term over a bracket",
     objective: "Expand a single bracket.",
     question: `Expand ${x}(p + ${y}).`,
     answer: `${x}p + ${x * y}`,
@@ -147,7 +147,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: algebraTopic, subtopic: "sequences", tier: "Foundation",
-    difficulty: "Standard", spec: "AQA 8300 section 3.2 Algebra: sequences",
+    difficulty: "Standard", spec: "AQA 8300 A23 and A24: arithmetic sequences",
     objective: "Continue an arithmetic sequence.",
     question: `A sequence starts ${n}, ${n + 4}, ${n + 8}, ${n + 12}. What is the next term?`,
     answer: n + 16,
@@ -158,7 +158,7 @@ for (let i = 0; i < 10; i += 1) {
   // Ratio and proportion.
   drafts.push({
     topic: ratioTopic, subtopic: "ratio-sharing", tier: "Foundation",
-    difficulty: "Standard", spec: "AQA 8300 section 3.3 Ratio, proportion and rates of change: ratio",
+    difficulty: "Standard", spec: "AQA 8300 R5: dividing a quantity in a given ratio",
     objective: "Share an amount in a given ratio.",
     question: `£${(x + y) * 10} is shared in the ratio ${x}:${y}. How much is the first share?`,
     answer: x * 10,
@@ -167,7 +167,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: ratioTopic, subtopic: "best-buys", tier: "Foundation",
-    difficulty: "Foundation", spec: "AQA 8300 section 3.3 Ratio, proportion and rates of change: unit pricing and financial contexts",
+    difficulty: "Foundation", spec: "AQA 8300 R5 and R11: unit pricing and best buys",
     objective: "Calculate and compare unit prices.",
     question: `${m} identical notebooks cost £${m * 2}. What is the cost of one notebook?`,
     answer: 2,
@@ -176,7 +176,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: ratioTopic, subtopic: "speed-density-pressure", tier: "Foundation",
-    difficulty: "Standard", spec: "AQA 8300 section 3.3 Ratio, proportion and rates of change: compound measures",
+    difficulty: "Standard", spec: "AQA 8300 R11: speed as a compound measure",
     objective: "Use the relationship speed = distance ÷ time.",
     question: `A cyclist travels ${(i + 2) * 6} km in ${i + 2} hours. What is the average speed in km/h?`,
     answer: 6,
@@ -185,7 +185,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: ratioTopic, subtopic: "proportion", tier: "Foundation",
-    difficulty: "Standard", spec: "AQA 8300 section 3.3 Ratio, proportion and rates of change: direct proportion",
+    difficulty: "Standard", spec: "AQA 8300 R10: direct proportion",
     objective: "Solve a direct proportion problem using a unitary method.",
     question: `If ${i + 2} identical notebooks cost £${(i + 2) * (i + 3)}, how much do ${i + 5} notebooks cost?`,
     answer: (i + 5) * (i + 3),
@@ -196,7 +196,7 @@ for (let i = 0; i < 10; i += 1) {
   // Geometry and measures.
   drafts.push({
     topic: geometryTopic, subtopic: "perimeter-area", tier: "Foundation",
-    difficulty: "Foundation", spec: "AQA 8300 section 3.4 Geometry and measures: area and volume",
+    difficulty: "Foundation", spec: "AQA 8300 G16: area and volume formulae",
     objective: "Calculate the area of a rectangle.",
     question: `A rectangle is ${x + 2} cm long and ${y + 2} cm wide. What is its area in cm²?`,
     answer: (x + 2) * (y + 2),
@@ -205,7 +205,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: geometryTopic, subtopic: "angles", tier: "Foundation",
-    difficulty: "Foundation", spec: "AQA 8300 section 3.4 Geometry and measures: angle facts",
+    difficulty: "Foundation", spec: "AQA 8300 G3: angle facts and the angle sum of a triangle",
     objective: "Use the angle sum of a triangle.",
     question: `Two angles in a triangle are ${30 + i}° and ${60 + (i % 10)}°. What is the third angle?`,
     answer: 180 - (30 + i) - (60 + (i % 10)),
@@ -214,7 +214,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: geometryTopic, subtopic: "volume-surface-area", tier: "Foundation",
-    difficulty: "Standard", spec: "AQA 8300 section 3.4 Geometry and measures: volume of cuboids",
+    difficulty: "Standard", spec: "AQA 8300 G16: volume of cuboids",
     objective: "Calculate the volume of a cuboid.",
     question: `A cuboid measures ${x} cm by ${y} cm by ${k} cm. What is its volume?`,
     answer: x * y * k,
@@ -223,7 +223,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: geometryTopic, subtopic: "pythagoras", tier: "Foundation",
-    difficulty: "Standard", spec: "AQA 8300 G20: Pythagoras theorem (additional Foundation content; also assessable at Higher tier)",
+    difficulty: "Standard", spec: "AQA 8300 G20: Pythagoras' theorem (additional Foundation content; also assessable at Higher tier)",
     objective: "Use Pythagoras' theorem to find the hypotenuse.",
     question: `A right-angled triangle has shorter sides ${3 * (i + 1)} cm and ${4 * (i + 1)} cm. Find the hypotenuse.`,
     answer: 5 * (i + 1),
@@ -234,7 +234,7 @@ for (let i = 0; i < 10; i += 1) {
   // Probability and statistics.
   drafts.push({
     topic: probabilityTopic, subtopic: "basic-probability", tier: "Foundation",
-    difficulty: "Foundation", spec: "AQA 8300 section 3.5 Probability: basic probability",
+    difficulty: "Foundation", spec: "AQA 8300 P7: theoretical probability for equally likely outcomes",
     objective: "Calculate probability from equally likely outcomes.",
     question: `A fair ${n}-sided spinner has ${redSections} red sections. What is the probability of landing on red?`,
     answer: `${redSections}/${n}`,
@@ -243,7 +243,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: probabilityTopic, subtopic: "relative-frequency", tier: "Foundation",
-    difficulty: "Standard", spec: "AQA 8300 section 3.5 Probability: relative frequency",
+    difficulty: "Standard", spec: "AQA 8300 P3: relative frequency and theoretical probability",
     objective: "Estimate an outcome using relative frequency.",
     question: `A biased coin lands on heads ${12 + i} times in ${20 + i} throws. What is the relative frequency of heads? (Give your answer to 2 decimal places.)`,
     answer: ((12 + i) / (20 + i)).toFixed(2),
@@ -252,7 +252,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: statisticsTopic, subtopic: "averages-spread", tier: "Foundation",
-    difficulty: "Foundation", spec: "AQA 8300 section 3.6 Statistics: averages",
+    difficulty: "Foundation", spec: "AQA 8300 S4: measures of central tendency",
     objective: "Calculate the mean of a small data set.",
     question: `Find the mean of ${2 + i}, ${4 + i}, ${6 + i} and ${8 + i}.`,
     answer: 5 + i,
@@ -261,7 +261,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: statisticsTopic, subtopic: "charts-diagrams", tier: "Foundation",
-    difficulty: "Foundation", spec: "AQA 8300 section 3.6 Statistics: range and data",
+    difficulty: "Foundation", spec: "AQA 8300 S4: measures of spread and range",
     objective: "Find the range of a data set.",
     question: `A data set has a minimum of ${i + 2} and a maximum of ${i + 14}. What is its range?`,
     answer: 12,
@@ -344,7 +344,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: algebraTopic, subtopic: "sequences", tier: "Foundation",
-    difficulty: "Standard", spec: "AQA 8300 section 3.2 Algebra: nth term of a linear sequence",
+    difficulty: "Standard", spec: "AQA 8300 A25: nth term of a linear sequence",
     objective: "Find the nth term of an arithmetic sequence.",
     question: `A sequence begins ${i + 2}, ${i + 6}, ${i + 10}, ${i + 14}. Find its nth term.`,
     answer: `4n + ${i - 2}`,
@@ -353,7 +353,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: ratioTopic, subtopic: "proportion", tier: "Foundation",
-    difficulty: "Standard", spec: "AQA 8300 section 3.3 Ratio, proportion and rates of change: inverse proportion",
+    difficulty: "Standard", spec: "AQA 8300 R10 and R13: inverse proportion",
     objective: "Solve a simple inverse proportion problem.",
     question: `y is inversely proportional to x. When x = ${i + 2}, y = 6. What is y when x = ${2 * (i + 2)}?`,
     answer: 3,
@@ -416,7 +416,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: probabilityTopic, subtopic: "tree-diagrams", tier: "Foundation",
-    difficulty: "Standard", spec: "AQA 8300 section 3.5 Probability: combined independent events",
+    difficulty: "Standard", spec: "AQA 8300 P8: combined independent events",
     objective: "Multiply probabilities for two independent events.",
     question: `A spinner lands on green with probability 1/${i + 2}. A coin lands on heads with probability 1/3. What is the probability of green and heads?`,
     answer: `1/${3 * (i + 2)}`,
@@ -425,7 +425,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: statisticsTopic, subtopic: "averages-spread", tier: "Foundation",
-    difficulty: "Foundation", spec: "AQA 8300 section 3.6 Statistics: median",
+    difficulty: "Foundation", spec: "AQA 8300 S4: median",
     objective: "Find the median of an ordered data set.",
     question: `Find the median of ${i + 1}, ${i + 4}, ${i + 6}, ${i + 8}, ${i + 10}.`,
     answer: i + 6,
@@ -434,7 +434,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: statisticsTopic, subtopic: "histograms", tier: "Higher",
-    difficulty: "Standard", spec: "AQA 8300 section 3.6 Statistics: frequency density (Higher)",
+    difficulty: "Standard", spec: "AQA 8300 S3: histograms and frequency density (Higher-only content)",
     objective: "Calculate frequency density from frequency and class width.",
     question: `A histogram class has width ${i + 2} and frequency ${4 * (i + 2)}. What is its frequency density?`,
     answer: 4,
@@ -443,7 +443,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: statisticsTopic, subtopic: "averages-spread", tier: "Foundation",
-    difficulty: "Standard", spec: "AQA 8300 section 3.6 Statistics: interquartile range",
+    difficulty: "Standard", spec: "AQA 8300 S4: quartiles and interquartile range",
     objective: "Calculate the interquartile range from an ordered data set.",
     question: `An ordered data set is ${Array.from({ length: 8 }, (_, j) => i + j + 1).join(", ")}. What is its interquartile range?`,
     answer: 4,
