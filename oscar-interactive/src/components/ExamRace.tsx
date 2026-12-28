@@ -169,7 +169,7 @@ const RIVALS = [
   "ExamPro", "QuickFire", "BrainStorm", "NumberOne",
 ];
 
-type QuestionReview = { question: string; chosenAnswer: string; correctAnswer: string; explanation: string; isCorrect: boolean; timedOut: boolean };
+type QuestionReview = { question: string; chosenAnswer: string; correctAnswer: string; explanation: string; isCorrect: boolean; timedOut: boolean; topic?: string; subtopic?: string; learningObjective?: string };
 
 type Stage = "setup" | "playing" | "feedback" | "results";
 
@@ -236,6 +236,9 @@ export default function ExamRace() {
         explanation: current.explanation,
         isCorrect: false,
         timedOut: true,
+        topic: current.topic,
+        subtopic: current.subtopic,
+        learningObjective: current.learningObjective,
       }]);
       setStage("feedback");
       setAnswers((previous) => [...previous, false]);
@@ -281,6 +284,9 @@ export default function ExamRace() {
       explanation: current.explanation,
       isCorrect: correct,
       timedOut: false,
+      topic: current.topic,
+      subtopic: current.subtopic,
+      learningObjective: current.learningObjective,
     }]);
     setStreak(nextStreak);
     setBestStreak((best) => Math.max(best, nextStreak));
@@ -578,11 +584,15 @@ export default function ExamRace() {
                           {item.isCorrect ? "CORRECT" : item.timedOut ? "TIME UP" : "INCORRECT"}
                         </span>
                       </div>
+                      {(item.topic || item.subtopic) && (
+                        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-cyan-300">{item.topic}{item.subtopic ? ` · ${item.subtopic}` : ""}</p>
+                      )}
                       <p className="mt-2 text-sm text-slate-300">Your answer: {item.chosenAnswer}</p>
                       {!item.isCorrect && (
                         <p className="mt-1 text-sm font-semibold text-green-300">Correct answer: {item.correctAnswer}</p>
                       )}
                       <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.explanation}</p>
+                      {item.learningObjective && <p className="mt-2 text-xs text-slate-400">Skill focus: {item.learningObjective}</p>}
                     </div>
                   ))}
                 </div>
