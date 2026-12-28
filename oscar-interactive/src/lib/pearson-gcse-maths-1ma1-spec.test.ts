@@ -12,7 +12,7 @@ describe("Pearson Edexcel GCSE Maths 1MA1 specification map", () => {
     });
   });
 
-  it("covers all five Pearson topic-weighting headings", () => {
+  it("covers all six Pearson content headings", () => {
     expect(spec.topicAreas.map((topic) => topic.title)).toEqual([
       "Number",
       "Algebra",
