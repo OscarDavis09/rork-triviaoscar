@@ -29,6 +29,23 @@ describe("Exam Race bank catalogue", () => {
     expect(new Set(keys).size).toBe(keys.length);
   });
 
+  it("keeps specification codes and availability flags consistent", () => {
+    for (const entry of EXAM_RACE_BANK_CATALOG) {
+      if (entry.availability === "confirmed") {
+        expect(entry.specificationCodes.length).toBeGreaterThan(0);
+      } else {
+        expect(entry.specificationCodes).toEqual([]);
+      }
+    }
+  });
+
+  it("does not treat legacy WJEC GCSE English routes as current separate qualifications", () => {
+    expect(getExamRaceCatalogEntry("GCSE", "English Language", "WJEC")?.availability)
+      .toBe("awaiting-confirmation");
+    expect(getExamRaceCatalogEntry("GCSE", "English Literature", "WJEC")?.availability)
+      .toBe("awaiting-confirmation");
+  });
+
   it("separates confirmed qualification availability from bank readiness", () => {
     expect(EXAM_RACE_CATALOG_READY).toBe(1);
     expect(EXAM_RACE_CATALOG_REMAINING).toBe(71);
