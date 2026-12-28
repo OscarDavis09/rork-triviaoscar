@@ -399,3 +399,12 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers child language acquisition, social and regional variation, gender and identity, language change, World Englishes, institutional power, spoken discourse, research ethics, corpus methods and textual analysis.
 - The bank is connected to the WJEC A-level English Language selector and gated by the common 100-question readiness check.
 - Source: WJEC A-level English Language 1700QS specification and subject resources: https://www.wjec.co.uk/qualifications/english-language/
+
+
+## WJEC A-level English Literature 1720QS
+
+- Specification: WJEC A-level English Literature 1720QS.
+- The 100-question bank covers literary forms and genres, poetic structure, prose narrative, drama and stagecraft, figurative language, literary context, critical approaches, comparative methods and independent/unseen analysis.
+- Questions focus on transferable literary analysis rather than assuming a particular centre's set-text choices.
+- The bank is connected to the WJEC A-level English Literature selector and gated by the common 100-question readiness check.
+- Source: WJEC A-level English Literature 1720QS specification and subject resources: https://www.wjec.co.uk/qualifications/english-literature/
