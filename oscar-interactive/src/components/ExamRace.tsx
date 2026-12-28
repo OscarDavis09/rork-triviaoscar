@@ -43,7 +43,7 @@ const markQuestionSeen = (level: Question["level"], subject: string, board: stri
   }
 };
 
-const QUESTIONS: Question[] = [
+export const GENERAL_EXAM_RACE_QUESTIONS: Question[] = [
   // GCSE
   { subject: "Maths", level: "GCSE", question: "What is 15% of 200?", answers: ["20", "25", "30", "35"], correct: 2, explanation: "15% of 200 = 0.15 × 200 = 30." },
   { subject: "Maths", level: "GCSE", question: "Solve: 3x + 7 = 22.", answers: ["3", "5", "7", "9"], correct: 1, explanation: "Subtract 7, then divide by 3. x = 5." },
@@ -224,7 +224,7 @@ export default function ExamRace() {
           correct: q.correctAnswerIndex,
           explanation: q.explanation,
         }))
-    : QUESTIONS.filter((q) => q.level === level && q.subject === subject);
+    : GENERAL_EXAM_RACE_QUESTIONS.filter((q) => q.level === level && q.subject === subject);
   const availableQuestionCount = selectedBankQuestions.length;
   const seenQuestionIds = new Set(readSeenQuestions(level, subject, bankBoard));
   const unseenQuestionCount = selectedBankQuestions.filter((q) => !seenQuestionIds.has(q.id || q.question)).length;
