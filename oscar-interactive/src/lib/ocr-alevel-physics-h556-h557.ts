@@ -58,7 +58,7 @@ const sets=[
 ["The resistance of a uniform wire is","ρL/A","ρA/L","LA/ρ","ρ/(LA)","Resistance is proportional to length and resistivity and inversely proportional to area."],
 ["Two 6 Ω resistors in series have total resistance","12 Ω","3 Ω","6 Ω","36 Ω","Series resistances add."],
 ["Two 6 Ω resistors in parallel have equivalent resistance","3 Ω","12 Ω","6 Ω","36 Ω","Two equal parallel resistors have half the individual resistance."],
-["Capacitance is defined as","charge stored per unit potential difference","potential difference per unit charge","energy per unit current","resistance multiplied by charge","C = Q/V."],
+["Capacitance is defined as","charge stored per unit potential difference","potential difference per unit charge","energy per unit current","resistance multiplied by charge","Capacitance equals charge stored divided by potential difference across the capacitor."],
 ["The energy stored in a capacitor is","½CV²","CV²","2CV","C/V","Capacitor energy is one half capacitance times voltage squared."],
 ["In a capacitor discharge through a resistor, the time constant is","RC","R/C","C/R","1/RC²","The time constant of an RC circuit is resistance multiplied by capacitance."],
 ["The electric field strength between parallel plates is","V/d","Vd","d/V","Qd","For a uniform field, electric field strength is potential difference divided by separation."]
