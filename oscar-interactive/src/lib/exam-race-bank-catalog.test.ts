@@ -61,8 +61,8 @@ describe("Exam Race bank catalogue", () => {
   });
 
   it("separates confirmed qualification availability from bank readiness", () => {
-    expect(EXAM_RACE_CATALOG_READY).toBe(46);
-    expect(EXAM_RACE_CATALOG_REMAINING).toBe(8);
+    expect(EXAM_RACE_CATALOG_READY).toBe(47);
+    expect(EXAM_RACE_CATALOG_REMAINING).toBe(7);
     expect(EXAM_RACE_CATALOG_NOT_OFFERED).toBe(4);
     expect(EXAM_RACE_CATALOG_ELIGIBLE).toBe(54);
     expect(EXAM_RACE_CATALOG_AVAILABILITY_CONFIRMED).toBe(54);
