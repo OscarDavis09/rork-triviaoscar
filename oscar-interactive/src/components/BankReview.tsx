@@ -55,7 +55,7 @@ function buildCharts(c: SiteContentData): ChartDef[] {
   ];
 }
 
-function BarChart({ chart }: { chart: ChartDef }) {
+function BarChart({ chart, content }: { chart: ChartDef; content: SiteContentData }) {
   const max = Math.max(...Object.values(chart.values)) * 1.15;
   return (
     <div className="rounded-2xl border border-[#D9DEE6] bg-white p-5">
@@ -63,11 +63,12 @@ function BarChart({ chart }: { chart: ChartDef }) {
       <div className="mt-4 space-y-3">
         {(Object.keys(BANK_STYLE) as BankKey[]).map((key) => {
           const bank = BANK_STYLE[key];
+          const bankName = bankText(content, key === "stb" ? "chartBankStb" : key === "mtro" ? "chartBankMetro" : "chartBankArb", bank.name);
           const value = chart.values[key];
           return (
             <div key={key}>
               <div className="flex items-baseline justify-between text-sm">
-                <span className="font-medium text-[#3D4A5E]">{bank.name}</span>
+                <span className="font-medium text-[#3D4A5E]">{bankName}</span>
                 <span className="font-bold tabular-nums text-[#10243E]">{chart.format(value)}</span>
               </div>
               <div className="mt-1 h-3 overflow-hidden rounded-full bg-[#EDF0F4]">
@@ -100,7 +101,7 @@ function Slider({ label, value, min, max, step, suffix, onChange }: SliderProps)
   );
 }
 
-function WhatIfTool() {
+function WhatIfTool({ content }: { content: SiteContentData }) {
   const [book, setBook] = useState(3.3);
   const [nim, setNim] = useState(4.7);
   const [cir, setCir] = useState(45);
@@ -116,21 +117,21 @@ function WhatIfTool() {
   const money = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 });
 
   const rows: Array<[string, string]> = [
-    ["Income (margin + fees)", "£" + money.format(income) + "m"],
-    ["Operating costs", "£" + money.format(costs) + "m"],
-    ["Impairments", "£" + money.format(impairments) + "m"],
-    ["Profit before tax", "£" + money.format(pbt) + "m"],
+    [bankText(content, "toolIncome", "Income (margin + fees)"), "£" + money.format(income) + "m"],
+    [bankText(content, "toolCosts", "Operating costs"), "£" + money.format(costs) + "m"],
+    [bankText(content, "toolImpairments", "Impairments"), "£" + money.format(impairments) + "m"],
+    [bankText(content, "toolProfit", "Profit before tax"), "£" + money.format(pbt) + "m"],
   ];
 
   return (
     <div className="rounded-2xl border border-[#10243E]/15 bg-white p-6 shadow-sm">
       <div className="grid gap-6 md:grid-cols-2">
         <div className="space-y-5">
-          <Slider label="Lending book (£ billion)" value={book} min={0.5} max={10} step={0.1} suffix="bn" onChange={setBook} />
-          <Slider label="Net interest margin" value={nim} min={2} max={6.5} step={0.1} suffix="%" onChange={setNim} />
-          <Slider label="Cost-to-income ratio" value={cir} min={30} max={95} step={1} suffix="%" onChange={setCir} />
-          <Slider label="Cost of risk (bad loans)" value={cor} min={0} max={2.5} step={0.1} suffix="%" onChange={setCor} />
-          <Slider label="Annual lending growth" value={growth} min={0} max={20} step={1} suffix="%" onChange={setGrowth} />
+          <Slider label={bankText(content, "toolBookLabel", "Lending book (£ billion)") } value={book} min={0.5} max={10} step={0.1} suffix="bn" onChange={setBook} />
+          <Slider label={bankText(content, "toolNimLabel", "Net interest margin") } value={nim} min={2} max={6.5} step={0.1} suffix="%" onChange={setNim} />
+          <Slider label={bankText(content, "toolCirLabel", "Cost-to-income ratio") } value={cir} min={30} max={95} step={1} suffix="%" onChange={setCir} />
+          <Slider label={bankText(content, "toolCorLabel", "Cost of risk (bad loans)") } value={cor} min={0} max={2.5} step={0.1} suffix="%" onChange={setCor} />
+          <Slider label={bankText(content, "toolGrowthLabel", "Annual lending growth") } value={growth} min={0} max={20} step={1} suffix="%" onChange={setGrowth} />
         </div>
         <div>
           <dl className="divide-y divide-[#EDF0F4]">
@@ -142,13 +143,12 @@ function WhatIfTool() {
             ))}
           </dl>
           <p className="mt-4 rounded-xl bg-[#F2F6F9] p-4 text-sm leading-relaxed text-[#3D4A5E]">
-            At <strong>{growth}%</strong> annual growth the book reaches about <strong>£{book3.toFixed(1)} billion</strong> in three years.
-            A useful rule of thumb: every <strong>0.1%</strong> of margin on a £{book.toFixed(1)}bn book is worth about{" "}
-            <strong>£{money.format(book * 10)}m</strong> of yearly profit before tax — if the loans stay good.
+            {bankText(content, "toolGrowthSentence", "At")} <strong>{growth}%</strong> {bankText(content, "toolGrowthTail", "annual growth the book reaches about")} <strong>£{book3.toFixed(1)} billion</strong> {bankText(content, "toolGrowthEnd", "in three years.")}
+            {bankText(content, "toolRule", "A useful rule of thumb: every")} <strong>0.1%</strong> {bankText(content, "toolRuleMiddle", "of margin on a")} <strong>£{book.toFixed(1)}bn</strong> {bankText(content, "toolRuleEnd", "book is worth about")}{" "}
+            <strong>£{money.format(book * 10)}m</strong> {bankText(content, "toolRuleTail", "of yearly profit before tax — if the loans stay good.")}
           </p>
           <p className="mt-3 text-xs leading-relaxed text-[#71809A]">
-            Illustrative only. It assumes fee income of 0.6% of lending and that costs, margin and losses move exactly as you set them.
-            Real banks also hold treasury assets, other income and one-off items. It is a thinking tool, not a forecast.
+            {bankText(content, "toolDisclaimer", "Illustrative only. It assumes fee income of 0.6% of lending and that costs, margin and losses move exactly as you set them. Real banks also hold treasury assets, other income and one-off items. It is a thinking tool, not a forecast.")}
           </p>
         </div>
       </div>
@@ -245,7 +245,7 @@ export default function BankReview({ content = DEFAULT_CONTENT }: { content?: Si
             {bankText(content, "compareIntro", "Different banks slice their numbers differently — Secure Trust reports continuing business, Metro reports underlying figures — so treat this as a guide and follow the source links. One pattern is clear: margin is not efficiency. Arbuthnot earns the same 4.7% margin as Secure Trust but spends far more of each pound it makes.")}
           </p>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {charts.map((chart) => <BarChart key={chart.title} chart={chart} />)}
+            {charts.map((chart) => <BarChart key={chart.title} chart={chart} content={content} />)}
           </div>
 
           <div className="mt-6 overflow-x-auto rounded-2xl border border-[#D9DEE6] bg-white">
@@ -291,7 +291,7 @@ export default function BankReview({ content = DEFAULT_CONTENT }: { content?: Si
           <p className="mt-3 max-w-3xl leading-relaxed text-[#3D4A5E]">
             {bankText(content, "whatIfIntro", "A bank makes money three ways: charge more for loans than deposits cost (margin), spend less (cost-to-income), and lose less to bad loans (cost of risk). Drag the sliders — the defaults are roughly Secure Trust in 2025.")}
           </p>
-          <div className="mt-5"><WhatIfTool /></div>
+          <div className="mt-5"><WhatIfTool content={content} /></div>
         </section>
 
         {/* mini-games */}
@@ -326,10 +326,10 @@ export default function BankReview({ content = DEFAULT_CONTENT }: { content?: Si
             {bankText(content, "sourcesIntro", "Every figure above comes from these published documents. Definitions differ by bank (continuing vs underlying vs adjusted), which the charts and table flag. Figures are as reported; ratios calculated from reported income and expenses are marked as such.")}
           </p>
           <ul className="mt-4 space-y-2">
-            {SOURCES.map((s) => (
+            {SOURCES.map((s, i) => (
               <li key={s.href}>
                 <a href={s.href} target="_blank" rel="noreferrer" className="inline-flex items-start gap-1.5 font-medium text-[#0B5C5B] underline-offset-4 hover:underline">
-                  {s.label}<ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0" />
+                  {bankText(content, `source${i + 1}`, s.label)}<ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0" />
                 </a>
               </li>
             ))}
