@@ -108,12 +108,12 @@ export function dayNumber(date: Date): number {
 }
 
 /** The same ten questions for everyone on a given date. */
-export function dailySet(date: Date): PresentedQuestion[] {
+export function dailySet(date: Date, questionBank: readonly Question[] = QUESTIONS): PresentedQuestion[] {
   const day = dayNumber(date);
   const rand = mulberry32(day * 2654435761 + 97);
   const picked: Question[] = [];
   for (const [difficulty, count] of [[1, 4], [2, 3], [3, 3]] as const) {
-    const pool = shuffle(QUESTIONS.filter((q) => q.difficulty === difficulty), mulberry32(difficulty * 7919 + 13));
+    const pool = shuffle(questionBank.filter((q) => q.difficulty === difficulty), mulberry32(difficulty * 7919 + 13));
     if (pool.length === 0) continue;
     const start = (day * count) % pool.length;
     for (let i = 0; i < count; i++) picked.push(pool[(start + i) % pool.length]);
@@ -130,9 +130,9 @@ const pickOne = <T,>(list: readonly T[]): T | undefined => list[Math.floor(Math.
  */
 export function nextQuestion(
   mode: GameModeId, index: number, categories: ReadonlySet<CategoryId>,
-  used: ReadonlySet<string>, seen: readonly string[],
+  used: ReadonlySet<string>, seen: readonly string[], questionBank: readonly Question[] = QUESTIONS,
 ): PresentedQuestion | null {
-  const inCats = QUESTIONS.filter((q) => categories.has(q.category));
+  const inCats = questionBank.filter((q) => categories.has(q.category));
   let available = inCats.filter((q) => !used.has(q.id));
   if (available.length === 0) available = inCats;
   const lastSeen = new Map(seen.map((id, i) => [id, i] as const));
@@ -146,7 +146,7 @@ export function nextQuestion(
   if (level.length > 0) pool = level;
   // Pick a category first, avoiding ones already used in this game, so games stay varied.
   const usedCount = new Map<CategoryId, number>();
-  for (const q of QUESTIONS) if (used.has(q.id)) usedCount.set(q.category, (usedCount.get(q.category) ?? 0) + 1);
+  for (const q of questionBank) if (used.has(q.id)) usedCount.set(q.category, (usedCount.get(q.category) ?? 0) + 1);
   const cats = [...new Set(pool.map((q) => q.category))];
   const fewest = Math.min(...cats.map((c) => usedCount.get(c) ?? 0));
   const category = pickOne(cats.filter((c) => (usedCount.get(c) ?? 0) === fewest));
