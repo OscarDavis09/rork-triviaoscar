@@ -84,7 +84,8 @@ for (let i = 0; i < 10; i += 1) {
   const y = 3 + i;
   const k = 2 + i;
   const n = 3 + i;
-  const redSections = 1 + (i % (n - 1));
+  const rawRedSections = 1 + (i % (n - 1));
+  const redSections = rawRedSections * 2 === n ? rawRedSections - 1 : rawRedSections;
   const m = 5 + i;
   const numberTopic = "Number";
   const algebraTopic = "Algebra";
