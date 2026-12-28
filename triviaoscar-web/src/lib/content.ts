@@ -15,6 +15,7 @@ export type SiteContentData = {
   howPara: string;
   progressHeading: string;
   progressPara: string;
+  gameCopy: Record<string, string>;
 };
 
 export const DEFAULT_CONTENT: SiteContentData = {
@@ -36,6 +37,14 @@ export const DEFAULT_CONTENT: SiteContentData = {
   progressHeading: "Progress, badges and rankings",
   progressPara:
     "Your high scores, accuracy by category, daily streak and 14 achievement badges are saved in this browser on your device, so they are still here next visit. The Stats tab shows your accuracy and average answering time, Awards tracks every badge, and Ranks lists your best scores in each mode. Online leaderboards are planned for a later version.",
+  gameCopy: {
+    categoriesHeading: "Your categories", categoriesHint: "Tap to choose. Daily Challenge always mixes everything.",
+    noScores: "No scores yet", finishMode: "Finish a game to take first place.", bestScores: "Your best scores in this browser. Online rankings are not available yet.",
+    question: "Question", level: "Level", leaveGame: "Leave game", noQuestions: "No questions found", tryMixing: "Try mixing all the categories.",
+    correct: "Correct!", timeUp: "Time’s up!", notQuite: "Not quite", didYouKnow: "Did you know?", seeScore: "See your score", nextQuestion: "Next question",
+    newBest: "New personal best", flawless: "A flawless show", tonightScore: "Tonight’s score", bravo: "Bravo!", curtainCall: "Curtain call",
+    correctLabel: "correct", bestStreak: "best streak", average: "average", badgeUnlocked: "Badge unlocked", playAgain: "Play again", shareScore: "Share score", copied: "Copied to clipboard", backToStage: "Back to stage",
+  },
 };
 
 export function mergeContent(overrides: unknown): SiteContentData {
@@ -44,7 +53,11 @@ export function mergeContent(overrides: unknown): SiteContentData {
   const rec = overrides as Record<string, unknown>;
   (Object.keys(DEFAULT_CONTENT) as (keyof SiteContentData)[]).forEach((key) => {
     const v = rec[key];
-    if (typeof v === "string") out[key] = v;
+    if (typeof v === "string") (out as Record<string, unknown>)[key] = v;
+    else if (key === "gameCopy" && typeof v === "object" && v !== null && !Array.isArray(v)) {
+      out.gameCopy = { ...DEFAULT_CONTENT.gameCopy };
+      for (const [copyKey, copyValue] of Object.entries(v)) if (typeof copyValue === "string" && copyKey in out.gameCopy) out.gameCopy[copyKey] = copyValue;
+    }
   });
   return out;
 }
