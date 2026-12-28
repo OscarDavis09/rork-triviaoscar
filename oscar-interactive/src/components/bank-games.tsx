@@ -90,14 +90,14 @@ const QUIZ: QuizQuestion[] = [
   },
 ];
 
-function QuizGame() {
+function QuizGame({ questions }: { questions: QuizQuestion[] }) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
 
-  const question = QUIZ[index];
-  const isLast = index === QUIZ.length - 1;
+  const question = questions[index];
+  const isLast = index === questions.length - 1;
 
   const pick = (i: number) => {
     if (picked !== null) return;
@@ -124,9 +124,9 @@ function QuizGame() {
   if (done) {
     return (
       <div className="text-center">
-        <p className="text-5xl font-extrabold tabular-nums text-[#10243E]">{score}/{QUIZ.length}</p>
+        <p className="text-5xl font-extrabold tabular-nums text-[#10243E]">{score}/{questions.length}</p>
         <p className="mt-2 font-medium text-[#3D4A5E]">
-          {score === QUIZ.length
+          {score === questions.length
             ? "Perfect — an honorary bank analyst."
             : score >= 4
               ? "Strong result. You read the numbers well."
@@ -142,11 +142,11 @@ function QuizGame() {
   return (
     <div>
       <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#71809A]">
-        <span>Question {index + 1} of {QUIZ.length}</span>
+        <span>Question {index + 1} of {questions.length}</span>
         <span>Score {score}</span>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#EDF0F4]">
-        <div className="h-full rounded-full bg-[#0E7C7B] transition-all duration-300" style={{ width: String((index / QUIZ.length) * 100) + "%" }} />
+        <div className="h-full rounded-full bg-[#0E7C7B] transition-all duration-300" style={{ width: String((index / questions.length) * 100) + "%" }} />
       </div>
 
       <h3 className="mt-5 text-lg font-bold leading-snug text-[#10243E]">{question.q}</h3>
@@ -208,11 +208,11 @@ const BANKS: Record<BankKey, { name: string; color: string }> = {
   arbb: { name: "Arbuthnot", color: "#8C3A46" },
 };
 
-function PodiumGame() {
+function PodiumGame({ metrics }: { metrics: Metric[] }) {
   const [round, setRound] = useState(0);
   const [picked, setPicked] = useState<BankKey | null>(null);
   const [score, setScore] = useState(0);
-  const metric = METRICS[round % METRICS.length];
+  const metric = METRICS[round % metrics.length];
 
   const best = useMemo(() => {
     const entries = (Object.keys(metric.values) as BankKey[]).map((k) => ({ k, v: metric.values[k] }));
@@ -235,7 +235,7 @@ function PodiumGame() {
   return (
     <div>
       <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#71809A]">
-        <span>Round {round + 1} of {METRICS.length}</span>
+        <span>Round {round + 1} of {metrics.length}</span>
         <span>Score {score}</span>
       </div>
 
@@ -282,13 +282,13 @@ function PodiumGame() {
           </p>
           <p className="mt-1 text-sm leading-relaxed text-[#3D4A5E]">{metric.note}</p>
           <button onClick={next} className="mt-3 rounded-full bg-[#10243E] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#1B3A5C]">
-            {round + 1 === METRICS.length ? "See my score" : "Next round"}
+            {round + 1 === metrics.length ? "See my score" : "Next round"}
           </button>
         </div>
       )}
 
-      {round >= METRICS.length && (
-        <p className="mt-4 text-center text-sm font-medium text-[#3D4A5E]">You scored {score} out of {METRICS.length} across all rounds — play again to beat it.</p>
+      {round >= metrics.length && (
+        <p className="mt-4 text-center text-sm font-medium text-[#3D4A5E]">You scored {score} out of {metrics.length} across all rounds — play again to beat it.</p>
       )}
     </div>
   );
@@ -410,7 +410,7 @@ const EVENTS: Array<{
   },
 ];
 
-function RunBankGame() {
+function RunBankGame({ events }: { events: typeof EVENTS }) {
   const [step, setStep] = useState(0);
   const [pbt, setPbt] = useState(30);
   const [cor, setCor] = useState(0.9);
@@ -419,7 +419,7 @@ function RunBankGame() {
   const [choosing, setChoosing] = useState(false);
   const [finished, setFinished] = useState(false);
 
-  const event = EVENTS[step];
+  const event = events[step];
 
   const choose = (i: number) => {
     if (choosing) return;
@@ -433,7 +433,7 @@ function RunBankGame() {
 
   const advance = () => {
     setChoosing(false);
-    if (step === EVENTS.length - 1) {
+    if (step === events.length - 1) {
       setFinished(true);
     } else {
       setStep((s) => s + 1);
@@ -489,10 +489,10 @@ function RunBankGame() {
 
       <div className="mt-5">
         <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#71809A]">
-          <span>Quarter {step + 1} of {EVENTS.length}</span>
+          <span>Quarter {step + 1} of {events.length}</span>
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#EDF0F4]">
-          <div className="h-full rounded-full bg-[#0E7C7B] transition-all duration-300" style={{ width: String((step / EVENTS.length) * 100) + "%" }} />
+          <div className="h-full rounded-full bg-[#0E7C7B] transition-all duration-300" style={{ width: String((step / events.length) * 100) + "%" }} />
         </div>
       </div>
 
@@ -516,7 +516,7 @@ function RunBankGame() {
         <div className="mt-4 rounded-xl bg-[#F2F6F9] p-4">
           <p className="text-sm leading-relaxed text-[#3D4A5E]">{log[log.length - 1].result}</p>
           <button onClick={advance} className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#10243E] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#1B3A5C]">
-            {step === EVENTS.length - 1 ? <><CheckCircle2 className="h-4 w-4" /> See my year</> : <><Pause className="h-4 w-4" /> Next quarter</>}
+            {step === events.length - 1 ? <><CheckCircle2 className="h-4 w-4" /> See my year</> : <><Pause className="h-4 w-4" /> Next quarter</>}
           </button>
         </div>
       )}
@@ -538,6 +538,30 @@ function GameCard({ id, icon, title, blurb, children }: { id: string; icon: Reac
 
 export function MiniGames({ content }: { content: SiteContentData }) {
   const text = (key: string, fallback: string) => typeof content.bankCopy[key] === "string" ? content.bankCopy[key] as string : fallback;
+  const rawQuestions = content.bankCopy.gameQuestions;
+  const questions = Array.isArray(rawQuestions) && rawQuestions.every((q) => q && typeof q === "object" && !Array.isArray(q) && typeof q.q === "string" && Array.isArray(q.options) && q.options.every((option) => typeof option === "string") && typeof q.answer === "number" && q.answer >= 0 && q.answer < q.options.length && typeof q.why === "string")
+    ? rawQuestions as unknown as QuizQuestion[] : QUIZ;
+  const metrics = METRICS.map((base, index) => {
+    const raw = Array.isArray(content.bankCopy.gameMetrics) ? content.bankCopy.gameMetrics[index] : null;
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return base;
+    const item = raw as Record<string, unknown>;
+    const values = item.values && typeof item.values === "object" && !Array.isArray(item.values) ? item.values as Record<string, unknown> : {};
+    return {
+      ...base,
+      label: typeof item.label === "string" ? item.label : base.label,
+      note: typeof item.note === "string" ? item.note : base.note,
+      better: item.better === "high" || item.better === "low" ? item.better : base.better,
+      values: {
+        stb: typeof values.stb === "number" ? values.stb : base.values.stb,
+        mtro: typeof values.mtro === "number" ? values.mtro : base.values.mtro,
+        arbb: typeof values.arbb === "number" ? values.arbb : base.values.arbb,
+      },
+      format: base.format,
+    };
+  });
+  const rawEvents = content.bankCopy.gameEvents;
+  const events = Array.isArray(rawEvents) && rawEvents.every((event) => event && typeof event === "object" && !Array.isArray(event) && typeof event.headline === "string" && typeof event.detail === "string" && Array.isArray(event.options) && event.options.every((option) => option && typeof option === "object" && typeof option.label === "string" && typeof option.result === "string" && typeof option.pbt === "number" && typeof option.cor === "number" && typeof option.cet1 === "number"))
+    ? rawEvents as unknown as typeof EVENTS : EVENTS;
   return (
     <div className="space-y-6">
       <GameCard
@@ -546,7 +570,7 @@ export function MiniGames({ content }: { content: SiteContentData }) {
         title={text("gameQuizTitle", "Quiz: how well do you know these banks?")}
         blurb={text("gameQuizBlurb", "Six questions drawn from the review. Every answer comes with the evidence, so you learn even when you guess.")}
       >
-        <QuizGame />
+        <QuizGame questions={questions} />
       </GameCard>
 
       <GameCard
@@ -555,7 +579,7 @@ export function MiniGames({ content }: { content: SiteContentData }) {
         title={text("gamePodiumTitle", "Who wins on each measure?")}
         blurb={text("gamePodiumBlurb", "One metric at a time: guess which bank leads, then see the real bar. Five rounds, from margin to bad-loan charges.")}
       >
-        <PodiumGame />
+        <PodiumGame metrics={metrics} />
       </GameCard>
 
       <GameCard
@@ -573,7 +597,7 @@ export function MiniGames({ content }: { content: SiteContentData }) {
         title={text("gameRunTitle", "Run your own bank for a year")}
         blurb={text("gameRunBlurb", "Four quarters, four decisions. Grow the book, defend the margin, or protect the capital — and see where the year ends.")}
       >
-        <RunBankGame />
+        <RunBankGame events={events} />
       </GameCard>
     </div>
   );
