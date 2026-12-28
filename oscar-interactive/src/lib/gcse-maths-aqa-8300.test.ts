@@ -225,4 +225,20 @@ describe("AQA GCSE Maths question bank", () => {
     });
   });
 
+
+  it("rejects incomplete or duplicate-wording banks from board-specific play", () => {
+    const key = { qualification: "GCSE" as const, subject: "Maths", examBoard: "AQA" as const };
+    expect(getVerifiedBankStatus(AQA_GCSE_MATHS_QUESTIONS.slice(0, 399), key).ready).toBe(false);
+
+    const first = AQA_GCSE_MATHS_QUESTIONS[0];
+    const duplicateWording = [
+      ...AQA_GCSE_MATHS_QUESTIONS.slice(0, 399),
+      { ...first, id: "AQA-8300-DUPLICATE" },
+    ];
+    const status = getVerifiedBankStatus(duplicateWording, key);
+    expect(status.unique).toBe(400);
+    expect(status.uniqueQuestionText).toBe(399);
+    expect(status.ready).toBe(false);
+  });
+
 });
