@@ -277,7 +277,7 @@ export default function TriviaOscarGame({ content }: { content?: GameContentData
             game={game} now={now} onAnswer={(i) => answer(i)} onAdvance={advance}
             onClose={() => setConfirmQuit(true)}
             onPlayAgain={game.mode === "daily" ? null : () => startGame(game.mode)}
-            gameTitle={c.gameTitle} copy={c.gameCopy}
+            gameTitle={c.gameTitle} copy={c.gameCopy} content={c}
             onDone={() => { setGame(null); setConfirmQuit(false); }}
           />
         ) : (
@@ -447,8 +447,8 @@ function Home({ content, data, onPlay, onToggle, onMixAll }: {
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const dateLabel = `${WEEKDAYS[today.getDay()]} ${today.getDate()} ${MONTHS[today.getMonth()]}`;
   const tileDetail = (mode: GameModeId): string => {
-    if (mode === "classic") return bestScore(data, "classic") > 0 ? `Best ${fmt(bestScore(data, "classic"))}` : `10 ${content.gameCopy.questionsLabel || "questions"}`;
-    if (mode === "endless") return data.bestEndlessRun > 0 ? `Best ${data.bestEndlessRun}` : (content.gameCopy.suddenDeath || "Sudden death");
+    if (mode === "classic") return bestScore(data, "classic") > 0 ? `${content.gameCopy.bestLabel || "Best"} ${fmt(bestScore(data, "classic"))}` : `10 ${content.gameCopy.questionsLabel || "questions"}`;
+    if (mode === "endless") return data.bestEndlessRun > 0 ? `${content.gameCopy.bestLabel || "Best"} ${data.bestEndlessRun}` : (content.gameCopy.suddenDeath || "Sudden death");
     return data.bestSurvivalLevel > 0 ? `${content.gameCopy.levelLabel || "Level"} ${data.bestSurvivalLevel}` : `3 ${content.gameCopy.livesLabel || "lives"}`;
   };
   return (
