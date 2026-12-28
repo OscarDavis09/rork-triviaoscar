@@ -31,6 +31,7 @@ export type SiteContentData = {
   recs: RecItem[];
   metrics: { nim: MetricSet; cir: MetricSet; cet1: MetricSet };
   table: TableRow[];
+  triviaContent: Record<string, unknown>;
 };
 
 export const DEFAULT_CONTENT: SiteContentData = {
@@ -106,6 +107,7 @@ export const DEFAULT_CONTENT: SiteContentData = {
     cir: { stb: 45.2, mtro: 72.5, arbb: 86.9 },
     cet1: { stb: 12.9, mtro: 12.5, arbb: 13.3 },
   },
+  triviaContent: {},
   table: [
     { label: "Profit before tax, FY2025", stb: "£59.3m (continuing)", mtro: "£98.1m (underlying)", arbb: "£24.2m" },
     { label: "Lending book", stb: "£3,296m net lending", mtro: "£8,823m loans", arbb: "Private banking + leasing" },
@@ -131,8 +133,8 @@ function mergeInto(base: unknown, override: unknown): unknown {
   if (isRecord(base)) {
     if (!isRecord(override)) return base;
     const out: Record<string, unknown> = { ...base };
-    for (const key of Object.keys(base)) {
-      if (key in override) out[key] = mergeInto(base[key], override[key]);
+    for (const key of Object.keys(override)) {
+      out[key] = key in base ? mergeInto(base[key], override[key]) : override[key];
     }
     return out;
   }
