@@ -11,6 +11,8 @@ export type SiteContentData = {
   hubTriviaSummary: string;
   hubExamRaceSummary: string;
   examRaceCopy: Record<string, string>;
+  examRaceQuestionBanks?: { [key: string]: ContentJsonValue };
+  examRaceGeneralQuestions?: ContentJsonValue[];
   hubBankSummary: string;
   homeHeroIntro: string;
   homeProjectsIntro: string;
@@ -51,6 +53,14 @@ export const DEFAULT_CONTENT: SiteContentData = {
     correct: "CORRECT", incorrect: "INCORRECT", skipped: "SKIPPED", timedOut: "TIME UP", yourAnswer: "Your answer:", correctAnswer: "Correct answer:", accuracy: "Accuracy", bestStreak: "Best streak", averageTime: "Average answer time", backToSetup: "Back to setup",
     catalogCompletedSuffix: "eligible combinations completed", catalogRemaining: "eligible combinations still need specification review and question writing.", catalogNotOffered: "tracked combinations are currently marked as not offered by their board.",
     catalogProgressAria: "Tracked Exam Race combinations with completed question banks", qualificationConfirmed: "Qualification codes confirmed so far:", qualificationSuffix: "combinations. This is separate from completed question banks.",
+    verifiedBankTemplate: "Verified board-specific bank · {board} {qualification} {subject}.", onlyCompletedBanks: "Only completed, checked banks will unlock as board-specific practice.", generalRevisionLabel: "General revision", noAnswerSubmitted: "No answer submitted", skippedAnswer: "Skipped",
+    englishLanguage1EN0: "English Language (1EN0)", englishLanguage1EN2: "English Language 2.0 (1EN2)",
+    gcseLabel: "GCSE", aLevelLabel: "A-level",
+    subjectMaths: "Maths", subjectEnglishLanguage: "English Language", subjectEnglishLiterature: "English Literature",
+    subjectBiology: "Biology", subjectChemistry: "Chemistry", subjectPhysics: "Physics",
+    boardAQA: "AQA", boardPearsonEdexcel: "Pearson Edexcel", boardOCR: "OCR", boardWJEC: "WJEC", boardEduqas: "Eduqas", boardCCEA: "CCEA",
+    bankHeaderTemplate: "{qualification} · {subject} · {board} {specification}",
+    generalRevisionTemplate: "{qualification} · {subject} · {general}",
     examBoardLabel: "Exam board", specificationLabel: "Specification", tierLabel: "Exam tier", foundationTier: "Foundation", higherTier: "Higher",
     generalBankNote: "General revision practice for now. This selection's board-specific question bank is still being built and will not be presented as exam-board-verified.",
     youLabel: "YOU", questionsLeftBoard: "unseen questions left", allBoardQuestionsDone: "questions completed · fresh shuffled cycle ready", questionsLeftGeneral: "unseen general revision questions left",
@@ -165,6 +175,18 @@ export const DEFAULT_CONTENT: SiteContentData = {
     gamePoundBlurb: "Every £1 a bank earns is split three ways: running costs, bad-loan charges and profit. Switch banks and watch the balance shift.",
     gameRunTitle: "Run your own bank for a year",
     gameRunBlurb: "Four quarters, four decisions. Grow the book, defend the margin, or protect the capital — and see where the year ends.",
+    quizPerfect: "Perfect — an honorary bank analyst.", quizStrong: "Strong result. You read the numbers well.", quizStart: "A good start — the charts above will help.",
+    quizPlayAgain: "Play again", questionLabel: "Question", roundLabel: "Round", scoreLabel: "Score", ofLabel: "of",
+    seeScore: "See my score", nextQuestion: "Next question", nextRound: "Next round",
+    whichBank: "Which bank", scoresHighest: "scores highest", scoresLowest: "scores lowest",
+    correctPrefix: "Correct! ", notThisTime: "Not this time. ", leadsWith: "leads with",
+    podiumSummaryPrefix: "You scored", outOf: "out of", podiumSummarySuffix: "across all rounds — play again to beat it.",
+    runGradeStrong: "You grew fast without letting losses run — Secure Trust's playbook.",
+    runGradeBalanced: "A solid, balanced year. Like the real banks, the trade-offs got harder each quarter.",
+    runGradeTesting: "A testing year. Cheap funding and easy growth both have a cost — as Metro and Secure Trust each learned.",
+    profitAfterQuarters: "Profit before tax after 4 quarters", runAgain: "Run the bank again",
+    profitLabel: "Profit", costOfRiskLabel: "Cost of risk", cet1Label: "CET1", quarterLabel: "Quarter",
+    seeYear: "See my year", nextQuarter: "Next quarter",
     gameQuestions: [
       { q: "What is a bank's \"net interest margin\"?", options: ["The profit left after paying all staff costs", "The gap between what it earns on loans and pays on deposits", "The money set aside for bad loans", "The fee income from cards and accounts"], answer: 1, why: "Margin is the spread between lending income and deposit costs. All three banks here earn between about 3% and 4.7% — small differences that swing millions in profit." },
       { q: "Secure Trust Bank's cost-to-income ratio fell from 47.4% to 45.2% in 2025. What does that mean?", options: ["It lost 45.2p of every pound it lent", "It spent 45.2p on running the bank for every £1 of income", "It paid 45.2% tax on its profits", "45.2% of its loans went bad"], answer: 1, why: "Cost-to-income is the classic efficiency measure: running costs divided by income. Lower is better — Arbuthnot's 86.9% means it keeps under 14p of each pound it earns." },
@@ -221,6 +243,11 @@ export const DEFAULT_CONTENT: SiteContentData = {
     raceChips: ["GCSE & A-level", "19 rivals", "5 subjects", "Timed questions", "Free · no downloads"],
     raceAlt: "Exam Race — compete against 19 rivals", raceCta: "Play Exam Race",
     raceRivalsLabel: "Rivals", raceVsLabel: "VS", raceYouLabel: "YOU", raceWord: "Race",
+    triviaSummary: "A game-show trivia night hosted by Oscar the owl. Race the 15-second clock, build a streak, and learn something from the explanation after every answer — across Classic, Endless, Survival and a Daily Challenge.",
+    bankSummary: "An independent review of three small listed UK banks — Secure Trust, Metro and Arbuthnot — compared on margin, costs, capital and returns. Includes a Secure Trust deep dive, five recommendations, a what-if profitability tool and linked sources for every figure.",
+    raceSummary: "Think fast, answer accurately and race against 19 simulated rivals. Choose GCSE or A-level, pick a subject and compete in a timed quiz. Every question includes an explanation to help you learn as you play.",
+    chartStbLabel: "STB", chartMetroLabel: "MTRO", chartArbLabel: "ARBB",
+    chartStbValue: "45.2%", chartMetroValue: "72.5%", chartArbValue: "86.9%",
   },
   table: [
     { label: "Profit before tax, FY2025", stb: "£59.3m (continuing)", mtro: "£98.1m (underlying)", arbb: "£24.2m" },
@@ -241,14 +268,17 @@ function isRecord(v: unknown): v is Record<string, unknown> {
 
 function mergeInto(base: unknown, override: unknown): unknown {
   if (Array.isArray(base)) {
-    if (!Array.isArray(override)) return base;
-    return base.map((item, i) => (i < override.length ? mergeInto(item, override[i]) : item));
+    const changes = Array.isArray(override) ? override : [];
+    return base.map((item, index) => mergeInto(item, index < changes.length ? changes[index] : undefined));
   }
   if (isRecord(base)) {
-    if (!isRecord(override)) return base;
-    const out: Record<string, unknown> = { ...base };
-    for (const key of Object.keys(override)) {
-      out[key] = key in base ? mergeInto(base[key], override[key]) : override[key];
+    const changes = isRecord(override) ? override : {};
+    const out: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(base)) {
+      out[key] = mergeInto(value, key in changes ? changes[key] : undefined);
+    }
+    for (const key of Object.keys(changes)) {
+      if (!(key in base)) out[key] = changes[key];
     }
     return out;
   }
@@ -257,6 +287,6 @@ function mergeInto(base: unknown, override: unknown): unknown {
   return base;
 }
 
-export function mergeContent(overrides: unknown): SiteContentData {
-  return mergeInto(DEFAULT_CONTENT, overrides) as SiteContentData;
+export function mergeContent(overrides: unknown, base: SiteContentData = DEFAULT_CONTENT): SiteContentData {
+  return mergeInto(base, overrides) as SiteContentData;
 }

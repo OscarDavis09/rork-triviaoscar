@@ -98,12 +98,12 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
             <rect x="144" y="66" width="52" height="72" rx="4" fill="#C98A1B" />
             <rect x="236" y="48" width="52" height="90" rx="4" fill="#8C3A46" />
             <line x1="40" y1="138" x2="300" y2="138" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1.5" />
-            <text x="78" y="158" textAnchor="middle" fill="#C3CFE0" fontSize="12" fontWeight="600">STB</text>
-            <text x="170" y="158" textAnchor="middle" fill="#C3CFE0" fontSize="12" fontWeight="600">MTRO</text>
-            <text x="262" y="158" textAnchor="middle" fill="#C3CFE0" fontSize="12" fontWeight="600">ARBB</text>
-            <text x="78" y="24" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="700">45.2%</text>
-            <text x="170" y="56" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="700">72.5%</text>
-            <text x="262" y="38" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="700">86.9%</text>
+            <text x="78" y="158" textAnchor="middle" fill="#C3CFE0" fontSize="12" fontWeight="600">{homeText(content, "chartStbLabel", "STB")}</text>
+            <text x="170" y="158" textAnchor="middle" fill="#C3CFE0" fontSize="12" fontWeight="600">{homeText(content, "chartMetroLabel", "MTRO")}</text>
+            <text x="262" y="158" textAnchor="middle" fill="#C3CFE0" fontSize="12" fontWeight="600">{homeText(content, "chartArbLabel", "ARBB")}</text>
+            <text x="78" y="24" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="700">{homeText(content, "chartStbValue", "45.2%")}</text>
+            <text x="170" y="56" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="700">{homeText(content, "chartMetroValue", "72.5%")}</text>
+            <text x="262" y="38" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="700">{homeText(content, "chartArbValue", "86.9%")}</text>
           </svg>
         ) : project.race ? (
           <div className="mx-auto flex h-44 items-center justify-center gap-3 px-4">
@@ -127,7 +127,7 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
       </span>
       <span className="flex flex-1 flex-col p-6">
         <span className="block text-xl font-bold tracking-tight text-[#17181C]">{homeText(content, project.race ? "raceTitle" : project.finance ? "bankTitle" : "triviaTitle", project.title)}</span>
-        <span className="mt-2 block flex-1 leading-relaxed text-[#4B4E57]">{project.summary}</span>
+        <span className="mt-2 block flex-1 leading-relaxed text-[#4B4E57]">{homeText(content, project.race ? "raceSummary" : project.finance ? "bankSummary" : "triviaSummary", project.summary)}</span>
         <span className="mt-4 flex flex-wrap gap-1.5" aria-label={`${homeText(content, project.race ? "raceTitle" : project.finance ? "bankTitle" : "triviaTitle", project.title)} highlights`}>
           {homeList(content, project.race ? "raceChips" : project.finance ? "bankChips" : "triviaChips", project.chips).map((chip) => (
             <span key={chip} className="rounded-full bg-[#F1EFE8] px-2.5 py-1 text-xs font-medium text-[#5C5F66]">

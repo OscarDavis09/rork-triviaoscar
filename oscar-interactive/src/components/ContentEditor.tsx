@@ -1,15 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Lock, RotateCcw, Save, LogOut, Search, ChevronDown, ChevronRight } from "lucide-react";
 
-import { DEFAULT_CONTENT, type SiteContentData } from "@/lib/content";
-import { getContent, resetContent, saveContent, verifyPassword } from "@/lib/content.functions";
+import type { SiteContentData } from "@/lib/content";
+import { getEditorContent, resetContent, saveContent, verifyPassword } from "@/lib/content.functions";
 
 const SESSION_KEY = "oi-edit-password";
+const TRIVIA_SESSION_KEY = "oi-trivia-edit-password";
 
 const SECTION_TITLES: Record<string, string> = {
   hubTriviaSummary: "Main page — Oscar’s Trivia box summary",
   hubExamRaceSummary: "Main page — Exam Race box summary",
   examRaceCopy: "Exam Race — in-game wording",
+  examRaceQuestionBanks: "Exam Race — editable question banks",
+  examRaceGeneralQuestions: "Exam Race — general revision question bank",
   hubBankSummary: "Main page — Bank review box summary",
   homeHeroIntro: "Main page — big intro under the heading",
   homeProjectsIntro: "Main page — line above the project boxes",
@@ -46,11 +49,25 @@ const KEY_LABELS: Record<string, string> = {
   arbb: "Arbuthnot",
   nim: "Net interest margin chart",
   cir: "Cost-to-income chart",
-  cet1: "CET1 chart",
+  cet1: "CET1 capital ratio / impact",
   label: "Label",
   value: "Value",
   sub: "Note underneath",
   title: "Heading",
+  correctAnswerIndex: "Correct answer index (0–3)",
+  difficulty: "Difficulty label",
+  topic: "Topic",
+  subtopic: "Subtopic",
+  correct: "Correct answer index (0–3)",
+  answer: "Correct answer index (0–3)",
+  q: "Question text",
+  why: "Explanation",
+  better: "Better result",
+  pbt: "Profit impact",
+  cor: "Cost-of-risk impact",
+  question: "Question text",
+  explanation: "Explanation",
+  learningObjective: "Learning objective",
   body: "Text",
 };
 
@@ -66,6 +83,8 @@ function collectLeaves(value: unknown, path: string[], out: Leaf[]) {
   } else if (typeof value === "object" && value !== null) {
     Object.entries(value).forEach(([k, v]) => {
       if (path.includes("questionBank") && ["id", "category", "difficulty"].includes(k)) return;
+      if (path.includes("examRaceQuestionBanks") && ["id", "qualification", "subject", "examBoard", "specificationCode", "specificationVersion", "tier", "questionType", "specificationReference", "originalityChecked"].includes(k)) return;
+      if (path.includes("examRaceGeneralQuestions") && ["subject", "level"].includes(k)) return;
       collectLeaves(v, [...path, k], out);
     });
   }
@@ -76,7 +95,7 @@ function leafLabel(path: string[]): string {
   if (answerIndex >= 0 && /^\d+$/.test(path[answerIndex + 1] ?? "")) {
     const option = Number(path[answerIndex + 1]) + 1;
     const before = path.slice(0, answerIndex).map((seg) => /^\d+$/.test(seg) ? "#" + String(Number(seg) + 1) : KEY_LABELS[seg] ?? seg);
-    return [...before, option === 1 ? "Option 1 — correct answer" : `Option ${option}`].join(" · ");
+    return [...before, `Option ${option}`].join(" · ");
   }
   return path
     .map((seg) => {
@@ -134,7 +153,7 @@ export default function ContentEditor() {
     setTriviaPassword(pw);
     setAuthed(true);
     setMessage("");
-    const current = await getContent();
+    const current = await getEditorContent();
     try {
       const triviaResponse = await fetch("https://triviaoscar.rork.app/api/editor-content", {
         method: "POST",
@@ -176,8 +195,8 @@ export default function ContentEditor() {
     }
   }
 
-  async function connectTrivia() {
-    const pw = triviaPassword.trim();
+  async function connectTrivia(savedPassword?: string) {
+    const pw = (savedPassword ?? triviaPassword).trim();
     if (!pw) return;
     setTriviaConnecting(true);
     try {
@@ -189,13 +208,16 @@ export default function ContentEditor() {
       const result = await response.json() as { ok?: boolean; content?: Record<string, unknown>; error?: string };
       if (response.ok && result.ok && result.content) {
         setDraft((current) => current ? { ...current, triviaContent: result.content as SiteContentData["triviaContent"] } : current);
+        sessionStorage.setItem(TRIVIA_SESSION_KEY, pw);
         setTriviaConnected(true);
         setMessage("Oscar’s Trivia is connected. Its wording is now loaded into this editor.");
       } else {
+        sessionStorage.removeItem(TRIVIA_SESSION_KEY);
         setTriviaConnected(false);
         setMessage("Oscar’s Trivia did not accept that password: " + (result.error ?? "check the password and try again."));
       }
     } catch {
+      sessionStorage.removeItem(TRIVIA_SESSION_KEY);
       setTriviaConnected(false);
       setMessage("Oscar’s Trivia could not be reached. Its editor API may not be deployed yet.");
     } finally {
@@ -236,8 +258,24 @@ export default function ContentEditor() {
     try {
       const res = await resetContent({ data: { password } });
       if (res.ok) {
-        setDraft(await getContent());
-        setMessage("Back to the original wording.");
+        const nextDraft = await getEditorContent();
+        let triviaReset = true;
+        if (triviaConnected) {
+          const triviaResponse = await fetch("https://triviaoscar.rork.app/api/editor-content", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "reset", password: triviaPassword || password }),
+          });
+          const triviaResult = await triviaResponse.json() as { ok?: boolean; error?: string };
+          triviaReset = triviaResponse.ok && triviaResult.ok === true;
+          nextDraft.triviaContent = triviaReset
+            ? (triviaResult as { content?: SiteContentData["triviaContent"] }).content ?? {}
+            : draft?.triviaContent ?? {};
+        }
+        setDraft(nextDraft);
+        setMessage(triviaConnected && !triviaReset
+          ? "The main website was reset, but Oscar’s Trivia could not be reset: check its connection and try again."
+          : triviaConnected ? "Both sites have been restored to their original wording and question banks." : "The main website has been restored. Connect Oscar’s Trivia to reset its content too.");
       } else {
         setMessage("Not reset: " + res.error);
       }
@@ -248,6 +286,7 @@ export default function ContentEditor() {
 
   function onSignOut() {
     sessionStorage.removeItem(SESSION_KEY);
+    sessionStorage.removeItem(TRIVIA_SESSION_KEY);
     setPassword("");
     setTriviaPassword("");
     setTriviaConnected(false);
@@ -286,18 +325,23 @@ export default function ContentEditor() {
   }
 
   const sections = useMemo(() => {
-    const specs = Object.keys(DEFAULT_CONTENT).flatMap((key) => {
+    const specs = Object.keys(draft ?? {}).flatMap((key) => {
       if (key === "triviaContent" && draft?.triviaContent && typeof draft.triviaContent === "object") {
-        return Object.keys(draft.triviaContent).map((subkey) => ({ key: `${key}.${subkey}`, path: [key, subkey] }));
+        return Object.keys(draft.triviaContent).map((subkey) => ({ key: key + "." + subkey, path: [key, subkey] }));
+      }
+      if (key === "examRaceQuestionBanks" && draft?.examRaceQuestionBanks && typeof draft.examRaceQuestionBanks === "object") {
+        return Object.keys(draft.examRaceQuestionBanks).map((subkey) => ({ key: key + "." + subkey, path: [key, subkey] }));
       }
       return [{ key, path: [key] }];
     });
     return specs.map(({ key, path }) => {
       const leaves: Leaf[] = [];
       if (draft) collectLeaves(getByPath(draft, path), path, leaves);
-      const title = SECTION_TITLES[key] ?? (path.length > 1
-        ? `Oscar’s Trivia — ${path[1].replace(/([a-z])([A-Z])/g, "$1 $2")}`
-        : key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (c) => c.toUpperCase()));
+      const title = SECTION_TITLES[key] ?? (path[0] === "examRaceQuestionBanks"
+        ? "Exam Race — " + path[1].split("-").map((part) => ["gcse", "aqa", "ocr", "wjec"].includes(part.toLowerCase()) ? part.toUpperCase() : part.charAt(0).toUpperCase() + part.slice(1)).join(" ")
+        : path.length > 1
+          ? "Oscar’s Trivia — " + path[1].replace(/([a-z])([A-Z])/g, "$1 $2")
+          : key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (c) => c.toUpperCase()));
       const filtered = search.trim()
         ? leaves.filter((leaf) => `${title} ${leafLabel(leaf.path.slice(path.length))} ${leaf.text}`.toLowerCase().includes(search.toLowerCase()))
         : leaves;
@@ -350,21 +394,22 @@ export default function ContentEditor() {
 
         {draft && sections.map(({ key, path, title, leaves, total }) => (
           <section key={key} className="mt-5 overflow-hidden rounded-2xl border border-[#D9DEE6] bg-white">
-            <button type="button" onClick={() => setExpanded((prev) => ({ ...prev, [key]: !(prev[key] ?? (search.trim() ? true : key !== "triviaContent.questionBank")) }))} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-[#F8FAFC]">
+            <button type="button" onClick={() => setExpanded((prev) => ({ ...prev, [key]: !(prev[key] ?? (search.trim() ? true : key !== "triviaContent.questionBank" && !key.startsWith("examRaceQuestionBanks.") && key !== "examRaceGeneralQuestions")) }))} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-[#F8FAFC]">
               <span><span className="block font-bold text-[#10243E]">{title}</span><span className="mt-1 block text-xs text-[#71809A]">{search ? `${leaves.length} matching` : `${total} editable fields`}</span></span>
-              {(expanded[key] ?? (search.trim() ? true : key !== "triviaContent.questionBank")) ? <ChevronDown className="h-5 w-5 shrink-0" /> : <ChevronRight className="h-5 w-5 shrink-0" />}
+              {(expanded[key] ?? (search.trim() ? true : key !== "triviaContent.questionBank" && !key.startsWith("examRaceQuestionBanks."))) ? <ChevronDown className="h-5 w-5 shrink-0" /> : <ChevronRight className="h-5 w-5 shrink-0" />}
             </button>
-            {(expanded[key] ?? (search.trim() ? true : key !== "triviaContent.questionBank")) && <div className="space-y-4 border-t border-[#E7EBF0] p-5">
+            {(expanded[key] ?? (search.trim() ? true : key !== "triviaContent.questionBank" && !key.startsWith("examRaceQuestionBanks."))) && <div className="space-y-4 border-t border-[#E7EBF0] p-5">
               {leaves.map((leaf) => {
                 const label = leafLabel(leaf.path.slice(path.length));
                 const id = leaf.path.join(".");
                 const long = !leaf.isNumber && leaf.text.length > 90;
+                const answerIndexField = ["answer", "correct", "correctAnswerIndex"].includes(leaf.path[leaf.path.length - 1] ?? "");
                 return (
                   <div key={id}>
                     <label htmlFor={"f-" + id} className="text-sm font-medium text-[#3D4A5E]">{label}</label>
                     {leaf.isNumber ? (
                       <input
-                        id={"f-" + id} type="number" step="any" value={leaf.text}
+                        id={"f-" + id} type="number" min={answerIndexField ? 0 : undefined} max={answerIndexField ? 3 : undefined} step={answerIndexField ? 1 : "any"} value={leaf.text}
                         onChange={(e) => { const next = structuredClone(draft); setByPath(next, leaf.path, e.target.value, true); setDraft(next); }}
                         className="mt-1 w-full rounded-xl border border-[#D9DEE6] px-3 py-2 outline-none focus:border-[#0E7C7B]"
                       />

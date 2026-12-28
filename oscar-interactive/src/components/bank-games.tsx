@@ -90,7 +90,7 @@ const QUIZ: QuizQuestion[] = [
   },
 ];
 
-function QuizGame({ questions }: { questions: QuizQuestion[] }) {
+function QuizGame({ questions, copy }: { questions: QuizQuestion[]; copy: Record<string, string> }) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -127,13 +127,13 @@ function QuizGame({ questions }: { questions: QuizQuestion[] }) {
         <p className="text-5xl font-extrabold tabular-nums text-[#10243E]">{score}/{questions.length}</p>
         <p className="mt-2 font-medium text-[#3D4A5E]">
           {score === questions.length
-            ? "Perfect — an honorary bank analyst."
+            ? (copy.quizPerfect || "Perfect — an honorary bank analyst.")
             : score >= 4
-              ? "Strong result. You read the numbers well."
-              : "A good start — the charts above will help."}
+              ? (copy.quizStrong || "Strong result. You read the numbers well.")
+              : (copy.quizStart || "A good start — the charts above will help.")}
         </p>
         <button onClick={restart} className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#0E7C7B] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0B5C5B]">
-          <RefreshCw className="h-4 w-4" /> Play again
+          <RefreshCw className="h-4 w-4" /> {copy.quizPlayAgain || "Play again"}
         </button>
       </div>
     );
@@ -142,8 +142,8 @@ function QuizGame({ questions }: { questions: QuizQuestion[] }) {
   return (
     <div>
       <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#71809A]">
-        <span>Question {index + 1} of {questions.length}</span>
-        <span>Score {score}</span>
+        <span>{copy.questionLabel || "Question"} {index + 1} {copy.ofLabel || "of"} {questions.length}</span>
+        <span>{copy.scoreLabel || "Score"} {score}</span>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#EDF0F4]">
         <div className="h-full rounded-full bg-[#0E7C7B] transition-all duration-300" style={{ width: String((index / questions.length) * 100) + "%" }} />
@@ -180,7 +180,7 @@ function QuizGame({ questions }: { questions: QuizQuestion[] }) {
             {question.why}
           </p>
           <button onClick={next} className="mt-3 rounded-full bg-[#10243E] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#1B3A5C]">
-            {isLast ? "See my score" : "Next question"}
+            {isLast ? (copy.seeScore || "See my score") : (copy.nextQuestion || "Next question")}
           </button>
         </div>
       )}
@@ -208,7 +208,7 @@ const BANKS: Record<BankKey, { name: string; color: string }> = {
   arbb: { name: "Arbuthnot", color: "#8C3A46" },
 };
 
-function PodiumGame({ metrics }: { metrics: Metric[] }) {
+function PodiumGame({ metrics, bankNames, copy }: { metrics: Metric[]; bankNames: Record<BankKey, string>; copy: Record<string, string> }) {
   const [round, setRound] = useState(0);
   const [picked, setPicked] = useState<BankKey | null>(null);
   const [score, setScore] = useState(0);
@@ -235,12 +235,12 @@ function PodiumGame({ metrics }: { metrics: Metric[] }) {
   return (
     <div>
       <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#71809A]">
-        <span>Round {round + 1} of {metrics.length}</span>
-        <span>Score {score}</span>
+        <span>{copy.roundLabel || "Round"} {round + 1} {copy.ofLabel || "of"} {metrics.length}</span>
+        <span>{copy.scoreLabel || "Score"} {score}</span>
       </div>
 
       <h3 className="mt-4 text-lg font-bold leading-snug text-[#10243E]">
-        Which bank {metric.better === "high" ? "scores highest" : "scores lowest"} on <span className="text-[#0E7C7B]">{metric.label.toLowerCase()}</span>?
+        {copy.whichBank || "Which bank"} {metric.better === "high" ? (copy.scoresHighest || "scores highest") : (copy.scoresLowest || "scores lowest")} on <span className="text-[#0E7C7B]">{metric.label.toLowerCase()}</span>?
       </h3>
 
       <div className="mt-5 space-y-2.5">
@@ -258,7 +258,7 @@ function PodiumGame({ metrics }: { metrics: Metric[] }) {
               className={"w-full rounded-xl border px-4 py-3 text-left transition " + cls}
             >
               <span className="flex items-baseline justify-between gap-3">
-                <span className="text-sm font-semibold text-[#10243E]">{BANKS[k].name}</span>
+                <span className="text-sm font-semibold text-[#10243E]">{bankNames[k]}</span>
                 {picked !== null && <span className="text-sm font-bold tabular-nums text-[#10243E]">{metric.format(metric.values[k])}</span>}
               </span>
               {picked !== null && (
@@ -277,18 +277,18 @@ function PodiumGame({ metrics }: { metrics: Metric[] }) {
       {picked !== null && (
         <div className="mt-4 rounded-xl bg-[#F2F6F9] p-4">
           <p className="text-sm font-semibold text-[#10243E]">
-            {picked === best ? "Correct! " : "Not this time. "}
-            {BANKS[best].name} leads with {metric.format(metric.values[best])}.
+            {picked === best ? (copy.correctPrefix || "Correct! ") : (copy.notThisTime || "Not this time. ")}
+            {bankNames[best]} {copy.leadsWith || "leads with"} {metric.format(metric.values[best])}.
           </p>
           <p className="mt-1 text-sm leading-relaxed text-[#3D4A5E]">{metric.note}</p>
           <button onClick={next} className="mt-3 rounded-full bg-[#10243E] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#1B3A5C]">
-            {round + 1 === metrics.length ? "See my score" : "Next round"}
+            {round + 1 === metrics.length ? (copy.seeScore || "See my score") : (copy.nextRound || "Next round")}
           </button>
         </div>
       )}
 
       {round >= metrics.length && (
-        <p className="mt-4 text-center text-sm font-medium text-[#3D4A5E]">You scored {score} out of {metrics.length} across all rounds — play again to beat it.</p>
+        <p className="mt-4 text-center text-sm font-medium text-[#3D4A5E]">{copy.podiumSummaryPrefix || "You scored"} {score} {copy.outOf || "out of"} {metrics.length} {copy.podiumSummarySuffix || "across all rounds — play again to beat it."}</p>
       )}
     </div>
   );
@@ -403,7 +403,7 @@ const EVENTS: Array<{
   },
 ];
 
-function RunBankGame({ events }: { events: typeof EVENTS }) {
+function RunBankGame({ events, copy }: { events: typeof EVENTS; copy: Record<string, string> }) {
   const [step, setStep] = useState(0);
   const [pbt, setPbt] = useState(30);
   const [cor, setCor] = useState(0.9);
@@ -448,16 +448,16 @@ function RunBankGame({ events }: { events: typeof EVENTS }) {
 
   if (finished) {
     const grade =
-      pbt >= 40 && cor <= 1.1 ? "You grew fast without letting losses run — Secure Trust's playbook."
-      : pbt >= 30 ? "A solid, balanced year. Like the real banks, the trade-offs got harder each quarter."
-      : "A testing year. Cheap funding and easy growth both have a cost — as Metro and Secure Trust each learned.";
+      pbt >= 40 && cor <= 1.1 ? (copy.runGradeStrong || "You grew fast without letting losses run — Secure Trust's playbook.")
+      : pbt >= 30 ? (copy.runGradeBalanced || "A solid, balanced year. Like the real banks, the trade-offs got harder each quarter.")
+      : (copy.runGradeTesting || "A testing year. Cheap funding and easy growth both have a cost — as Metro and Secure Trust each learned.");
     return (
       <div className="text-center">
         <p className="text-5xl font-extrabold tabular-nums text-[#10243E]">£{pbt.toFixed(0)}m</p>
-        <p className="mt-1 text-sm font-medium uppercase tracking-wide text-[#71809A]">Profit before tax after 4 quarters</p>
+        <p className="mt-1 text-sm font-medium uppercase tracking-wide text-[#71809A]">{copy.profitAfterQuarters || "Profit before tax after 4 quarters"}</p>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#3D4A5E]">{grade}</p>
         <button onClick={restart} className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#0E7C7B] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0B5C5B]">
-          <RefreshCw className="h-4 w-4" /> Run the bank again
+          <RefreshCw className="h-4 w-4" /> {copy.runAgain || "Run the bank again"}
         </button>
       </div>
     );
@@ -467,22 +467,22 @@ function RunBankGame({ events }: { events: typeof EVENTS }) {
     <div>
       <div className="grid grid-cols-3 gap-3">
         <div className="rounded-xl bg-[#F2F6F9] px-3 py-3 text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#71809A]">Profit</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#71809A]">{copy.profitLabel || "Profit"}</p>
           <p className="text-lg font-extrabold tabular-nums text-[#10243E]">£{pbt.toFixed(0)}m</p>
         </div>
         <div className="rounded-xl bg-[#F2F6F9] px-3 py-3 text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#71809A]">Cost of risk</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#71809A]">{copy.costOfRiskLabel || "Cost of risk"}</p>
           <p className={"text-lg font-extrabold tabular-nums " + corTone}>{cor.toFixed(2)}%</p>
         </div>
         <div className="rounded-xl bg-[#F2F6F9] px-3 py-3 text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#71809A]">CET1</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#71809A]">{copy.cet1Label || "CET1"}</p>
           <p className={"text-lg font-extrabold tabular-nums " + cet1Tone}>{cet1.toFixed(1)}%</p>
         </div>
       </div>
 
       <div className="mt-5">
         <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#71809A]">
-          <span>Quarter {step + 1} of {events.length}</span>
+          <span>{copy.quarterLabel || "Quarter"} {step + 1} {copy.ofLabel || "of"} {events.length}</span>
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#EDF0F4]">
           <div className="h-full rounded-full bg-[#0E7C7B] transition-all duration-300" style={{ width: String((step / events.length) * 100) + "%" }} />
@@ -509,7 +509,7 @@ function RunBankGame({ events }: { events: typeof EVENTS }) {
         <div className="mt-4 rounded-xl bg-[#F2F6F9] p-4">
           <p className="text-sm leading-relaxed text-[#3D4A5E]">{log[log.length - 1].result}</p>
           <button onClick={advance} className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#10243E] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#1B3A5C]">
-            {step === events.length - 1 ? <><CheckCircle2 className="h-4 w-4" /> See my year</> : <><Pause className="h-4 w-4" /> Next quarter</>}
+            {step === events.length - 1 ? <><CheckCircle2 className="h-4 w-4" /> {copy.seeYear || "See my year"}</> : <><Pause className="h-4 w-4" /> {copy.nextQuarter || "Next quarter"}</>}
           </button>
         </div>
       )}
@@ -582,7 +582,7 @@ export function MiniGames({ content }: { content: SiteContentData }) {
         title={text("gameQuizTitle", "Quiz: how well do you know these banks?")}
         blurb={text("gameQuizBlurb", "Six questions drawn from the review. Every answer comes with the evidence, so you learn even when you guess.")}
       >
-        <QuizGame questions={questions} />
+        <QuizGame questions={questions} copy={copy} />
       </GameCard>
 
       <GameCard
@@ -591,7 +591,7 @@ export function MiniGames({ content }: { content: SiteContentData }) {
         title={text("gamePodiumTitle", "Who wins on each measure?")}
         blurb={text("gamePodiumBlurb", "One metric at a time: guess which bank leads, then see the real bar. Five rounds, from margin to bad-loan charges.")}
       >
-        <PodiumGame metrics={metrics} />
+        <PodiumGame metrics={metrics} bankNames={bankNames} copy={copy} />
       </GameCard>
 
       <GameCard
@@ -609,7 +609,7 @@ export function MiniGames({ content }: { content: SiteContentData }) {
         title={text("gameRunTitle", "Run your own bank for a year")}
         blurb={text("gameRunBlurb", "Four quarters, four decisions. Grow the book, defend the margin, or protect the capital — and see where the year ends.")}
       >
-        <RunBankGame events={events} />
+        <RunBankGame events={events} copy={copy} />
       </GameCard>
     </div>
   );
