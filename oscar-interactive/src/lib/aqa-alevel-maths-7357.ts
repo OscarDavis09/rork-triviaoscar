@@ -123,7 +123,7 @@ const sets=[
 ["The centripetal acceleration is","v²/r","vr","r/v²","v/r²","For circular motion, a = v²/r."],
 ["If a resultant force is zero, a moving particle","continues with constant velocity","must come to rest","must move in a circle","must accelerate","Newton's first law states that zero resultant force means constant velocity."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const AQA_ALEVEL_MATHS_7357_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
