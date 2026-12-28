@@ -37,7 +37,7 @@ describe("AQA GCSE Maths question bank", () => {
       expect(question.examBoard).toBe("AQA");
       expect(question.specificationCode).toBe("8300");
       expect(question.specificationVersion).toContain("checked 28 December 2026");
-      expect(question.specificationReference.trim().length).toBeGreaterThan(0);
+      expect(question.specificationReference).toMatch(/^AQA 8300 [NARGPS]\d+/);
       expect(["Foundation", "Standard", "Challenging"]).toContain(question.difficulty);
       expect(question.topic.length).toBeGreaterThan(0);
       expect(question.subtopic.length).toBeGreaterThan(0);
