@@ -115,7 +115,7 @@ for (let i = 1; i <= 20; i += 1) {
 
   const low = i + 2;
   const high = i + 14;
-  number("Statistics", "range", `A data set has a minimum of ${low} and a maximum of ${high}. What is the range?`, high - low, [high, low, high + low], `Range = maximum − minimum = ${high} − ${low} = ${high - low}.`, "Find the range of a data set.", "Pearson 1MA1 Statistics: averages and measures of spread");
+  number("Statistics", "range", `A data set has a minimum of ${low} and a maximum of ${high}. What is the range?`, high - low, [high - low + 1, high - low - 1, high + low], `Range = maximum − minimum = ${high} − ${low} = ${high - low}.`, "Find the range of a data set.", "Pearson 1MA1 Statistics: averages and measures of spread");
 }
 
 const toQuestion = (draft: Draft, index: number): ExamRaceQuestion => {
