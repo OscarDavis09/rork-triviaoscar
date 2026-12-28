@@ -1,6 +1,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AQA_GCSE_MATHS_QUESTIONS } from "@/lib/gcse-maths-aqa-8300";
+import { EXAM_RACE_QUESTIONS_PER_ROUND, selectExamRaceRound } from "@/lib/exam-race-round";
 
 type Question = {
   id?: string;
@@ -20,7 +21,8 @@ const seenQuestionsStorageKey = (level: Question["level"], subject: string, boar
 
 const readSeenQuestions = (level: Question["level"], subject: string, board: string): string[] => {
   try {
-    return JSON.parse(localStorage.getItem(seenQuestionsStorageKey(level, subject, board)) || "[]");
+    const stored: unknown = JSON.parse(localStorage.getItem(seenQuestionsStorageKey(level, subject, board)) || "[]");
+    return Array.isArray(stored) && stored.every((item) => typeof item === "string") ? stored : [];
   } catch {
     return [];
   }
@@ -206,6 +208,8 @@ export default function ExamRace() {
         }))
     : QUESTIONS.filter((q) => q.level === level && q.subject === subject);
   const availableQuestionCount = selectedBankQuestions.length;
+  const seenQuestionIds = new Set(readSeenQuestions(level, subject, bankBoard));
+  const unseenQuestionCount = selectedBankQuestions.filter((q) => !seenQuestionIds.has(q.id || q.question)).length;
 
   useEffect(() => {
     if (stage !== "playing") return;
@@ -230,16 +234,13 @@ export default function ExamRace() {
   }, [stage, timeLeft, current, level, subject, bankBoard]);
 
   const startRace = () => {
-    const available = selectedBankQuestions;
-    const seen = new Set(readSeenQuestions(level, subject, bankBoard));
-    const unseen = available.filter((q) => !seen.has(q.id || q.question));
-    // Exhaust the unseen questions before starting a fresh shuffled cycle.
-    const shuffled = [...(unseen.length > 0 ? unseen : available)];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    setQuestions(shuffled);
+    const round = selectExamRaceRound(
+      selectedBankQuestions,
+      readSeenQuestions(level, subject, bankBoard),
+      Math.random,
+      EXAM_RACE_QUESTIONS_PER_ROUND,
+    );
+    setQuestions(round);
     setIndex(0);
     setScore(0);
     setAnswers([]);
@@ -318,7 +319,7 @@ export default function ExamRace() {
             EXAM <span className="text-cyan-400">RACE</span>
           </h1>
           <p className="mt-3 text-slate-400">
-            20 competitors. One winner. Can you beat all 19 practice rivals?
+            20 competitors. 10 questions. One winner. Can you beat all 19 practice rivals?
           </p>
         </header>
 
@@ -410,7 +411,7 @@ export default function ExamRace() {
 
             <div className="mb-4 rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-3 text-center">
               <p className="text-2xl font-black text-cyan-300">{availableQuestionCount}</p>
-              <p className="text-xs text-slate-400">{usesAqaMathsBank ? `AQA ${tier} questions available` : "general revision questions available"}</p>
+              <p className="text-xs text-slate-400">{usesAqaMathsBank ? `${unseenQuestionCount} unseen AQA ${tier} questions left` : "general revision questions available"}</p>
             </div>
             <button
               onClick={startRace}
@@ -420,7 +421,7 @@ export default function ExamRace() {
               START THE RACE →
             </button>
             <p className="mt-3 text-center text-xs text-slate-500">
-              30 seconds per question · Correct answers always earn points, with a bonus for speed
+              10 questions per race · 30 seconds each · No repeats until your selected bank has been exhausted
             </p>
           </section>
         )}
