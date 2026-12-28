@@ -517,3 +517,12 @@ A combination remains unavailable for board-specific play until:
 - The bank is connected to the OCR GCSE Chemistry selector and gated by the common 100-question readiness check.
 - The two specifications have distinct topic structures and some route-specific content. The shared bank should not be described as comprehensive route-specific coverage; a future selector for Chemistry A versus Chemistry B would allow dedicated question sets.
 - Official sources: https://www.ocr.org.uk/qualifications/gcse/gateway-science-suite-chemistry-a-j248-from-2016/ and https://www.ocr.org.uk/qualifications/gcse/twenty-first-century-science-suite-chemistry-b-j258-from-2016/
+
+
+## OCR GCSE Physics A (J249) and Physics B (J259)
+
+- Specifications: OCR GCSE Physics A (Gateway Science) J249 and Physics B (Twenty First Century Science) J259.
+- The 100-question bank covers shared GCSE physics foundations: forces and motion, energy and work, electricity, magnetism and electromagnetism, waves and the electromagnetic spectrum, radioactivity, matter and thermal physics, energy resources and environmental physics, and practical/data skills.
+- The bank is connected to the OCR GCSE Physics selector and gated by the common 100-question readiness check.
+- The two specifications have distinct topic structures and some route-specific content. The shared bank should not be described as comprehensive route-specific coverage; a future selector for Physics A versus Physics B would allow dedicated question sets.
+- Official sources: https://www.ocr.org.uk/qualifications/gcse/gateway-science-suite-physics-a-j249-from-2016/ and https://www.ocr.org.uk/qualifications/gcse/twenty-first-century-science-suite-physics-b-j259-from-2016/
