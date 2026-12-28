@@ -1,10 +1,13 @@
 // The app as one Cloudflare Worker: src/server.ts renders pages and runs server functions and API routes,
 // and the client build is served as static files.
+// Workers Builds runs from this app directory (oscar-interactive).
+// Trigger a fresh preview build after updating the Cloudflare preview root directory.
 {
   "name": "rork-triviaoscar",
   "main": "./src/server.ts",
   "compatibility_date": "2026-08-06",
   "compatibility_flags": ["nodejs_compat"],
+  "previews": {},
   "assets": { "binding": "ASSETS" },
   "durable_objects": {
     "bindings": [{ "name": "SITE_CONTENT", "class_name": "SiteContent" }]

@@ -1,0 +1,39 @@
+name: Exam Race checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "oscar-interactive/**"
+      - ".github/workflows/exam-race-checks.yml"
+  push:
+    branches: [exam-race-redesign]
+    paths:
+      - "oscar-interactive/**"
+      - ".github/workflows/exam-race-checks.yml"
+
+concurrency:
+  group: exam-race-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Unit tests, production build and TypeScript
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: oscar-interactive
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+      - name: Run unit tests, production build and TypeScript check
+        run: bun run build

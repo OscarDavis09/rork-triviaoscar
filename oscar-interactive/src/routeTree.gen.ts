@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ExamRaceRouteImport } from './routes/exam-race'
 import { Route as BankReviewRouteImport } from './routes/bank-review'
 import { Route as EditRouteImport } from './routes/edit'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
@@ -19,6 +20,11 @@ import { Route as ApiHealthRouteImport } from './routes/api/health'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamRaceRoute = ExamRaceRouteImport.update({
+  id: '/exam-race',
+  path: '/exam-race',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BankReviewRoute = BankReviewRouteImport.update({
@@ -49,6 +55,7 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/exam-race': typeof ExamRaceRoute
   '/bank-review': typeof BankReviewRoute
   '/edit': typeof EditRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -76,6 +83,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/exam-race'
     | '/bank-review'
     | '/edit'
     | '/robots.txt'
@@ -101,6 +109,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ExamRaceRoute: typeof ExamRaceRoute
   BankReviewRoute: typeof BankReviewRoute
   EditRoute: typeof EditRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
@@ -110,6 +119,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/exam-race': {
+      id: '/exam-race'
+      path: '/exam-race'
+      fullPath: '/exam-race'
+      preLoaderRoute: typeof ExamRaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -157,6 +173,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ExamRaceRoute: ExamRaceRoute,
   BankReviewRoute: BankReviewRoute,
   EditRoute: EditRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
