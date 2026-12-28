@@ -149,7 +149,7 @@ const digestion=[
  ["an enzyme's active site","has a shape complementary to its substrate","changes shape to fit every possible substrate","is made from DNA","is the part of the enzyme that stores glucose"],
  ["a high temperature above an enzyme's optimum","can denature the enzyme by changing the shape of its active site","always increases enzyme activity without limit","turns the enzyme into a substrate","has no effect on enzyme structure"],
  ["a change in pH","can alter the shape of an enzyme's active site and reduce its activity","always increases the rate of every enzyme reaction","changes the amino acid sequence in every enzyme instantly","has no effect on enzyme activity"],
- ["the small intestine","has a large surface area and a good blood supply to absorb digested food molecules","produces red blood cells","stores bile permanently","is where most urine is produced"],
+ ["the duodenum","receives bile and pancreatic juice and is a major site of chemical digestion","produces red blood cells","stores bile permanently","is where most urine is produced"],
 ] as const;
 for(let i=0;i<10;i++){const [term,correct,d1,d2,d3]=digestion[i];add("Organisation","digestion-and-enzymes","AQA 8461 Topic 2: organisation","Explain digestion, enzyme action and the roles of digestive organs.",
  `Which statement about ${term} is correct?`,correct,[d1,d2,d3],`${correct.charAt(0).toUpperCase()+correct.slice(1)}.`);}
