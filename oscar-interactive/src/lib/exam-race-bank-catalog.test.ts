@@ -4,6 +4,8 @@ import {
   EXAM_RACE_CATALOG_REMAINING,
   EXAM_RACE_CATALOG_READY,
   EXAM_RACE_CATALOG_TOTAL,
+  EXAM_RACE_CATALOG_ELIGIBLE,
+  EXAM_RACE_CATALOG_NOT_OFFERED,
   EXAM_RACE_CATALOG_AVAILABILITY_CONFIRMED,
   EXAM_RACE_SUBJECTS,
   EXAM_RACE_BOARDS,
@@ -59,7 +61,9 @@ describe("Exam Race bank catalogue", () => {
 
   it("separates confirmed qualification availability from bank readiness", () => {
     expect(EXAM_RACE_CATALOG_READY).toBe(2);
-    expect(EXAM_RACE_CATALOG_REMAINING).toBe(70);
+    expect(EXAM_RACE_CATALOG_REMAINING).toBe(66);
+    expect(EXAM_RACE_CATALOG_NOT_OFFERED).toBe(4);
+    expect(EXAM_RACE_CATALOG_ELIGIBLE).toBe(68);
     expect(EXAM_RACE_CATALOG_AVAILABILITY_CONFIRMED).toBe(54);
 
     expect(getExamRaceCatalogEntry("GCSE", "Maths", "AQA")).toMatchObject({
