@@ -11,7 +11,8 @@ export type ExamBoard =
   | "AQA"
   | "Pearson Edexcel"
   | "OCR"
-  | "WJEC / Eduqas"
+  | "WJEC"
+  | "Eduqas"
   | "CCEA";
 
 export const EXAM_RACE_QUESTION_TARGET_PER_BOARD_SUBJECT_QUALIFICATION = 400;
@@ -26,7 +27,8 @@ export const GCSE_MATHS_EXAM_BOARDS: ExamBoard[] = [
   "AQA",
   "Pearson Edexcel",
   "OCR",
-  "WJEC / Eduqas",
+  "WJEC",
+  "Eduqas",
   "CCEA",
 ];
 
