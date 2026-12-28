@@ -4,6 +4,9 @@ import type { ExamRaceQuestion } from "./exam-race-question-bank";
  * Original AQA GCSE Mathematics (8300) practice questions.
  * The generators below create fixed, deterministic question records with
  * varied values. They are not copied from past papers or mark schemes.
+ * Specification references checked against AQA's online subject-content pages
+ * on 28 December 2026. The specification is available at:
+ * https://www.aqa.org.uk/subjects/mathematics/gcse/mathematics-8300/specification
  * Review the bank against the current specification before public release.
  */
 
