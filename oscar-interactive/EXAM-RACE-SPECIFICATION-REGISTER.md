@@ -310,3 +310,11 @@ A combination remains unavailable for board-specific play until:
 - Questions focus on transferable analytical skills and do not replace revision of the set texts selected by a student's centre.
 - The bank is connected to the Eduqas GCSE English Literature selector and gated by the 100-question readiness check.
 - Source: Eduqas GCSE English Literature C720QS specification and subject resources: https://www.eduqas.co.uk/qualifications/english-literature-gcse/
+
+
+## AQA A-level Biology 7402
+
+- Specification: AQA A-level Biology 7402.
+- The 100-question bank covers biological molecules and cells, membranes and transport, genetic information and gene expression, proteins and enzymes, exchange surfaces, transport in plants, photosynthesis, respiration, inheritance and evolution, ecology, homeostasis, nervous coordination and immunity.
+- The bank is connected to the AQA A-level Biology selector and uses the same completeness gate and no-repeat history as other board-specific banks.
+- Source: AQA A-level Biology 7402 specification: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402
