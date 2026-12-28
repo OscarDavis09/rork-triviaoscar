@@ -15,7 +15,7 @@ describe("Pearson Edexcel GCSE Chemistry 1CH0", () => {
     for (const q of PEARSON_GCSE_CHEMISTRY_1CH0_QUESTIONS) {
       expect(q).toMatchObject({qualification:"GCSE",subject:"Chemistry",examBoard:"Pearson Edexcel",specificationCode:"1CH0",originalityChecked:true});
       expect(q.answers).toHaveLength(4);
-      expect(new Set(q.answers).size).toBe(4);
+      expect(new Set(q.answers).size, `${q.id}: ${q.question} :: ${q.answers.join(" | ")}`).toBe(4);
       expect(q.correctAnswerIndex).toBeGreaterThanOrEqual(0);
       expect(q.correctAnswerIndex).toBeLessThan(4);
       expect(q.answers[q.correctAnswerIndex]).toBeTruthy();
