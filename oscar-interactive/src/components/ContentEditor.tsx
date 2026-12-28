@@ -332,7 +332,7 @@ export default function ContentEditor() {
       const defaultExpanded = key !== "triviaContent.questionBank"
         && !key.startsWith("examRaceQuestionBanks.")
         && key !== "examRaceGeneralQuestions";
-      const isExpanded = expanded[key] ?? defaultExpanded;
+      const isExpanded = expanded[key] ?? (searching ? true : defaultExpanded);
       const shouldIndex = searching || isExpanded;
       const leaves: Leaf[] = [];
       if (shouldIndex && deferredDraft) collectLeaves(getByPath(deferredDraft, path), path, leaves);
