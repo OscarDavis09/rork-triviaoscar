@@ -293,3 +293,11 @@ A combination remains unavailable for board-specific play until:
 - It contains 70 Foundation questions and 30 Higher questions. Foundation selections use the Foundation bank; Higher selections can include both Foundation and Higher questions.
 - The bank is connected to the Eduqas GCSE Maths selector with a Foundation/Higher tier control and the 100-question readiness check.
 - Source: Eduqas GCSE Mathematics C300QS specification and subject resources: https://www.eduqas.co.uk/qualifications/mathematics-gcse/
+
+
+## Eduqas GCSE English Language C700QS
+
+- Specification: Eduqas GCSE English Language C700QS.
+- The 100-question bank covers reading comprehension, inference and evidence, language analysis, structure, viewpoint and tone, comparison, transactional writing, creative writing, technical accuracy and exam strategy.
+- The bank is connected to the Eduqas GCSE English Language selector and gated by the 100-question readiness check.
+- Source: Eduqas GCSE English Language C700QS specification and subject resources: https://www.eduqas.co.uk/qualifications/english-language-gcse/
