@@ -449,3 +449,11 @@ A combination remains unavailable for board-specific play until:
 - Questions focus on transferable literary analysis rather than assuming a particular centre's set-text choices.
 - The bank is connected to the Eduqas A-level English Literature selector and gated by the common 100-question readiness check.
 - Source: Eduqas A-level English Literature A720QS specification and subject resources: https://www.eduqas.co.uk/qualifications/english-literature-as-a-level/
+
+
+## Pearson Edexcel A-level Chemistry 9CH0
+
+- Specification: Pearson Edexcel A-level Chemistry 9CH0.
+- The 100-question bank covers atomic structure, bonding, quantitative chemistry, energetics, kinetics and equilibrium, redox and electrochemistry, periodicity and transition metals, organic mechanisms, functional-group synthesis and analytical chemistry.
+- The bank is connected to the Pearson Edexcel A-level Chemistry selector and gated by the common 100-question readiness check.
+- Source: Pearson Edexcel A-level Chemistry 9CH0 specification: https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/chemistry-2015.html
