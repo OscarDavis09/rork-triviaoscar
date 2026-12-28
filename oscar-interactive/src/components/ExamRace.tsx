@@ -830,7 +830,23 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
           <section className="rounded-3xl border border-slate-700 bg-slate-900 p-6 shadow-xl sm:p-8">
             <div className="mb-6 flex items-center justify-between gap-3">
               <span className="rounded-full bg-cyan-400/15 px-3 py-2 text-sm font-bold text-cyan-300">
-                {bankHeaderText}</span>
+                {bankHeaderText}
+              </span>
+              <span className="text-sm text-slate-400">
+                {copy("questionLabel", "Question")} {index + 1} {copy("questionOf", "of")} {questions.length}
+              </span>
+            </div>
+
+            <div className="mb-6 h-2 overflow-hidden rounded-full bg-slate-700">
+              <div
+                className="h-full rounded-full bg-cyan-400 transition-all"
+                style={{ width: `${((index + (stage === "feedback" ? 1 : 0)) / questions.length) * 100}%` }}
+              />
+            </div>
+
+            <div className="mb-6 flex items-center justify-between rounded-2xl bg-slate-800 p-4">
+              <div>
+                <p className="text-xs uppercase tracking-wider text-slate-400">{copy("score", "Your score")}</p>
                 <p className="text-2xl font-black text-cyan-300">{score.toLocaleString()}</p>
               </div>
               <div className="text-center">
