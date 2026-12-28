@@ -327,20 +327,26 @@ export default function ContentEditor() {
       }
       return [{ key, path: [key] }];
     });
+    const searching = Boolean(deferredSearch.trim());
     return specs.map(({ key, path }) => {
+      const defaultExpanded = key !== "triviaContent.questionBank"
+        && !key.startsWith("examRaceQuestionBanks.")
+        && key !== "examRaceGeneralQuestions";
+      const isExpanded = expanded[key] ?? defaultExpanded;
+      const shouldIndex = searching || isExpanded;
       const leaves: Leaf[] = [];
-      if (deferredDraft) collectLeaves(getByPath(deferredDraft, path), path, leaves);
+      if (shouldIndex && deferredDraft) collectLeaves(getByPath(deferredDraft, path), path, leaves);
       const title = SECTION_TITLES[key] ?? (path[0] === "examRaceQuestionBanks"
         ? "Exam Race — " + path[1].split("-").map((part) => ["gcse", "aqa", "ocr", "wjec"].includes(part.toLowerCase()) ? part.toUpperCase() : part.charAt(0).toUpperCase() + part.slice(1)).join(" ")
         : path.length > 1
           ? "Oscar’s Trivia — " + path[1].replace(/([a-z])([A-Z])/g, "$1 $2")
           : key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (c) => c.toUpperCase()));
-      const filtered = deferredSearch.trim()
+      const filtered = searching
         ? leaves.filter((leaf) => `${title} ${leafLabel(leaf.path.slice(path.length))} ${leaf.text}`.toLowerCase().includes(deferredSearch.toLowerCase()))
         : leaves;
-      return { key, path, title, leaves: filtered, total: leaves.length };
-    }).filter((section) => section.leaves.length > 0);
-  }, [deferredDraft, deferredSearch]);
+      return { key, path, title, leaves: filtered, total: leaves.length, isExpanded };
+    }).filter((section) => !searching || section.leaves.length > 0);
+  }, [deferredDraft, deferredSearch, expanded]);
 
   if (!authed) {
     return (
@@ -416,13 +422,13 @@ export default function ContentEditor() {
           </div>
         )}
 
-        {draft && sections.map(({ key, path, title, leaves, total }) => (
+        {draft && sections.map(({ key, path, title, leaves, total, isExpanded }) => (
           <section key={key} className="mt-5 overflow-hidden rounded-2xl border border-[#D9DEE6] bg-white">
             <button type="button" onClick={() => setExpanded((prev) => ({ ...prev, [key]: !(prev[key] ?? (search.trim() ? true : key !== "triviaContent.questionBank" && !key.startsWith("examRaceQuestionBanks.") && key !== "examRaceGeneralQuestions")) }))} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-[#F8FAFC]">
-              <span><span className="block font-bold text-[#10243E]">{title}</span><span className="mt-1 block text-xs text-[#71809A]">{search ? `${leaves.length} matching` : `${total} editable fields`}</span></span>
-              {(expanded[key] ?? (search.trim() ? true : key !== "triviaContent.questionBank" && !key.startsWith("examRaceQuestionBanks."))) ? <ChevronDown className="h-5 w-5 shrink-0" /> : <ChevronRight className="h-5 w-5 shrink-0" />}
+              <span><span className="block font-bold text-[#10243E]">{title}</span><span className="mt-1 block text-xs text-[#71809A]">{search ? `${leaves.length} matching` : isExpanded ? `${total} editable fields` : "Expand to load editable fields"}</span></span>
+              {isExpanded ? <ChevronDown className="h-5 w-5 shrink-0" /> : <ChevronRight className="h-5 w-5 shrink-0" />}
             </button>
-            {(expanded[key] ?? (search.trim() ? true : key !== "triviaContent.questionBank" && !key.startsWith("examRaceQuestionBanks."))) && <div className="space-y-4 border-t border-[#E7EBF0] p-5">
+            {isExpanded && <div className="space-y-4 border-t border-[#E7EBF0] p-5">
               {leaves.map((leaf) => {
                 const label = leafLabel(leaf.path.slice(path.length));
                 const id = leaf.path.join(".");
@@ -441,13 +447,13 @@ export default function ContentEditor() {
                       />
                     ) : long ? (
                       <textarea
-                        id={"f-" + id} rows={4} value={leaf.text}
+                        id={"f-" + id} rows={4} value={currentText}
                         onChange={(e) => { setDraft((current) => current ? updateByPath(current, leaf.path, e.target.value, false) : current); }}
                         className="mt-1 w-full rounded-xl border border-[#D9DEE6] px-3 py-2 leading-relaxed outline-none focus:border-[#0E7C7B]"
                       />
                     ) : (
                       <input
-                        id={"f-" + id} type="text" value={leaf.text}
+                        id={"f-" + id} type="text" value={currentText}
                         onChange={(e) => { setDraft((current) => current ? updateByPath(current, leaf.path, e.target.value, false) : current); }}
                         className="mt-1 w-full rounded-xl border border-[#D9DEE6] px-3 py-2 outline-none focus:border-[#0E7C7B]"
                       />
