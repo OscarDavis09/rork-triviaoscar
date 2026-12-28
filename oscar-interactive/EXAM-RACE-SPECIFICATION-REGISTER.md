@@ -552,3 +552,12 @@ A combination remains unavailable for board-specific play until:
 - The bank is connected to the OCR A-level Chemistry selector and gated by the common 100-question readiness check.
 - H432 and H433 use different course structures and H433 is context-led. This shared bank covers overlapping chemistry concepts and should not be described as complete route-specific coverage; a future selector for Chemistry A versus Chemistry B would allow dedicated banks.
 - Official sources: https://www.ocr.org.uk/qualifications/as-and-a-level/chemistry-a-h032-h432-from-2015/ and https://www.ocr.org.uk/qualifications/as-and-a-level/chemistry-b-salters-h033-h433-from-2015/
+
+
+## OCR A-level Physics A (H556) and Physics B (H557)
+
+- Specifications: OCR A-level Physics A H556 (Version 3.0, 2026) and Physics B (Advancing Physics) H557 (Version 2.9, 2026).
+- The 100-question bank covers shared advanced physics foundations: measurement and data analysis, mechanics and momentum, work and energy, waves and quantum phenomena, electricity and capacitors, electric/magnetic/gravitational fields, thermal physics and oscillations, nuclear and particle physics, astrophysics, medical imaging and practical methods.
+- The bank is connected to the OCR A-level Physics selector and gated by the common 100-question readiness check.
+- H556 and H557 use different module structures and H557 has a stronger context-led emphasis. This shared bank covers overlapping physics concepts and should not be described as complete route-specific coverage; a future selector for Physics A versus Physics B would allow dedicated banks.
+- Official sources: https://www.ocr.org.uk/qualifications/as-and-a-level-gce/physics-a-h156-h556-from-2015/ and https://www.ocr.org.uk/qualifications/as-and-a-level/physics-b-advancing-physics-h157-h557-from-2015/
