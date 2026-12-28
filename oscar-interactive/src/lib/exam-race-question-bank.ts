@@ -60,10 +60,17 @@ export function getVerifiedBankStatus(
       question.subject === key.subject &&
       question.examBoard === key.examBoard,
   );
-  const uniqueIds = new Set(matching.map((question) => question.id));
+  const uniqueIds = new Set(matching.map((question) => question.id.trim()));
+  const uniqueQuestionText = new Set(matching.map((question) => question.question.trim()));
   const verified = matching.filter(
     (question) =>
       question.id.trim().length > 0 &&
+      question.question.trim().length > 0 &&
+      question.answers.length === 4 &&
+      new Set(question.answers.map((answer) => answer.trim())).size === 4 &&
+      question.correctAnswerIndex >= 0 &&
+      question.correctAnswerIndex < 4 &&
+      question.explanation.trim().length > 0 &&
       question.specificationCode.trim().length > 0 &&
       question.specificationVersion.trim().length > 0 &&
       question.topic.trim().length > 0 &&
@@ -76,9 +83,11 @@ export function getVerifiedBankStatus(
   return {
     total: matching.length,
     unique: uniqueIds.size,
+    uniqueQuestionText: uniqueQuestionText.size,
     verified: verified.length,
     target: EXAM_RACE_TARGET_PER_BANK,
     ready: uniqueIds.size >= EXAM_RACE_TARGET_PER_BANK &&
+      uniqueQuestionText.size >= EXAM_RACE_TARGET_PER_BANK &&
       verified.length >= EXAM_RACE_TARGET_PER_BANK,
   };
 }
