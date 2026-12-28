@@ -119,3 +119,25 @@ export function selectUnseenQuestions<T extends { id: string }>(
 
   return pool;
 }
+
+/**
+ * Select a deterministic, evenly spaced 100-question sample from a larger
+ * generated bank and rebalance answer positions after sampling.
+ */
+export function selectHundredQuestionSample(
+  questions: ExamRaceQuestion[],
+): ExamRaceQuestion[] {
+  const sampled = questions.filter((_, index) => index % 4 === 0).slice(0, 100);
+  return sampled.map((question, index) => {
+    const shift = index % 4;
+    const answers = [
+      ...question.answers.slice(shift),
+      ...question.answers.slice(0, shift),
+    ] as [string, string, string, string];
+    return {
+      ...question,
+      answers,
+      correctAnswerIndex: ((question.correctAnswerIndex - shift + 4) % 4) as 0 | 1 | 2 | 3,
+    };
+  });
+}
