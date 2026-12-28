@@ -812,16 +812,16 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
             <div className="mb-6 rounded-2xl border border-slate-700 bg-slate-800/70 p-4" aria-live="polite">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="font-bold text-white">{copy("bankHeading", "Board-specific bank development")}</p>
-                <p className="text-sm font-semibold text-cyan-300">{EXAM_RACE_CATALOG_READY} / {EXAM_RACE_CATALOG_ELIGIBLE} eligible combinations completed</p>
+                <p className="text-sm font-semibold text-cyan-300">{EXAM_RACE_CATALOG_READY} / {EXAM_RACE_CATALOG_ELIGIBLE} {copy("catalogCompletedSuffix", "eligible combinations completed")}</p>
               </div>
-              <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-700" role="progressbar" aria-label="Tracked Exam Race combinations with completed question banks" aria-valuemin={0} aria-valuemax={EXAM_RACE_CATALOG_ELIGIBLE} aria-valuenow={EXAM_RACE_CATALOG_READY}>
+              <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-700" role="progressbar" aria-label={copy("catalogProgressAria", "Tracked Exam Race combinations with completed question banks")} aria-valuemin={0} aria-valuemax={EXAM_RACE_CATALOG_ELIGIBLE} aria-valuenow={EXAM_RACE_CATALOG_READY}>
                 <div className="h-full rounded-full bg-cyan-400 transition-all" style={{ width: `${(EXAM_RACE_CATALOG_READY / EXAM_RACE_CATALOG_TOTAL) * 100}%` }} />
               </div>
               <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                {EXAM_RACE_CATALOG_REMAINING} eligible combinations still need specification review and question writing. {EXAM_RACE_CATALOG_NOT_OFFERED} tracked combinations are currently marked as not offered by their board. Only completed, checked banks will unlock as board-specific practice.
+                {EXAM_RACE_CATALOG_REMAINING} {copy("catalogRemaining", "eligible combinations still need specification review and question writing.")} {EXAM_RACE_CATALOG_NOT_OFFERED} {copy("catalogNotOffered", "tracked combinations are currently marked as not offered by their board.")} Only completed, checked banks will unlock as board-specific practice.
               </p>
               <p className="mt-2 text-xs text-slate-500">
-                Qualification codes confirmed so far: {EXAM_RACE_CATALOG_AVAILABILITY_CONFIRMED} of {EXAM_RACE_CATALOG_TOTAL} combinations. This is separate from completed question banks.
+                {copy("qualificationConfirmed", "Qualification codes confirmed so far:")} {EXAM_RACE_CATALOG_AVAILABILITY_CONFIRMED} of {EXAM_RACE_CATALOG_TOTAL} {copy("qualificationSuffix", "combinations. This is separate from completed question banks.")}
               </p>
             </div>
 
@@ -845,7 +845,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
 
             <div className="mb-7 grid gap-4 rounded-2xl border border-cyan-400/30 bg-cyan-400/5 p-4 sm:grid-cols-2">
               <label className="block text-sm font-semibold text-slate-200">
-                Exam board
+                {copy("examBoardLabel", "Exam board")}
                 <select
                   value={examBoard}
                   onChange={(event) => setExamBoard(event.target.value)}
@@ -858,7 +858,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
               </label>
               {level === "GCSE" && subject === "English Language" && examBoard === "Pearson Edexcel" ? (
                 <label className="block text-sm font-semibold text-slate-200">
-                  Specification
+                  {copy("specificationLabel", "Specification")}
                   <select value={pearsonEnglishLanguageSpec} onChange={(event) => setPearsonEnglishLanguageSpec(event.target.value as "1EN0" | "1EN2")} className="mt-2 w-full rounded-xl border border-slate-600 bg-slate-800 p-3 text-white">
                     <option value="1EN0">English Language (1EN0)</option>
                     <option value="1EN2">English Language 2.0 (1EN2)</option>
@@ -867,21 +867,21 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
               ) : null}
               {level === "GCSE" && subject === "Maths" && ["AQA", "Pearson Edexcel", "OCR", "WJEC", "Eduqas"].includes(examBoard) ? (
                 <label className="block text-sm font-semibold text-slate-200">
-                  Exam tier
+                  {copy("tierLabel", "Exam tier")}
                   <select
                     value={tier}
                     onChange={(event) => setTier(event.target.value as "Foundation" | "Higher")}
                     className="mt-2 w-full rounded-xl border border-slate-600 bg-slate-800 p-3 text-white"
                   >
-                    <option value="Foundation">Foundation</option>
-                    <option value="Higher">Higher</option>
+                    <option value="Foundation">{copy("foundationTier", "Foundation")}</option>
+                    <option value="Higher">{copy("higherTier", "Higher")}</option>
                   </select>
                 </label>
               ) : null}
               <p className="text-xs leading-relaxed text-slate-400 sm:col-span-2">
                 {usesBoardSpecificBank
                   ? usesOcrAlevelEnglishLiteratureBank ? "Verified board-specific bank · OCR A-level English Literature (H472)." : usesOcrAlevelMathsBank ? "Verified board-specific bank · OCR A-level Mathematics (H240/H640)." : usesOcrAlevelPhysicsBank ? "Verified board-specific bank · OCR A-level Physics (H556/H557)." : usesOcrAlevelChemistryBank ? "Verified board-specific bank · OCR A-level Chemistry (H432/H433)." : usesOcrAlevelBiologyBank ? "Verified board-specific bank · OCR A-level Biology (H420/H422)." : usesOcrAlevelEnglishLanguageBank ? "Verified board-specific bank · OCR A-level English Language (H470)." : usesOcrPhysicsBank ? "Verified board-specific bank · OCR GCSE Physics (J249/J259)." : usesOcrChemistryBank ? "Verified board-specific bank · OCR GCSE Chemistry (J248/J258)." : usesOcrBiologyBank ? "Verified board-specific bank · OCR GCSE Biology (J247/J257)." : usesOcrEnglishLanguageBank ? "Verified board-specific bank · OCR GCSE English Language (J351)." : usesOcrEnglishLiteratureBank ? "Verified board-specific bank · OCR GCSE English Literature (J352)." : usesPearsonAlevelEnglishLiteratureBank ? "Verified board-specific bank · Pearson Edexcel A-level English Literature (9ET0)." : usesPearsonAlevelEnglishLanguageBank ? "Verified board-specific bank · Pearson Edexcel A-level English Language (9EN0)." : usesPearsonAlevelMathsBank ? "Verified board-specific bank · Pearson Edexcel A-level Mathematics (9MA0)." : usesPearsonAlevelBiologyBank ? "Verified board-specific bank · Pearson Edexcel A-level Biology (9BI0/9BN0)." : usesPearsonAlevelPhysicsBank ? "Verified board-specific bank · Pearson Edexcel A-level Physics (9PH0)." : usesPearsonAlevelChemistryBank ? "Verified board-specific bank · Pearson Edexcel A-level Chemistry (9CH0)." : usesEduqasAlevelEnglishLiteratureBank ? "Verified board-specific bank · Eduqas A-level English Literature (A720QS)." : usesEduqasAlevelEnglishLanguageBank ? "Verified board-specific bank · Eduqas A-level English Language (A700QS)." : usesEduqasAlevelPhysicsBank ? "Verified board-specific bank · Eduqas A-level Physics (A420QS)." : usesEduqasAlevelChemistryBank ? "Verified board-specific bank · Eduqas A-level Chemistry (A410QS)." : usesEduqasAlevelBiologyBank ? "Verified board-specific bank · Eduqas A-level Biology (A400QS)." : usesWjecAlevelEnglishLiteratureBank ? "Verified board-specific bank · WJEC A-level English Literature (1720QS)." : usesWjecAlevelEnglishLanguageBank ? "Verified board-specific bank · WJEC A-level English Language (1700QS)." : usesWjecAlevelPhysicsBank ? "Verified board-specific bank · WJEC A-level Physics (1420QS)." : usesWjecAlevelChemistryBank ? "Verified board-specific bank · WJEC A-level Chemistry (1410QS)." : usesWjecAlevelBiologyBank ? "Verified board-specific bank · WJEC A-level Biology (1400QS)." : usesWjecAlevelMathsBank ? "Verified board-specific bank · WJEC A-level Mathematics (1300QS)." : usesWjecBiologyBank ? "Verified board-specific bank · WJEC GCSE Biology (3400QS)." : usesWjecChemistryBank ? "Verified board-specific bank · WJEC GCSE Chemistry (3410QS)." : usesWjecPhysicsBank ? "Verified board-specific bank · WJEC GCSE Physics (3420QS)." : usesWjecMathsBank ? "Verified board-specific bank · WJEC GCSE Mathematics and Numeracy (3320QD)." : usesEduqasMathsBank ? "Verified board-specific bank · Eduqas GCSE Mathematics (C300QS)." : usesEduqasEnglishLanguageBank ? "Verified board-specific bank · Eduqas GCSE English Language (C700QS)." : usesEduqasEnglishLiteratureBank ? "Verified board-specific bank · Eduqas GCSE English Literature (C720QS)." : usesAqaAlevelEnglishLiteratureBank ? "Verified board-specific bank · AQA A-level English Literature (7712/7717)." : usesAqaAlevelEnglishLanguageBank ? "Verified board-specific bank · AQA A-level English Language (7702)." : usesAqaAlevelMathsBank ? "Verified board-specific bank · AQA A-level Mathematics (7357)." : usesAqaAlevelPhysicsBank ? "Verified board-specific bank · AQA A-level Physics (7408)." : usesAqaAlevelChemistryBank ? "Verified board-specific bank · AQA A-level Chemistry (7405)." : usesAqaAlevelBiologyBank ? "Verified board-specific bank · AQA A-level Biology (7402)." : usesAqaEnglishLanguageBank ? "Verified board-specific bank · AQA GCSE English Language (8700)." : usesAqaBiologyBank ? "Verified board-specific bank · AQA GCSE Biology (8461)." : usesAqaChemistryBank ? "Verified board-specific bank · AQA GCSE Chemistry (8462)." : usesAqaPhysicsBank ? "Verified board-specific bank · AQA GCSE Physics (8463)." : usesAqaEnglishLiteratureBank ? "Verified board-specific bank · AQA GCSE English Literature (8702)." : usesPearsonEnglishLanguageBank ? `Verified board-specific bank · Pearson Edexcel GCSE English Language (${pearsonEnglishLanguageSpec}).` : usesPearsonEnglishLiteratureBank ? "Verified board-specific bank · Pearson Edexcel GCSE English Literature (1ET0)." : usesPearsonBiologyBank ? "Verified board-specific bank · Pearson Edexcel GCSE Biology (1BI0)." : usesPearsonChemistryBank ? "Verified board-specific bank · Pearson Edexcel GCSE Chemistry (1CH0)." : usesPearsonPhysicsBank ? "Verified board-specific bank · Pearson Edexcel GCSE Physics (1PH0)." : usesAqaMathsBank ? "Verified board-specific bank · AQA GCSE Maths (8300)." : usesPearsonMathsBank ? "Verified board-specific bank · Pearson Edexcel GCSE Maths (1MA1)." : "Verified board-specific bank · OCR GCSE Maths (J560)."
-                  : "General revision practice for now. This selection's board-specific question bank is still being built and will not be presented as exam-board-verified."}
+                  : copy("generalBankNote", "General revision practice for now. This selection's board-specific question bank is still being built and will not be presented as exam-board-verified.")}
               </p>
             </div>
 
@@ -898,7 +898,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
                   </span>
                 ))}
                 <span className="rounded-full bg-cyan-400/20 px-3 py-1 text-xs font-bold text-cyan-300">
-                  YOU
+                  {copy("youLabel", "YOU")}
                 </span>
               </div>
             </div>
@@ -907,13 +907,13 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
               <p className="text-2xl font-black text-cyan-300">{unseenQuestionCount > 0 ? unseenQuestionCount : availableQuestionCount}</p>
               <p className="text-xs text-slate-400">{usesBoardSpecificBank
                 ? unseenQuestionCount > 0
-                  ? `${unseenQuestionCount} unseen ${examBoard} ${tier} questions left`
-                  : `All ${availableQuestionCount} questions completed · fresh shuffled cycle ready`
+                  ? `${unseenQuestionCount} ${copy("questionsLeftBoard", "unseen questions left")} ${examBoard} ${tier}`
+                  : `All ${availableQuestionCount} ${copy("allBoardQuestionsDone", "questions completed · fresh shuffled cycle ready")}`
                 : unseenQuestionCount > 0
-                  ? `${unseenQuestionCount} unseen general revision questions left`
-                  : `All ${availableQuestionCount} general questions completed · fresh shuffled cycle ready`}</p>
+                  ? `${unseenQuestionCount} ${copy("questionsLeftGeneral", "unseen general revision questions left")}`
+                  : `All ${availableQuestionCount} general ${copy("allQuestionsDone", "questions completed · fresh shuffled cycle ready")}`}</p>
             </div>
-            <p className="mb-4 text-center text-xs text-slate-400">Next race: {nextRoundQuestionCount} question{nextRoundQuestionCount === 1 ? "" : "s"} · shuffled from your unseen questions</p>
+            <p className="mb-4 text-center text-xs text-slate-400">{copy("nextRaceLabel", "Next race:")} {nextRoundQuestionCount} {nextRoundQuestionCount === 1 ? copy("questionWord", "question") : copy("questionPlural", "questions")} · shuffled from your unseen questions</p>
             <button
               onClick={startRace}
               disabled={availableQuestionCount === 0}
@@ -934,7 +934,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
                 {level} · {subject}{usesBoardSpecificBank ? (usesOcrAlevelEnglishLiteratureBank ? " · OCR H472" : usesOcrAlevelMathsBank ? " · OCR H240/H640" : usesOcrAlevelPhysicsBank ? " · OCR H556/H557" : usesOcrAlevelChemistryBank ? " · OCR H432/H433" : usesOcrAlevelBiologyBank ? " · OCR H420/H422" : usesOcrAlevelEnglishLanguageBank ? " · OCR H470" : usesOcrPhysicsBank ? " · OCR J249/J259" : usesOcrChemistryBank ? " · OCR J248/J258" : usesOcrBiologyBank ? " · OCR J247/J257" : usesOcrEnglishLanguageBank ? " · OCR J351" : usesOcrEnglishLiteratureBank ? " · OCR J352" : usesWjecBiologyBank ? " · WJEC 3400QS" : usesWjecChemistryBank ? " · WJEC 3410QS" : usesWjecPhysicsBank ? " · WJEC 3420QS" : usesWjecMathsBank ? ` · WJEC 3320QD · ${tier}` : usesEduqasMathsBank ? ` · Eduqas C300QS · ${tier}` : usesEduqasEnglishLanguageBank ? " · Eduqas C700QS" : usesEduqasEnglishLiteratureBank ? " · Eduqas C720QS" : usesAqaEnglishLanguageBank ? " · AQA 8700" : usesAqaBiologyBank ? " · AQA 8461" : usesAqaChemistryBank ? " · AQA 8462" : usesAqaPhysicsBank ? " · AQA 8463" : usesAqaEnglishLiteratureBank ? " · AQA 8702" : usesPearsonEnglishLanguageBank ? ` · Pearson Edexcel ${pearsonEnglishLanguageSpec}` : usesPearsonBiologyBank ? " · Pearson Edexcel 1BI0" : usesPearsonChemistryBank ? " · Pearson Edexcel 1CH0" : usesPearsonPhysicsBank ? " · Pearson Edexcel 1PH0" : usesPearsonEnglishLiteratureBank ? " · Pearson Edexcel 1ET0" : usesAqaMathsBank ? ` · AQA 8300 · ${tier}` : usesPearsonMathsBank ? ` · Pearson Edexcel 1MA1 · ${tier}` : ` · OCR J560 · ${tier}`) : " · General revision"}
               </span>
               <span className="text-sm text-slate-400">
-                Question {index + 1} of {questions.length}
+                {copy("questionLabel", "Question")} {index + 1} {copy("questionOf", "of")} {questions.length}
               </span>
             </div>
 
@@ -1003,33 +1003,33 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
                 onClick={skipQuestion}
                 className="mt-4 w-full rounded-xl border border-slate-600 py-3 text-sm font-semibold text-slate-300 hover:border-slate-400 hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
               >
-                SKIP THIS QUESTION
+                {copy("skipButton", "SKIP THIS QUESTION")}
               </button>
             )}
 
             {stage === "feedback" && (
               <div role="status" aria-live="polite" className="mt-6 rounded-2xl border border-slate-700 bg-slate-800 p-5">
                 <p className={`mb-2 font-bold ${selected === -1 || selected === -2 ? "text-amber-300" : selected === current.correct ? "text-green-400" : "text-red-400"}`}>
-                  {selected === -1 ? "Time is up. Take a look at the explanation." : selected === -2 ? "Question skipped. Take a look at the explanation." : selected === current.correct ? "Correct! Great work." : "Not quite. Keep going!"}
+                  {selected === -1 ? copy("feedbackTimeUp", "Time is up. Take a look at the explanation.") : selected === -2 ? copy("feedbackSkipped", "Question skipped. Take a look at the explanation.") : selected === current.correct ? copy("feedbackCorrect", "Correct! Great work.") : copy("feedbackIncorrect", "Not quite. Keep going!")}
                 </p>
                 {selected !== null && selected >= 0 && selected === current.correct && (
                   <>
-                    <p className="mb-1 text-sm font-bold text-cyan-300">+{lastPoints.toLocaleString()} points earned</p>
-                    <p className="mb-2 text-xs text-slate-400">500 base · +{lastSpeedBonus} speed bonus · +{lastStreakBonus} streak bonus</p>
+                    <p className="mb-1 text-sm font-bold text-cyan-300">+{lastPoints.toLocaleString()} {copy("pointsEarned", "points earned")}</p>
+                    <p className="mb-2 text-xs text-slate-400">500 {copy("pointsBase", "base")} · +{lastSpeedBonus} {copy("pointsSpeed", "speed bonus")} · +{lastStreakBonus} {copy("pointsStreak", "streak bonus")}</p>
                   </>
                 )}
                 {selected !== -1 && selected !== current.correct && (
-                  <p className="mb-2 text-sm text-slate-400">No points for this question. Your streak resets, but your total score is not reduced.</p>
+                  <p className="mb-2 text-sm text-slate-400">{copy("noPoints", "No points for this question. Your streak resets, but your total score is not reduced.")}</p>
                 )}
                 <p className="text-sm leading-relaxed text-slate-300">{current.explanation}</p>
                 {current.learningObjective && (
-                  <p className="mt-3 text-xs text-slate-400">Skill focus: {current.learningObjective}</p>
+                  <p className="mt-3 text-xs text-slate-400">{copy("skillFocus", "Skill focus:")} {current.learningObjective}</p>
                 )}
                 <button
                   onClick={nextQuestion}
                   className="mt-5 w-full rounded-xl bg-cyan-400 py-3 font-black text-slate-950 hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
                 >
-                  {index + 1 === questions.length ? "SEE MY RESULTS →" : "NEXT QUESTION →"}
+                  {index + 1 === questions.length ? copy("seeResults", "SEE MY RESULTS →") : copy("nextQuestionButton", "NEXT QUESTION →")}
                 </button>
               </div>
             )}
@@ -1040,13 +1040,13 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
           <section className="rounded-3xl border border-slate-700 bg-slate-900 p-6 shadow-xl sm:p-8">
             <div className="text-center">
               <div className="mb-3 text-6xl">{position === 1 ? "🏆" : position <= 5 ? "🥈" : "🏁"}</div>
-              <h2 className="text-3xl font-black">RACE COMPLETE!</h2>
+              <h2 className="text-3xl font-black">{copy("raceComplete", "RACE COMPLETE!")}</h2>
               <p className="mt-2 text-slate-400">{level} · {subject}{usesBoardSpecificBank ? (usesOcrEnglishLanguageBank ? " · OCR J351" : usesOcrEnglishLiteratureBank ? " · OCR J352" : usesWjecBiologyBank ? " · WJEC 3400QS" : usesWjecChemistryBank ? " · WJEC 3410QS" : usesWjecPhysicsBank ? " · WJEC 3420QS" : usesWjecMathsBank ? ` · WJEC 3320QD · ${tier}` : usesEduqasMathsBank ? ` · Eduqas C300QS · ${tier}` : usesEduqasEnglishLanguageBank ? " · Eduqas C700QS" : usesEduqasEnglishLiteratureBank ? " · Eduqas C720QS" : usesAqaEnglishLanguageBank ? " · AQA 8700" : usesAqaBiologyBank ? " · AQA 8461" : usesAqaChemistryBank ? " · AQA 8462" : usesAqaPhysicsBank ? " · AQA 8463" : usesAqaEnglishLiteratureBank ? " · AQA 8702" : usesPearsonEnglishLanguageBank ? ` · Pearson Edexcel ${pearsonEnglishLanguageSpec}` : usesPearsonEnglishLiteratureBank ? " · Pearson Edexcel 1ET0" : usesPearsonBiologyBank ? " · Pearson Edexcel 1BI0" : usesPearsonChemistryBank ? " · Pearson Edexcel 1CH0" : usesPearsonPhysicsBank ? " · Pearson Edexcel 1PH0" : usesAqaMathsBank ? ` · AQA 8300 · ${tier}` : usesPearsonMathsBank ? ` · Pearson Edexcel 1MA1 · ${tier}` : " · OCR J560") : " · General revision"}</p>
               <p className="mt-6 text-5xl font-black text-cyan-300">{position}{position === 1 ? "st" : position === 2 ? "nd" : position === 3 ? "rd" : "th"}</p>
-              <p className="mt-1 text-slate-400">out of 20 players</p>
-              <p className="mt-5 text-2xl font-bold">{score.toLocaleString()} points</p>
+              <p className="mt-1 text-slate-400">{copy("outOfPlayers", "out of 20 players")}</p>
+              <p className="mt-5 text-2xl font-bold">{score.toLocaleString()} {copy("pointsLabel", "points")}</p>
               <p className="mt-2 text-slate-400">
-                You got {answers.filter(Boolean).length} out of {questions.length} questions correct and beat {20 - position} rivals.
+                {copy("youGot", "You got")} {answers.filter(Boolean).length} {copy("outOf", "out of")} {questions.length} {copy("questionsCorrectAndBeat", "questions correct and beat")} {20 - position} {copy("rivalsLabel", "rivals.")}
               </p>
               <div className="mt-6 grid grid-cols-2 gap-3 text-left sm:grid-cols-3">
                 <div className="rounded-xl bg-slate-800 p-4"><p className="text-xs text-slate-400">{copy("accuracy", "Accuracy")}</p><p className="mt-1 text-2xl font-black">{Math.round((answers.filter(Boolean).length / Math.max(questions.length, 1)) * 100)}%</p></div>
@@ -1063,7 +1063,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
                     <p className="mt-1 text-xs text-slate-400">{copy("reviewNote", "Every question includes the correct answer and an explanation.")}</p>
                   </div>
                   <span className="rounded-full bg-amber-400/15 px-3 py-1 text-sm font-bold text-amber-300">
-                    {questionReviews.filter((item) => !item.isCorrect).length} to revisit
+                    {questionReviews.filter((item) => !item.isCorrect).length} {copy("toRevisit", "to revisit")}
                   </span>
                 </div>
                 <div className="space-y-4">
@@ -1083,7 +1083,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
                         <p className="mt-1 text-sm font-semibold text-green-300">{copy("correctAnswer", "Correct answer:")} {item.correctAnswer}</p>
                       )}
                       <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.explanation}</p>
-                      {item.learningObjective && <p className="mt-2 text-xs text-slate-400">Skill focus: {item.learningObjective}</p>}
+                      {item.learningObjective && <p className="mt-2 text-xs text-slate-400">{copy("skillFocus", "Skill focus:")} {item.learningObjective}</p>}
                     </div>
                   ))}
                 </div>
@@ -1103,7 +1103,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
                     <div className="flex items-center gap-3">
                       <span className="w-7 font-bold text-slate-400">{i + 1}.</span>
                       <span className={`font-semibold ${player.name === "YOU" ? "text-cyan-300" : ""}`}>
-                        {player.name}
+                        {player.name === "YOU" ? copy("youLabel", "YOU") : player.name}
                       </span>
                     </div>
                     <span className="font-bold">{player.score.toLocaleString()}</span>
@@ -1117,7 +1117,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
                 onClick={startRetryRace}
                 className="mt-7 w-full rounded-xl border border-amber-400/50 bg-amber-400/10 py-4 font-black text-amber-200 hover:bg-amber-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
               >
-                {copy("retryButton", "RETRY MISSED QUESTIONS →").replace("MISSED QUESTIONS", `MISSED QUESTION${answers.filter((answer) => !answer).length === 1 ? "" : "S"}`)}
+                {answers.filter((answer) => !answer).length === 1 ? copy("retrySingular", "RETRY MISSED QUESTION →") : copy("retryPlural", "RETRY MISSED QUESTIONS →")}
               </button>
             )}
 
@@ -1131,7 +1131,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
         )}
 
         <p className="mt-8 text-center text-xs text-slate-600">
-          Exam Race · Interactive Education · GCSE and A-level revision
+          {copy("footerLine", "Exam Race · Interactive Education · GCSE and A-level revision")}
         </p>
       </div>
     </main>
