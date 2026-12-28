@@ -39,13 +39,9 @@ const makeQuestion = (
   draft: Draft,
 ): ExamRaceQuestion => {
   const values = [draft.answer, ...draft.distractors].map(String);
-  const unique = [...new Set(values)];
-  if (unique.length !== 4) {
-    throw new Error(
-      `AQA GCSE Maths question ${id} must define four distinct answer options; found ${unique.length}.`,
-    );
-  }
-  const unshuffled = unique;
+  // Keep the authored options intact. The bank-readiness check and unit tests
+  // reject duplicate options without crashing the entire Exam Race module.
+  const unshuffled = values.slice(0, 4);
   // Rotate options deterministically so the correct answer is not always A.
   const rotation = id % 4;
   const rotated = [...unshuffled.slice(rotation), ...unshuffled.slice(0, rotation)];
