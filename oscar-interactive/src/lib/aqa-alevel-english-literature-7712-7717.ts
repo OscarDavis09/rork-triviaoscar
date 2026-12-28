@@ -111,7 +111,7 @@ const sets=[
 ["A reader notices a repeated image changes meaning across a text. This suggests","the motif develops as the text progresses","the image has no structural role","the text is necessarily non-fiction","the narrator is omniscient","Motifs can accumulate or alter significance through repetition and context."],
 ["A strong unseen-text response should","build a coherent argument from close analysis rather than identify techniques mechanically","list as many techniques as possible","avoid discussing effects","assume the first interpretation is final","Analysis explains how choices shape meaning and response."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const AQA_ALEVEL_ENGLISH_LITERATURE_7712_7717_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
