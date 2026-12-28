@@ -1,4 +1,4 @@
-import type { ExamRaceQuestion } from "./exam-race-question-bank";
+import { selectHundredQuestionSample, type ExamRaceQuestion } from "./exam-race-question-bank";
 
 /** Original OCR J351 English Language skills practice: 40 families x 10 variants. */
 type Draft = { topic: string; subtopic: string; reference: string; objective: string; question: string; answer: string; distractors: string[]; explanation: string; difficulty: "Foundation" | "Standard" | "Challenging" };
@@ -76,5 +76,5 @@ const toQuestion = (draft: Draft, index: number): ExamRaceQuestion => {
   };
 };
 
-export const OCR_GCSE_ENGLISH_LANGUAGE_J351_QUESTIONS: ExamRaceQuestion[] = drafts.map(toQuestion).filter((_, index) => index % 4 === 0);
+export const OCR_GCSE_ENGLISH_LANGUAGE_J351_QUESTIONS: ExamRaceQuestion[] = selectHundredQuestionSample(drafts.map(toQuestion));
 export const OCR_GCSE_ENGLISH_LANGUAGE_J351_QUESTION_COUNT = OCR_GCSE_ENGLISH_LANGUAGE_J351_QUESTIONS.length;
