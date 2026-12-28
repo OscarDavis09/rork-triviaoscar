@@ -131,6 +131,20 @@ const higherProblem=[
 ] as const;
 for(let i=0;i<10;i++){const [q,a,d1,d2,d3,why]=higherProblem[i];add("Higher","multi-step-problem-solving","WJEC 3320QD: higher problem solving","Solve multi-step problems involving bounds, surds, quadratics and proportion.",q,a,[d1,d2,d3],why);}
 
+const measurement=[
+ ["Convert 4500 g into kilograms.","4.5 kg","45 kg","0.45 kg","450 kg","Divide grams by 1000 to convert to kilograms."],
+ ["A circle has diameter 10 cm. Find its circumference in terms of π.","10π cm","5π cm","20π cm","100π cm","Circumference = π × diameter = 10π cm."],
+ ["A parallelogram has base 12 cm and perpendicular height 5 cm. Find its area.","60 cm²","34 cm²","120 cm²","17 cm²","Area = base × perpendicular height = 12 × 5 = 60 cm²."],
+ ["Find the surface area of a cuboid measuring 2 cm by 3 cm by 4 cm.","52 cm²","24 cm²","48 cm²","36 cm²","Surface area = 2(lw + lh + wh) = 2(6 + 8 + 12) = 52 cm²."],
+ ["Convert 1.75 hours into minutes.","105 minutes","75 minutes","115 minutes","175 minutes","1.75 × 60 = 105 minutes."],
+ ["Find the perimeter of a rectangle measuring 8 cm by 3 cm.","22 cm","24 cm","11 cm","48 cm","Perimeter = 2(8 + 3) = 22 cm."],
+ ["A triangular prism has triangular cross-sectional area 6 cm² and length 10 cm. Find its volume.","60 cm³","16 cm³","30 cm³","120 cm³","Volume = cross-sectional area × length = 6 × 10 = 60 cm³."],
+ ["A scale drawing uses 1:20. A length is 6 cm on the drawing. Find the actual length.","1.2 m","120 m","12 cm","3 m","6 × 20 = 120 cm = 1.2 m."],
+ ["Convert 2.5 m² into cm².","25 000 cm²","250 cm²","2500 cm²","250 000 cm²","1 m² = 10 000 cm², so 2.5 m² = 25 000 cm²."],
+ ["A trapezium has parallel sides 6 cm and 10 cm, with height 4 cm. Find its area.","32 cm²","64 cm²","40 cm²","16 cm²","Area = ½(a + b)h = ½(6 + 10) × 4 = 32 cm²."],
+] as const;
+for(let i=0;i<10;i++){const [q,a,d1,d2,d3,why]=measurement[i];add("Foundation","Geometry and measures","measurement-units-and-area","WJEC 3320QD: measurement and mensuration","Convert units and calculate perimeter, area, surface area and volume.",q,a,[d1,d2,d3],why);}
+
 const toQuestion=(draft:Draft,index:number):ExamRaceQuestion=>{
  const options=[draft.answer,...draft.distractors],shift=index%4;
  const answers=[...options.slice(shift),...options.slice(0,shift)] as [string,string,string,string];
