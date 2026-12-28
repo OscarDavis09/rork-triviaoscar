@@ -111,7 +111,7 @@ const sets=[
 ["For a rigid body in equilibrium, the sum of clockwise moments equals","the sum of anticlockwise moments","the resultant force","the mass of the body","the kinetic energy","Rotational equilibrium requires net moment to be zero."],
 ["A projectile's horizontal acceleration is zero when","air resistance is neglected","gravity is zero","its vertical velocity is zero","it reaches maximum height","Only gravity acts vertically, so horizontal velocity remains constant."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const OCR_ALEVEL_MATHS_H240_H640_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
