@@ -25,5 +25,7 @@ jobs:
           cache-dependency-path: oscar-interactive/package-lock.json
       - name: Install dependencies
         run: npm ci
+      - name: Check AQA question-bank integrity
+        run: npx vitest run src/lib/gcse-maths-aqa-8300.test.ts
       - name: Build application
         run: npm run build
