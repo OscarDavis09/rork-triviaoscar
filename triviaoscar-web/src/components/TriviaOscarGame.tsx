@@ -71,7 +71,7 @@ function loadData(): PlayerData {
 }
 
 export default function TriviaOscarGame({ content }: { content?: GameContentData }) {
-  const c = content ?? DEFAULT_CONTENT;
+  const c = content ?? DEFAULT_CONTENT;\n  const questionBank = c.questionBank?.length ? c.questionBank : QUESTIONS;
   const [data, setData] = useState<PlayerData>(() => emptyData());
   const [tab, setTab] = useState<"play" | "stats" | "awards" | "ranks">("play");
   const [game, setGame] = useState<GameState | null>(null);
@@ -123,7 +123,7 @@ export default function TriviaOscarGame({ content }: { content?: GameContentData
       current = g.daily[index] ?? null;
     } else {
       const cats = new Set<CategoryId>(dataRef.current.selected.length > 0 ? dataRef.current.selected : CATEGORIES.map((c) => c.id));
-      current = nextQuestion(g.mode, index, cats, new Set(g.used), dataRef.current.seenIDs);
+      current = nextQuestion(g.mode, index, cats, new Set(g.used), dataRef.current.seenIDs, questionBank);
     }
     return {
       ...g, index, current, outcome: null, phase: "question", timeLimit,
@@ -141,7 +141,7 @@ export default function TriviaOscarGame({ content }: { content?: GameContentData
     const base: GameState = {
       mode, phase: "question", index: 0, score: 0, streak: 0, lives: SURVIVAL_LIVES,
       marks: [], current: null, outcome: null, timeLimit: BASE_TIME, deadline: 0,
-      used: [], daily: mode === "daily" ? dailySet(today) : [],
+      used: [], daily: mode === "daily" ? dailySet(today, questionBank) : [],
       bestStreak: 0, totalSeconds: 0, fastCorrect: 0,
       previousBest: bestScore(d, mode), result: null,
     };
@@ -153,7 +153,7 @@ export default function TriviaOscarGame({ content }: { content?: GameContentData
     buzz(15);
     setGame(loadAt(base, 0));
     setNow(Date.now());
-  }, [buzz, loadAt, persist]);
+  }, [buzz, loadAt, persist, questionBank]);
 
   /* ---------- answering ---------- */
   const finishGame = useCallback((g: GameState): GameState => {
@@ -528,13 +528,13 @@ function Home({ content, data, onPlay, onToggle, onMixAll }: {
       </section>
 
       <p className="flex items-center gap-2 pt-1 text-xs text-[#A39DB0]">
-        <Timer className="h-4 w-4 shrink-0" /> {content.footerLine} {QUESTIONS.length} questions
+        <Timer className="h-4 w-4 shrink-0" /> {content.footerLine} {questionBank.length} questions
       </p>
 
       <section className="space-y-3 border-t border-white/10 pt-5 text-[15px] leading-relaxed text-[#CFC9DC]" aria-label={content.aboutHeading}>
         <h2 className="text-xl font-bold text-white">{content.aboutHeading}</h2>
         <p>
-          {content.aboutPara1} {QUESTIONS.length} {content.aboutPara2}</p>
+          {content.aboutPara1} {questionBank.length} {content.aboutPara2}</p>
         <h2 className="pt-1 text-xl font-bold text-white">{content.howHeading}</h2>
         <p>
           {content.howPara}</p>
