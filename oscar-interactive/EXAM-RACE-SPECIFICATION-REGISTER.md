@@ -526,3 +526,11 @@ A combination remains unavailable for board-specific play until:
 - The bank is connected to the OCR GCSE Physics selector and gated by the common 100-question readiness check.
 - The two specifications have distinct topic structures and some route-specific content. The shared bank should not be described as comprehensive route-specific coverage; a future selector for Physics A versus Physics B would allow dedicated question sets.
 - Official sources: https://www.ocr.org.uk/qualifications/gcse/gateway-science-suite-physics-a-j249-from-2016/ and https://www.ocr.org.uk/qualifications/gcse/twenty-first-century-science-suite-physics-b-j259-from-2016/
+
+
+## OCR A-level English Language H470
+
+- Specification: OCR A-level English Language H470, Specification Version 2.0 (2026).
+- The 100-question bank covers phonetics, phonology and prosodics; lexis and semantics; grammar and morphology; pragmatics; discourse; child language acquisition; language variation and identity; language in the media and power; language change; and independent research methods.
+- The bank is connected to the OCR A-level English Language selector and gated by the common 100-question readiness check.
+- Official source: https://www.ocr.org.uk/qualifications/as-a-level-gce/english-language-h070-h470-from-2015/
