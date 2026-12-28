@@ -2,7 +2,7 @@
  * Exam Race coverage catalogue.
  *
  * Availability confirmation and bank readiness are deliberately separate:
- * an official specification can exist while its 400-question bank is still
+ * an official specification can exist while its 100-question bank is still
  * being researched, written and quality-checked.
  */
 import type { ExamRaceBoard, ExamRaceQualification } from "@/lib/exam-race-question-bank";
@@ -41,7 +41,7 @@ export type ExamRaceCatalogEntry = {
   qualification: ExamRaceQualification;
   subject: ExamRaceSubject;
   examBoard: ExamRaceBoard;
-  targetQuestions: 400;
+  targetQuestions: 100;
   status: ExamRaceCatalogStatus;
   /** Official qualification codes confirmed on the awarding body's site. */
   specificationCodes: readonly string[];
@@ -146,7 +146,7 @@ export const EXAM_RACE_BANK_CATALOG: readonly ExamRaceCatalogEntry[] =
           qualification,
           subject,
           examBoard,
-          targetQuestions: 400 as const,
+          targetQuestions: 100 as const,
           status: isExistingBank
             ? ("ready" as const)
             : ("awaiting-specification-review" as const),
