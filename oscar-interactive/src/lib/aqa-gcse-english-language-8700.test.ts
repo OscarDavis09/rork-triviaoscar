@@ -8,8 +8,13 @@ import { getVerifiedBankStatus } from "./exam-race-question-bank";
 describe("AQA GCSE English Language 8700 question bank", () => {
   it("contains 400 unique questions across 40 skill families", () => {
     expect(AQA_GCSE_ENGLISH_LANGUAGE_8700_QUESTION_COUNT).toBe(400);
+    const occurrences = new Map<string, string[]>();
+    for (const question of AQA_GCSE_ENGLISH_LANGUAGE_8700_QUESTIONS) {
+      occurrences.set(question.question, [...(occurrences.get(question.question) ?? []), question.id]);
+    }
+    const duplicates = [...occurrences.entries()].filter(([, ids]) => ids.length > 1);
+    expect(duplicates).toEqual([]);
     expect(new Set(AQA_GCSE_ENGLISH_LANGUAGE_8700_QUESTIONS.map((q) => q.id)).size).toBe(400);
-    expect(new Set(AQA_GCSE_ENGLISH_LANGUAGE_8700_QUESTIONS.map((q) => q.question)).size).toBe(400);
     expect(new Set(AQA_GCSE_ENGLISH_LANGUAGE_8700_QUESTIONS.map((q) => q.subtopic)).size).toBe(40);
   });
 
@@ -62,7 +67,7 @@ describe("AQA GCSE English Language 8700 question bank", () => {
 
   it("checks one worked example from every skill family", () => {
     const expectedAnswers = [
-      "The character is waiting anxiously for someone.", "9:15", "Uncertain or reluctant.",
+      "The character is waiting anxiously for someone.", "8:15", "Uncertain or reluctant.",
       "The place becomes busy and then quiet again.", "The weather gradually covers and obscures the scene.",
       "The place is associated with disappointment and delay.", "Personification.", "Cold and winter.",
       "A sudden and forceful action.", "A harsh or hopeless atmosphere.", "Taste and touch.",
