@@ -141,6 +141,12 @@ export const DEFAULT_CONTENT: SiteContentData = {
     toolGrowthSentence: "At", toolGrowthTail: "annual growth the book reaches about", toolGrowthEnd: "in three years.",
     toolRule: "A useful rule of thumb: every", toolRuleMiddle: "of margin on a", toolRuleEnd: "book is worth about", toolRuleTail: "of yearly profit before tax — if the loans stay good.",
     toolDisclaimer: "Illustrative only. It assumes fee income of 0.6% of lending and that costs, margin and losses move exactly as you set them. Real banks also hold treasury assets, other income and one-off items. It is a thinking tool, not a forecast.",
+    chartBankStb: "Secure Trust Bank", chartBankMetro: "Metro Bank", chartBankArb: "Arbuthnot",
+    source1: "Secure Trust Bank — 2025 annual results", source2: "Secure Trust Bank — first-half 2026 results (13 August 2026)",
+    source3: "Metro Bank — full-year 2025 results (4 March 2026)", source4: "Metro Bank — Q3 2026 trading update (4 November 2026)",
+    source5: "Metro Bank — strategic review and formal sale process (12 November 2026)",
+    source6: "Arbuthnot Banking Group — audited final results for 2025 (26 March 2026)",
+    source7: "Arbuthnot Banking Group — Q3 2026 trading update (22 October 2026)",
   },
   triviaContent: {},
   homeCopy: {
