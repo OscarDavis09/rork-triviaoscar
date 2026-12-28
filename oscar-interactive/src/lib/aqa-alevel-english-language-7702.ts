@@ -111,7 +111,7 @@ const sets=[
 ["A reliable coding scheme should","apply clear and consistent categories to the data","change definitions whenever a result is inconvenient","exclude contradictory examples","depend only on one unrecorded judgement","Consistent operational definitions improve coding reliability."],
 ["A conclusion in an investigation should","answer the research question while acknowledging evidence and limitations","claim certainty beyond the data","ignore contradictory findings","introduce unrelated data","Conclusions should be proportionate to the evidence and recognise limitations."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const AQA_ALEVEL_ENGLISH_LANGUAGE_7702_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
