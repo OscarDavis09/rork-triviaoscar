@@ -104,9 +104,36 @@ Sources:
 
 **Important WJEC qualification transition:** standalone GCSE English Language (3700QS) and English Literature (3720QS) are legacy qualifications; new Year 10 cohorts from September 2025 move to GCSE English Language and Literature (3750QS single award / 3750QD double award). Cohorts from September 2026 have a further version (3755QS / 3755QD). The catalogue does not count those combined qualifications as two separate subject specifications: English Language and English Literature question banks need to be mapped to the appropriate strand and cohort version. Legacy GCSE Maths (3300QS / 3310QS) is also being replaced by GCSE Mathematics and Numeracy (3320QD, Double Award), which is now recorded under the Maths selection. The question bank must cover the correct Mathematics and Numeracy scope rather than assuming it is identical to the legacy Maths course.
 
+## Eduqas
+
+Eduqas GCSE and A-level routes are listed separately from WJEC's Wales qualifications. The verified subject/specification codes below are drawn from the Eduqas qualification pages.
+
+Sources:
+- GCSE Mathematics: https://www.wjec.co.uk/ed/qualifications/mathematics-gcse/
+- GCSE English Language: https://www.wjec.co.uk/ed/qualifications/english-language-gcse/
+- GCSE English Literature: https://www.wjec.co.uk/ed/qualifications/english-literature-gcse/
+- A-level Biology: https://www.wjec.co.uk/ed/qualifications/biology-asa-level/
+- A-level Chemistry: https://www.wjec.co.uk/ed/qualifications/chemistry-asa-level/
+- A-level Physics: https://www.wjec.co.uk/ed/qualifications/physics-asa-level/
+- A-level English Language: https://www.wjec.co.uk/ed/qualifications/english-language-asa-level/
+- A-level English Literature: https://www.wjec.co.uk/ed/qualifications/english-literature-asa-level/
+
+| Qualification | Subject | Specification code(s) |
+|---|---|---|
+| GCSE | Maths | C300QS |
+| GCSE | English Language | C700QS |
+| GCSE | English Literature | C720QS |
+| A-level | English Language | A700QS |
+| A-level | English Literature | A720QS |
+| A-level | Biology | A400QS |
+| A-level | Chemistry | A410QS |
+| A-level | Physics | A420QS |
+
+The current verification pass has not confirmed separate Eduqas GCSE Biology, Chemistry or Physics qualifications, nor Eduqas A-level Mathematics. Those combinations remain unconfirmed rather than borrowing WJEC or another board's specification.
+
 ## Still to verify
 
-Eduqas and WJEC must remain separate awarding-body routes even though both are part of the WJEC Group. CCEA's qualification codes and current specification versions still need direct verification. Do not infer any unverified route from another awarding body's syllabus.
+CCEA's qualification codes and current specification versions still need direct verification. Do not infer any unverified route from another awarding body's syllabus.
 
 ## Release rule
 
