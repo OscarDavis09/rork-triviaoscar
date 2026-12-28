@@ -110,12 +110,12 @@ for (let i = 0; i < 20; i += 1) {
   });
   drafts.push({
     topic: numberTopic, subtopic: "powers-roots", tier: "Higher",
-    difficulty: "Standard", spec: "AQA 8300 section 3.1 Number: powers and indices",
+    difficulty: "Challenging", spec: "AQA 8300 N7: calculate with fractional indices (Higher only)",
     objective: "Apply the index law for multiplying powers with the same base.",
-    question: `Simplify ${k}³ × ${k}².`,
-    answer: `${k}⁵`,
-    distractors: [`${k}⁶`, `${k}²`, `${k}⁸`],
-    explanation: `When multiplying powers with the same base, add the indices: 3 + 2 = 5, so the result is ${k}⁵.`,
+    question: `Simplify ${k}^(1/2) × ${k}^(3/2).`,
+    answer: `${k}²`,
+    distractors: [`${k}³`, `${k}`, `${k}⁴`],
+    explanation: `When multiplying powers with the same base, add the indices: 1/2 + 3/2 = 2, so the result is ${k}².`,
   });
 
   // Algebra: substitution, simplifying, equations and sequences.
@@ -223,8 +223,8 @@ for (let i = 0; i < 20; i += 1) {
     explanation: `Volume = length × width × height = ${x} × ${y} × ${k} = ${x * y * k} cm³.`,
   });
   drafts.push({
-    topic: geometryTopic, subtopic: "pythagoras", tier: "Higher",
-    difficulty: "Standard", spec: "AQA 8300 section 3.4 Geometry and measures: Pythagoras theorem",
+    topic: geometryTopic, subtopic: "pythagoras", tier: "Foundation",
+    difficulty: "Standard", spec: "AQA 8300 G20: Pythagoras theorem (additional Foundation content; also assessable at Higher tier)",
     objective: "Use Pythagoras' theorem to find the hypotenuse.",
     question: `A right-angled triangle has shorter sides ${3 * (i + 1)} cm and ${4 * (i + 1)} cm. Find the hypotenuse.`,
     answer: 5 * (i + 1),
