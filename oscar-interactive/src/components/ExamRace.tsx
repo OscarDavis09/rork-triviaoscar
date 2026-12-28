@@ -8,6 +8,7 @@ import { OCR_GCSE_ENGLISH_LANGUAGE_J351_QUESTIONS } from "@/lib/ocr-gcse-english
 import { PEARSON_GCSE_ENGLISH_LANGUAGE_1EN0_QUESTIONS } from "@/lib/pearson-gcse-english-language-1en0";
 import { PEARSON_GCSE_BIOLOGY_1BI0_QUESTIONS } from "@/lib/pearson-gcse-biology-1bi0";
 import { PEARSON_GCSE_CHEMISTRY_1CH0_QUESTIONS } from "@/lib/pearson-gcse-chemistry-1ch0";
+import { PEARSON_GCSE_PHYSICS_1PH0_QUESTIONS } from "@/lib/pearson-gcse-physics-1ph0";
 import { getVerifiedBankStatus } from "@/lib/exam-race-question-bank";
 import { EXAM_RACE_QUESTIONS_PER_ROUND, selectExamRaceRound, selectIncorrectQuestions } from "@/lib/exam-race-round";
 import { calculateExamRaceScore } from "@/lib/exam-race-scoring";
@@ -220,6 +221,10 @@ const AQA_GCSE_ENGLISH_LANGUAGE_BANK_READY = getVerifiedBankStatus(AQA_GCSE_ENGL
   examBoard: "AQA",
 }).ready;
 
+const PEARSON_GCSE_PHYSICS_BANK_READY = getVerifiedBankStatus(PEARSON_GCSE_PHYSICS_1PH0_QUESTIONS, {
+  qualification: "GCSE", subject: "Physics", examBoard: "Pearson Edexcel",
+}).ready;
+
 const PEARSON_GCSE_CHEMISTRY_BANK_READY = getVerifiedBankStatus(PEARSON_GCSE_CHEMISTRY_1CH0_QUESTIONS, {
   qualification: "GCSE", subject: "Chemistry", examBoard: "Pearson Edexcel",
 }).ready;
@@ -292,11 +297,12 @@ export default function ExamRace() {
   const usesPearsonEnglishLanguageBank = level === "GCSE" && subject === "English Language" && examBoard === "Pearson Edexcel" && PEARSON_GCSE_ENGLISH_LANGUAGE_BANK_READY;
   const usesPearsonBiologyBank = level === "GCSE" && subject === "Biology" && examBoard === "Pearson Edexcel" && PEARSON_GCSE_BIOLOGY_BANK_READY;
   const usesPearsonChemistryBank = level === "GCSE" && subject === "Chemistry" && examBoard === "Pearson Edexcel" && PEARSON_GCSE_CHEMISTRY_BANK_READY;
-  const usesBoardSpecificBank = usesAqaMathsBank || usesPearsonMathsBank || usesOcrMathsBank || usesAqaEnglishLanguageBank || usesOcrEnglishLanguageBank || usesPearsonEnglishLanguageBank || usesPearsonBiologyBank || usesPearsonChemistryBank;
-  const bankBoard = usesAqaMathsBank || usesAqaEnglishLanguageBank ? "AQA" : usesPearsonMathsBank || usesPearsonEnglishLanguageBank || usesPearsonBiologyBank || usesPearsonChemistryBank ? "Pearson Edexcel" : usesOcrMathsBank || usesOcrEnglishLanguageBank ? "OCR" : "General";
+  const usesPearsonPhysicsBank = level === "GCSE" && subject === "Physics" && examBoard === "Pearson Edexcel" && PEARSON_GCSE_PHYSICS_BANK_READY;
+  const usesBoardSpecificBank = usesAqaMathsBank || usesPearsonMathsBank || usesOcrMathsBank || usesAqaEnglishLanguageBank || usesOcrEnglishLanguageBank || usesPearsonEnglishLanguageBank || usesPearsonBiologyBank || usesPearsonChemistryBank || usesPearsonPhysicsBank;
+  const bankBoard = usesAqaMathsBank || usesAqaEnglishLanguageBank ? "AQA" : usesPearsonMathsBank || usesPearsonEnglishLanguageBank || usesPearsonBiologyBank || usesPearsonChemistryBank || usesPearsonPhysicsBank ? "Pearson Edexcel" : usesOcrMathsBank || usesOcrEnglishLanguageBank ? "OCR" : "General";
   const selectedBankQuestions: Question[] = useMemo(
     () => {
-      const source = usesAqaMathsBank ? AQA_GCSE_MATHS_QUESTIONS : usesPearsonMathsBank ? PEARSON_GCSE_MATHS_1MA1_QUESTIONS : usesOcrMathsBank ? OCR_GCSE_MATHS_J560_QUESTIONS : usesAqaEnglishLanguageBank ? AQA_GCSE_ENGLISH_LANGUAGE_8700_QUESTIONS : usesOcrEnglishLanguageBank ? OCR_GCSE_ENGLISH_LANGUAGE_J351_QUESTIONS : usesPearsonEnglishLanguageBank ? PEARSON_GCSE_ENGLISH_LANGUAGE_1EN0_QUESTIONS : usesPearsonBiologyBank ? PEARSON_GCSE_BIOLOGY_1BI0_QUESTIONS : usesPearsonChemistryBank ? PEARSON_GCSE_CHEMISTRY_1CH0_QUESTIONS : null;
+      const source = usesAqaMathsBank ? AQA_GCSE_MATHS_QUESTIONS : usesPearsonMathsBank ? PEARSON_GCSE_MATHS_1MA1_QUESTIONS : usesOcrMathsBank ? OCR_GCSE_MATHS_J560_QUESTIONS : usesAqaEnglishLanguageBank ? AQA_GCSE_ENGLISH_LANGUAGE_8700_QUESTIONS : usesOcrEnglishLanguageBank ? OCR_GCSE_ENGLISH_LANGUAGE_J351_QUESTIONS : usesPearsonEnglishLanguageBank ? PEARSON_GCSE_ENGLISH_LANGUAGE_1EN0_QUESTIONS : usesPearsonBiologyBank ? PEARSON_GCSE_BIOLOGY_1BI0_QUESTIONS : usesPearsonChemistryBank ? PEARSON_GCSE_CHEMISTRY_1CH0_QUESTIONS : usesPearsonPhysicsBank ? PEARSON_GCSE_PHYSICS_1PH0_QUESTIONS : null;
       return source
         ? source.filter((q) => !isGcseMathsSelection || tier === "Higher" || q.tier === "Foundation").map((q) => ({
             id: q.id, subject: q.subject, level: "GCSE", examBoard: q.examBoard,
@@ -306,7 +312,7 @@ export default function ExamRace() {
           }))
         : GENERAL_EXAM_RACE_QUESTIONS.filter((q) => q.level === level && (q.subject === subject || (q.subject === "English" && (subject === "English Language" || subject === "English Literature"))));
     },
-    [usesAqaMathsBank, usesPearsonMathsBank, usesOcrMathsBank, usesAqaEnglishLanguageBank, usesOcrEnglishLanguageBank, usesPearsonEnglishLanguageBank, usesPearsonBiologyBank, usesPearsonChemistryBank, isGcseMathsSelection, tier, level, subject],
+    [usesAqaMathsBank, usesPearsonMathsBank, usesOcrMathsBank, usesAqaEnglishLanguageBank, usesOcrEnglishLanguageBank, usesPearsonEnglishLanguageBank, usesPearsonBiologyBank, usesPearsonChemistryBank, usesPearsonPhysicsBank, isGcseMathsSelection, tier, level, subject],
   );
   const availableQuestionCount = selectedBankQuestions.length;
   const seenQuestionIds = useMemo(() => new Set(seenQuestionKeys), [seenQuestionKeys]);
@@ -638,7 +644,7 @@ export default function ExamRace() {
           <section className="rounded-3xl border border-slate-700 bg-slate-900 p-6 shadow-xl sm:p-8">
             <div className="mb-6 flex items-center justify-between gap-3">
               <span className="rounded-full bg-cyan-400/15 px-3 py-2 text-sm font-bold text-cyan-300">
-                {level} · {subject}{usesBoardSpecificBank ? (usesOcrEnglishLanguageBank ? " · OCR J351" : usesAqaEnglishLanguageBank ? " · AQA 8700" : usesPearsonEnglishLanguageBank ? " · Pearson Edexcel 1EN0" : usesPearsonBiologyBank ? " · Pearson Edexcel 1BI0" : usesPearsonChemistryBank ? " · Pearson Edexcel 1CH0" : usesAqaMathsBank ? ` · AQA 8300 · ${tier}` : usesPearsonMathsBank ? ` · Pearson Edexcel 1MA1 · ${tier}` : ` · OCR J560 · ${tier}`) : " · General revision"}
+                {level} · {subject}{usesBoardSpecificBank ? (usesOcrEnglishLanguageBank ? " · OCR J351" : usesAqaEnglishLanguageBank ? " · AQA 8700" : usesPearsonEnglishLanguageBank ? " · Pearson Edexcel 1EN0" : usesPearsonBiologyBank ? " · Pearson Edexcel 1BI0" : usesPearsonChemistryBank ? " · Pearson Edexcel 1CH0" : usesPearsonPhysicsBank ? " · Pearson Edexcel 1PH0" : usesAqaMathsBank ? ` · AQA 8300 · ${tier}` : usesPearsonMathsBank ? ` · Pearson Edexcel 1MA1 · ${tier}` : ` · OCR J560 · ${tier}`) : " · General revision"}
               </span>
               <span className="text-sm text-slate-400">
                 Question {index + 1} of {questions.length}
