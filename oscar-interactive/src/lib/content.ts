@@ -7,6 +7,8 @@ export type RecItem = { title: string; body: string };
 
 export type SiteContentData = {
   hubTriviaSummary: string;
+  hubExamRaceSummary: string;
+  examRaceCopy: Record<string, string>;
   hubBankSummary: string;
   homeHeroIntro: string;
   homeProjectsIntro: string;
@@ -34,6 +36,15 @@ export type SiteContentData = {
 export const DEFAULT_CONTENT: SiteContentData = {
   hubTriviaSummary:
     "A game-show trivia night hosted by Oscar the owl. Race the 15-second clock, build a streak, and learn something from the explanation after every answer — across Classic, Endless, Survival and a Daily Challenge.",
+  hubExamRaceSummary:
+    "Think fast, answer accurately and race against 19 simulated rivals. Choose GCSE or A-level, pick a subject and compete in a timed quiz. Every question includes an explanation to help you learn as you play.",
+  examRaceCopy: {
+    backLink: "← Back to projects", title: "EXAM RACE", tagline: "20 competitors. Up to 10 questions. One winner. Can you beat all 19 practice rivals?",
+    bankHeading: "Board-specific bank development", chooseSubject: "Choose your subject", rivalsHeading: "Your practice rivals", rivalsCount: "You + 19 computer rivals", practiceNote: "Practice mode · computer-controlled opponents, not live players",
+    startButton: "START THE RACE →", raceRules: "10 questions per race · 30 seconds each · No repeats until your selected bank has been exhausted",
+    score: "Your score", streak: "Current streak", time: "Time available", reviewHeading: "Review your answers", reviewNote: "Every question includes the correct answer and an explanation.", leaderboard: "Final leaderboard", retryButton: "RETRY MISSED QUESTIONS →", raceAgain: "RACE AGAIN →",
+    correct: "CORRECT", incorrect: "INCORRECT", skipped: "SKIPPED", timedOut: "TIME UP", yourAnswer: "Your answer:", correctAnswer: "Correct answer:", accuracy: "Accuracy", bestStreak: "Best streak", averageTime: "Average answer time", backToSetup: "Back to setup",
+  },
   hubBankSummary:
     "An independent review of three small listed UK banks — Secure Trust, Metro and Arbuthnot — compared on margin, costs, capital and returns. Includes a Secure Trust deep dive, five recommendations, a what-if profitability tool and linked sources for every figure.",
   homeHeroIntro:
