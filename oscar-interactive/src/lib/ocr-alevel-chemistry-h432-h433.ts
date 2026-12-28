@@ -111,7 +111,7 @@ const sets=[
 ["A buffer is most effective when","the concentrations of weak acid and conjugate base are similar","only strong acid is present","the solution contains no ions","the pH is always 7","Buffer capacity is greatest near pKa when conjugate pair concentrations are comparable."],
 ["A good practical evaluation should","identify limitations and suggest specific improvements","claim the method is perfect","ignore uncertainty","change results to fit the expected value","Evaluation considers uncertainty, limitations and realistic methodological improvements."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const OCR_ALEVEL_CHEMISTRY_H432_H433_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
