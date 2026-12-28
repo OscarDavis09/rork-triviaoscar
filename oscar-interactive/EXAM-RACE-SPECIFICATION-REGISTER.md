@@ -391,3 +391,11 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers mechanics, circular motion and gravitation, wave properties, refraction and electromagnetic radiation, electric circuits, capacitors and fields, particles and nuclear physics, astrophysics, thermal physics and materials.
 - The bank is connected to the WJEC A-level Physics selector and gated by the common 100-question readiness check.
 - Source: WJEC A-level Physics 1420QS specification and subject resources: https://www.wjec.co.uk/qualifications/physics/
+
+
+## WJEC A-level English Language 1700QS
+
+- Specification: WJEC A-level English Language 1700QS.
+- The 100-question bank covers child language acquisition, social and regional variation, gender and identity, language change, World Englishes, institutional power, spoken discourse, research ethics, corpus methods and textual analysis.
+- The bank is connected to the WJEC A-level English Language selector and gated by the common 100-question readiness check.
+- Source: WJEC A-level English Language 1700QS specification and subject resources: https://www.wjec.co.uk/qualifications/english-language/
