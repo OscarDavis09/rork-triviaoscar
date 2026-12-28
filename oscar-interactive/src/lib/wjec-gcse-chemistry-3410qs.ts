@@ -130,7 +130,7 @@ const atmosphere=[
  ["particulates from combustion","can damage lungs and contribute to air pollution","are always harmless solids","remove greenhouse gases","are needed for photosynthesis"],
  ["water vapour","is a greenhouse gas and part of the water cycle","is not involved in weather","is produced only by combustion","cannot condense into clouds"],
 ] as const;
-for(let i=0;i<10;i++){const [term,correct,d1,d2,d3]=atmosphere[i];add("Earth and resources","atmosphere-climate-and-pollution","WJEC 3410QS: atmosphere and resources","Explain atmospheric change, greenhouse gases and pollutants.",
+for(let i=0;i<10;i++){const [term,correct,d1,d2,d3]=atmosphere[i];add("Chemistry of the atmosphere","atmosphere-climate-and-pollution","WJEC 3410QS: atmosphere and resources","Explain atmospheric change, greenhouse gases and pollutants.",
  `Which statement about ${term} is correct?`,correct,[d1,d2,d3],`${correct.charAt(0).toUpperCase()+correct.slice(1)}.`);}
 
 const resources=[
@@ -145,7 +145,7 @@ const resources=[
  ["phytomining","uses plants to absorb metal compounds from soil, then the plants are harvested and processed","uses animals to digest metal ores","uses a magnet to separate every metal","converts metals into greenhouse gases"],
  ["closed-loop recycling","returns material to use in a new product, reducing waste and raw-material demand","sends all material to landfill","burns all waste without energy recovery","uses a material once and discards it"],
 ] as const;
-for(let i=0;i<10;i++){const [term,correct,d1,d2,d3]=resources[i];add("Earth and resources","resource-use-water-and-sustainability","WJEC 3410QS: using resources","Evaluate resource use, water treatment, recycling and life-cycle impacts.",
+for(let i=0;i<10;i++){const [term,correct,d1,d2,d3]=resources[i];add("Using resources","resource-use-water-and-sustainability","WJEC 3410QS: using resources","Evaluate resource use, water treatment, recycling and life-cycle impacts.",
  `Which statement about ${term} is correct?`,correct,[d1,d2,d3],`${correct.charAt(0).toUpperCase()+correct.slice(1)}.`);}
 
 const toQuestion=(draft:Draft,index:number):ExamRaceQuestion=>{
