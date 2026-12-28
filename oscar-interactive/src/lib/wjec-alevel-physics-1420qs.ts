@@ -112,6 +112,18 @@ const sets=[
 ["Young modulus is defined as","tensile stress divided by tensile strain","strain divided by stress","force multiplied by extension","energy divided by time","Young modulus is a measure of stiffness."]
 ]]
 ] as const;
+for(const row of [
+ ["The specific latent heat of vaporisation is the energy needed to","change one kilogram of liquid into gas without a temperature change","raise one kilogram by one kelvin","melt one kilogram of solid","cool one kilogram by one kelvin","Latent heat of vaporisation changes liquid to gas at constant temperature."],
+ ["The equation for thermal energy transferred during a temperature change is","Q = mcΔT","Q = mL","Q = IVt","Q = Pt²","Specific heat capacity relates energy, mass and temperature change."],
+ ["A gas is heated at constant volume. Its pressure rises because","molecules have greater average kinetic energy and collide more forcefully","the number of molecules increases","the molecules become larger","the container expands","Higher temperature increases molecular speeds and collision momentum transfer."],
+ ["For an ideal gas at constant pressure, volume is proportional to","absolute temperature","pressure","the square of temperature","the reciprocal of temperature","Charles's law states V is proportional to kelvin temperature at constant pressure."],
+ ["The average kinetic energy of an ideal-gas molecule is","proportional to absolute temperature","proportional to pressure squared","independent of temperature","proportional to molecular volume","Kinetic theory links mean translational kinetic energy directly to kelvin temperature."],
+ ["The internal energy of a system can change through","heating and work done on or by the system","mass alone","charge transfer only","a change in colour","The first law accounts for energy transfer by heating and mechanical work."],
+ ["A thermodynamic system is in thermal equilibrium when","there is no net heat flow between it and its surroundings","its temperature is zero kelvin","its pressure is zero","it contains no internal energy","Thermal equilibrium means equal temperatures and no net heat transfer."],
+ ["A real gas behaves most like an ideal gas at","high temperature and low pressure","low temperature and high pressure","high pressure and low temperature","all conditions equally","Intermolecular forces and molecular volume matter less at high temperature and low pressure."],
+ ["The pressure of an ideal gas is related to molecular motion because","molecules transfer momentum to container walls during collisions","molecules attract the walls continuously","molecules stop moving at constant pressure","gravity is the only cause of pressure","Pressure arises from the rate of momentum transfer to the container walls."],
+ ["The coefficient of linear expansion describes","fractional change in length per kelvin temperature change","change in mass per degree","change in pressure per unit volume","energy required to melt a material","The coefficient relates fractional length change to temperature change."]
+])add("Thermal physics and materials","thermal-properties-and-gas-laws",row[0],row[1],row[2],row[3],row[4],row[5]);
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const WJEC_ALEVEL_PHYSICS_1420QS_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
