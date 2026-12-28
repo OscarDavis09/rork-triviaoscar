@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Lock, RotateCcw, Save, LogOut, Search, ChevronDown, ChevronRight } from "lucide-react";
 
 import type { SiteContentData } from "@/lib/content";
-import { EDITOR_DEFAULT_CONTENT } from "@/lib/content-editor-defaults";
 import { getEditorContent, resetContent, saveContent, verifyPassword } from "@/lib/content.functions";
 
 const SESSION_KEY = "oi-edit-password";
@@ -318,7 +317,7 @@ export default function ContentEditor() {
   }
 
   const sections = useMemo(() => {
-    const specs = Object.keys(EDITOR_DEFAULT_CONTENT).flatMap((key) => {
+    const specs = Object.keys(draft ?? {}).flatMap((key) => {
       if (key === "triviaContent" && draft?.triviaContent && typeof draft.triviaContent === "object") {
         return Object.keys(draft.triviaContent).map((subkey) => ({ key: key + "." + subkey, path: [key, subkey] }));
       }
