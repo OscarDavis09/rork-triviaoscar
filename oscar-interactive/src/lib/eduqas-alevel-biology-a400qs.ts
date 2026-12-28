@@ -108,7 +108,7 @@ const sets=[
 ["Primary succession begins where","soil is absent or poorly developed","mature soil and woodland already exist","all species are established","only seasonal change occurs","Primary succession begins on newly exposed surfaces without developed soil."],
 ["Natural selection occurs when","heritable variations influence reproductive success","organisms change genes because they need to","all mutations are beneficial","acquired traits are always inherited","Differential reproductive success changes allele frequencies over generations."],
 ["Genetic drift is most influential in","small populations","very large populations","populations with no genetic variation","populations with unlimited gene flow","Random allele-frequency changes have a greater proportional effect in small populations."],
-["A founder effect occurs when","a new population is formed by a small number of individuals","a population doubles every generation","all individuals migrate away","mutation stops completely","A founder group carries only a sample of the original gene pool."],
+["A population bottleneck can cause","a loss of genetic diversity through random sampling","a population to gain unlimited new alleles","all mutations to stop","reproductive isolation to disappear","A sharp reduction in population size can remove alleles by chance."],
 ["Biodiversity includes variation","within species, between species and between ecosystems","only the number of animals","only genetic variation","only the number of habitats","Biodiversity can be considered at genetic, species and ecosystem levels."]
 ]]
 ] as const;
