@@ -41,6 +41,8 @@ describe("Exam Race bank catalogue", () => {
     });
     expect(getExamRaceCatalogEntry("A-level", "English Literature", "AQA")?.specificationCodes)
       .toEqual(["7712", "7717"]);
+    expect(getExamRaceCatalogEntry("A-level", "Maths", "OCR")?.specificationCodes)
+      .toEqual(["H240", "H640"]);
     expect(getExamRaceCatalogEntry("GCSE", "Biology", "OCR")?.specificationCodes)
       .toEqual(["J247", "J257"]);
     expect(getExamRaceCatalogEntry("GCSE", "Biology", "CCEA")?.availability)
