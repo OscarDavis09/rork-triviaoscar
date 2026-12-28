@@ -553,7 +553,7 @@ export function MiniGames({ content }: { content: SiteContentData }) {
     };
   });
   const rawEvents = content.bankCopy.gameEvents;
-  const events = Array.isArray(rawEvents) && rawEvents.every((event) => event && typeof event === "object" && !Array.isArray(event) && typeof event.headline === "string" && typeof event.detail === "string" && Array.isArray(event.options) && event.options.every((option) => option && typeof option === "object" && typeof option.label === "string" && typeof option.result === "string" && typeof option.pbt === "number" && Number.isFinite(option.pbt) && typeof option.cor === "number" && Number.isFinite(option.cor) && typeof option.cet1 === "number" && Number.isFinite(option.cet1)))
+  const events = Array.isArray(rawEvents) && rawEvents.every((event) => event && typeof event === "object" && !Array.isArray(event) && typeof event.headline === "string" && typeof event.detail === "string" && Array.isArray(event.options) && event.options.every((option) => option && typeof option === "object" && !Array.isArray(option) && typeof (option as Record<string, unknown>).label === "string" && typeof (option as Record<string, unknown>).result === "string" && typeof (option as Record<string, unknown>).pbt === "number" && Number.isFinite((option as Record<string, number>).pbt) && typeof (option as Record<string, unknown>).cor === "number" && Number.isFinite((option as Record<string, number>).cor) && typeof (option as Record<string, unknown>).cet1 === "number" && Number.isFinite((option as Record<string, number>).cet1)))
     ? rawEvents as unknown as typeof EVENTS : EVENTS;
   const splitDefault = {
     stb: { income: 100, costs: 45.2, impairments: 7, profit: 47.8 },
