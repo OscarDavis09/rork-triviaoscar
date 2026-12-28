@@ -39,7 +39,7 @@ describe("OCR GCSE Maths J560 question bank", () => {
     expect(counts.get("Fractions, decimals and percentages")).toBe(30);
     expect(counts.get("Indices and surds")).toBe(20);
     expect(counts.get("Approximation and estimation")).toBe(20);
-    expect(counts.get("Algebra")).toBe(90);
+    expect(counts.get("Algebra")).toBe(70);
     expect(counts.get("Graphs of equations and functions")).toBe(20);
     expect(counts.get("Ratio, proportion and rates of change")).toBe(100);
     expect(counts.get("Basic geometry")).toBe(20);
