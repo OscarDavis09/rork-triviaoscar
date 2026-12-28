@@ -300,7 +300,7 @@ export default function BankReview({ content = DEFAULT_CONTENT }: { content?: Si
           <p className="mt-3 max-w-3xl leading-relaxed text-[#3D4A5E]">
             {bankText(content, "miniGamesIntro", "Reading a bank review is one thing; making the calls yourself is another. Each game below uses the real 2025 figures from the comparison above — no tricks, just the trade-offs the banks actually face.")}
           </p>
-          <div className="mt-5"><MiniGames /></div>
+          <div className="mt-5"><MiniGames content={content} /></div>
         </section>
 
         {/* recommendations */}
