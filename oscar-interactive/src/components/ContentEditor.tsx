@@ -53,6 +53,9 @@ const KEY_LABELS: Record<string, string> = {
   sub: "Note underneath",
   title: "Heading",
   correctAnswerIndex: "Correct answer index (0–3)",
+  question: "Question text",
+  explanation: "Explanation",
+  learningObjective: "Learning objective",
   body: "Text",
 };
 
