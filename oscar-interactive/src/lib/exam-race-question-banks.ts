@@ -146,7 +146,8 @@ export function getEditableExamRaceQuestionBank(
     const answers = Array.isArray(answerOverrides)
       ? question.answers.map((answer, answerIndex) => typeof answerOverrides[answerIndex] === "string" ? answerOverrides[answerIndex] as string : answer)
       : question.answers;
-    const { answers: _ignoredAnswers, ...otherFields } = fields;
+    const otherFields = { ...fields };
+    delete otherFields.answers;
     return { ...question, ...otherFields, answers };
   });
   return isEditableExamRaceQuestionBank(merged) ? merged : fallback;
