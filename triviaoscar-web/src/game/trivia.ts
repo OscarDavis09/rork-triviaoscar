@@ -130,9 +130,9 @@ const pickOne = <T,>(list: readonly T[]): T | undefined => list[Math.floor(Math.
  */
 export function nextQuestion(
   mode: GameModeId, index: number, categories: ReadonlySet<CategoryId>,
-  used: ReadonlySet<string>, seen: readonly string[],
+  used: ReadonlySet<string>, seen: readonly string[], questionBank: readonly Question[] = QUESTIONS,
 ): PresentedQuestion | null {
-  const inCats = QUESTIONS.filter((q) => categories.has(q.category));
+  const inCats = questionBank.filter((q) => categories.has(q.category));
   let available = inCats.filter((q) => !used.has(q.id));
   if (available.length === 0) available = inCats;
   const lastSeen = new Map(seen.map((id, i) => [id, i] as const));
