@@ -18,7 +18,7 @@ describe("Pearson Edexcel GCSE Physics 1PH0",()=>{
    expect(new Set(q.answers).size).toBe(4);
    expect(q.correctAnswerIndex).toBeGreaterThanOrEqual(0);
    expect(q.correctAnswerIndex).toBeLessThan(4);
-   expect(q.explanation.length).toBeGreaterThan(10);
+   expect(q.explanation.length, q.id).toBeGreaterThan(10);
    expect(q.learningObjective.length).toBeGreaterThan(0);
    expect(q.specificationReference).toContain("Pearson 1PH0");
   }
