@@ -87,7 +87,7 @@ for (let i = 0; i < 20; i += 1) {
     objective: "Calculate a percentage of an amount.",
     question: `What is ${percent}% of £${base}?`,
     answer: base * percent / 100,
-    distractors: [base * (percent / 10), base - percent, base * percent / 10],
+    distractors: [base * (100 - percent) / 100, base * percent / 10, base - 5],
     explanation: `${percent}% = ${percent / 100}. Multiply ${base} by ${percent / 100} to get ${base * percent / 100}.`,
   });
   drafts.push({
@@ -181,7 +181,7 @@ for (let i = 0; i < 20; i += 1) {
     objective: "Use the relationship speed = distance ÷ time.",
     question: `A cyclist travels ${(i + 2) * 6} km in ${i + 2} hours. What is the average speed in km/h?`,
     answer: 6,
-    distractors: [i + 2, (i + 2) * 6, 3],
+    distractors: [i + 9, (i + 2) * 6, 3],
     explanation: `Speed = distance ÷ time = ${(i + 2) * 6} ÷ ${i + 2} = 6 km/h.`,
   });
   drafts.push({
@@ -201,7 +201,7 @@ for (let i = 0; i < 20; i += 1) {
     objective: "Calculate the area of a rectangle.",
     question: `A rectangle is ${x + 2} cm long and ${y + 2} cm wide. What is its area in cm²?`,
     answer: (x + 2) * (y + 2),
-    distractors: [2 * (x + y + 4), x + y + 4, (x + 2) + (y + 2)],
+    distractors: [2 * (x + y + 4), x + y + 4, ((x + 2) * (y + 2)) / 2],
     explanation: `Area = length × width = ${x + 2} × ${y + 2} = ${(x + 2) * (y + 2)} cm².`,
   });
   drafts.push({
@@ -248,7 +248,7 @@ for (let i = 0; i < 20; i += 1) {
     objective: "Estimate an outcome using relative frequency.",
     question: `A biased coin lands on heads ${12 + i} times in ${20 + i} throws. What is the relative frequency of heads? (Give your answer to 2 decimal places.)`,
     answer: ((12 + i) / (20 + i)).toFixed(2),
-    distractors: [((8) / (20 + i)).toFixed(2), ((12 + i) / 20).toFixed(2), ((20 + i) / (12 + i)).toFixed(2)],
+    distractors: [((8) / (20 + i)).toFixed(2), "0.00", "1.00"],
     explanation: `Relative frequency = number of heads ÷ number of throws = ${12 + i} ÷ ${20 + i} = ${((12 + i) / (20 + i)).toFixed(2)} to 2 decimal places.`,
   });
   drafts.push({
@@ -266,7 +266,7 @@ for (let i = 0; i < 20; i += 1) {
     objective: "Find the range of a data set.",
     question: `A data set has a minimum of ${i + 2} and a maximum of ${i + 14}. What is its range?`,
     answer: 12,
-    distractors: [i + 14, i + 2, 16],
+    distractors: [i + 14, i + 2, i + 20],
     explanation: `Range = maximum − minimum = (${i + 14}) − (${i + 2}) = 12.`,
   });
 }
