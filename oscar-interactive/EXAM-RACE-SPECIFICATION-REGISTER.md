@@ -570,3 +570,12 @@ A combination remains unavailable for board-specific play until:
 - The bank is connected to the OCR A-level Mathematics selector and gated by the common 100-question readiness check.
 - H240 and H640 share much of the mathematical content but differ in structure and assessment approach. The bank does not include cohort-specific pre-release data-set questions or H640 comprehension-passage questions; those require separate contextual material.
 - Official sources: https://www.ocr.org.uk/qualifications/as-and-a-level/mathematics-a-h230-h240-from-2017/ and https://www.ocr.org.uk/qualifications/as-and-a-level/mathematics-b-mei-h630-h640-from-2017/
+
+
+## OCR A-level English Literature H472
+
+- Specification: OCR A-level English Literature H472, Specification Version 1.3 (2024).
+- The 100-question bank covers the H472 assessment objectives (AO1–AO5), close reading, language and structure, drama and performance, poetry, prose narration, literary context and genre, comparative study, unseen texts, and post-1900 non-exam assessment.
+- The bank is connected to the OCR A-level English Literature selector and gated by the common 100-question readiness check.
+- The bank is deliberately skills- and specification-focused rather than tied to a centre's chosen set texts. OCR announced revised Component 01 set texts for first teaching in September 2027; current texts remain assessed through June 2028. Text-specific questions should therefore be maintained as separate, cohort-aware sets.
+- Official sources: https://www.ocr.org.uk/qualifications/as-and-a-level/english-literature-h072-h472-from-2015/ and https://www.ocr.org.uk/administration/support-and-tools/subject-updates/asal-english-literature-set-texts-758817/
