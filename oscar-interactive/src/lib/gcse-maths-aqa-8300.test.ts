@@ -3,6 +3,7 @@ import {
   AQA_GCSE_MATHS_QUESTIONS,
   AQA_GCSE_MATHS_QUESTION_COUNT,
 } from "./gcse-maths-aqa-8300";
+import { getVerifiedBankStatus } from "./exam-race-question-bank";
 
 describe("AQA GCSE Maths question bank", () => {
   it("contains exactly 400 uniquely identified and uniquely worded questions", () => {
@@ -206,6 +207,21 @@ describe("AQA GCSE Maths question bank", () => {
       const answer = Number(question.answers[question.correctAnswerIndex]);
       expect(answer).toBe(factor ** 2);
     }
+  });
+
+
+  it("only marks the AQA bank ready when all 400 questions have verified metadata", () => {
+    expect(getVerifiedBankStatus(AQA_GCSE_MATHS_QUESTIONS, {
+      qualification: "GCSE",
+      subject: "Maths",
+      examBoard: "AQA",
+    })).toEqual({
+      total: 400,
+      unique: 400,
+      verified: 400,
+      target: 400,
+      ready: true,
+    });
   });
 
 });
