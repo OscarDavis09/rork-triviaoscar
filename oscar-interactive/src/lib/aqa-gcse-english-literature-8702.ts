@@ -139,6 +139,21 @@ const assessment=[
 for(let i=0;i<10;i++){const [contextLine,answer,d1,d2,d3]=assessment[i];add("Critical reading and exam skills","assessment-objectives-and-writing","AQA 8702: assessment objectives and written response","Construct a relevant argument and support interpretations with analysis and context.",
  `A candidate is improving an English Literature response: ${contextLine} Which next step is most appropriate?`,answer,[d1,d2,d3],`${answer.charAt(0).toUpperCase()+answer.slice(1)}. A strong response answers the task, uses precise evidence and explains the writer's choices.`);}
 
+const responsePlanning=[
+ ["A candidate reads a question asking how a writer presents fear.","identify the focus word and build an argument around the writer's presentation of fear","write everything remembered about the plot","describe the writer's life","list every character"],
+ ["A candidate has selected a quotation containing an unusual verb.","analyse the verb's connotations and its effect in context","copy a longer quotation without comment","identify the part of speech only","replace the quotation with a plot summary"],
+ ["A candidate has two possible interpretations of a character's silence.","consider both readings and support the stronger interpretation with evidence","choose one without explanation","assume silence has no meaning","avoid referring to the text"],
+ ["A candidate wants to include context in a paragraph.","link one relevant contextual point to the writer's presentation and the evidence","add a long paragraph of historical facts","replace textual analysis with context","include unrelated dates"],
+ ["A candidate is writing about a poem's ending.","explain how the ending develops or challenges ideas established earlier","describe only the final word","ignore the rest of the poem","assume every ending gives complete closure"],
+ ["A candidate has limited time in an exam.","plan a clear argument and prioritise relevant evidence and analysis","write an unplanned plot summary","spend all the time copying the question","include every quotation memorised"],
+ ["A candidate notices several techniques in one extract.","select the methods most relevant to the question and analyse their effects","name every technique without explaining it","ignore the question focus","write a glossary of terminology"],
+ ["A candidate compares two writers' presentations of power.","organise the response around a comparative argument and link evidence from both texts","write two unrelated summaries","compare only the titles","assume both writers agree"],
+ ["A candidate is unsure whether a quotation is accurate.","use a shorter accurate reference or precise textual detail rather than inventing wording","invent a quotation that sounds plausible","avoid all textual evidence","attribute a quotation to a different writer"],
+ ["A candidate finishes an essay paragraph.","check that the paragraph has answered the question and developed the overall argument","add an unrelated quotation","repeat the opening sentence without development","introduce a new text not on the paper"],
+] as const;
+for(let i=0;i<10;i++){const [contextLine,answer,d1,d2,d3]=responsePlanning[i];add("Critical reading and exam skills","planning-and-developing-a-literature-response","AQA 8702: exam response and analytical writing","Plan and develop a focused literary argument under timed conditions.",
+ `During an English Literature exam, ${contextLine} Which next step is most effective?`,answer,[d1,d2,d3],`${answer.charAt(0).toUpperCase()+answer.slice(1)}. A focused answer selects evidence and analysis that directly addresses the task.`);}
+
 const toQuestion=(draft:Draft,index:number):ExamRaceQuestion=>{
  const options=[draft.answer,...draft.distractors],shift=index%4;
  const answers=[...options.slice(shift),...options.slice(0,shift)] as [string,string,string,string];
