@@ -76,7 +76,7 @@ const CONFIRMED_SPECIFICATIONS: Partial<Record<CombinationKey, readonly string[]
   "GCSE|Biology|OCR": ["J247", "J257"],
   "GCSE|Chemistry|OCR": ["J248", "J258"],
   "GCSE|Physics|OCR": ["J249", "J259"],
-  "A-level|Maths|OCR": ["H240"],
+  "A-level|Maths|OCR": ["H240", "H640"],
   "A-level|English Language|OCR": ["H470"],
   "A-level|English Literature|OCR": ["H472"],
   "A-level|Biology|OCR": ["H420", "H422"],
