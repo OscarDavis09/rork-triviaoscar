@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { SiteContentData } from "@/lib/content";
 import { EXAM_RACE_QUESTION_BANKS, getEditableExamRaceQuestionBank } from "@/lib/exam-race-question-banks";
-import { GENERAL_EXAM_RACE_QUESTIONS } from "@/lib/exam-race-general-questions";
+import { GENERAL_EXAM_RACE_QUESTIONS, getEditableGeneralExamRaceBank } from "@/lib/exam-race-general-questions";
 import { AQA_GCSE_MATHS_QUESTIONS } from "@/lib/gcse-maths-aqa-8300";
 import { PEARSON_GCSE_MATHS_1MA1_QUESTIONS } from "@/lib/gcse-maths-pearson-1ma1";
 import { PEARSON_ALEVEL_CHEMISTRY_9CH0_QUESTIONS } from "@/lib/pearson-alevel-chemistry-9ch0";
@@ -473,7 +473,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
             learningObjective: q.learningObjective, question: q.question, answers: q.answers,
             correct: q.correctAnswerIndex, explanation: q.explanation,
           }))
-        : GENERAL_EXAM_RACE_QUESTIONS.filter((q) => q.level === level && (q.subject === subject || (q.subject === "English" && (subject === "English Language" || subject === "English Literature"))));
+        : getEditableGeneralExamRaceBank(content?.examRaceGeneralQuestions).filter((q) => q.level === level && (q.subject === subject || (q.subject === "English" && (subject === "English Language" || subject === "English Literature"))));
     },
     [usesAqaMathsBank, usesPearsonMathsBank, usesOcrMathsBank, usesOcrBiologyBank, usesOcrChemistryBank, usesOcrPhysicsBank, usesOcrAlevelEnglishLanguageBank, usesOcrAlevelBiologyBank, usesOcrAlevelChemistryBank, usesOcrAlevelPhysicsBank, usesOcrAlevelMathsBank, usesOcrAlevelEnglishLiteratureBank, usesWjecMathsBank, usesEduqasMathsBank, usesEduqasEnglishLanguageBank, usesEduqasEnglishLiteratureBank, usesAqaAlevelBiologyBank, usesAqaAlevelChemistryBank, usesAqaAlevelPhysicsBank, usesAqaAlevelMathsBank, usesAqaAlevelEnglishLanguageBank, usesAqaAlevelEnglishLiteratureBank, usesAqaEnglishLanguageBank, usesAqaBiologyBank, usesAqaChemistryBank, usesAqaPhysicsBank, usesAqaEnglishLiteratureBank, usesOcrEnglishLanguageBank, usesPearsonEnglishLanguageBank, usesPearsonAlevelEnglishLiteratureBank, usesPearsonAlevelEnglishLanguageBank, usesPearsonAlevelMathsBank, usesPearsonAlevelBiologyBank, usesPearsonAlevelPhysicsBank, usesPearsonAlevelChemistryBank, pearsonEnglishLanguageSpec, usesPearsonBiologyBank, usesPearsonChemistryBank, usesPearsonPhysicsBank, usesPearsonEnglishLiteratureBank, isGcseMathsSelection, tier, level, subject, content?.examRaceQuestionBanks],
   );
