@@ -59,13 +59,13 @@ export function stripEditorOnlyContent(value: unknown): Record<string, unknown> 
 
 /** The Exam Race route receives only sparse saved edits; its code bundle owns defaults. */
 export function getExamRaceOverrides(value: unknown): {
-  examRaceQuestionBanks?: Record<string, unknown>;
-  examRaceGeneralQuestions?: unknown;
+  examRaceQuestionBanks?: { [key: string]: ContentJsonValue };
+  examRaceGeneralQuestions?: ContentJsonValue[];
 } {
   if (!isRecord(value)) return {};
   return {
-    ...(isRecord(value.examRaceQuestionBanks) ? { examRaceQuestionBanks: value.examRaceQuestionBanks } : {}),
-    ...(Array.isArray(value.examRaceGeneralQuestions) ? { examRaceGeneralQuestions: value.examRaceGeneralQuestions } : {}),
+    ...(isRecord(value.examRaceQuestionBanks) ? { examRaceQuestionBanks: value.examRaceQuestionBanks as { [key: string]: ContentJsonValue } } : {}),
+    ...(Array.isArray(value.examRaceGeneralQuestions) ? { examRaceGeneralQuestions: value.examRaceGeneralQuestions as ContentJsonValue[] } : {}),
   };
 }
 
