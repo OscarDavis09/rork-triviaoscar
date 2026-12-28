@@ -139,6 +139,21 @@ const practical=[
 for(let i=0;i<10;i++){const [term,correct,d1,d2,d3]=practical[i];add("Working scientifically","required-practicals-and-data-analysis","AQA 8461: required practical activities and working scientifically","Apply practical methods, variables, data handling and evaluation.",
  `In a biology investigation involving ${term}, which approach is most appropriate?`,correct,[d1,d2,d3],`${correct.charAt(0).toUpperCase()+correct.slice(1)}.`);}
 
+const digestion=[
+ ["amylase","breaks starch down into sugars such as maltose","breaks proteins down into amino acids","breaks lipids down into glycerol only","converts glucose into starch"],
+ ["protease","breaks proteins down into amino acids","breaks starch down into glucose","breaks lipids down into fatty acids","converts amino acids into DNA"],
+ ["lipase","breaks lipids down into fatty acids and glycerol","breaks proteins down into amino acids","breaks starch down into maltose","converts glucose into carbon dioxide"],
+ ["bile","neutralises stomach acid and emulsifies fats to increase their surface area","is an enzyme that digests proteins","is produced by the pancreas to break down starch","absorbs glucose into the blood"],
+ ["the stomach","contains hydrochloric acid, which provides a suitable pH for protease and helps kill pathogens","absorbs most digested nutrients into the blood","produces bile to emulsify fats","is the main site of oxygen absorption"],
+ ["peristalsis","is the wave of muscle contractions that moves food through the digestive system","is the breakdown of starch by amylase","is the movement of water through a partially permeable membrane","is the release of insulin into the blood"],
+ ["an enzyme's active site","has a shape complementary to its substrate","changes shape to fit every possible substrate","is made from DNA","is the part of the enzyme that stores glucose"],
+ ["a high temperature above an enzyme's optimum","can denature the enzyme by changing the shape of its active site","always increases enzyme activity without limit","turns the enzyme into a substrate","has no effect on enzyme structure"],
+ ["a change in pH","can alter the shape of an enzyme's active site and reduce its activity","always increases the rate of every enzyme reaction","changes the amino acid sequence in every enzyme instantly","has no effect on enzyme activity"],
+ ["the small intestine","has a large surface area and a good blood supply to absorb digested food molecules","produces red blood cells","stores bile permanently","is where most urine is produced"],
+] as const;
+for(let i=0;i<10;i++){const [term,correct,d1,d2,d3]=digestion[i];add("Organisation","digestion-and-enzymes","AQA 8461 Topic 2: organisation","Explain digestion, enzyme action and the roles of digestive organs.",
+ `Which statement about ${term} is correct?`,correct,[d1,d2,d3],`${correct.charAt(0).toUpperCase()+correct.slice(1)}.`);}
+
 const toQuestion=(draft:Draft,index:number):ExamRaceQuestion=>{
  const options=[draft.answer,...draft.distractors],shift=index%4;
  const answers=[...options.slice(shift),...options.slice(0,shift)] as [string,string,string,string];
