@@ -112,6 +112,18 @@ const sets=[
 ["A strong unseen-text response should","build a coherent argument from close analysis rather than identify techniques mechanically","list as many techniques as possible","avoid discussing effects","assume the first interpretation is final","Analysis explains how choices shape meaning and response."]
 ]]
 ] as const;
+for(const row of [
+ ["A critic argues that a character's silence is more significant than their dialogue.","evaluate the claim against patterns of speech, action and omission","accept the claim without evidence","ignore the character's actions","treat silence as an absence of meaning"],
+ ["A text includes conflicting descriptions of the same event.","consider how perspective and narrative reliability shape interpretation","assume one description is automatically correct","ignore the conflict","replace analysis with biography"],
+ ["A recurring symbol changes its associations after a major plot event.","trace how the symbol's meaning develops across the text","define the symbol once and never revisit it","assume the meaning is fixed by the title","focus only on the number of repetitions"],
+ ["A critic reads a domestic setting as a representation of social constraint.","test the interpretation against details of space, movement and character relationships","treat the setting as purely decorative","assume all domestic settings mean the same thing","ignore the text's historical context"],
+ ["A literary text uses an ambiguous ending that supports two plausible readings.","weigh both interpretations using structural and thematic evidence","choose the most unusual interpretation without support","assume the author made a mistake","avoid making a judgement"],
+ ["A character's apparent transformation is contradicted by the final scene.","consider whether the ending questions the idea of lasting change","ignore the final scene","assume the character has not changed in any respect","treat the ending as unrelated"],
+ ["A critic links a text's form to its political meaning.","explain how formal choices shape the representation of power","discuss politics without referring to form","assume form and content are unrelated","list formal terms without analysis"],
+ ["A text revises a familiar myth by giving a marginalised figure a central voice.","consider how the revision challenges inherited authority","assume the myth is reproduced unchanged","ignore the shift in viewpoint","treat the new narrator as historically neutral"],
+ ["A reader identifies a tension between a text's explicit message and its imagery.","analyse how the tension complicates the text's apparent position","choose the explicit message and ignore imagery","assume imagery is always accidental","claim the text has no coherent structure"],
+ ["Two critics disagree about whether a character is heroic or self-serving.","compare the evidence and assumptions behind each interpretation","choose the critic with the longest quotation","assume both readings are equally supported","avoid referring to the character's actions"]
+])add("Critical approaches","evaluating-interpretations",row[0],row[1],row[2],row[3],row[4],`A well-supported critical interpretation should be tested against textual evidence and the work as a whole. ${row[1]}.`);
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const AQA_ALEVEL_ENGLISH_LITERATURE_7712_7717_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
