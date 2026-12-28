@@ -242,3 +242,12 @@ A combination remains unavailable for board-specific play until:
 - Questions focus on transferable analytical skills and exam response methods. They do not replace revision of the set texts selected by a student's centre.
 - The bank is connected to the AQA GCSE English Literature selector and gated by the 100-question readiness check.
 - Source: AQA GCSE English Literature 8702 specification and subject resources: https://www.aqa.org.uk/subjects/english/gcse/english-literature-8702
+
+
+## OCR GCSE English Literature J352
+
+- Specification: OCR GCSE English Literature J352.
+- The 100-question bank covers Shakespeare, 19th-century prose, modern prose and drama, poetry, unseen poetry, comparative analysis, literary context and critical reading.
+- Questions focus on transferable analytical skills and exam response methods; they do not replace revision of the set texts selected by a student's centre.
+- The bank is connected to the OCR GCSE English Literature selector and gated by the 100-question readiness check.
+- Source: OCR GCSE English Literature J352 specification and assessment resources: https://www.ocr.org.uk/qualifications/gcse/english-literature-j352-from-2015/
