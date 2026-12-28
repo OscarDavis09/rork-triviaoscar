@@ -166,7 +166,7 @@ const RIVALS = [
   "ExamPro", "QuickFire", "BrainStorm", "NumberOne",
 ];
 
-type MissedQuestion = { question: string; chosenAnswer: string; correctAnswer: string; explanation: string };
+type QuestionReview = { question: string; chosenAnswer: string; correctAnswer: string; explanation: string; isCorrect: boolean; timedOut: boolean };
 
 type Stage = "setup" | "playing" | "feedback" | "results";
 
@@ -186,7 +186,7 @@ export default function ExamRace() {
   const [streak, setStreak] = useState(0);
   const [bestStreak, setBestStreak] = useState(0);
   const [lastPoints, setLastPoints] = useState(0);
-  const [missedQuestions, setMissedQuestions] = useState<MissedQuestion[]>([]);
+  const [questionReviews, setQuestionReviews] = useState<QuestionReview[]>([]);
 
   const current = questions[index];
   const usesAqaMathsBank = level === "GCSE" && subject === "Maths" && examBoard === "AQA";
@@ -223,11 +223,13 @@ export default function ExamRace() {
       setLastPoints(0);
       setStreak(0);
       setRaceTime((t) => t + 30);
-      setMissedQuestions((previous) => [...previous, {
+      setQuestionReviews((previous) => [...previous, {
         question: current.question,
         chosenAnswer: "No answer submitted",
         correctAnswer: current.answers[current.correct],
         explanation: current.explanation,
+        isCorrect: false,
+        timedOut: true,
       }]);
       setStage("feedback");
       setAnswers((previous) => [...previous, false]);
@@ -254,7 +256,7 @@ export default function ExamRace() {
     setStreak(0);
     setBestStreak(0);
     setLastPoints(0);
-    setMissedQuestions([]);
+    setQuestionReviews([]);
     setStage("playing");
   };
 
@@ -266,14 +268,14 @@ export default function ExamRace() {
     const nextStreak = correct ? streak + 1 : 0;
     const points = correct ? 500 + Math.round((timeLeft / 30) * 500) + Math.min(streak * 50, 250) : 0;
     setLastPoints(points);
-    if (!correct) {
-      setMissedQuestions((previous) => [...previous, {
-        question: current.question,
-        chosenAnswer: current.answers[answer],
-        correctAnswer: current.answers[current.correct],
-        explanation: current.explanation,
-      }]);
-    }
+    setQuestionReviews((previous) => [...previous, {
+      question: current.question,
+      chosenAnswer: current.answers[answer],
+      correctAnswer: current.answers[current.correct],
+      explanation: current.explanation,
+      isCorrect: correct,
+      timedOut: false,
+    }]);
     setStreak(nextStreak);
     setBestStreak((best) => Math.max(best, nextStreak));
     setScore((s) => s + points);
@@ -547,18 +549,30 @@ export default function ExamRace() {
               </div>
             </div>
 
-            {missedQuestions.length > 0 && (
+            {questionReviews.length > 0 && (
               <div className="mt-8 rounded-2xl border border-amber-400/30 bg-amber-400/5 p-5">
-                <div className="mb-4 flex items-center justify-between gap-3">
-                  <h3 className="text-xl font-bold">Review your learning</h3>
-                  <span className="rounded-full bg-amber-400/15 px-3 py-1 text-sm font-bold text-amber-300">{missedQuestions.length} to revisit</span>
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-xl font-bold">Review your answers</h3>
+                    <p className="mt-1 text-xs text-slate-400">Every question includes the correct answer and an explanation.</p>
+                  </div>
+                  <span className="rounded-full bg-amber-400/15 px-3 py-1 text-sm font-bold text-amber-300">
+                    {questionReviews.filter((item) => !item.isCorrect).length} to revisit
+                  </span>
                 </div>
                 <div className="space-y-4">
-                  {missedQuestions.map((item, i) => (
+                  {questionReviews.map((item, i) => (
                     <div key={`${i}-${item.question}`} className="rounded-xl bg-slate-800 p-4">
-                      <p className="font-semibold">{item.question}</p>
-                      <p className="mt-2 text-sm text-red-300">Your answer: {item.chosenAnswer}</p>
-                      <p className="mt-1 text-sm font-semibold text-green-300">Correct answer: {item.correctAnswer}</p>
+                      <div className="mb-2 flex items-start justify-between gap-3">
+                        <p className="font-semibold">{i + 1}. {item.question}</p>
+                        <span className={`shrink-0 text-xs font-bold ${item.isCorrect ? "text-green-300" : "text-amber-300"}`}>
+                          {item.isCorrect ? "CORRECT" : item.timedOut ? "TIME UP" : "INCORRECT"}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-sm text-slate-300">Your answer: {item.chosenAnswer}</p>
+                      {!item.isCorrect && (
+                        <p className="mt-1 text-sm font-semibold text-green-300">Correct answer: {item.correctAnswer}</p>
+                      )}
                       <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.explanation}</p>
                     </div>
                   ))}
