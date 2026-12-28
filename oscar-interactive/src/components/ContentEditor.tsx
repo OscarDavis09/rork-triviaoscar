@@ -8,6 +8,8 @@ const SESSION_KEY = "oi-edit-password";
 
 const SECTION_TITLES: Record<string, string> = {
   hubTriviaSummary: "Main page — Oscar’s Trivia box summary",
+  hubExamRaceSummary: "Main page — Exam Race box summary",
+  examRaceCopy: "Exam Race — in-game wording",
   hubBankSummary: "Main page — Bank review box summary",
   homeHeroIntro: "Main page — big intro under the heading",
   homeProjectsIntro: "Main page — line above the project boxes",
