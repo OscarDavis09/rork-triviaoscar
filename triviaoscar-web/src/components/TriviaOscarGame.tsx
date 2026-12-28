@@ -245,7 +245,6 @@ export default function TriviaOscarGame({ content }: { content?: GameContentData
 
   /* ---------- category selection ---------- */
   const mixingAll = data.selected.length === CATEGORIES.length;
-  const copy = (key: string, fallback: string) => content.gameCopy?.[key] || fallback;
   const toggleCategory = (id: CategoryId) => {
     const next = cloneData(dataRef.current);
     if (mixingAll) next.selected = [id];
