@@ -1,4 +1,4 @@
-import type { ExamRaceQuestion } from "./exam-race-question-bank";
+import { selectHundredQuestionSample, type ExamRaceQuestion } from "./exam-race-question-bank";
 
 /** Original AQA 8700 skills practice: 40 question families x 10 varied micro-extracts. */
 type Draft = { topic: string; subtopic: string; difficulty: "Foundation" | "Standard" | "Challenging"; reference: string; objective: string; question: string; answer: string; distractors: string[]; explanation: string };
@@ -75,5 +75,5 @@ const toQuestion = (draft: Draft, index: number): ExamRaceQuestion => {
   };
 };
 
-export const AQA_GCSE_ENGLISH_LANGUAGE_8700_QUESTIONS: ExamRaceQuestion[] = drafts.map(toQuestion).filter((_, index) => index % 4 === 0);
+export const AQA_GCSE_ENGLISH_LANGUAGE_8700_QUESTIONS: ExamRaceQuestion[] = selectHundredQuestionSample(drafts.map(toQuestion));
 export const AQA_GCSE_ENGLISH_LANGUAGE_8700_QUESTION_COUNT = AQA_GCSE_ENGLISH_LANGUAGE_8700_QUESTIONS.length;
