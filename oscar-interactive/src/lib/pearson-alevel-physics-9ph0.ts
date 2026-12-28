@@ -92,7 +92,7 @@ const sets=[
 ["The gravitational force between point masses varies as","1/r²","1/r","r","r²","Newton's law gives an inverse-square relationship."],
 ["Gravitational potential at infinity is conventionally","zero","maximum positive","maximum negative","equal to g","Potential energy is defined as zero at infinite separation."],
 ["For a circular orbit, gravity provides","the centripetal force","tangential acceleration","orbital energy only","engine thrust","Gravity supplies the inward force required for circular motion."],
-["The orbital speed of a satellite decreases when","orbital radius increases","orbital radius decreases","central mass increases at fixed radius","gravitational constant increases","For a circular orbit, v = square root of GM/r."],
+["For satellites orbiting the same central body, speed is lower at a greater","orbital radius","orbital radius decrease","central mass at fixed radius","gravitational constant","For a circular orbit, v = square root of GM/r, so speed falls as radius rises."],
 ["An electric field around a point charge follows","an inverse-square law","a direct-square law","a linear law","a constant law","Coulomb's law gives an inverse-square field."],
 ["The Big Bang model is supported by","galactic redshift and the cosmic microwave background","absence of distant galaxies","a static universe","no background radiation","Expansion and the microwave background are key evidence."],
 ["A galaxy's redshift means its spectral lines move to","longer wavelengths","shorter wavelengths","zero frequency","higher intensity only","Cosmological expansion stretches wavelengths."],
