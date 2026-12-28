@@ -543,3 +543,12 @@ A combination remains unavailable for board-specific play until:
 - The bank is connected to the OCR A-level Biology selector and gated by the common 100-question readiness check.
 - H420 and H422 have distinct module structures and some route-specific content. This shared bank covers overlapping concepts and should not be described as complete route-specific coverage; a future selector for Biology A versus Biology B would allow dedicated banks.
 - Official sources: https://www.ocr.org.uk/qualifications/as-and-a-level/biology-a-h020-h420-from-2015/ and https://www.ocr.org.uk/qualifications/as-and-a-level/biology-b-advancing-biology-h022-h422-from-2015/
+
+
+## OCR A-level Chemistry A (H432) and Chemistry B (H433)
+
+- Specifications: OCR A-level Chemistry A H432 (Version 2.9, 2025) and Chemistry B (Salters) H433 (Version 4.0, 2025).
+- The 100-question bank covers shared advanced chemistry foundations: atomic structure and stoichiometry, bonding, energetics and kinetics, equilibrium, acids and redox, periodicity, inorganic chemistry, organic mechanisms and functional groups, polymers, spectroscopy, analytical methods and practical chemistry.
+- The bank is connected to the OCR A-level Chemistry selector and gated by the common 100-question readiness check.
+- H432 and H433 use different course structures and H433 is context-led. This shared bank covers overlapping chemistry concepts and should not be described as complete route-specific coverage; a future selector for Chemistry A versus Chemistry B would allow dedicated banks.
+- Official sources: https://www.ocr.org.uk/qualifications/as-and-a-level/chemistry-a-h032-h432-from-2015/ and https://www.ocr.org.uk/qualifications/as-and-a-level/chemistry-b-salters-h033-h433-from-2015/
