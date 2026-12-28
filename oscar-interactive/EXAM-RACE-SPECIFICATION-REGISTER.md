@@ -342,3 +342,11 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers algebra and functions, polynomials, coordinate geometry, sequences and series, trigonometry, exponentials and logarithms, differentiation, integration, statistics, probability and mechanics.
 - The bank is connected to the AQA A-level Mathematics selector and gated by the common 100-question readiness check.
 - Source: AQA A-level Mathematics 7357 specification: https://www.aqa.org.uk/subjects/mathematics/as-and-a-level/mathematics-7357
+
+
+## AQA A-level English Language 7702
+
+- Specification: AQA A-level English Language 7702.
+- The 100-question bank covers child language acquisition, language and the brain, social groups, occupation, power and gender, language change, standardisation, World Englishes, language investigation methods and linguistic analysis.
+- The bank is connected to the AQA A-level English Language selector and gated by the common 100-question readiness check.
+- Source: AQA A-level English Language 7702 specification: https://www.aqa.org.uk/subjects/english/as-and-a-level/english-language-7702
