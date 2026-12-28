@@ -577,7 +577,7 @@ function Stats({ data, onReset, onToggleSound, onToggleHaptics, copy, content }:
           {accuracy === null ? "—" : `${accuracy}%`}
         </p>
         <p className="mt-1 text-sm text-[#A39DB0]">
-          {accuracy === null ? "Play a game to see your accuracy" : `accuracy over ${data.totals.answered} questions`}
+          {accuracy === null ? (copy.playToSeeAccuracy || "Play a game to see your accuracy") : `${copy.accuracyOver || "accuracy over"} ${data.totals.answered} questions`}
         </p>
       </Card>
       <div className="grid grid-cols-2 gap-2.5">
@@ -599,7 +599,7 @@ function Stats({ data, onReset, onToggleSound, onToggleHaptics, copy, content }:
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="truncate text-sm font-semibold">{gameDataText(content, "categories", c.id, "title", c.title)}</span>
                   <span className="shrink-0 font-mono text-xs tabular-nums text-[#A39DB0]">
-                    {t.answered > 0 ? `${pct}% · ${t.correct}/${t.answered}` : "Not played"}
+                    {t.answered > 0 ? `${pct}% · ${t.correct}/${t.answered}` : (copy.notPlayed || "Not played")}
                   </span>
                 </div>
                 <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/10">
@@ -692,7 +692,7 @@ function Ranks({ data, copy, content }: { data: PlayerData; copy: Record<string,
         <Card className="p-8 text-center">
           <Trophy className="mx-auto h-10 w-10 text-[#F4C453]" />
           <p className="mt-3 font-bold">{copy.noScores || "No scores yet"}</p>
-          <p className="mt-1 text-sm text-[#A39DB0]">{copy.finishModePrompt || "Finish a"} {modeById(mode).title} {copy.toTakeFirst || "game to take first place."}</p>
+          <p className="mt-1 text-sm text-[#A39DB0]">{copy.finishModePrompt || "Finish a"} {gameDataText(content, "modes", mode, "title", modeById(mode).title)} {copy.toTakeFirst || "game to take first place."}</p>
         </Card>
       ) : (
         <div className="space-y-2.5">
