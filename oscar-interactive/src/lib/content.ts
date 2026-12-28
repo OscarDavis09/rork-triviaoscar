@@ -35,6 +35,7 @@ export type SiteContentData = {
   table: TableRow[];
   triviaContent: { [key: string]: ContentJsonValue };
   homeCopy: { [key: string]: ContentJsonValue };
+  bankCopy: { [key: string]: ContentJsonValue };
 };
 
 export const DEFAULT_CONTENT: SiteContentData = {
@@ -109,6 +110,37 @@ export const DEFAULT_CONTENT: SiteContentData = {
     nim: { stb: 4.7, mtro: 2.98, arbb: 4.7 },
     cir: { stb: 45.2, mtro: 72.5, arbb: 86.9 },
     cet1: { stb: 12.9, mtro: 12.5, arbb: 13.3 },
+  },
+  bankCopy: {
+    brand: "Interactive Education", returnMain: "Return to main page", eyebrow: "Interactive Education · Business research",
+    pageTitle: "Small banks, big questions", metaLine: "Independent analysis · December 2026 · Figures from the banks own published results · Not investment advice",
+    verdictHeading: "The verdict in 30 seconds", deepDiveLabel: "The deep dive",
+    stbHeading: "Secure Trust Bank: narrower, cheaper, more profitable", proFormaNote: "*Pro forma for the Consumer Vehicle Finance sale, which completed on 25 February 2026. By 30 June 2026 the CET1 ratio was 14.3%.",
+    whatItDoesHeading: "What it does", bigChangeHeading: "The big change: simpler and better capitalised",
+    aimsHeading: "What it is aiming for", targetColumn: "Medium-term target", goalColumn: "Goal",
+    targetLendingGrowth: "Net lending growth", targetRoae: "Return on average equity", targetCir: "Cost-to-income ratio", targetCet1: "CET1 ratio",
+    risksHeading: "The risks to watch", compareHeading: "How the three compare",
+    compareIntro: "Different banks slice their numbers differently — Secure Trust reports continuing business, Metro reports underlying figures — so treat this as a guide and follow the source links. One pattern is clear: margin is not efficiency. Arbuthnot earns the same 4.7% margin as Secure Trust but spends far more of each pound it makes.",
+    tableDate: "FY2025 (year to 31 Dec 2025)", stbName: "Secure Trust", metroName: "Metro Bank", arbuthnotName: "Arbuthnot",
+    tableFootnote: "*Arbuthnot reported £1.42bn of liquidity above its regulatory minimum at the end of 2025 — a strength, but also money not lent to customers.",
+    metroHeading: "Metro Bank: turnaround, then a sale process", arbuthnotHeading: "Arbuthnot: private, safe, and costly",
+    whatIfHeading: "Try it yourself: what makes a bank profitable?",
+    whatIfIntro: "A bank makes money three ways: charge more for loans than deposits cost (margin), spend less (cost-to-income), and lose less to bad loans (cost of risk). Drag the sliders — the defaults are roughly Secure Trust in 2025.",
+    miniGamesHeading: "Play the numbers: four mini-games",
+    miniGamesIntro: "Reading a bank review is one thing; making the calls yourself is another. Each game below uses the real 2025 figures from the comparison above — no tricks, just the trade-offs the banks actually face.",
+    recommendationsHeading: "Recommendations for Secure Trust Bank", sourcesHeading: "Sources",
+    sourcesIntro: "Every figure above comes from these published documents. Definitions differ by bank (continuing vs underlying vs adjusted), which the charts and table flag. Figures are as reported; ratios calculated from reported income and expenses are marked as such.",
+    closingDisclaimer: "Interactive Education is an independent research project. This review is analysis of published information, not investment advice, and is not affiliated with any bank mentioned.",
+    footerLine: "Interactive Education · Small banks, big questions · December 2026", footerLink: "oscarinteractive.com",
+    chartNimTitle: "Net interest margin", chartNimNote: "FY2025. STB continuing business; Arbuthnot average margin.",
+    chartCirTitle: "Cost-to-income ratio", chartCirNote: "FY2025 for STB and Arbuthnot (calculated). Metro bar shows the midpoint of its 70–75% guidance for 2026. Lower is better.",
+    chartCet1Title: "CET1 capital ratio", chartCet1Note: "31 December 2025. Higher means a bigger capital buffer.",
+    toolBookLabel: "Lending book (£ billion)", toolNimLabel: "Net interest margin", toolCirLabel: "Cost-to-income ratio",
+    toolCorLabel: "Cost of risk (bad loans)", toolGrowthLabel: "Annual lending growth",
+    toolIncome: "Income (margin + fees)", toolCosts: "Operating costs", toolImpairments: "Impairments", toolProfit: "Profit before tax",
+    toolGrowthSentence: "At", toolGrowthTail: "annual growth the book reaches about", toolGrowthEnd: "in three years.",
+    toolRule: "A useful rule of thumb: every", toolRuleMiddle: "of margin on a", toolRuleEnd: "book is worth about", toolRuleTail: "of yearly profit before tax — if the loans stay good.",
+    toolDisclaimer: "Illustrative only. It assumes fee income of 0.6% of lending and that costs, margin and losses move exactly as you set them. Real banks also hold treasury assets, other income and one-off items. It is a thinking tool, not a forecast.",
   },
   triviaContent: {},
   homeCopy: {
