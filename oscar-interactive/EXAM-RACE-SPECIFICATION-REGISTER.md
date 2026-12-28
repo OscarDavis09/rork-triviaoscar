@@ -367,3 +367,11 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers algebra and functions, coordinate geometry, sequences and series, trigonometry, differentiation, integration, exponentials and logarithms, vectors, statistics, probability and mechanics.
 - The bank is connected to the WJEC A-level Mathematics selector and gated by the common 100-question readiness check.
 - Source: WJEC A-level Mathematics 1300QS specification: https://www.wjec.co.uk/qualifications/mathematics/
+
+
+## WJEC A-level Biology 1400QS
+
+- Specification: WJEC A-level Biology 1400QS.
+- The 100-question bank covers cell structure and membranes, biological molecules and enzymes, DNA and protein synthesis, meiosis and inheritance, circulation and gas exchange, kidney function and homeostasis, photosynthesis and plant transport, respiration, populations and ecosystems.
+- The bank is connected to the WJEC A-level Biology selector and gated by the common 100-question readiness check.
+- Source: WJEC A-level Biology 1400QS specification and subject resources: https://www.wjec.co.uk/qualifications/biology/
