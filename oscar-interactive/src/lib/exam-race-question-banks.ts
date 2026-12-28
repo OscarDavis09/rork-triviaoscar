@@ -137,5 +137,17 @@ export function getEditableExamRaceQuestionBank(
   const fallback = EXAM_RACE_QUESTION_BANKS[key];
   if (!fallback) return undefined;
   const override = overrides?.[key];
-  return isEditableExamRaceQuestionBank(override) ? override : fallback;
+  if (!Array.isArray(override)) return fallback;
+  const merged = fallback.map((question, index) => {
+    const item = override[index];
+    if (!item || typeof item !== "object" || Array.isArray(item)) return question;
+    const fields = item as Record<string, unknown>;
+    const answerOverrides = fields.answers;
+    const answers = Array.isArray(answerOverrides)
+      ? question.answers.map((answer, answerIndex) => typeof answerOverrides[answerIndex] === "string" ? answerOverrides[answerIndex] as string : answer)
+      : question.answers;
+    const { answers: _ignoredAnswers, ...otherFields } = fields;
+    return { ...question, ...otherFields, answers };
+  });
+  return isEditableExamRaceQuestionBank(merged) ? merged : fallback;
 }
