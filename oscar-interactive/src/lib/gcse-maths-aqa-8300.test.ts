@@ -239,6 +239,20 @@ describe("AQA GCSE Maths question bank", () => {
     expect(status.unique).toBe(400);
     expect(status.uniqueQuestionText).toBe(399);
     expect(status.ready).toBe(false);
+
+    const duplicateOptions = [
+      ...AQA_GCSE_MATHS_QUESTIONS.slice(0, 399),
+      {
+        ...first,
+        id: "AQA-8300-DUPLICATE-OPTIONS",
+        question: "A distinct question with duplicate answer options.",
+        answers: [first.answers[0], first.answers[0], first.answers[2], first.answers[3]] as [string, string, string, string],
+      },
+    ];
+    const invalidOptionsStatus = getVerifiedBankStatus(duplicateOptions, key);
+    expect(invalidOptionsStatus.uniqueQuestionText).toBe(400);
+    expect(invalidOptionsStatus.verified).toBe(399);
+    expect(invalidOptionsStatus.ready).toBe(false);
   });
 
 });
