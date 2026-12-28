@@ -266,7 +266,7 @@ for (let i = 0; i < 20; i += 1) {
     objective: "Find the range of a data set.",
     question: `A data set has a minimum of ${i + 2} and a maximum of ${i + 14}. What is its range?`,
     answer: 12,
-    distractors: [i + 14, i + 2, i + 20],
+    distractors: [10, 14, 24],
     explanation: `Range = maximum − minimum = (${i + 14}) − (${i + 2}) = 12.`,
   });
 }
