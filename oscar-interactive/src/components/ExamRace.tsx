@@ -702,7 +702,7 @@ export default function ExamRace() {
             <div className="text-center">
               <div className="mb-3 text-6xl">{position === 1 ? "🏆" : position <= 5 ? "🥈" : "🏁"}</div>
               <h2 className="text-3xl font-black">RACE COMPLETE!</h2>
-              <p className="mt-2 text-slate-400">{level} · {subject}{usesAqaMathsBank ? ` · AQA 8300 · ${tier}` : " · General revision"}</p>
+              <p className="mt-2 text-slate-400">{level} · {subject}{usesBoardSpecificMathsBank ? (usesAqaMathsBank ? ` · AQA 8300 · ${tier}` : ` · Pearson Edexcel 1MA1 · ${tier}`) : " · General revision"}</p>
               <p className="mt-6 text-5xl font-black text-cyan-300">{position}{position === 1 ? "st" : position === 2 ? "nd" : position === 3 ? "rd" : "th"}</p>
               <p className="mt-1 text-slate-400">out of 20 players</p>
               <p className="mt-5 text-2xl font-bold">{score.toLocaleString()} points</p>
