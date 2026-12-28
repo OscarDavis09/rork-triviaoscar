@@ -200,7 +200,7 @@ const RIVALS = [
   "ExamPro", "QuickFire", "BrainStorm", "NumberOne",
 ];
 
-type QuestionReview = { question: string; chosenAnswer: string; correctAnswer: string; explanation: string; isCorrect: boolean; timedOut: boolean; topic?: string; subtopic?: string; learningObjective?: string };
+type QuestionReview = { question: string; chosenAnswer: string; correctAnswer: string; explanation: string; isCorrect: boolean; timedOut: boolean; skipped?: boolean; topic?: string; subtopic?: string; learningObjective?: string };
 type RivalProfile = { name: string; speed: number; accuracy: number };
 
 const createRivalProfiles = (): RivalProfile[] => RIVALS.map((name) => ({
@@ -355,6 +355,33 @@ export default function ExamRace() {
     setQuestionReviews([]);
     setRivalProfiles(createRivalProfiles());
     setStage("playing");
+  };
+
+  const skipQuestion = () => {
+    if (stage !== "playing" || timeLeft <= 0) return;
+    setSelected(-2);
+    markQuestionSeen(level, subject, bankBoard, current);
+    const seenKey = current.id || current.question;
+    setSeenQuestionKeys((previous) => previous.includes(seenKey) ? previous : [...previous, seenKey]);
+    setLastPoints(0);
+    setLastSpeedBonus(0);
+    setLastStreakBonus(0);
+    setStreak(0);
+    setRaceTime((time) => time + (30 - timeLeft));
+    setQuestionReviews((previous) => [...previous, {
+      question: current.question,
+      chosenAnswer: "Skipped",
+      correctAnswer: current.answers[current.correct],
+      explanation: current.explanation,
+      isCorrect: false,
+      timedOut: false,
+      skipped: true,
+      topic: current.topic,
+      subtopic: current.subtopic,
+      learningObjective: current.learningObjective,
+    }]);
+    setAnswers((previous) => [...previous, false]);
+    setStage("feedback");
   };
 
   const chooseAnswer = (answer: number) => {
@@ -615,12 +642,21 @@ export default function ExamRace() {
               })}
             </div>
 
+            {stage === "playing" && (
+              <button
+                onClick={skipQuestion}
+                className="mt-4 w-full rounded-xl border border-slate-600 py-3 text-sm font-semibold text-slate-300 hover:border-slate-400 hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+              >
+                SKIP THIS QUESTION
+              </button>
+            )}
+
             {stage === "feedback" && (
               <div role="status" aria-live="polite" className="mt-6 rounded-2xl border border-slate-700 bg-slate-800 p-5">
-                <p className={`mb-2 font-bold ${selected === -1 ? "text-amber-300" : selected === current.correct ? "text-green-400" : "text-red-400"}`}>
-                  {selected === -1 ? "Time is up. Take a look at the explanation." : selected === current.correct ? "Correct! Great work." : "Not quite. Keep going!"}
+                <p className={`mb-2 font-bold ${selected === -1 || selected === -2 ? "text-amber-300" : selected === current.correct ? "text-green-400" : "text-red-400"}`}>
+                  {selected === -1 ? "Time is up. Take a look at the explanation." : selected === -2 ? "Question skipped. Take a look at the explanation." : selected === current.correct ? "Correct! Great work." : "Not quite. Keep going!"}
                 </p>
-                {selected !== -1 && selected === current.correct && (
+                {selected >= 0 && selected === current.correct && (
                   <>
                     <p className="mb-1 text-sm font-bold text-cyan-300">+{lastPoints.toLocaleString()} points earned</p>
                     <p className="mb-2 text-xs text-slate-400">500 base · +{lastSpeedBonus} speed bonus · +{lastStreakBonus} streak bonus</p>
@@ -680,7 +716,7 @@ export default function ExamRace() {
                       <div className="mb-2 flex items-start justify-between gap-3">
                         <p className="font-semibold">{i + 1}. {item.question}</p>
                         <span className={`shrink-0 text-xs font-bold ${item.isCorrect ? "text-green-300" : "text-amber-300"}`}>
-                          {item.isCorrect ? "CORRECT" : item.timedOut ? "TIME UP" : "INCORRECT"}
+                          {item.isCorrect ? "CORRECT" : item.skipped ? "SKIPPED" : item.timedOut ? "TIME UP" : "INCORRECT"}
                         </span>
                       </div>
                       {(item.topic || item.subtopic) && (
