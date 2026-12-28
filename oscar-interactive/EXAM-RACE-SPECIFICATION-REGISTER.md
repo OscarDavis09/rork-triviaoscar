@@ -91,6 +91,7 @@ Sources:
 
 | Qualification | Subject | Specification code(s) |
 |---|---|---|
+| GCSE | Maths and Numeracy | 3320QD (Double Award) |
 | GCSE | Biology | 3400QS |
 | GCSE | Chemistry | 3410QS |
 | GCSE | Physics | 3420QS |
@@ -101,7 +102,7 @@ Sources:
 | A-level | Chemistry | 1410QS |
 | A-level | Physics | 1420QS |
 
-**Important WJEC qualification transition:** standalone GCSE English Language (3700QS) and English Literature (3720QS) are legacy qualifications; new Year 10 cohorts from September 2025 move to GCSE English Language and Literature (single/double award). Legacy GCSE Maths (3300QS / 3310QS) is also being replaced by the new GCSE Mathematics and Numeracy (Double Award). The catalogue therefore does not mark those legacy routes as current standalone GCSE availability. The new combined awards need their own modelling before separate English Language/Literature or Maths banks can be offered.
+**Important WJEC qualification transition:** standalone GCSE English Language (3700QS) and English Literature (3720QS) are legacy qualifications; new Year 10 cohorts from September 2025 move to GCSE English Language and Literature (3750QS single award / 3750QD double award). Cohorts from September 2026 have a further version (3755QS / 3755QD). The catalogue does not count those combined qualifications as two separate subject specifications: English Language and English Literature question banks need to be mapped to the appropriate strand and cohort version. Legacy GCSE Maths (3300QS / 3310QS) is also being replaced by GCSE Mathematics and Numeracy (3320QD, Double Award), which is now recorded under the Maths selection. The question bank must cover the correct Mathematics and Numeracy scope rather than assuming it is identical to the legacy Maths course.
 
 ## Still to verify
 
