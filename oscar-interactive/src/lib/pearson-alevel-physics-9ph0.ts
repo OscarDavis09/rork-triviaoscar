@@ -88,7 +88,7 @@ const sets=[
 ["The strong nuclear force is","attractive at typical nucleon separations and short-ranged","long-range and only repulsive","weaker than gravity inside nuclei","a force acting only on electrons","The strong interaction binds nucleons over a very short range."]
 ]],
 ["Fields and astrophysics","gravitational-and-electric-fields",[
-["Gravitational field strength is","force per unit mass","energy per unit charge","mass per unit force","power per unit area","Field strength is gravitational force per kilogram."],
+["The gravitational field strength at a point is","force per unit mass","energy per unit charge","mass per unit force","power per unit area","Gravitational field strength is the force experienced per unit mass."],
 ["The gravitational force between point masses varies as","1/r²","1/r","r","r²","Newton's law gives an inverse-square relationship."],
 ["Gravitational potential at infinity is conventionally","zero","maximum positive","maximum negative","equal to g","Potential energy is defined as zero at infinite separation."],
 ["For a circular orbit, gravity provides","the centripetal force","tangential acceleration","orbital energy only","engine thrust","Gravity supplies the inward force required for circular motion."],
@@ -117,7 +117,7 @@ const sets=[
 ["The work function is","the minimum energy needed to release an electron from a metal surface","the maximum kinetic energy of an emitted electron","the energy of an electron at rest","the energy needed to melt a metal","The work function is the minimum energy required for photoelectric emission."],
 ["Threshold frequency is","the minimum frequency that can cause photoemission","the frequency at maximum intensity","the frequency of an electron in orbit","the frequency at which electrons stop","Below threshold, photons lack enough energy to overcome the work function."],
 ["Increasing light frequency above threshold increases","the maximum kinetic energy of emitted electrons","the work function","the number of metal atoms","the threshold frequency","Higher photon energy gives emitted electrons greater maximum kinetic energy."],
-["Increasing intensity above threshold frequency increases","the rate of photoelectron emission","the maximum kinetic energy per electron","the work function","the threshold frequency","Greater intensity means more photons incident each second."],
+["A brighter beam above threshold frequency produces","more photoelectrons each second","a greater maximum kinetic energy for each emitted electron","a larger work function","a higher threshold frequency","Greater intensity means more photons incident each second."],
 ["The de Broglie wavelength is","h/p","p/h","hp","h/p²","Matter wavelength equals Planck's constant divided by momentum."],
 ["Electron diffraction shows electrons","have wave-like properties","have no momentum","are photons","cannot be particles","Diffraction is a wave phenomenon and demonstrates electron wave behaviour."],
 ["Pair production converts photon energy into","a particle and its antiparticle","two protons only","a neutron and neutrino only","two lower-energy photons","Sufficient photon energy can create a particle-antiparticle pair."],
