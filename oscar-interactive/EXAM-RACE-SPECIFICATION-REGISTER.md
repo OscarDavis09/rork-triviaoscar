@@ -186,3 +186,12 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank is split across atomic structure/bonding/calculations, mixtures and separation, acids and electrolysis, periodic trends, rates and energy changes, extracting metals and equilibria, fuels and Earth science, and separate-chemistry analysis/core practicals.
 - The bank is connected to the Pearson Edexcel GCSE Chemistry selector and gated by the 100-question readiness check.
 - Source: Pearson official specification, Issue 4, March 2024: https://qualifications.pearson.com/content/dam/pdf/GCSE/Science/2016/Specification/gcse-chemistry-spec.pdf
+
+
+## Pearson Edexcel GCSE Physics 1PH0
+
+- Specification: Pearson Edexcel GCSE Physics 1PH0, Issue 4 (March 2024).
+- Paper 1 covers Topics 1–7; Paper 2 covers Topic 1 and Topics 8–15.
+- The 100-question bank samples across all 15 numbered specification topics, including motion, energy, waves, radioactivity, astronomy, circuits, static electricity, magnetism, induction, particle model and forces.
+- The bank is connected to the Pearson Edexcel GCSE Physics selector and gated by the 100-question readiness check.
+- Source: Pearson official specification, Issue 4, March 2024: https://qualifications.pearson.com/content/dam/pdf/GCSE/Science/2016/Specification/gcse-physics-spec.pdf
