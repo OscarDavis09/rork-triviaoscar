@@ -1,4 +1,5 @@
-import { ArrowRight, ArrowDown, Gamepad2, Play, TrendingUp } from "lucide-react";
+
+import { ArrowRight, ArrowDown, Gamepad2, Play, TrendingUp, Zap } from "lucide-react";
 
 import type { SiteContentData } from "@/lib/content";
 
@@ -14,6 +15,7 @@ type Project = {
   url?: string;
   cta: string;
   finance?: boolean;
+  race?: boolean;
 };
 
 const PROJECTS: Project[] = [
@@ -40,6 +42,18 @@ const PROJECTS: Project[] = [
     cta: "Read the review",
     finance: true,
   },
+  {
+    title: "Exam Race",
+    kind: "Education · Revision game",
+    summary:
+      "Think fast, answer accurately and race against 19 simulated rivals. Choose GCSE or A-level, pick a subject and compete in a timed quiz. Every question includes an explanation to help you learn as you play.",
+    chips: ["GCSE & A-level", "19 rivals", "5 subjects", "Timed questions", "Free · no downloads"],
+    image: "",
+    imageAlt: "Exam Race — compete against 19 rivals",
+    url: "/exam-race",
+    cta: "Play Exam Race",
+    race: true,
+  },
 ];
 
 function BrandMark() {
@@ -58,10 +72,13 @@ function ProjectCard({ project }: { project: Project }) {
       aria-label={`${project.cta} — open ${project.title}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-[#E4E1D8] bg-white shadow-[0_1px_3px_rgba(23,24,28,0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-[#D8D3C6] hover:shadow-[0_12px_32px_rgba(23,24,28,0.10)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17181C]"
     >
-      {/* The project's own look lives here, inside its box. */}
       <span
         className="relative block overflow-hidden"
-        style={{ background: "radial-gradient(120% 150% at 50% 0%, #5A3A14 0%, #1C1217 68%)" }}
+        style={{
+          background: project.race
+            ? "radial-gradient(120% 150% at 50% 0%, #164E63 0%, #101827 72%)"
+            : "radial-gradient(120% 150% at 50% 0%, #5A3A14 0%, #1C1217 68%)",
+        }}
       >
         {project.finance ? (
           <svg viewBox="0 0 340 176" role="img" aria-label={project.imageAlt} className="mx-auto h-44 w-auto py-4">
@@ -76,6 +93,19 @@ function ProjectCard({ project }: { project: Project }) {
             <text x="170" y="56" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="700">72.5%</text>
             <text x="262" y="38" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="700">86.9%</text>
           </svg>
+        ) : project.race ? (
+          <div className="mx-auto flex h-44 items-center justify-center gap-3 px-4">
+            <div className="rounded-xl border border-cyan-200/40 bg-cyan-300/10 px-5 py-4 text-center text-cyan-100">
+              <div className="text-3xl font-black">19</div>
+              <div className="text-xs font-bold uppercase tracking-wider">Rivals</div>
+            </div>
+            <div className="text-2xl font-black text-white">VS</div>
+            <div className="rounded-xl border border-amber-200/40 bg-amber-300/10 px-5 py-4 text-center text-amber-100">
+              <div className="text-2xl font-black">YOU</div>
+              <div className="text-xs font-bold uppercase tracking-wider">Race</div>
+            </div>
+            <Zap className="absolute right-5 top-16 h-7 w-7 text-amber-300" />
+          </div>
         ) : (
           <img src={project.image} alt={project.imageAlt} className="mx-auto h-44 w-auto object-contain py-4 transition duration-200 group-hover:scale-[1.02]" />
         )}
@@ -105,6 +135,7 @@ function ProjectCard({ project }: { project: Project }) {
 
 export default function OscarInteractiveHome({ content }: { content?: SiteContentData }) {
   const year = new Date().getFullYear();
+
   return (
     <div className="min-h-[100dvh] bg-[#F7F6F3] font-sans text-[#17181C] antialiased">
       <header className="border-b border-[#E4E1D8] bg-white">
@@ -118,13 +149,14 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
       </header>
 
       <main className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        {/* hero */}
         <section className="mx-auto max-w-3xl pb-14 pt-16 text-center sm:pt-24">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8A5E0B]">Interactive Education</p>
           <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight text-[#17181C] sm:text-6xl">
             Project Centre
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#5C5F66]">{content?.homeHeroIntro ?? "The home of Oscar’s digital experiences and interactive projects. Each project has its own box below with a short summary — pick one, and you’re in. Everything runs in your browser: no downloads and no accounts."}</p>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#5C5F66]">
+            {content?.homeHeroIntro ?? "The home of Oscar’s digital experiences and interactive projects. Each project has its own box below with a short summary — pick one, and you’re in. Everything runs in your browser: no downloads and no accounts."}
+          </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-[#17181C] px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-[#2A2C33] active:translate-y-px">
               Browse the projects<ArrowDown className="h-4 w-4" />
@@ -135,19 +167,31 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
           </div>
         </section>
 
-        {/* projects */}
         <section id="projects" className="scroll-mt-6 pb-16" aria-labelledby="projects-heading">
           <div className="flex flex-wrap items-end justify-between gap-2 border-t border-[#E4E1D8] pt-10">
             <div>
               <h2 id="projects-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">Projects</h2>
-              <p className="mt-1.5 text-[#5C5F66]">{content?.homeProjectsIntro ?? "A short summary on every box — press a box, or its button, to jump in."}</p>
+              <p className="mt-1.5 text-[#5C5F66]">
+                {content?.homeProjectsIntro ?? "A short summary on every box — press a box, or its button, to jump in."}
+              </p>
             </div>
-            <p className="text-sm font-medium text-[#8A8D94]">2 available · more coming soon</p>
+            <p className="text-sm font-medium text-[#8A8D94]">3 available · more coming soon</p>
           </div>
 
-          <div className="mt-6 grid items-stretch gap-5 sm:grid-cols-2">
+          <div className="mt-6 grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {PROJECTS.map((project) => (
-              <ProjectCard key={project.title} project={{ ...project, summary: project.title === "Oscar’s Trivia" ? (content?.hubTriviaSummary ?? project.summary) : (content?.hubBankSummary ?? project.summary) }} />
+              <ProjectCard
+                key={project.title}
+                project={{
+                  ...project,
+                  summary:
+                    project.title === "Oscar’s Trivia"
+                      ? (content?.hubTriviaSummary ?? project.summary)
+                      : project.title === "Small banks, big questions"
+                        ? (content?.hubBankSummary ?? project.summary)
+                        : project.summary,
+                }}
+              />
             ))}
 
             <article className="flex flex-col items-start rounded-2xl border border-dashed border-[#CFCCC0] bg-white/60 p-6">
@@ -155,7 +199,9 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
                 <Gamepad2 className="h-5 w-5" />
               </span>
               <h3 className="mt-4 text-xl font-bold tracking-tight text-[#17181C]">The next project</h3>
-              <p className="mt-2 flex-1 leading-relaxed text-[#5C5F66]">{content?.comingSoonText ?? "Something new is in the works at Interactive Education. When it’s ready, it will get its own box right here — a short summary up top, and a button to jump straight in."}</p>
+              <p className="mt-2 flex-1 leading-relaxed text-[#5C5F66]">
+                {content?.comingSoonText ?? "Something new is in the works at Interactive Education. When it’s ready, it will get its own box right here — a short summary up top, and a button to jump straight in."}
+              </p>
               <p className="mt-5">
                 <span className="inline-flex cursor-default items-center rounded-full bg-[#F1EFE8] px-3 py-1.5 text-sm font-medium text-[#8A8D94]" aria-disabled="true">
                   Coming soon
@@ -165,19 +211,22 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
           </div>
         </section>
 
-        {/* about */}
         <section id="about" className="scroll-mt-6 border-t border-[#E4E1D8] py-12" aria-labelledby="about-heading">
           <div className="grid gap-6 sm:grid-cols-[0.4fr_0.6fr]">
             <h2 id="about-heading" className="text-2xl font-bold tracking-tight">About Interactive Education</h2>
             <div className="space-y-4 leading-relaxed text-[#4B4E57]">
-              <p>{content?.aboutPara1 ?? "Interactive Education is an independent project creating short games and interactive experiences for the web. This page is the one place to find them all: every project gets its own box above, with a brief summary and a button to jump in."}</p>
+              <p>
+                {content?.aboutPara1 ?? "Interactive Education is an independent project creating short games and interactive experiences for the web. This page is the one place to find them all: every project gets its own box above, with a brief summary and a button to jump in."}
+              </p>
               <p>
                 {content?.aboutPara2Before ?? "Everything runs in your browser on a phone, tablet or computer — no downloads, no accounts and no fuss. The first project in the collection is"}{" "}
-                <a href={TRIVIA_URL} className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">Oscar’s Trivia</a>{content?.aboutPara2After ?? ", a timed trivia game hosted by Oscar the owl, and new projects will join it here as they are ready. Bookmark oscarinteractive.com and you’ll always know where to find what’s new."}
+                <a href={TRIVIA_URL} className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">Oscar’s Trivia</a>
+                {content?.aboutPara2After ?? ", a timed trivia game hosted by Oscar the owl, and new projects will join it here as they are ready. Bookmark oscarinteractive.com and you’ll always know where to find what’s new."}
               </p>
               <p>
                 {content?.aboutBankBefore ?? "Interactive Education is not only games. It also publishes independent research — most recently"}{" "}
-                <a href="/bank-review" className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">Small banks, big questions</a>{content?.aboutBankAfter ?? ", a close look at three small listed UK banks — Secure Trust, Metro and Arbuthnot — compared on margin, costs, capital and returns, with a source linked for every figure. It is analysis of published information, not financial advice, and it sits in its own box above like everything else here."}
+                <a href="/bank-review" className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">Small banks, big questions</a>
+                {content?.aboutBankAfter ?? ", a close look at three small listed UK banks — Secure Trust, Metro and Arbuthnot — compared on margin, costs, capital and returns, with a source linked for every figure. It is analysis of published information, not financial advice, and it sits in its own box above like everything else here."}
               </p>
             </div>
           </div>
