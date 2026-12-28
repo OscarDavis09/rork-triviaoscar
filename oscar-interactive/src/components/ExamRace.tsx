@@ -357,6 +357,39 @@ export default function ExamRace() {
               ))}
             </div>
 
+            {level === "GCSE" && subject === "Maths" ? (
+              <div className="mb-7 grid gap-4 rounded-2xl border border-cyan-400/30 bg-cyan-400/5 p-4 sm:grid-cols-2">
+                <label className="block text-sm font-semibold text-slate-200">
+                  Exam board
+                  <select
+                    value={examBoard}
+                    onChange={(event) => setExamBoard(event.target.value)}
+                    className="mt-2 w-full rounded-xl border border-slate-600 bg-slate-800 p-3 text-white"
+                  >
+                    <option value="AQA">AQA GCSE Maths (8300)</option>
+                  </select>
+                </label>
+                <label className="block text-sm font-semibold text-slate-200">
+                  Exam tier
+                  <select
+                    value={tier}
+                    onChange={(event) => setTier(event.target.value as "Foundation" | "Higher")}
+                    className="mt-2 w-full rounded-xl border border-slate-600 bg-slate-800 p-3 text-white"
+                  >
+                    <option value="Foundation">Foundation</option>
+                    <option value="Higher">Higher</option>
+                  </select>
+                </label>
+                <p className="text-xs leading-relaxed text-slate-400 sm:col-span-2">
+                  Board-specific practice bank · Questions are original practice questions aligned to AQA 8300.
+                </p>
+              </div>
+            ) : (
+              <div className="mb-7 rounded-xl border border-slate-700 bg-slate-800/70 p-4 text-sm text-slate-400">
+                General revision practice. A verified exam-board-specific bank for this selection is not available yet.
+              </div>
+            )}
+
             <div className="mb-6 rounded-2xl bg-slate-800 p-5">
               <div className="mb-3 flex items-center justify-between">
                 <span className="font-bold">Your practice rivals</span>
@@ -377,7 +410,7 @@ export default function ExamRace() {
 
             <div className="mb-4 rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-3 text-center">
               <p className="text-2xl font-black text-cyan-300">{availableQuestionCount}</p>
-              <p className="text-xs text-slate-400">questions available in this subject and level</p>
+              <p className="text-xs text-slate-400">{usesAqaMathsBank ? `AQA ${tier} questions available` : "general revision questions available"}</p>
             </div>
             <button
               onClick={startRace}
@@ -396,7 +429,7 @@ export default function ExamRace() {
           <section className="rounded-3xl border border-slate-700 bg-slate-900 p-6 shadow-xl sm:p-8">
             <div className="mb-6 flex items-center justify-between gap-3">
               <span className="rounded-full bg-cyan-400/15 px-3 py-2 text-sm font-bold text-cyan-300">
-                {level} · {subject}
+                {level} · {subject}{usesAqaMathsBank ? ` · AQA · ${tier}` : " · General revision"}
               </span>
               <span className="text-sm text-slate-400">
                 Question {index + 1} of {questions.length}
@@ -427,6 +460,11 @@ export default function ExamRace() {
               </div>
             </div>
 
+            {current.topic && (
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-cyan-300">
+                {current.topic}{current.tier ? ` · ${current.tier}` : ""}
+              </p>
+            )}
             <h2 className="mb-7 text-2xl font-bold leading-snug sm:text-3xl">
               {current.question}
             </h2>
