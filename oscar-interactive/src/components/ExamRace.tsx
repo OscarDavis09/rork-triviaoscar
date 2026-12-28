@@ -608,7 +608,7 @@ export default function ExamRace() {
 
             {current.topic && (
               <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-cyan-300">
-                {current.topic}{current.subtopic ? ` · ${current.subtopic}` : ""}{current.tier ? ` · ${current.tier}` : ""}{current.difficulty ? ` · ${current.difficulty}` : ""}
+                {current.topic}{current.subtopic ? ` · ${current.subtopic.replaceAll("-", " ")}` : ""}{current.tier ? ` · ${current.tier}` : ""}{current.difficulty ? ` · ${current.difficulty}` : ""}
               </p>
             )}
             <h2 className="mb-7 text-2xl font-bold leading-snug sm:text-3xl">
