@@ -49,7 +49,7 @@ describe("Exam Race bank catalogue", () => {
   it("separates confirmed qualification availability from bank readiness", () => {
     expect(EXAM_RACE_CATALOG_READY).toBe(1);
     expect(EXAM_RACE_CATALOG_REMAINING).toBe(71);
-    expect(EXAM_RACE_CATALOG_AVAILABILITY_CONFIRMED).toBe(45);
+    expect(EXAM_RACE_CATALOG_AVAILABILITY_CONFIRMED).toBe(46);
 
     expect(getExamRaceCatalogEntry("GCSE", "Maths", "AQA")).toMatchObject({
       specificationCodes: ["8300"],
@@ -66,6 +66,8 @@ describe("Exam Race bank catalogue", () => {
       .toBe("awaiting-confirmation");
     expect(getExamRaceCatalogEntry("GCSE", "Maths", "Pearson Edexcel")?.specificationCodes)
       .toEqual(["1MA1"]);
+    expect(getExamRaceCatalogEntry("GCSE", "Maths", "WJEC")?.specificationCodes)
+      .toEqual(["3320QD"]);
     expect(getExamRaceCatalogEntry("A-level", "Biology", "Pearson Edexcel")?.specificationCodes)
       .toEqual(["9BI0", "9BN0"]);
     expect(getExamRaceCatalogEntry("A-level", "Physics", "WJEC")?.specificationCodes)
