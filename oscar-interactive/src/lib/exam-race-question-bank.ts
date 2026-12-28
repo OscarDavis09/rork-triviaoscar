@@ -47,7 +47,7 @@ export type ExamRaceBankKey = {
   examBoard: ExamRaceBoard;
 };
 
-export const EXAM_RACE_TARGET_PER_BANK = 400;
+export const EXAM_RACE_TARGET_PER_BANK = 100;
 
 /** A bank is eligible for board-specific play only when it is complete. */
 export function getVerifiedBankStatus(
