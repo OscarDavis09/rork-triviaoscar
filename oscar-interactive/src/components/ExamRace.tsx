@@ -69,6 +69,7 @@ type Question = {
   subject: string;
   level: "GCSE" | "A-level";
   examBoard?: string;
+  specificationCode?: string;
   topic?: string;
   subtopic?: string;
   tier?: string;
