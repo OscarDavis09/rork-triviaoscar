@@ -397,12 +397,13 @@ export default function ContentEditor() {
                 const label = leafLabel(leaf.path.slice(path.length));
                 const id = leaf.path.join(".");
                 const long = !leaf.isNumber && leaf.text.length > 90;
+                const answerIndexField = ["answer", "correct", "correctAnswerIndex"].includes(leaf.path[leaf.path.length - 1] ?? "");
                 return (
                   <div key={id}>
                     <label htmlFor={"f-" + id} className="text-sm font-medium text-[#3D4A5E]">{label}</label>
                     {leaf.isNumber ? (
                       <input
-                        id={"f-" + id} type="number" step="any" value={leaf.text}
+                        id={"f-" + id} type="number" min={answerIndexField ? 0 : undefined} max={answerIndexField ? 3 : undefined} step={answerIndexField ? 1 : "any"} value={leaf.text}
                         onChange={(e) => { const next = structuredClone(draft); setByPath(next, leaf.path, e.target.value, true); setDraft(next); }}
                         className="mt-1 w-full rounded-xl border border-[#D9DEE6] px-3 py-2 outline-none focus:border-[#0E7C7B]"
                       />
