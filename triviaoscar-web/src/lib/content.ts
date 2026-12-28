@@ -1,4 +1,5 @@
 // Editable game wording: defaults live here in code; owner edits made on the hidden /edit page
+// The gameCopy group also supplies shared labels for tabs, statistics, awards, rankings and confirmation dialogs.
 // are stored on the server and merged over these defaults.
 export type SiteContentData = {
   gameTitle: string;
@@ -44,6 +45,18 @@ export const DEFAULT_CONTENT: SiteContentData = {
     correct: "Correct!", timeUp: "Time’s up!", notQuite: "Not quite", didYouKnow: "Did you know?", seeScore: "See your score", nextQuestion: "Next question",
     newBest: "New personal best", flawless: "A flawless show", tonightScore: "Tonight’s score", bravo: "Bravo!", curtainCall: "Curtain call",
     correctLabel: "correct", bestStreak: "best streak", average: "average", badgeUnlocked: "Badge unlocked", playAgain: "Play again", shareScore: "Share score", copied: "Copied to clipboard", backToStage: "Back to stage",
+    returnMain: "Return to main page", leaveTitle: "Leave the game?", leaveDaily: "This uses up today's attempt. Your score so far is kept.",
+    leaveOther: "Your score so far is kept.", keepPlaying: "Keep playing", leaveButton: "Leave",
+    resetTitle: "Reset all progress?", resetBody: "Scores, stats and badges will be cleared. Today's Daily Challenge attempt is kept.",
+    cancel: "Cancel", resetButton: "Reset", tabPlay: "Play", tabStats: "Stats", tabAwards: "Awards", tabRanks: "Ranks",
+    statsTitle: "Stats", gamesPlayed: "Games played", correctAnswers: "Correct answers", dayStreak: "Day streak",
+    bestAnswerStreak: "Best answer streak", averageTime: "Average time", bestSurvivalLevel: "Best Survival level",
+    playToSeeAccuracy: "Play a game to see your accuracy", accuracyOver: "accuracy over", notPlayed: "Not played",
+    soundEffects: "Sound effects", vibration: "Vibration", resetAllProgress: "Reset all progress",
+    silentSwitch: "Sounds respect your device silent switch where the browser allows it.",
+    awardsTitle: "Awards", badgesUnlocked: "badges unlocked", unlocked: "Unlocked",
+    ranksTitle: "Ranks", modeLabel: "Mode",
+    finishModePrompt: "Finish a", toTakeFirst: "game to take first place.",
   },
 };
 

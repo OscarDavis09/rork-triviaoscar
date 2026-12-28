@@ -260,7 +260,7 @@ export default function TriviaOscarGame({ content }: { content?: GameContentData
       <div className="relative mx-auto w-full max-w-[560px]">
         <div className="px-4 pt-3">
           <a href={MAIN_PAGE_URL} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-sm font-semibold text-[#F7F1E3] transition hover:bg-white/10 active:scale-95">
-            <ArrowLeft className="h-4 w-4" />Return to main page
+            <ArrowLeft className="h-4 w-4" />{c.gameCopy.returnMain || "Return to main page"}
           </a>
         </div>
         {game ? (
@@ -278,39 +278,39 @@ export default function TriviaOscarGame({ content }: { content?: GameContentData
                 <Home content={c} data={data} onPlay={startGame} onToggle={toggleCategory}
                   onMixAll={() => { const n = cloneData(dataRef.current); n.selected = CATEGORIES.map((c) => c.id); persist(n); buzz(10); }} />
               )}
-              {tab === "stats" && <Stats data={data} onReset={() => setConfirmReset(true)} onToggleSound={(v) => { const n = cloneData(dataRef.current); n.soundOn = v; persist(n); }} onToggleHaptics={(v) => { const n = cloneData(dataRef.current); n.hapticsOn = v; persist(n); }} />}
-              {tab === "awards" && <Awards data={data} />}
-              {tab === "ranks" && <Ranks data={data} />}
+              {tab === "stats" && <Stats copy={c.gameCopy} data={data} onReset={() => setConfirmReset(true)} onToggleSound={(v) => { const n = cloneData(dataRef.current); n.soundOn = v; persist(n); }} onToggleHaptics={(v) => { const n = cloneData(dataRef.current); n.hapticsOn = v; persist(n); }} />}
+              {tab === "awards" && <Awards copy={c.gameCopy} data={data} />}
+              {tab === "ranks" && <Ranks copy={c.gameCopy} data={data} />}
             </main>
-            <TabBar tab={tab} setTab={setTab} />
+            <TabBar tab={tab} setTab={setTab} copy={c.gameCopy} />
           </>
         )}
       </div>
 
       {confirmQuit && game && (
-        <Modal title="Leave the game?" onClose={() => setConfirmQuit(false)}>
+        <Modal title={c.gameCopy.leaveTitle || "Leave the game?"} onClose={() => setConfirmQuit(false)}>
           <p className="text-sm text-[#A39DB0]">
             {game.mode === "daily"
-              ? "This uses up today's attempt. Your score so far is kept."
-              : "Your score so far is kept."}
+              ? (c.gameCopy.leaveDaily || "This uses up today's attempt. Your score so far is kept.")
+              : (c.gameCopy.leaveOther || "Your score so far is kept.")}
           </p>
           <div className="mt-5 flex gap-3">
-            <button type="button" onClick={() => setConfirmQuit(false)} className="flex-1 rounded-full border border-white/15 px-4 py-3 font-semibold hover:bg-white/5">Keep playing</button>
+            <button type="button" onClick={() => setConfirmQuit(false)} className="flex-1 rounded-full border border-white/15 px-4 py-3 font-semibold hover:bg-white/5">{c.gameCopy.keepPlaying || "Keep playing"}</button>
             <button type="button" className="flex-1 rounded-full bg-[#FF5A5F] px-4 py-3 font-semibold text-white"
               onClick={() => {
                 setConfirmQuit(false);
                 if (game.marks.length === 0) setGame(null);
                 else setGame((g) => (g ? finishGame(g) : g));
-              }}>Leave</button>
+              }}>{c.gameCopy.leaveButton || "Leave"}</button>
           </div>
         </Modal>
       )}
 
       {confirmReset && (
-        <Modal title="Reset all progress?" onClose={() => setConfirmReset(false)}>
-          <p className="text-sm text-[#A39DB0]">Scores, stats and badges will be cleared. Today's Daily Challenge attempt is kept.</p>
+        <Modal title={c.gameCopy.resetTitle || "Reset all progress?"} onClose={() => setConfirmReset(false)}>
+          <p className="text-sm text-[#A39DB0]">{c.gameCopy.resetBody || "Scores, stats and badges will be cleared. Today's Daily Challenge attempt is kept."}</p>
           <div className="mt-5 flex gap-3">
-            <button type="button" onClick={() => setConfirmReset(false)} className="flex-1 rounded-full border border-white/15 px-4 py-3 font-semibold hover:bg-white/5">Cancel</button>
+            <button type="button" onClick={() => setConfirmReset(false)} className="flex-1 rounded-full border border-white/15 px-4 py-3 font-semibold hover:bg-white/5">{c.gameCopy.cancel || "Cancel"}</button>
             <button type="button" className="flex-1 rounded-full bg-[#FF5A5F] px-4 py-3 font-semibold text-white"
               onClick={() => {
                 const fresh = emptyData();
@@ -320,7 +320,7 @@ export default function TriviaOscarGame({ content }: { content?: GameContentData
                 const today = dayKey(new Date());
                 if (dataRef.current.daily[today]) fresh.daily[today] = dataRef.current.daily[today];
                 persist(fresh); setConfirmReset(false);
-              }}>Reset</button>
+              }}>{c.gameCopy.resetButton || "Reset"}</button>
           </div>
         </Modal>
       )}
@@ -402,12 +402,12 @@ function Confetti() {
   );
 }
 
-function TabBar({ tab, setTab }: { tab: string; setTab: (t: "play" | "stats" | "awards" | "ranks") => void }) {
+function TabBar({ tab, setTab, copy }: { tab: string; setTab: (t: "play" | "stats" | "awards" | "ranks") => void; copy: Record<string, string> }) {
   const items: { id: "play" | "stats" | "awards" | "ranks"; label: string; icon: LucideIcon }[] = [
-    { id: "play", label: "Play", icon: Play },
-    { id: "stats", label: "Stats", icon: ChartColumn },
-    { id: "awards", label: "Awards", icon: Award },
-    { id: "ranks", label: "Ranks", icon: Users },
+    { id: "play", label: copy.tabPlay || "Play", icon: Play },
+    { id: "stats", label: copy.tabStats || "Stats", icon: ChartColumn },
+    { id: "awards", label: copy.tabAwards || "Awards", icon: Award },
+    { id: "ranks", label: copy.tabRanks || "Ranks", icon: Users },
   ];
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[560px] border-t border-white/10 bg-[#17121F]/95 backdrop-blur" aria-label="Main">
@@ -548,19 +548,19 @@ function Toggle({ label, icon: Icon, on, onChange }: { label: string; icon: Luci
   );
 }
 
-function Stats({ data, onReset, onToggleSound, onToggleHaptics }: {
-  data: PlayerData; onReset: () => void; onToggleSound: (v: boolean) => void; onToggleHaptics: (v: boolean) => void;
+function Stats({ data, onReset, onToggleSound, onToggleHaptics, copy }: {
+  data: PlayerData; onReset: () => void; onToggleSound: (v: boolean) => void; onToggleHaptics: (v: boolean) => void; copy: Record<string, string>;
 }) {
   const accuracy = data.totals.answered > 0 ? Math.round((data.totals.correct / data.totals.answered) * 100) : null;
   const avg = data.totals.answered > 0 ? (data.totalSeconds / data.totals.answered).toFixed(1) + "s" : "—";
   const figures: [string, string][] = [
-    ["Games played", String(data.gamesPlayed)], ["Correct answers", String(data.totals.correct)],
-    ["Day streak", String(dayStreak(data))], ["Best answer streak", String(data.bestStreak)],
-    ["Average time", avg], ["Best Survival level", String(data.bestSurvivalLevel)],
+    [(copy.gamesPlayed || "Games played"), String(data.gamesPlayed)], [(copy.correctAnswers || "Correct answers"), String(data.totals.correct)],
+    [(copy.dayStreak || "Day streak"), String(dayStreak(data))], [(copy.bestAnswerStreak || "Best answer streak"), String(data.bestStreak)],
+    [(copy.averageTime || "Average time"), avg], [(copy.bestSurvivalLevel || "Best Survival level"), String(data.bestSurvivalLevel)],
   ];
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Stats</h1>
+      <h1 className="text-2xl font-bold">{copy.statsTitle || "Stats"}</h1>
       <Card className="p-5 text-center">
         <p className="bg-gradient-to-b from-[#FFD876] to-[#EDAE33] bg-clip-text font-serif text-7xl font-bold text-transparent">
           {accuracy === null ? "—" : `${accuracy}%`}
@@ -600,13 +600,13 @@ function Stats({ data, onReset, onToggleSound, onToggleHaptics }: {
         })}
       </Card>
       <Card className="space-y-2 p-4">
-        <Toggle label="Sound effects" icon={Volume2} on={data.soundOn} onChange={onToggleSound} />
-        <Toggle label="Vibration" icon={Vibrate} on={data.hapticsOn} onChange={onToggleHaptics} />
+        <Toggle label={copy.soundEffects || "Sound effects"} icon={Volume2} on={data.soundOn} onChange={onToggleSound} />
+        <Toggle label={copy.vibration || "Vibration"} icon={Vibrate} on={data.hapticsOn} onChange={onToggleHaptics} />
         <div className="border-t border-white/10 pt-3">
-          <button type="button" onClick={onReset} className="w-full py-1 text-center font-semibold text-[#FF5A5F] hover:underline">Reset all progress</button>
+          <button type="button" onClick={onReset} className="w-full py-1 text-center font-semibold text-[#FF5A5F] hover:underline">{copy.resetAllProgress || "Reset all progress"}</button>
         </div>
       </Card>
-      <p className="flex items-center gap-2 text-xs text-[#A39DB0]"><VolumeX className="h-4 w-4" /> Sounds respect your device silent switch where the browser allows it.</p>
+      <p className="flex items-center gap-2 text-xs text-[#A39DB0]"><VolumeX className="h-4 w-4" /> {copy.silentSwitch || "Sounds respect your device silent switch where the browser allows it."}</p>
     </div>
   );
 }
@@ -628,12 +628,12 @@ function MedalBadge({ id, unlocked, size = 72 }: { id: AchievementId; unlocked: 
   );
 }
 
-function Awards({ data }: { data: PlayerData }) {
+function Awards({ data, copy }: { data: PlayerData; copy: Record<string, string> }) {
   const count = ACHIEVEMENTS.filter((a) => data.unlocked[a.id]).length;
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Awards</h1>
-      <p className="text-sm text-[#A39DB0]">{count} of {ACHIEVEMENTS.length} badges unlocked</p>
+      <h1 className="text-2xl font-bold">{copy.awardsTitle || "Awards"}</h1>
+      <p className="text-sm text-[#A39DB0]">{count} of {ACHIEVEMENTS.length} {copy.badgesUnlocked || "badges unlocked"}</p>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {ACHIEVEMENTS.map((a) => {
           const unlocked = Boolean(data.unlocked[a.id]);
@@ -644,7 +644,7 @@ function Awards({ data }: { data: PlayerData }) {
               <p className="mt-2 font-bold leading-tight">{a.title}</p>
               <p className="mt-1 min-h-10 text-xs leading-snug text-[#A39DB0]">{a.detail}</p>
               {unlocked ? (
-                <p className="text-xs font-bold text-[#F4C453]">Unlocked</p>
+                <p className="text-xs font-bold text-[#F4C453]">{copy.unlocked || "Unlocked"}</p>
               ) : (
                 <>
                   <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
@@ -662,14 +662,14 @@ function Awards({ data }: { data: PlayerData }) {
 }
 
 /* ============================== Ranks ============================== */
-function Ranks({ data }: { data: PlayerData }) {
+function Ranks({ data, copy }: { data: PlayerData; copy: Record<string, string> }) {
   const [mode, setMode] = useState<GameModeId>("classic");
   const entries = useMemo(() =>
     data.scores.filter((s) => s.mode === mode).sort((a, b) => b.score - a.score).slice(0, 10), [data, mode]);
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Ranks</h1>
-      <div className="grid grid-cols-4 gap-1 rounded-full bg-white/5 p-1" role="tablist" aria-label="Mode">
+      <h1 className="text-2xl font-bold">{copy.ranksTitle || "Ranks"}</h1>
+      <div className="grid grid-cols-4 gap-1 rounded-full bg-white/5 p-1" role="tablist" aria-label={copy.modeLabel || "Mode"}>
         {MODES.map((m) => (
           <button key={m.id} type="button" role="tab" aria-selected={mode === m.id} onClick={() => setMode(m.id)}
             className={`rounded-full px-1 py-2 text-[13px] font-semibold transition active:scale-95 ${mode === m.id ? "bg-[#EDAE33] text-[#0F0C14]" : "text-[#A39DB0] hover:text-white"}`}>
@@ -680,8 +680,8 @@ function Ranks({ data }: { data: PlayerData }) {
       {entries.length === 0 ? (
         <Card className="p-8 text-center">
           <Trophy className="mx-auto h-10 w-10 text-[#F4C453]" />
-          <p className="mt-3 font-bold">No scores yet</p>
-          <p className="mt-1 text-sm text-[#A39DB0]">Finish a {modeById(mode).title} game to take first place.</p>
+          <p className="mt-3 font-bold">{copy.noScores || "No scores yet"}</p>
+          <p className="mt-1 text-sm text-[#A39DB0]">{copy.finishModePrompt || "Finish a"} {modeById(mode).title} {copy.toTakeFirst || "game to take first place."}</p>
         </Card>
       ) : (
         <div className="space-y-2.5">
@@ -702,7 +702,7 @@ function Ranks({ data }: { data: PlayerData }) {
           ))}
         </div>
       )}
-      <p className="pt-1 text-center text-sm text-[#A39DB0]">Your best scores in this browser. Online rankings are not available yet.</p>
+      <p className="pt-1 text-center text-sm text-[#A39DB0]">{copy.bestScores || "Your best scores in this browser. Online rankings are not available yet."}</p>
     </div>
   );
 }
