@@ -111,7 +111,7 @@ const sets=[
 ["Why should a practical investigation repeat measurements?","To improve reliability and identify anomalous results.","To guarantee the expected result.","To change the independent variable each time.","To remove the need for controls.","Repeats help assess consistency and reveal unusual measurements."],
 ["A fair test changes","one independent variable while controlling other relevant factors","all variables at once","only the measured result","no variables","Changing one factor at a time helps identify its effect."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const OCR_GCSE_CHEMISTRY_J248_J258_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
