@@ -55,9 +55,8 @@ export const DEFAULT_CONTENT: SiteContentData = {
     soundEffects: "Sound effects", vibration: "Vibration", resetAllProgress: "Reset all progress",
     silentSwitch: "Sounds respect your device silent switch where the browser allows it.",
     awardsTitle: "Awards", badgesUnlocked: "badges unlocked", unlocked: "Unlocked",
-    ranksTitle: "Ranks", modeLabel: "Mode", noScores: "No scores yet",
+    ranksTitle: "Ranks", modeLabel: "Mode",
     finishModePrompt: "Finish a", toTakeFirst: "game to take first place.",
-    bestScores: "Your best scores in this browser. Online rankings are not available yet."
   },
 };
 
