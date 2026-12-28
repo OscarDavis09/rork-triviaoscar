@@ -1,4 +1,5 @@
 // Editable game wording: defaults live here in code; owner edits made on the hidden /edit page
+// The gameCopy group also supplies shared labels for tabs, statistics, awards, rankings and confirmation dialogs.
 // are stored on the server and merged over these defaults.
 export type SiteContentData = {
   gameTitle: string;
