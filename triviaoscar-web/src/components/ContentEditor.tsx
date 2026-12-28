@@ -66,6 +66,12 @@ function collectLeaves(value: unknown, path: string[], out: Leaf[]) {
 }
 
 function leafLabel(path: string[]): string {
+  const answerIndex = path.lastIndexOf("answers");
+  if (answerIndex >= 0 && /^\d+$/.test(path[answerIndex + 1] ?? "")) {
+    const option = Number(path[answerIndex + 1]) + 1;
+    const before = path.slice(0, answerIndex).map((seg) => /^\d+$/.test(seg) ? "#" + String(Number(seg) + 1) : KEY_LABELS[seg] ?? seg);
+    return [...before, option === 1 ? "Option 1 — correct answer" : `Option ${option}`].join(" · ");
+  }
   return path
     .map((seg) => {
       if (/^\d+$/.test(seg)) return "#" + String(Number(seg) + 1);
@@ -73,7 +79,6 @@ function leafLabel(path: string[]): string {
     })
     .join(" · ");
 }
-
 function setByPath(rootObj: SiteContentData, path: string[], raw: string, isNumber: boolean) {
   let cur: unknown = rootObj;
   for (let i = 0; i < path.length - 1; i++) {
