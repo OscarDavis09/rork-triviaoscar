@@ -465,3 +465,12 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers mechanics, circular motion and gravitation, waves and interference, refraction and electromagnetic radiation, electric circuits, capacitors and magnetic fields, particles and nuclear physics, gravitational and electric fields, thermal physics and materials, and quantum physics.
 - The bank is connected to the Pearson Edexcel A-level Physics selector and gated by the common 100-question readiness check.
 - Source: Pearson Edexcel A-level Physics 9PH0 specification: https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/physics-2015.html
+
+
+## Pearson Edexcel A-level Biology 9BI0 / 9BN0
+
+- Specifications: Pearson Edexcel A-level Biology A 9BI0 and Biology B (Salters-Nuffield) 9BN0.
+- The 100-question bank covers cell biology, biological molecules, gene expression, inheritance and evolution, circulation and gas exchange, kidney function and homeostasis, plant biology, respiration, immunity and ecology.
+- The current bank focuses on shared core biological concepts across both routes; route-specific enrichment still requires a separate specification-level audit.
+- The bank is connected to the Pearson Edexcel A-level Biology selector and gated by the common 100-question readiness check.
+- Sources: Pearson Edexcel Biology A 9BI0 and Biology B 9BN0 specifications: https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/biology-a-2015.html and https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/biology-b-2015.html
