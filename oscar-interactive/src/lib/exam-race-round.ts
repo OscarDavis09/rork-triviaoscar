@@ -29,3 +29,12 @@ export function selectExamRaceRound<T extends RoundQuestion>(
 
   return pool.slice(0, Math.min(roundSize, pool.length));
 }
+
+
+/** Return only questions the player answered incorrectly or left unanswered. */
+export function selectIncorrectQuestions<T>(
+  questions: readonly T[],
+  answers: readonly boolean[],
+): T[] {
+  return questions.filter((_, index) => answers[index] !== true);
+}
