@@ -139,7 +139,7 @@ export const EXAM_RACE_BANK_CATALOG: readonly ExamRaceCatalogEntry[] =
         const isExistingBank =
           qualification === "GCSE" &&
           subject === "Maths" &&
-          (examBoard === "AQA" || examBoard === "Pearson Edexcel");
+          (examBoard === "AQA" || examBoard === "Pearson Edexcel" || examBoard === "OCR");
 
         return {
           qualification,
