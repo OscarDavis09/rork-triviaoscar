@@ -349,7 +349,7 @@ for (let i = 0; i < 10; i += 1) {
     objective: "Find the nth term of an arithmetic sequence.",
     question: `A sequence begins ${i + 2}, ${i + 6}, ${i + 10}, ${i + 14}. Find its nth term.`,
     answer: `4n + ${i - 2}`,
-    distractors: [`4n + ${i + 2}`, `3n + ${i - 1}`, `4n - ${i + 2}`],
+    distractors: [`4n + ${i + 2}`, `3n + ${i - 1}`, `4n + ${i - 3}`],
     explanation: `The common difference is 4, so the nth term begins 4n. The first term is ${i + 2}, giving 4n + ${i - 2}.`,
   });
   drafts.push({
@@ -367,7 +367,7 @@ for (let i = 0; i < 10; i += 1) {
     objective: "Calculate the circumference of a circle using its diameter.",
     question: `A circle has diameter ${i + 2} cm. What is its circumference in terms of π?`,
     answer: `${i + 2}π`,
-    distractors: [`${2 * (i + 2)}π`, `${(i + 2) / 2}π`, `${i + 2}²π`],
+    distractors: [`${i + 3}π`, `${i + 1}π`, `${2 * (i + 2)}π`],
     explanation: `Circumference = π × diameter = π × ${i + 2} = ${i + 2}π cm.`,
   });
   drafts.push({
@@ -385,7 +385,7 @@ for (let i = 0; i < 10; i += 1) {
     objective: "Use the square of a linear scale factor to find an area scale factor.",
     question: `Two shapes are similar with linear scale factor ${i + 2}. What is the area scale factor?`,
     answer: (i + 2) ** 2,
-    distractors: [i + 2, 2 * (i + 2), (i + 2) ** 3],
+    distractors: [i + 2, 2 * (i + 2) + 1, (i + 2) ** 3],
     explanation: `Area scale factor = (linear scale factor)² = ${i + 2}² = ${(i + 2) ** 2}.`,
   });
   drafts.push({
@@ -421,7 +421,7 @@ for (let i = 0; i < 10; i += 1) {
     objective: "Multiply probabilities for two independent events.",
     question: `A spinner lands on green with probability 1/${i + 2}. A coin lands on heads with probability 1/3. What is the probability of green and heads?`,
     answer: `1/${3 * (i + 2)}`,
-    distractors: [`1/${i + 2}`, "1/3", `1/${2 * (i + 2)}`],
+    distractors: [`1/${i + 2}`, `1/${i + 3}`, `1/${2 * (i + 2)}`],
     explanation: `For independent events, multiply: 1/${i + 2} × 1/3 = 1/${3 * (i + 2)}.`,
   });
   drafts.push({
