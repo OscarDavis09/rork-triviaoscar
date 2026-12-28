@@ -229,7 +229,7 @@ for (let i = 0; i < 20; i += 1) {
     objective: "Calculate probability from equally likely outcomes.",
     question: `A fair ${n}-sided spinner has ${k} red sections. What is the probability of landing on red?`,
     answer: `${k}/${n}`,
-    distractors: [`${n - k}/${n}`, `${k}/${n - k}`, `1/${n}`],
+    distractors: [`${n - k}/${n}`, "0", "1"],
     explanation: `Probability = favourable outcomes ÷ total outcomes = ${k}/${n}.`,
   });
   drafts.push({
