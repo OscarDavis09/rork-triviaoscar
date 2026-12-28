@@ -70,7 +70,7 @@ function leafLabel(path: string[]): string {
   if (answerIndex >= 0 && /^\d+$/.test(path[answerIndex + 1] ?? "")) {
     const option = Number(path[answerIndex + 1]) + 1;
     const before = path.slice(0, answerIndex).map((seg) => /^\d+$/.test(seg) ? "#" + String(Number(seg) + 1) : KEY_LABELS[seg] ?? seg);
-    return [...before, option === 1 ? "Option 1 — correct answer" : `Option ${option}`].join(" · ");
+    return [...before, `Option ${option}`].join(" · ");
   }
   return path
     .map((seg) => {
