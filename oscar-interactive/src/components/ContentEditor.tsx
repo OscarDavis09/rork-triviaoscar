@@ -442,7 +442,7 @@ export default function ContentEditor() {
                     ) : (
                       <input
                         id={"f-" + id} type="text" value={leaf.text}
-                        onChange={(e) => { const next = structuredClone(draft); setByPath(next, leaf.path, e.target.value, false); setDraft(next); }}
+                        onChange={(e) => { setDraft((current) => current ? updateByPath(current, leaf.path, e.target.value, false) : current); }}
                         className="mt-1 w-full rounded-xl border border-[#D9DEE6] px-3 py-2 outline-none focus:border-[#0E7C7B]"
                       />
                     )}
