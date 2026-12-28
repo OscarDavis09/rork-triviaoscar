@@ -111,7 +111,7 @@ const sets=[
 ["Hubble's law relates recessional velocity to","distance from the observer","the mass of the galaxy only","the temperature of the star","the age of the observer","For distant galaxies, recession velocity is approximately proportional to distance."],
 ["A standard candle is useful because it","has a known luminosity, allowing distance to be estimated from observed brightness","has a constant colour but unknown luminosity","always lies at a known distance","does not emit electromagnetic radiation","Comparing known luminosity with observed flux gives an estimate of distance."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const AQA_ALEVEL_PHYSICS_7408_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
