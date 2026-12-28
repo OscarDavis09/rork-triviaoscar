@@ -318,3 +318,11 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers biological molecules and cells, membranes and transport, genetic information and gene expression, proteins and enzymes, exchange surfaces, transport in plants, photosynthesis, respiration, inheritance and evolution, ecology, homeostasis, nervous coordination and immunity.
 - The bank is connected to the AQA A-level Biology selector and uses the same completeness gate and no-repeat history as other board-specific banks.
 - Source: AQA A-level Biology 7402 specification: https://www.aqa.org.uk/subjects/biology/a-level/biology-7402
+
+
+## AQA A-level Chemistry 7405
+
+- Specification: AQA A-level Chemistry 7405.
+- The 100-question bank covers atomic structure and amount of substance, bonding and intermolecular forces, energetics, kinetics and equilibria, redox and electrode potentials, periodicity and Group 2, Group 7 and transition metals, organic mechanisms, functional groups and reactions, polymers and synthesis.
+- The bank is connected to the AQA A-level Chemistry selector and gated by the common 100-question readiness check.
+- Source: AQA A-level Chemistry 7405 specification: https://www.aqa.org.uk/subjects/chemistry/a-level/chemistry-7405
