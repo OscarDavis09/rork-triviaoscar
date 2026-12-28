@@ -111,7 +111,19 @@ const sets=[
 ["Herd immunity occurs when","enough individuals are immune to reduce transmission","every individual has identical antibody levels","a pathogen becomes harmless","all individuals are infected","High population immunity reduces opportunities for pathogen spread."],
 ["An autoimmune disease occurs when","the immune system attacks the body's own cells or tissues","the immune system cannot recognise pathogens","antibodies are never produced","a bacterium becomes resistant","Autoimmunity involves an immune response against self-antigens."]
 ]]
-];
+] as const;
+for(const row of [
+ ["A quadrat is most suitable for sampling","relatively stationary organisms such as plants","fast-moving birds","migrating fish","large mammals across continents","Quadrats estimate abundance or percentage cover in a defined area."],
+ ["Random sampling helps reduce","sampling bias","species richness","population size","measurement units","Random placement reduces selection of convenient sampling locations."],
+ ["A transect is useful for investigating","changes in distribution along an environmental gradient","DNA sequences","age of every individual","blood glucose levels","Transects record distribution changes across a defined line or belt."],
+ ["Species richness is","the number of different species in a community","the total number of individuals","the dry mass of a population","the number of trophic levels","Richness counts species rather than individuals."],
+ ["A keystone species has","a disproportionately large effect on its community","the largest population in every habitat","no predators","an invasive origin necessarily","Removing a keystone species can substantially change community structure."],
+ ["Primary succession begins where","soil is absent or poorly developed","mature soil and woodland already exist","all species are established","only seasonal change occurs","Primary succession begins on newly exposed surfaces without developed soil."],
+ ["Natural selection occurs when","heritable variations influence reproductive success","organisms change genes because they need to","all mutations are beneficial","acquired traits are always inherited","Differential reproductive success changes allele frequencies."],
+ ["Genetic drift has a stronger effect in","small populations","very large populations","populations with no variation","populations with unlimited gene flow","Random allele-frequency changes have a larger proportional effect in small populations."],
+ ["A founder effect occurs when","a new population is established by a small sample of the original population","a population doubles every generation","all individuals migrate away","mutation stops","The founding group carries an unrepresentative sample of the original gene pool."],
+ ["Biodiversity includes variation","within species, between species and between ecosystems","only the number of animals","only genetic variation","only the number of habitats","Biodiversity can be considered at genetic, species and ecosystem levels."]
+])add("Ecology and evolution","ecosystems-and-biodiversity",row[0],row[1],row[2],row[3],row[4],row[5]);
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const PEARSON_ALEVEL_BIOLOGY_9BI0_9BN0_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
