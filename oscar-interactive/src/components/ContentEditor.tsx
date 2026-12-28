@@ -123,7 +123,7 @@ export default function ContentEditor() {
       });
       const triviaResult = await triviaResponse.json() as { ok?: boolean; content?: Record<string, unknown>; error?: string };
       if (triviaResponse.ok && triviaResult.ok && triviaResult.content) {
-        current.triviaContent = triviaResult.content;
+        current.triviaContent = triviaResult.content as SiteContentData["triviaContent"];
         setTriviaConnected(true);
       } else {
         setTriviaConnected(false);
