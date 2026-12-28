@@ -123,15 +123,13 @@ for (let i = 1; i <= 10; i += 1) {
   const densityMass = 12 * densityVolume;
   add("Ratio, proportion and rates of change", "density", `An object has mass ${densityMass} g and volume ${densityVolume} cm³. Find its density in g/cm³.`, 12, [4, 8, densityMass], `Density = mass ÷ volume = ${densityMass} ÷ ${densityVolume} = 12 g/cm³.`, "Calculate density using mass divided by volume.", "OCR J560 Topic 5: compound measures");
 
-  const increaseAmount = 80 + 10 * i;
-  const increasePercent = 10 + 5 * (i % 4);
-  const increaseTotal = increaseAmount * (1 + increasePercent / 100);
-  add("Ratio, proportion and rates of change", "percentage-increase", `A jacket costs £${increaseAmount}. Its price increases by ${increasePercent}%. Find the new price.`, increaseTotal, [increaseAmount * (1 - increasePercent / 100), increaseAmount, increaseTotal + 10], `Multiply by 1 + ${increasePercent}/100 = ${1 + increasePercent / 100}. The new price is £${increaseTotal}.`, "Calculate a percentage increase.", "OCR J560 Topic 5: discrete growth and decay");
-
-  const decreaseAmount = 100 + 10 * i;
-  const decreasePercent = 15 + 5 * (i % 4);
-  const decreaseTotal = decreaseAmount * (1 - decreasePercent / 100);
-  add("Ratio, proportion and rates of change", "percentage-decrease", `A bicycle costs £${decreaseAmount}. Its price is reduced by ${decreasePercent}%. Find the sale price.`, decreaseTotal, [decreaseAmount * (1 + decreasePercent / 100), decreaseAmount, decreaseTotal - 10], `The multiplier is 1 − ${decreasePercent}/100 = ${1 - decreasePercent / 100}. The sale price is £${decreaseTotal}.`, "Calculate a percentage decrease.", "OCR J560 Topic 5: discrete growth and decay");
+  const changeAmount = 80 + 10 * i;
+  const changePercent = 10 + 5 * (i % 4);
+  const isIncrease = i % 2 === 1;
+  const changeTotal = changeAmount * (isIncrease ? 1 + changePercent / 100 : 1 - changePercent / 100);
+  const changeAction = isIncrease ? "increases" : "decreases";
+  const reverseTotal = changeAmount * (isIncrease ? 1 - changePercent / 100 : 1 + changePercent / 100);
+  add("Ratio, proportion and rates of change", "percentage-change", `A jacket costs £${changeAmount}. Its price ${changeAction} by ${changePercent}%. Find the new price.`, changeTotal, [reverseTotal, changeAmount, changeTotal + (isIncrease ? 10 : -10)], `Apply the multiplier ${isIncrease ? 1 + changePercent / 100 : 1 - changePercent / 100}. The new price is £${changeTotal}.`, "Calculate a percentage increase or decrease.", "OCR J560 Topic 5: discrete growth and decay");
 
   const principal = 100 * (i + 2);
   add("Ratio, proportion and rates of change", "compound-interest", `£${principal} is invested at 10% compound interest for one year. What is its value after one year?`, principal * 1.1, [principal * 0.9, principal + 10, principal * 1.01], `After one year, multiply by 1.10: £${principal} × 1.10 = £${principal * 1.1}.`, "Calculate compound interest for one year.", "OCR J560 Topic 5: discrete growth and decay");
