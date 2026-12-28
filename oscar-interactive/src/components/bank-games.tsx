@@ -90,14 +90,14 @@ const QUIZ: QuizQuestion[] = [
   },
 ];
 
-function QuizGame() {
+function QuizGame({ questions }: { questions: QuizQuestion[] }) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
 
-  const question = QUIZ[index];
-  const isLast = index === QUIZ.length - 1;
+  const question = questions[index];
+  const isLast = index === questions.length - 1;
 
   const pick = (i: number) => {
     if (picked !== null) return;
@@ -124,9 +124,9 @@ function QuizGame() {
   if (done) {
     return (
       <div className="text-center">
-        <p className="text-5xl font-extrabold tabular-nums text-[#10243E]">{score}/{QUIZ.length}</p>
+        <p className="text-5xl font-extrabold tabular-nums text-[#10243E]">{score}/{questions.length}</p>
         <p className="mt-2 font-medium text-[#3D4A5E]">
-          {score === QUIZ.length
+          {score === questions.length
             ? "Perfect — an honorary bank analyst."
             : score >= 4
               ? "Strong result. You read the numbers well."
@@ -142,11 +142,11 @@ function QuizGame() {
   return (
     <div>
       <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#71809A]">
-        <span>Question {index + 1} of {QUIZ.length}</span>
+        <span>Question {index + 1} of {questions.length}</span>
         <span>Score {score}</span>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#EDF0F4]">
-        <div className="h-full rounded-full bg-[#0E7C7B] transition-all duration-300" style={{ width: String((index / QUIZ.length) * 100) + "%" }} />
+        <div className="h-full rounded-full bg-[#0E7C7B] transition-all duration-300" style={{ width: String((index / questions.length) * 100) + "%" }} />
       </div>
 
       <h3 className="mt-5 text-lg font-bold leading-snug text-[#10243E]">{question.q}</h3>
@@ -208,11 +208,11 @@ const BANKS: Record<BankKey, { name: string; color: string }> = {
   arbb: { name: "Arbuthnot", color: "#8C3A46" },
 };
 
-function PodiumGame() {
+function PodiumGame({ metrics }: { metrics: Metric[] }) {
   const [round, setRound] = useState(0);
   const [picked, setPicked] = useState<BankKey | null>(null);
   const [score, setScore] = useState(0);
-  const metric = METRICS[round % METRICS.length];
+  const metric = metrics[round % metrics.length];
 
   const best = useMemo(() => {
     const entries = (Object.keys(metric.values) as BankKey[]).map((k) => ({ k, v: metric.values[k] }));
@@ -235,7 +235,7 @@ function PodiumGame() {
   return (
     <div>
       <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#71809A]">
-        <span>Round {round + 1} of {METRICS.length}</span>
+        <span>Round {round + 1} of {metrics.length}</span>
         <span>Score {score}</span>
       </div>
 
@@ -282,13 +282,13 @@ function PodiumGame() {
           </p>
           <p className="mt-1 text-sm leading-relaxed text-[#3D4A5E]">{metric.note}</p>
           <button onClick={next} className="mt-3 rounded-full bg-[#10243E] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#1B3A5C]">
-            {round + 1 === METRICS.length ? "See my score" : "Next round"}
+            {round + 1 === metrics.length ? "See my score" : "Next round"}
           </button>
         </div>
       )}
 
-      {round >= METRICS.length && (
-        <p className="mt-4 text-center text-sm font-medium text-[#3D4A5E]">You scored {score} out of {METRICS.length} across all rounds — play again to beat it.</p>
+      {round >= metrics.length && (
+        <p className="mt-4 text-center text-sm font-medium text-[#3D4A5E]">You scored {score} out of {metrics.length} across all rounds — play again to beat it.</p>
       )}
     </div>
   );
@@ -296,20 +296,14 @@ function PodiumGame() {
 
 // ---------------------------------------------------------------- Where does the pound go?
 
-function PoundSplit() {
-  const bank: Record<BankKey, { income: number; costs: number; impairments: number; profit: number }> = {
-    stb: { income: 100, costs: 45.2, impairments: 7.0, profit: 47.8 },
-    mtro: { income: 100, costs: 72.5, impairments: 1.6, profit: 25.9 },
-    arbb: { income: 100, costs: 86.9, impairments: 1.5, profit: 11.6 },
-  };
-
+function PoundSplit({ split, bankNames, copy }: { split: Record<BankKey, { income: number; costs: number; impairments: number; profit: number }>; bankNames: Record<BankKey, string>; copy: Record<string, string> }) {
   const [selected, setSelected] = useState<BankKey>("stb");
-  const b = bank[selected];
+  const b = split[selected];
 
   const segments = [
-    { label: "Running costs", value: b.costs, color: "#C98A1B" },
-    { label: "Bad-loan charges", value: b.impairments, color: "#C0392B" },
-    { label: "Profit before tax", value: b.profit, color: "#0E7C7B" },
+    { label: copy.splitCosts || "Running costs", value: b.costs, color: "#C98A1B" },
+    { label: copy.splitImpairments || "Bad-loan charges", value: b.impairments, color: "#C0392B" },
+    { label: copy.splitProfit || "Profit before tax", value: b.profit, color: "#0E7C7B" },
   ];
 
   return (
@@ -321,16 +315,16 @@ function PoundSplit() {
             onClick={() => setSelected(k)}
             className={"rounded-full border px-4 py-1.5 text-sm font-semibold transition " + (selected === k ? "border-[#10243E] bg-[#10243E] text-white" : "border-[#D9DEE6] bg-white text-[#3D4A5E] hover:border-[#10243E]")}
           >
-            {BANKS[k].name}
+            {bankNames[k]}
           </button>
         ))}
       </div>
 
       <p className="mt-4 text-sm leading-relaxed text-[#3D4A5E]">
-        Out of every <strong>£1</strong> these three banks earned in 2025, here is where it went. The pill shows the split; hover or tap each segment for the exact figure.
+        {copy.splitIntro || "Out of every £1 these three banks earned in 2025, here is where it went. The pill shows the split; hover or tap each segment for the exact figure."}
       </p>
 
-      <div className="mt-5 flex h-14 w-full overflow-hidden rounded-full" role="img" aria-label={"Split of each £1 of income for " + BANKS[selected].name}>
+      <div className="mt-5 flex h-14 w-full overflow-hidden rounded-full" role="img" aria-label={"Split of each £1 of income for " + bankNames[selected]}>
         {segments.map((s) => (
           <div
             key={s.label}
@@ -355,11 +349,10 @@ function PoundSplit() {
       </div>
 
       <p className="mt-4 rounded-xl bg-[#F2F6F9] p-4 text-sm leading-relaxed text-[#3D4A5E]">
-        Arbuthnot keeps just <strong>11.6p</strong> of each pound after costs and bad-loan charges — against Secure Trust's <strong>47.8p</strong>.
-        That gap is what "cost-to-income" means in practice, and why Metro's cheapest-in-the-high-street deposits matter: they are the raw material every other cost has to fit around.
+        {copy.splitAnalysis || "Arbuthnot keeps just 11.6p of each pound after costs and bad-loan charges — against Secure Trust’s 47.8p. That gap is what cost-to-income means in practice, and why Metro’s cheapest-in-the-high-street deposits matter: they are the raw material every other cost has to fit around."}
       </p>
       <p className="mt-2 text-xs leading-relaxed text-[#71809A]">
-        Illustrative split from FY2025 reported figures: STB continuing (cost-to-income 45.2%, cost of risk 1.0%), Metro underlying (2026 guidance midpoint 72.5%, cost of risk 0.16%), Arbuthnot calculated (86.9%, ~£2.5m impairments on £169.5m income).
+        {copy.splitNote || "Illustrative split from FY2025 reported figures: STB continuing (cost-to-income 45.2%, cost of risk 1.0%), Metro underlying (2026 guidance midpoint 72.5%, cost of risk 0.16%), Arbuthnot calculated (86.9%, ~£2.5m impairments on £169.5m income)."}
       </p>
     </div>
   );
@@ -410,7 +403,7 @@ const EVENTS: Array<{
   },
 ];
 
-function RunBankGame() {
+function RunBankGame({ events }: { events: typeof EVENTS }) {
   const [step, setStep] = useState(0);
   const [pbt, setPbt] = useState(30);
   const [cor, setCor] = useState(0.9);
@@ -419,7 +412,7 @@ function RunBankGame() {
   const [choosing, setChoosing] = useState(false);
   const [finished, setFinished] = useState(false);
 
-  const event = EVENTS[step];
+  const event = events[step];
 
   const choose = (i: number) => {
     if (choosing) return;
@@ -433,7 +426,7 @@ function RunBankGame() {
 
   const advance = () => {
     setChoosing(false);
-    if (step === EVENTS.length - 1) {
+    if (step === events.length - 1) {
       setFinished(true);
     } else {
       setStep((s) => s + 1);
@@ -489,10 +482,10 @@ function RunBankGame() {
 
       <div className="mt-5">
         <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#71809A]">
-          <span>Quarter {step + 1} of {EVENTS.length}</span>
+          <span>Quarter {step + 1} of {events.length}</span>
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#EDF0F4]">
-          <div className="h-full rounded-full bg-[#0E7C7B] transition-all duration-300" style={{ width: String((step / EVENTS.length) * 100) + "%" }} />
+          <div className="h-full rounded-full bg-[#0E7C7B] transition-all duration-300" style={{ width: String((step / events.length) * 100) + "%" }} />
         </div>
       </div>
 
@@ -516,7 +509,7 @@ function RunBankGame() {
         <div className="mt-4 rounded-xl bg-[#F2F6F9] p-4">
           <p className="text-sm leading-relaxed text-[#3D4A5E]">{log[log.length - 1].result}</p>
           <button onClick={advance} className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#10243E] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#1B3A5C]">
-            {step === EVENTS.length - 1 ? <><CheckCircle2 className="h-4 w-4" /> See my year</> : <><Pause className="h-4 w-4" /> Next quarter</>}
+            {step === events.length - 1 ? <><CheckCircle2 className="h-4 w-4" /> See my year</> : <><Pause className="h-4 w-4" /> Next quarter</>}
           </button>
         </div>
       )}
@@ -538,6 +531,49 @@ function GameCard({ id, icon, title, blurb, children }: { id: string; icon: Reac
 
 export function MiniGames({ content }: { content: SiteContentData }) {
   const text = (key: string, fallback: string) => typeof content.bankCopy[key] === "string" ? content.bankCopy[key] as string : fallback;
+  const rawQuestions = content.bankCopy.gameQuestions;
+  const questions = Array.isArray(rawQuestions) && rawQuestions.length > 0 && rawQuestions.every((q) => q && typeof q === "object" && !Array.isArray(q) && typeof q.q === "string" && Array.isArray(q.options) && q.options.every((option) => typeof option === "string") && typeof q.answer === "number" && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length && typeof q.why === "string")
+    ? rawQuestions as unknown as QuizQuestion[] : QUIZ;
+  const metrics = METRICS.map((base, index) => {
+    const raw = Array.isArray(content.bankCopy.gameMetrics) ? content.bankCopy.gameMetrics[index] : null;
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return base;
+    const item = raw as Record<string, unknown>;
+    const values = item.values && typeof item.values === "object" && !Array.isArray(item.values) ? item.values as Record<string, unknown> : {};
+    return {
+      ...base,
+      label: typeof item.label === "string" ? item.label : base.label,
+      note: typeof item.note === "string" ? item.note : base.note,
+      better: item.better === "high" || item.better === "low" ? item.better : base.better,
+      values: {
+        stb: typeof values.stb === "number" && Number.isFinite(values.stb) ? values.stb : base.values.stb,
+        mtro: typeof values.mtro === "number" && Number.isFinite(values.mtro) ? values.mtro : base.values.mtro,
+        arbb: typeof values.arbb === "number" && Number.isFinite(values.arbb) ? values.arbb : base.values.arbb,
+      },
+      format: base.format,
+    };
+  });
+  const rawEvents = content.bankCopy.gameEvents;
+  const events = Array.isArray(rawEvents) && rawEvents.length > 0 && rawEvents.every((event) => event && typeof event === "object" && !Array.isArray(event) && typeof event.headline === "string" && typeof event.detail === "string" && Array.isArray(event.options) && event.options.every((option) => option && typeof option === "object" && !Array.isArray(option) && typeof (option as Record<string, unknown>).label === "string" && typeof (option as Record<string, unknown>).result === "string" && typeof (option as Record<string, unknown>).pbt === "number" && Number.isFinite((option as Record<string, number>).pbt) && typeof (option as Record<string, unknown>).cor === "number" && Number.isFinite((option as Record<string, number>).cor) && typeof (option as Record<string, unknown>).cet1 === "number" && Number.isFinite((option as Record<string, number>).cet1)))
+    ? rawEvents as unknown as typeof EVENTS : EVENTS;
+  const splitDefault = {
+    stb: { income: 100, costs: 45.2, impairments: 7, profit: 47.8 },
+    mtro: { income: 100, costs: 72.5, impairments: 1.6, profit: 25.9 },
+    arbb: { income: 100, costs: 86.9, impairments: 1.5, profit: 11.6 },
+  };
+  const rawSplit = content.bankCopy.gameSplit;
+  const validSplit = rawSplit && typeof rawSplit === "object" && !Array.isArray(rawSplit)
+    && (["stb", "mtro", "arbb"] as const).every((key) => {
+      const item = (rawSplit as Record<string, unknown>)[key];
+      return item && typeof item === "object" && !Array.isArray(item)
+        && ["income", "costs", "impairments", "profit"].every((field) => typeof (item as Record<string, unknown>)[field] === "number" && Number.isFinite((item as Record<string, number>)[field]));
+    });
+  const split = validSplit ? rawSplit as typeof splitDefault : splitDefault;
+  const bankNames = {
+    stb: text("chartBankStb", "Secure Trust Bank"),
+    mtro: text("chartBankMetro", "Metro Bank"),
+    arbb: text("chartBankArb", "Arbuthnot"),
+  };
+  const copy = content.bankCopy as Record<string, string>;
   return (
     <div className="space-y-6">
       <GameCard
@@ -546,7 +582,7 @@ export function MiniGames({ content }: { content: SiteContentData }) {
         title={text("gameQuizTitle", "Quiz: how well do you know these banks?")}
         blurb={text("gameQuizBlurb", "Six questions drawn from the review. Every answer comes with the evidence, so you learn even when you guess.")}
       >
-        <QuizGame />
+        <QuizGame questions={questions} />
       </GameCard>
 
       <GameCard
@@ -555,7 +591,7 @@ export function MiniGames({ content }: { content: SiteContentData }) {
         title={text("gamePodiumTitle", "Who wins on each measure?")}
         blurb={text("gamePodiumBlurb", "One metric at a time: guess which bank leads, then see the real bar. Five rounds, from margin to bad-loan charges.")}
       >
-        <PodiumGame />
+        <PodiumGame metrics={metrics} />
       </GameCard>
 
       <GameCard
@@ -564,7 +600,7 @@ export function MiniGames({ content }: { content: SiteContentData }) {
         title={text("gamePoundTitle", "Follow the pound")}
         blurb={text("gamePoundBlurb", "Every £1 a bank earns is split three ways: running costs, bad-loan charges and profit. Switch banks and watch the balance shift.")}
       >
-        <PoundSplit />
+        <PoundSplit split={split} bankNames={bankNames} copy={copy} />
       </GameCard>
 
       <GameCard
@@ -573,7 +609,7 @@ export function MiniGames({ content }: { content: SiteContentData }) {
         title={text("gameRunTitle", "Run your own bank for a year")}
         blurb={text("gameRunBlurb", "Four quarters, four decisions. Grow the book, defend the margin, or protect the capital — and see where the year ends.")}
       >
-        <RunBankGame />
+        <RunBankGame events={events} />
       </GameCard>
     </div>
   );
