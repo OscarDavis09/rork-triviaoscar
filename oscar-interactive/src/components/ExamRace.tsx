@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AQA_GCSE_MATHS_QUESTIONS } from "@/lib/gcse-maths-aqa-8300";
 import { EXAM_RACE_QUESTIONS_PER_ROUND, selectExamRaceRound } from "@/lib/exam-race-round";
 import { calculateExamRaceScore } from "@/lib/exam-race-scoring";
+import { shuffleQuestionAnswers } from "@/lib/exam-race-answers";
 
 type Question = {
   id?: string;
@@ -267,7 +268,7 @@ export default function ExamRace() {
       readSeenQuestions(level, subject, bankBoard),
       Math.random,
       EXAM_RACE_QUESTIONS_PER_ROUND,
-    );
+    ).map((question) => shuffleQuestionAnswers(question, Math.random));
     setQuestions(round);
     setIndex(0);
     setScore(0);
