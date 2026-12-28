@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import type { SiteContentData } from "@/lib/content";
 import {
   Banknote,
   CheckCircle2,
@@ -535,14 +536,15 @@ function GameCard({ id, icon, title, blurb, children }: { id: string; icon: Reac
   );
 }
 
-export function MiniGames() {
+export function MiniGames({ content }: { content: SiteContentData }) {
+  const text = (key: string, fallback: string) => typeof content.bankCopy[key] === "string" ? content.bankCopy[key] as string : fallback;
   return (
     <div className="space-y-6">
       <GameCard
         id="game-quiz"
         icon={<Sparkles className="h-5 w-5 text-[#0E7C7B]" />}
-        title="Quiz: how well do you know these banks?"
-        blurb="Six questions drawn from the review. Every answer comes with the evidence, so you learn even when you guess."
+        title={text("gameQuizTitle", "Quiz: how well do you know these banks?")}
+        blurb={text("gameQuizBlurb", "Six questions drawn from the review. Every answer comes with the evidence, so you learn even when you guess.")}
       >
         <QuizGame />
       </GameCard>
@@ -550,8 +552,8 @@ export function MiniGames() {
       <GameCard
         id="game-podium"
         icon={<Scale className="h-5 w-5 text-[#C98A1B]" />}
-        title="Who wins on each measure?"
-        blurb="One metric at a time: guess which bank leads, then see the real bar. Five rounds, from margin to bad-loan charges."
+        title={text("gamePodiumTitle", "Who wins on each measure?")}
+        blurb={text("gamePodiumBlurb", "One metric at a time: guess which bank leads, then see the real bar. Five rounds, from margin to bad-loan charges.")}
       >
         <PodiumGame />
       </GameCard>
@@ -559,8 +561,8 @@ export function MiniGames() {
       <GameCard
         id="game-pound"
         icon={<Banknote className="h-5 w-5 text-[#8C3A46]" />}
-        title="Follow the pound"
-        blurb="Every £1 a bank earns is split three ways: running costs, bad-loan charges and profit. Switch banks and watch the balance shift."
+        title={text("gamePoundTitle", "Follow the pound")}
+        blurb={text("gamePoundBlurb", "Every £1 a bank earns is split three ways: running costs, bad-loan charges and profit. Switch banks and watch the balance shift.")}
       >
         <PoundSplit />
       </GameCard>
@@ -568,8 +570,8 @@ export function MiniGames() {
       <GameCard
         id="game-run-bank"
         icon={<Play className="h-5 w-5 text-[#10243E]" />}
-        title="Run your own bank for a year"
-        blurb="Four quarters, four decisions. Grow the book, defend the margin, or protect the capital — and see where the year ends."
+        title={text("gameRunTitle", "Run your own bank for a year")}
+        blurb={text("gameRunBlurb", "Four quarters, four decisions. Grow the book, defend the margin, or protect the capital — and see where the year ends.")}
       >
         <RunBankGame />
       </GameCard>
