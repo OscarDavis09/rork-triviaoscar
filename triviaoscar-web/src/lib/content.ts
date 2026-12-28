@@ -60,6 +60,14 @@ export const DEFAULT_CONTENT: SiteContentData = {
     awardsTitle: "Awards", badgesUnlocked: "badges unlocked", unlocked: "Unlocked",
     ranksTitle: "Ranks", modeLabel: "Mode",
     finishModePrompt: "Finish a", toTakeFirst: "game to take first place.",
+    startStreak: "Start a streak", dayStreakLabel: "day streak", pointsLabel: "points",
+    gameModes: "Game modes", mixAll: "Mix all", bestLabel: "Best", questionsLabel: "questions",
+    suddenDeath: "Sudden death", levelLabel: "Level", livesLabel: "lives", lifeLeft: "1 life left", livesLeft: "lives left",
+    secondsLeft: "seconds left", scoreLabel: "Score", correctCountLabel: "correct",
+    answerPoints: "answer", speedPoints: "speed", streakPoints: "streak",
+    difficultyLabel: "Difficulty", difficultyEasy: "Easy", difficultyMedium: "Medium", difficultyHard: "Hard",
+    answerLabel: "Answer", correctAnswerAria: "Correct answer", wrongAnswerAria: "Your answer, wrong",
+    shareIntro: "I scored", inMode: "in",
   },
   gameData: {
     categories: {
