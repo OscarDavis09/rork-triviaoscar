@@ -72,7 +72,7 @@ for (let i = 1; i <= 10; i += 1) {
 
   const expandA = i + 1;
   const expandB = 2;
-  add("Algebra", "expanding-brackets", `Expand (x + ${expandA})(x + ${expandB}).`, `x² + ${expandA + expandB}x + ${expandA * expandB}`, [`x² + ${expandA + expandB - 1}x + ${expandA * expandB}`, `x² + ${expandA + expandB}x + ${expandA * expandB + 1}`, `x² + ${expandA * expandB}x + ${expandA + expandB}`], `Multiply each term: x² + ${expandB}x + ${expandA}x + ${expandA * expandB}, which simplifies to x² + ${expandA + expandB}x + ${expandA * expandB}.`, "Expand a product of two binomials.", "OCR J560 Topic 6: algebraic expressions");
+  add("Algebra", "expanding-brackets", `Expand (x + ${expandA})(x + ${expandB}).`, `x² + ${expandA + expandB}x + ${expandA * expandB}`, [`x² + ${expandA + expandB - 1}x + ${expandA * expandB}`, `x² + ${expandA + expandB}x + ${expandA * expandB + 1}`, `x² + ${expandA + expandB + 1}x + ${expandA * expandB}`], `Multiply each term: x² + ${expandB}x + ${expandA}x + ${expandA * expandB}, which simplifies to x² + ${expandA + expandB}x + ${expandA * expandB}.`, "Expand a product of two binomials.", "OCR J560 Topic 6: algebraic expressions");
 
   const factorA = i + 1;
   const factorB = i + 3;
@@ -89,7 +89,7 @@ for (let i = 1; i <= 10; i += 1) {
 
   const simultaneousX = i + 4;
   const simultaneousY = i + 3;
-  add("Algebra", "simultaneous-equations", `Solve x + y = ${simultaneousX + simultaneousY} and x − y = 1.`, `${simultaneousX}, ${simultaneousY}`, [`${simultaneousY}, ${simultaneousX}`, `${simultaneousX - 1}, ${simultaneousY + 1}`, `${simultaneousX + 1}, ${simultaneousY - 1}`], `Add the equations to get 2x = ${2 * simultaneousX}, so x = ${simultaneousX}. Then y = ${simultaneousY}.`, "Solve simultaneous linear equations.", "OCR J560 Topic 6: algebraic equations", "Higher", "Challenging");
+  add("Algebra", "simultaneous-equations", `Solve x + y = ${simultaneousX + simultaneousY} and x − y = 1.`, `${simultaneousX}, ${simultaneousY}`, [`${simultaneousY}, ${simultaneousX}`, `${simultaneousX - 2}, ${simultaneousY + 2}`, `${simultaneousX + 1}, ${simultaneousY - 1}`], `Add the equations to get 2x = ${2 * simultaneousX}, so x = ${simultaneousX}. Then y = ${simultaneousY}.`, "Solve simultaneous linear equations.", "OCR J560 Topic 6: algebraic equations", "Higher", "Challenging");
 
   const sequenceDifference = i % 4 + 3;
   const sequenceFirst = 2 * i + 1;
@@ -148,18 +148,18 @@ for (let i = 1; i <= 10; i += 1) {
 
   const polygonSides = i + 5;
   const polygonAngle = ((polygonSides - 2) * 180) / polygonSides;
-  add("Basic geometry", "regular-polygons", `Find each interior angle of a regular ${polygonSides}-sided polygon.`, `${polygonAngle.toFixed(2)}°`, [`${(360 / polygonSides).toFixed(2)}°`, `${(180 - polygonAngle).toFixed(2)}°`, `${(polygonAngle + 10).toFixed(2)}°`], `Interior angle = (n − 2) × 180° ÷ n = (${polygonSides} − 2) × 180° ÷ ${polygonSides} = ${polygonAngle.toFixed(2)}°.`, "Calculate an interior angle of a regular polygon.", "OCR J560 Topic 8: properties of polygons");
+  add("Basic geometry", "regular-polygons", `Find each interior angle of a regular ${polygonSides}-sided polygon.`, `${polygonAngle.toFixed(2)}°`, [`${(360 / polygonSides).toFixed(2)}°`, `${(polygonAngle - 10).toFixed(2)}°`, `${(polygonAngle + 10).toFixed(2)}°`], `Interior angle = (n − 2) × 180° ÷ n = (${polygonSides} − 2) × 180° ÷ ${polygonSides} = ${polygonAngle.toFixed(2)}°.`, "Calculate an interior angle of a regular polygon.", "OCR J560 Topic 8: properties of polygons");
 
   const parallelA = i + 4;
   const parallelB = i + 8;
   const trapeziumHeight = i + 3;
   const trapeziumArea = ((parallelA + parallelB) * trapeziumHeight) / 2;
-  add("Mensuration", "trapezium-area", `A trapezium has parallel sides ${parallelA} cm and ${parallelB} cm, and height ${trapeziumHeight} cm. Find its area.`, trapeziumArea, [trapeziumArea * 2, (parallelA + parallelB) * trapeziumHeight, parallelA * parallelB], `Area = 1/2 × (sum of parallel sides) × height = 1/2 × (${parallelA} + ${parallelB}) × ${trapeziumHeight} = ${trapeziumArea} cm².`, "Calculate the area of a trapezium.", "OCR J560 Topic 10: area calculations");
+  add("Mensuration", "trapezium-area", `A trapezium has parallel sides ${parallelA} cm and ${parallelB} cm, and height ${trapeziumHeight} cm. Find its area.`, trapeziumArea, [trapeziumArea * 2, (parallelA + parallelB) * trapeziumHeight / 4, parallelA * parallelB], `Area = 1/2 × (sum of parallel sides) × height = 1/2 × (${parallelA} + ${parallelB}) × ${trapeziumHeight} = ${trapeziumArea} cm².`, "Calculate the area of a trapezium.", "OCR J560 Topic 10: area calculations");
 
   const cylinderRadius = i + 1;
   const cylinderHeight = i + 3;
   const cylinderCoefficient = cylinderRadius * cylinderRadius * cylinderHeight;
-  add("Mensuration", "cylinder-volume", `A cylinder has radius ${cylinderRadius} cm and height ${cylinderHeight} cm. Find its volume in terms of π.`, `${cylinderCoefficient}π`, [`${cylinderRadius * cylinderHeight}π`, `${2 * cylinderRadius * cylinderHeight}π`, `${cylinderCoefficient + 1}π`], `Volume = πr²h = π × ${cylinderRadius}² × ${cylinderHeight} = ${cylinderCoefficient}π cm³.`, "Calculate the volume of a cylinder.", "OCR J560 Topic 10: volume calculations");
+  add("Mensuration", "cylinder-volume", `A cylinder has radius ${cylinderRadius} cm and height ${cylinderHeight} cm. Find its volume in terms of π.`, `${cylinderCoefficient}π`, [`${cylinderRadius * cylinderHeight}π`, `${3 * cylinderRadius * cylinderHeight}π`, `${cylinderCoefficient + 1}π`], `Volume = πr²h = π × ${cylinderRadius}² × ${cylinderHeight} = ${cylinderCoefficient}π cm³.`, "Calculate the volume of a cylinder.", "OCR J560 Topic 10: volume calculations");
 
   const transformX = i + 2;
   const transformY = i + 3;
