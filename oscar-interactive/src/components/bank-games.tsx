@@ -212,7 +212,7 @@ function PodiumGame({ metrics }: { metrics: Metric[] }) {
   const [round, setRound] = useState(0);
   const [picked, setPicked] = useState<BankKey | null>(null);
   const [score, setScore] = useState(0);
-  const metric = METRICS[round % metrics.length];
+  const metric = metrics[round % metrics.length];
 
   const best = useMemo(() => {
     const entries = (Object.keys(metric.values) as BankKey[]).map((k) => ({ k, v: metric.values[k] }));
@@ -532,7 +532,7 @@ function GameCard({ id, icon, title, blurb, children }: { id: string; icon: Reac
 export function MiniGames({ content }: { content: SiteContentData }) {
   const text = (key: string, fallback: string) => typeof content.bankCopy[key] === "string" ? content.bankCopy[key] as string : fallback;
   const rawQuestions = content.bankCopy.gameQuestions;
-  const questions = Array.isArray(rawQuestions) && rawQuestions.every((q) => q && typeof q === "object" && !Array.isArray(q) && typeof q.q === "string" && Array.isArray(q.options) && q.options.every((option) => typeof option === "string") && typeof q.answer === "number" && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length && typeof q.why === "string")
+  const questions = Array.isArray(rawQuestions) && rawQuestions.length > 0 && rawQuestions.every((q) => q && typeof q === "object" && !Array.isArray(q) && typeof q.q === "string" && Array.isArray(q.options) && q.options.every((option) => typeof option === "string") && typeof q.answer === "number" && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length && typeof q.why === "string")
     ? rawQuestions as unknown as QuizQuestion[] : QUIZ;
   const metrics = METRICS.map((base, index) => {
     const raw = Array.isArray(content.bankCopy.gameMetrics) ? content.bankCopy.gameMetrics[index] : null;
@@ -553,7 +553,7 @@ export function MiniGames({ content }: { content: SiteContentData }) {
     };
   });
   const rawEvents = content.bankCopy.gameEvents;
-  const events = Array.isArray(rawEvents) && rawEvents.every((event) => event && typeof event === "object" && !Array.isArray(event) && typeof event.headline === "string" && typeof event.detail === "string" && Array.isArray(event.options) && event.options.every((option) => option && typeof option === "object" && !Array.isArray(option) && typeof (option as Record<string, unknown>).label === "string" && typeof (option as Record<string, unknown>).result === "string" && typeof (option as Record<string, unknown>).pbt === "number" && Number.isFinite((option as Record<string, number>).pbt) && typeof (option as Record<string, unknown>).cor === "number" && Number.isFinite((option as Record<string, number>).cor) && typeof (option as Record<string, unknown>).cet1 === "number" && Number.isFinite((option as Record<string, number>).cet1)))
+  const events = Array.isArray(rawEvents) && rawEvents.length > 0 && rawEvents.every((event) => event && typeof event === "object" && !Array.isArray(event) && typeof event.headline === "string" && typeof event.detail === "string" && Array.isArray(event.options) && event.options.every((option) => option && typeof option === "object" && !Array.isArray(option) && typeof (option as Record<string, unknown>).label === "string" && typeof (option as Record<string, unknown>).result === "string" && typeof (option as Record<string, unknown>).pbt === "number" && Number.isFinite((option as Record<string, number>).pbt) && typeof (option as Record<string, unknown>).cor === "number" && Number.isFinite((option as Record<string, number>).cor) && typeof (option as Record<string, unknown>).cet1 === "number" && Number.isFinite((option as Record<string, number>).cet1)))
     ? rawEvents as unknown as typeof EVENTS : EVENTS;
   const splitDefault = {
     stb: { income: 100, costs: 45.2, impairments: 7, profit: 47.8 },
