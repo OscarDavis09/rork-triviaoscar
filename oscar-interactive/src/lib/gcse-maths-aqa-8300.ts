@@ -316,8 +316,8 @@ for (let i = 0; i < 10; i += 1) {
     explanation: `Apply the 1.10 multiplier twice: £${100 + 10 * i} × 1.1 × 1.1 = £${((100 + 10 * i) * 1.21).toFixed(2)}.`,
   });
   drafts.push({
-    topic: algebraTopic, subtopic: "simultaneous-equations", tier: "Higher",
-    difficulty: "Challenging", spec: "AQA 8300 section 3.2 Algebra: simultaneous equations (Higher)",
+    topic: algebraTopic, subtopic: "simultaneous-equations", tier: "Foundation",
+    difficulty: "Standard", spec: "AQA 8300 A19: simultaneous linear equations (additional Foundation content)",
     objective: "Solve two simultaneous linear equations by elimination.",
     question: `Solve x + y = ${10 + 2 * i} and x − y = 2.`,
     answer: `${i + 6}, ${i + 4}`,
@@ -406,8 +406,8 @@ for (let i = 0; i < 10; i += 1) {
     explanation: `Each interior angle = (n − 2) × 180° ÷ n = (${i + 5} − 2) × 180° ÷ ${i + 5} = ${180 * (i + 3)}/${i + 5}°.`,
   });
   drafts.push({
-    topic: probabilityTopic, subtopic: "conditional-probability", tier: "Higher",
-    difficulty: "Challenging", spec: "AQA 8300 section 3.5 Probability: probability without replacement (Higher)",
+    topic: probabilityTopic, subtopic: "dependent-events", tier: "Foundation",
+    difficulty: "Standard", spec: "AQA 8300 P8: dependent combined events, including tree diagrams (additional Foundation content)",
     objective: "Calculate the probability of two events without replacement.",
     question: `A bag contains ${i + 2} red counters and ${i + 3} blue counters. Two counters are taken without replacement. What is the probability both are red?`,
     answer: `${(i + 2) * (i + 1)}/${(2 * i + 5) * (2 * i + 4)}`,
