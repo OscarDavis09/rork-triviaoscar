@@ -171,7 +171,7 @@ const toQuestion = (draft: Draft, index: number): ExamRaceQuestion => {
     subject: "Biology",
     examBoard: "Pearson Edexcel",
     specificationCode: "1BI0",
-    specificationVersion: "Pearson Edexcel GCSE Biology 1BI0 specification",
+    specificationVersion: "Pearson Edexcel GCSE Biology 1BI0, Specification Issue 4 (March 2024)",
     topic: draft.topic,
     subtopic: draft.subtopic,
     tier: "Not applicable",
