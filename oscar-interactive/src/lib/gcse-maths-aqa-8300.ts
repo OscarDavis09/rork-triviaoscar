@@ -10,6 +10,17 @@ import type { ExamRaceQuestion } from "./exam-race-question-bank";
  * Review the bank against the current specification before public release.
  */
 
+const greatestCommonDivisor = (a: number, b: number): number =>
+  b === 0 ? Math.abs(a) : greatestCommonDivisor(b, a % b);
+
+const formatFraction = (numerator: number, denominator: number): string => {
+  const divisor = greatestCommonDivisor(numerator, denominator) || 1;
+  const sign = denominator < 0 ? -1 : 1;
+  return `${(numerator / divisor) * sign}/${Math.abs(denominator / divisor)}`;
+};
+
+const formatDecimal = (value: number): string => Number(value.toFixed(2)).toString();
+
 type Draft = {
   topic: string;
   subtopic: string;
@@ -240,9 +251,9 @@ for (let i = 0; i < 10; i += 1) {
     difficulty: "Foundation", spec: "AQA 8300 P7: theoretical probability for equally likely outcomes",
     objective: "Calculate probability from equally likely outcomes.",
     question: `A fair ${n}-sided spinner has ${redSections} red sections. What is the probability of landing on red?`,
-    answer: `${redSections}/${n}`,
-    distractors: [`${n - redSections}/${n}`, "0", "1"],
-    explanation: `Probability = favourable outcomes ÷ total outcomes = ${redSections}/${n}.`,
+    answer: formatFraction(redSections, n),
+    distractors: [formatFraction(n - redSections, n), "0", "1"],
+    explanation: `Probability = favourable outcomes ÷ total outcomes = ${formatFraction(redSections, n)}.`,
   });
   drafts.push({
     topic: probabilityTopic, subtopic: "relative-frequency", tier: "Foundation",
@@ -403,18 +414,22 @@ for (let i = 0; i < 10; i += 1) {
     topic: geometryTopic, subtopic: "polygons", tier: "Foundation",
     difficulty: "Standard", spec: "AQA 8300 G3: interior angles of regular polygons",
     objective: "Calculate the interior angle of a regular polygon.",
-    question: `Find each interior angle of a regular ${i + 5}-sided polygon.`,
-    answer: `${180 * (i + 3)}/${i + 5}°`,
-    distractors: [`${360}/${i + 5}°`, `${180 * (i + 4)}/${i + 5}°`, `${180 * (i + 3)}/${i + 6}°`],
-    explanation: `Each interior angle = (n − 2) × 180° ÷ n = (${i + 5} − 2) × 180° ÷ ${i + 5} = ${180 * (i + 3)}/${i + 5}°.`,
+    question: `Find each interior angle of a regular ${i + 5}-sided polygon. Give your answer to 2 decimal places where necessary.`,
+    answer: `${formatDecimal((180 * (i + 3)) / (i + 5))}°`,
+    distractors: [`${formatDecimal(360 / (i + 5))}°`, `${formatDecimal((180 * (i + 4)) / (i + 5))}°`, `${formatDecimal((180 * (i + 3)) / (i + 6))}°`],
+    explanation: `Each interior angle = (n − 2) × 180° ÷ n = (${i + 5} − 2) × 180° ÷ ${i + 5} = ${formatDecimal((180 * (i + 3)) / (i + 5))}°.`,
   });
   drafts.push({
     topic: probabilityTopic, subtopic: "dependent-events", tier: "Foundation",
     difficulty: "Standard", spec: "AQA 8300 P8: dependent combined events, including tree diagrams (additional Foundation content)",
     objective: "Calculate the probability of two events without replacement.",
     question: `A bag contains ${i + 2} red counters and ${i + 3} blue counters. Two counters are taken without replacement. What is the probability both are red?`,
-    answer: `${(i + 2) * (i + 1)}/${(2 * i + 5) * (2 * i + 4)}`,
-    distractors: [`${(i + 2) ** 2}/${(2 * i + 5) ** 2}`, `${(i + 3) * (i + 2)}/${(2 * i + 5) * (2 * i + 4)}`, `${i + 2}/${2 * i + 5}`],
+    answer: formatFraction((i + 2) * (i + 1), (2 * i + 5) * (2 * i + 4)),
+    distractors: [
+      formatFraction((i + 2) ** 2, (2 * i + 5) ** 2),
+      formatFraction((i + 3) * (i + 2), (2 * i + 5) * (2 * i + 4)),
+      formatFraction(i + 2, 2 * i + 5),
+    ],
     explanation: `P(first red) = ${i + 2}/${2 * i + 5}. Then ${i + 1} red counters remain out of ${2 * i + 4}, so multiply the probabilities.`,
   });
   drafts.push({
