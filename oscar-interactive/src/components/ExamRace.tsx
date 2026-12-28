@@ -252,8 +252,11 @@ export default function ExamRace() {
     [usesAqaMathsBank, tier, level, subject],
   );
   const availableQuestionCount = selectedBankQuestions.length;
-  const seenQuestionIds = new Set(seenQuestionKeys);
-  const unseenQuestionCount = selectedBankQuestions.filter((q) => !seenQuestionIds.has(q.id || q.question)).length;
+  const seenQuestionIds = useMemo(() => new Set(seenQuestionKeys), [seenQuestionKeys]);
+  const unseenQuestionCount = useMemo(
+    () => selectedBankQuestions.filter((q) => !seenQuestionIds.has(q.id || q.question)).length,
+    [selectedBankQuestions, seenQuestionIds],
+  );
   const nextRoundQuestionCount = Math.min(
     EXAM_RACE_QUESTIONS_PER_ROUND,
     unseenQuestionCount > 0 ? unseenQuestionCount : availableQuestionCount,
