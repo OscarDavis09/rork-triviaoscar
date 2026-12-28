@@ -1,13 +1,9 @@
 /**
  * Exam Race coverage catalogue.
  *
- * This is the source of truth for the agreed expansion scope. A combination
- * is NOT playable as board-specific revision until its own specification has
- * been checked and its 400-question bank passes getVerifiedBankStatus().
- *
- * WJEC and Eduqas are kept separate: they are distinct qualifications/routes.
- * The catalogue intentionally records the requested matrix without claiming
- * every board offers every subject/qualification combination.
+ * Availability confirmation and bank readiness are deliberately separate:
+ * an official specification can exist while its 400-question bank is still
+ * being researched, written and quality-checked.
  */
 import type { ExamRaceBoard, ExamRaceQualification } from "@/lib/exam-race-question-bank";
 
@@ -47,19 +43,53 @@ export type ExamRaceCatalogEntry = {
   examBoard: ExamRaceBoard;
   targetQuestions: 400;
   status: ExamRaceCatalogStatus;
-  specificationCode?: string;
+  /** Official qualification codes confirmed on the awarding body's site. */
+  specificationCodes: readonly string[];
+  availability: "confirmed" | "awaiting-confirmation";
 };
 
+type CombinationKey = `${ExamRaceQualification}|${ExamRaceSubject}|${ExamRaceBoard}`;
+
 /**
- * All requested combinations are tracked. Only AQA GCSE Maths is marked
- * ready because it is the only currently implemented and verified bank.
- * Remaining combinations require qualification availability and specification
- * verification before any board-specific questions can be released.
+ * Official current qualification listings checked so far.
+ * Where an awarding body offers more than one specification route (e.g.
+ * OCR Biology A/B), all confirmed codes are recorded rather than silently
+ * choosing one. A question bank still needs route-specific content review.
  */
+const CONFIRMED_SPECIFICATIONS: Partial<Record<CombinationKey, readonly string[]>> = {
+  "GCSE|Maths|AQA": ["8300"],
+  "GCSE|English Language|AQA": ["8700"],
+  "GCSE|English Literature|AQA": ["8702"],
+  "GCSE|Biology|AQA": ["8461"],
+  "GCSE|Chemistry|AQA": ["8462"],
+  "GCSE|Physics|AQA": ["8463"],
+  "A-level|Maths|AQA": ["7357"],
+  "A-level|English Language|AQA": ["7702"],
+  "A-level|English Literature|AQA": ["7712", "7717"],
+  "A-level|Biology|AQA": ["7402"],
+  "A-level|Chemistry|AQA": ["7405"],
+  "A-level|Physics|AQA": ["7408"],
+
+  "GCSE|Maths|OCR": ["J560"],
+  "GCSE|English Language|OCR": ["J351"],
+  "GCSE|English Literature|OCR": ["J352"],
+  "GCSE|Biology|OCR": ["J247", "J257"],
+  "GCSE|Chemistry|OCR": ["J248", "J258"],
+  "GCSE|Physics|OCR": ["J249", "J259"],
+  "A-level|Maths|OCR": ["H240"],
+  "A-level|English Language|OCR": ["H470"],
+  "A-level|English Literature|OCR": ["H472"],
+  "A-level|Biology|OCR": ["H420", "H422"],
+  "A-level|Chemistry|OCR": ["H432", "H433"],
+  "A-level|Physics|OCR": ["H556", "H557"],
+};
+
 export const EXAM_RACE_BANK_CATALOG: readonly ExamRaceCatalogEntry[] =
   EXAM_RACE_QUALIFICATIONS.flatMap((qualification) =>
     EXAM_RACE_SUBJECTS.flatMap((subject) =>
       EXAM_RACE_BOARDS.map((examBoard) => {
+        const key = `${qualification}|${subject}|${examBoard}` as CombinationKey;
+        const specificationCodes = CONFIRMED_SPECIFICATIONS[key] ?? [];
         const isExistingBank =
           qualification === "GCSE" &&
           subject === "Maths" &&
@@ -73,20 +103,25 @@ export const EXAM_RACE_BANK_CATALOG: readonly ExamRaceCatalogEntry[] =
           status: isExistingBank
             ? ("ready" as const)
             : ("awaiting-specification-review" as const),
-          ...(isExistingBank ? { specificationCode: "8300" } : {}),
+          specificationCodes,
+          availability: specificationCodes.length > 0
+            ? ("confirmed" as const)
+            : ("awaiting-confirmation" as const),
         };
       }),
     ),
   );
 
-export const EXAM_RACE_CATALOG_TOTAL =
-  EXAM_RACE_BANK_CATALOG.length;
+export const EXAM_RACE_CATALOG_TOTAL = EXAM_RACE_BANK_CATALOG.length;
 
 export const EXAM_RACE_CATALOG_READY =
   EXAM_RACE_BANK_CATALOG.filter((entry) => entry.status === "ready").length;
 
 export const EXAM_RACE_CATALOG_REMAINING =
   EXAM_RACE_CATALOG_TOTAL - EXAM_RACE_CATALOG_READY;
+
+export const EXAM_RACE_CATALOG_AVAILABILITY_CONFIRMED =
+  EXAM_RACE_BANK_CATALOG.filter((entry) => entry.availability === "confirmed").length;
 
 export function getExamRaceCatalogEntry(
   qualification: ExamRaceQualification,
