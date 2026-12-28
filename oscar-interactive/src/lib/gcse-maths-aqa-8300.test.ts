@@ -149,4 +149,36 @@ describe("AQA GCSE Maths question bank", () => {
     }
   });
 
+
+  it("checks compound-growth, Pythagoras and similarity calculations", () => {
+    const compound = AQA_GCSE_MATHS_QUESTIONS.filter(
+      (question) => question.subtopic === "compound-growth-decay",
+    );
+    expect(compound).toHaveLength(10);
+    for (const question of compound) {
+      const amount = Number(question.question.match(/investment of £(\d+)/)?.[1]);
+      const answer = Number(question.answers[question.correctAnswerIndex]);
+      expect(answer).toBe(Number((amount * 1.21).toFixed(2)));
+    }
+
+    const pythagoras = AQA_GCSE_MATHS_QUESTIONS.filter(
+      (question) => question.subtopic === "pythagoras",
+    );
+    for (const question of pythagoras) {
+      const sides = [...question.question.matchAll(/(\d+) cm/g)].map((match) => Number(match[1]));
+      const answer = Number(question.answers[question.correctAnswerIndex]);
+      expect(sides).toHaveLength(2);
+      expect(answer ** 2).toBe(sides[0] ** 2 + sides[1] ** 2);
+    }
+
+    const similarity = AQA_GCSE_MATHS_QUESTIONS.filter(
+      (question) => question.subtopic === "congruence-similarity",
+    );
+    for (const question of similarity) {
+      const factor = Number(question.question.match(/linear scale factor (\d+)/)?.[1]);
+      const answer = Number(question.answers[question.correctAnswerIndex]);
+      expect(answer).toBe(factor ** 2);
+    }
+  });
+
 });
