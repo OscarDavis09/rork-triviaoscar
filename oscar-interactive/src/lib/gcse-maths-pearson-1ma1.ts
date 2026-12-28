@@ -32,7 +32,7 @@ for (let i = 1; i <= 20; i += 1) {
   const amount = (i + 3) * 25;
   const percent = 10 + (i % 8) * 5;
   const percentage = amount * percent / 100;
-  number("Number", "fractions-decimals-percentages", `A shop reduces a ${amount}p item by ${percent}%. What is the sale price in pence?`, amount - percentage, [amount + percentage, percentage, amount - 2 * percent], `The reduction is ${percent / 100} × ${amount} = ${percentage}p. Subtract it from the original price: ${amount} − ${percentage} = ${amount - percentage}p.`, "Calculate a percentage decrease.", "Pearson 1MA1 Number: fractions, decimals and percentages");
+  number("Number", "fractions-decimals-percentages", `A shop reduces a ${amount}p item by ${percent}%. What is the sale price in pence?`, amount - percentage, [amount + percentage, percentage, amount - 2 * percentage], `The reduction is ${percent / 100} × ${amount} = ${percentage}p. Subtract it from the original price: ${amount} − ${percentage} = ${amount - percentage}p.`, "Calculate a percentage decrease.", "Pearson 1MA1 Number: fractions, decimals and percentages");
 
   const a = 3 * i + 19;
   const b = i + 4;
