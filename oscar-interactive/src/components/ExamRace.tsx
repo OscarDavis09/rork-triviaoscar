@@ -5,6 +5,7 @@ import { getVerifiedBankStatus } from "@/lib/exam-race-question-bank";
 import { EXAM_RACE_QUESTIONS_PER_ROUND, selectExamRaceRound, selectIncorrectQuestions } from "@/lib/exam-race-round";
 import { calculateExamRaceScore } from "@/lib/exam-race-scoring";
 import { shuffleQuestionAnswers } from "@/lib/exam-race-answers";
+import { EXAM_RACE_CATALOG_READY, EXAM_RACE_CATALOG_TOTAL, EXAM_RACE_CATALOG_REMAINING } from "@/lib/exam-race-bank-catalog";
 
 type Question = {
   id?: string;
@@ -475,6 +476,19 @@ export default function ExamRace() {
                   {item}
                 </button>
               ))}
+            </div>
+
+            <div className="mb-6 rounded-2xl border border-slate-700 bg-slate-800/70 p-4" aria-live="polite">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <p className="font-bold text-white">Board-specific bank development</p>
+                <p className="text-sm font-semibold text-cyan-300">{EXAM_RACE_CATALOG_READY} / {EXAM_RACE_CATALOG_TOTAL} banks verified</p>
+              </div>
+              <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-700" role="progressbar" aria-label="Verified Exam Race question banks" aria-valuemin={0} aria-valuemax={EXAM_RACE_CATALOG_TOTAL} aria-valuenow={EXAM_RACE_CATALOG_READY}>
+                <div className="h-full rounded-full bg-cyan-400 transition-all" style={{ width: `${(EXAM_RACE_CATALOG_READY / EXAM_RACE_CATALOG_TOTAL) * 100}%` }} />
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-slate-400">
+                {EXAM_RACE_CATALOG_REMAINING} requested combinations remain under specification review and question writing. Only completed, checked banks will unlock as board-specific practice.
+              </p>
             </div>
 
             <h2 className="mb-3 text-lg font-bold">Choose your subject</h2>
