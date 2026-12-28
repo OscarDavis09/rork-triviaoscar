@@ -123,7 +123,7 @@ describe("AQA GCSE Maths question bank", () => {
       expect(a).toBe(1);
 
       if (question.subtopic === "basic-probability") {
-        const values = question.question.match(/fair (\d+)-sided spinner has (\d+) red sections/);
+        const values = question.question.match(/fair (\d+)-sided spinner has (\d+) red sections?/);
         const total = Number(values?.[1]);
         const red = Number(values?.[2]);
         let numerator = red;
