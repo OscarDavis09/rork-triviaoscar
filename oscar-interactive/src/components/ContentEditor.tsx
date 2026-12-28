@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Lock, RotateCcw, Save, LogOut, Search, ChevronDown, ChevronRight } from "lucide-react";
 
-import { DEFAULT_CONTENT, type SiteContentData } from "@/lib/content";
-import { getContent, resetContent, saveContent, verifyPassword } from "@/lib/content.functions";
+import type { SiteContentData } from "@/lib/content";
+import { EDITOR_DEFAULT_CONTENT } from "@/lib/content-editor-defaults";
+import { getEditorContent, resetContent, saveContent, verifyPassword } from "@/lib/content.functions";
 
 const SESSION_KEY = "oi-edit-password";
 
@@ -143,7 +144,7 @@ export default function ContentEditor() {
     setTriviaPassword(pw);
     setAuthed(true);
     setMessage("");
-    const current = await getContent();
+    const current = await getEditorContent();
     try {
       const triviaResponse = await fetch("https://triviaoscar.rork.app/api/editor-content", {
         method: "POST",
@@ -245,7 +246,7 @@ export default function ContentEditor() {
     try {
       const res = await resetContent({ data: { password } });
       if (res.ok) {
-        setDraft(await getContent());
+        setDraft(await getEditorContent());
         setMessage("Back to the original wording.");
       } else {
         setMessage("Not reset: " + res.error);
@@ -295,7 +296,7 @@ export default function ContentEditor() {
   }
 
   const sections = useMemo(() => {
-    const specs = Object.keys(DEFAULT_CONTENT).flatMap((key) => {
+    const specs = Object.keys(EDITOR_DEFAULT_CONTENT).flatMap((key) => {
       if (key === "triviaContent" && draft?.triviaContent && typeof draft.triviaContent === "object") {
         return Object.keys(draft.triviaContent).map((subkey) => ({ key: key + "." + subkey, path: [key, subkey] }));
       }
