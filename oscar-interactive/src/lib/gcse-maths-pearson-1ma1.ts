@@ -21,6 +21,17 @@ type Draft = {
   explanation: string;
 };
 
+const greatestCommonDivisor = (a: number, b: number): number =>
+  b === 0 ? Math.abs(a) : greatestCommonDivisor(b, a % b);
+
+const formatFraction = (numerator: number, denominator: number): string => {
+  const divisor = greatestCommonDivisor(numerator, denominator) || 1;
+  return `${numerator / divisor}/${denominator / divisor}`;
+};
+
+const formatLinearExpression = (coefficient: number, constant: number): string =>
+  `${coefficient}n ${constant < 0 ? "−" : "+"} ${Math.abs(constant)}`;
+
 const drafts: Draft[] = [];
 
 for (let i = 1; i <= 20; i += 1) {
@@ -64,7 +75,7 @@ for (let i = 1; i <= 20; i += 1) {
 
   const difference = 2 + (i % 5);
   const firstTerm = i + 1;
-  number("Algebra", "sequences", `A linear sequence begins ${firstTerm}, ${firstTerm + difference}, ${firstTerm + 2 * difference}, ${firstTerm + 3 * difference}. Find the nth term.`, `${difference}n + ${firstTerm - difference}`, [`${difference}n + ${firstTerm}`, `${difference + 1}n + ${firstTerm - difference}`, `${difference}n − ${firstTerm}`], `The common difference is ${difference}, so the nth term starts ${difference}n. Adjust the constant to make the first term ${firstTerm}: ${difference} + (${firstTerm - difference}) = ${firstTerm}.`, "Find the nth term of a linear sequence.", "Pearson 1MA1 Algebra: sequences");
+  number("Algebra", "sequences", `A linear sequence begins ${firstTerm}, ${firstTerm + difference}, ${firstTerm + 2 * difference}, ${firstTerm + 3 * difference}. Find the nth term.`, formatLinearExpression(difference, firstTerm - difference), [formatLinearExpression(difference, firstTerm), formatLinearExpression(difference + 1, firstTerm - difference), formatLinearExpression(difference, -firstTerm)], `The common difference is ${difference}, so the nth term starts ${difference}n. Adjust the constant to make the first term ${firstTerm}: ${formatLinearExpression(difference, firstTerm - difference)} gives ${firstTerm} when n = 1.`, "Find the nth term of a linear sequence.", "Pearson 1MA1 Algebra: sequences");
 
   const factorA = i % 5 + 1;
   const factorB = i + 2;
@@ -102,11 +113,11 @@ for (let i = 1; i <= 20; i += 1) {
   // Probability
   const outcomes = i + 4;
   const favourable = 1 + (i % (outcomes - 1));
-  number("Probability", "theoretical-probability", `A fair spinner has ${outcomes} equal sections, of which ${favourable} are blue. What is the probability of landing on blue?`, `${favourable}/${outcomes}`, ["0", `${favourable}/${outcomes - 1}`, `${outcomes}/${favourable}`], `Probability = favourable outcomes ÷ total outcomes = ${favourable}/${outcomes}.`, "Calculate probability from equally likely outcomes.", "Pearson 1MA1 Probability: theoretical probability");
+  number("Probability", "theoretical-probability", `A fair spinner has ${outcomes} equal sections, of which ${favourable} are blue. What is the probability of landing on blue?`, formatFraction(favourable, outcomes), ["0", formatFraction(favourable, outcomes - 1), formatFraction(outcomes, favourable)], `Probability = favourable outcomes ÷ total outcomes = ${formatFraction(favourable, outcomes)}.`, "Calculate probability from equally likely outcomes.", "Pearson 1MA1 Probability: theoretical probability");
 
   const red = i + 2;
   const blue = i + 4;
-  number("Probability", "combined-events", `A bag contains ${red} red and ${blue} blue counters. One counter is chosen, replaced, and then another is chosen. What is the probability both are red?`, `${red * red}/${(red + blue) * (red + blue)}`, [`${red}/${red + blue}`, `${red * blue}/${(red + blue) * (red + blue)}`, `${red * red}/${red + blue}`], `The draws are independent because the counter is replaced. Multiply the probabilities: ${red}/${red + blue} × ${red}/${red + blue} = ${red * red}/${(red + blue) * (red + blue)}.`, "Multiply probabilities for independent events.", "Pearson 1MA1 Probability: combined events");
+  number("Probability", "combined-events", `A bag contains ${red} red and ${blue} blue counters. One counter is chosen, replaced, and then another is chosen. What is the probability both are red?`, formatFraction(red * red, (red + blue) * (red + blue)), [formatFraction(red, red + blue), formatFraction(red * blue, (red + blue) * (red + blue)), formatFraction(red * red, red + blue)], `The draws are independent because the counter is replaced. Multiply the probabilities: ${red}/${red + blue} × ${red}/${red + blue} = ${formatFraction(red * red, (red + blue) * (red + blue))}.`, "Multiply probabilities for independent events.", "Pearson 1MA1 Probability: combined events");
 
   // Statistics
   const values = [i + 1, i + 3, i + 5, i + 7];
