@@ -70,7 +70,8 @@ for (let i = 0; i < 20; i += 1) {
   const x = 2 + i;
   const y = 3 + i;
   const k = 2 + i;
-  const n = 3 + (i % 8);
+  const n = 3 + i;
+  const redSections = 1 + (i % (n - 1));
   const m = 5 + i;
   const numberTopic = "Number";
   const algebraTopic = "Algebra";
@@ -236,10 +237,10 @@ for (let i = 0; i < 20; i += 1) {
     topic: probabilityTopic, subtopic: "basic-probability", tier: "Foundation",
     difficulty: "Foundation", spec: "AQA 8300 section 3.5 Probability: basic probability",
     objective: "Calculate probability from equally likely outcomes.",
-    question: `A fair ${n}-sided spinner has ${k} red sections. What is the probability of landing on red?`,
-    answer: `${k}/${n}`,
-    distractors: [`${n - k}/${n}`, "0", "1"],
-    explanation: `Probability = favourable outcomes ÷ total outcomes = ${k}/${n}.`,
+    question: `A fair ${n}-sided spinner has ${redSections} red sections. What is the probability of landing on red?`,
+    answer: `${redSections}/${n}`,
+    distractors: [`${n - redSections}/${n}`, "0", "1"],
+    explanation: `Probability = favourable outcomes ÷ total outcomes = ${redSections}/${n}.`,
   });
   drafts.push({
     topic: probabilityTopic, subtopic: "relative-frequency", tier: "Foundation",
