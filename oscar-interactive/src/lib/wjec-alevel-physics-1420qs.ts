@@ -111,7 +111,7 @@ const sets=[
 ["A material obeys Hooke's law when","extension is proportional to applied force","extension is proportional to force squared","stress is constant","strain is zero","Hooke's law applies in the proportional region."],
 ["Young modulus is defined as","tensile stress divided by tensile strain","strain divided by stress","force multiplied by extension","energy divided by time","Young modulus is a measure of stiffness."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const WJEC_ALEVEL_PHYSICS_1420QS_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
