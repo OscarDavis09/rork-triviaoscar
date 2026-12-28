@@ -24,22 +24,34 @@ type Question = {
 const seenQuestionsStorageKey = (level: Question["level"], subject: string, board: string) =>
   `exam-race-seen-v2:${level}:${subject}:${board}`;
 
-const readSeenQuestions = (level: Question["level"], subject: string, board: string): string[] => {
+const readStoredQuestionKeys = (storage: Storage, key: string): string[] => {
   try {
-    const stored: unknown = JSON.parse(localStorage.getItem(seenQuestionsStorageKey(level, subject, board)) || "[]");
+    const stored: unknown = JSON.parse(storage.getItem(key) || "[]");
     return Array.isArray(stored) && stored.every((item) => typeof item === "string") ? stored : [];
   } catch {
     return [];
   }
 };
 
+const readSeenQuestions = (level: Question["level"], subject: string, board: string): string[] => {
+  const key = seenQuestionsStorageKey(level, subject, board);
+  const local = typeof localStorage === "undefined" ? [] : readStoredQuestionKeys(localStorage, key);
+  const session = typeof sessionStorage === "undefined" ? [] : readStoredQuestionKeys(sessionStorage, key);
+  return [...new Set([...local, ...session])];
+};
+
 const markQuestionSeen = (level: Question["level"], subject: string, board: string, question: Question) => {
+  const seen = new Set(readSeenQuestions(level, subject, board));
+  seen.add(question.id || question.question);
+  const value = JSON.stringify([...seen]);
   try {
-    const seen = new Set(readSeenQuestions(level, subject, board));
-    seen.add(question.id || question.question);
-    localStorage.setItem(seenQuestionsStorageKey(level, subject, board), JSON.stringify([...seen]));
+    localStorage.setItem(seenQuestionsStorageKey(level, subject, board), value);
   } catch {
-    // The game remains playable if browser storage is unavailable.
+    try {
+      sessionStorage.setItem(seenQuestionsStorageKey(level, subject, board), value);
+    } catch {
+      // The game remains playable if both browser storage options are unavailable.
+    }
   }
 };
 
