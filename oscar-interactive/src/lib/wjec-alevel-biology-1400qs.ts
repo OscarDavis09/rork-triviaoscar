@@ -111,7 +111,7 @@ const sets=[
 ["A founder effect occurs when","a new population is established by a small number of individuals","a population doubles in size every generation","all members migrate out","natural selection stops completely","The founding group carries only a sample of the original population's genetic variation."],
 ["An ecosystem's carrying capacity is","the maximum population size that available resources can sustain","the total number of species in a habitat","the rate of mutation","the number of predators only","Carrying capacity depends on resource availability and environmental constraints."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const WJEC_ALEVEL_BIOLOGY_1400QS_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
