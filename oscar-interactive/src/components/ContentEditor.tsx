@@ -212,6 +212,7 @@ export default function ContentEditor() {
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <a href="/" className="inline-flex items-center gap-1.5 rounded-full border border-white/35 px-3 py-1.5 font-semibold transition hover:bg-white hover:text-[#10243E]"><ArrowLeft className="h-4 w-4" /> Main page</a>
             <a href="/bank-review" className="rounded-full border border-white/35 px-3 py-1.5 font-semibold transition hover:bg-white hover:text-[#10243E]">Bank review</a>
+            <a href="https://triviaoscar.rork.app/edit" className="rounded-full border border-white/35 px-3 py-1.5 font-semibold transition hover:bg-white hover:text-[#10243E]">Oscar’s Trivia wording</a>
             <button type="button" onClick={onSignOut} className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 font-semibold text-[#10243E] transition hover:bg-[#E8EDF3]"><LogOut className="h-4 w-4" /> Sign out</button>
           </div>
         </div>
@@ -219,7 +220,7 @@ export default function ContentEditor() {
 
       <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
         <p className="leading-relaxed text-[#3D4A5E]">
-          Change any wording or number below, then press <strong>Save changes</strong>. The live site updates straight away.
+          Change the homepage, bank review and Exam Race wording below, then press <strong>Save changes</strong>. For the separate Oscar’s Trivia game, use the “Oscar’s Trivia wording” link above; it opens its private editor.
           Tip: save your edits, then open the page you changed in another tab to check it looks right.
         </p>
         {message && <p className="mt-4 rounded-xl bg-[#E9F4F3] px-4 py-3 text-sm font-medium text-[#0B4F4E]" role="status">{message}</p>}
