@@ -308,7 +308,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: numberTopic, subtopic: "percentages", tier: "Foundation",
-    difficulty: "Standard", spec: "AQA 8300 N12: percentage multipliers",
+    difficulty: "Standard", spec: "AQA 8300 R16: compound percentage growth and decay",
     objective: "Calculate compound percentage growth over two periods.",
     question: `An investment of £${100 + 10 * i} increases by 10% each year. What is its value after two years?`,
     answer: ((100 + 10 * i) * 1.21).toFixed(2),
@@ -335,7 +335,7 @@ for (let i = 0; i < 10; i += 1) {
   });
   drafts.push({
     topic: algebraTopic, subtopic: "inequalities", tier: "Foundation",
-    difficulty: "Standard", spec: "AQA 8300 section 3.2 Algebra: inequalities",
+    difficulty: "Standard", spec: "AQA 8300 A22: solving linear inequalities in one variable",
     objective: "Solve a linear inequality and express the solution using an inequality sign.",
     question: `Solve 3x − 2 > ${3 * (i + 2) - 2}.`,
     answer: `x > ${i + 2}`,
