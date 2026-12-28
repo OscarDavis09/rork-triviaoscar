@@ -64,7 +64,7 @@ function collectLeaves(value: unknown, path: string[], out: Leaf[]) {
   } else if (Array.isArray(value)) {
     value.forEach((item, i) => collectLeaves(item, [...path, String(i)], out));
   } else if (typeof value === "object" && value !== null) {
-    Object.entries(value).forEach(([k, v]) => collectLeaves(v, [...path, k], out));
+    Object.entries(value).forEach(([k, v]) => {\n      if (path.includes("questionBank") && ["id", "category", "difficulty"].includes(k)) return;\n      collectLeaves(v, [...path, k], out);\n    });
   }
 }
 
@@ -336,15 +336,15 @@ export default function ContentEditor() {
           </div>
         )}
 
-        {draft && sections.map(({ key, title, leaves, total }) => (
+        {draft && sections.map(({ key, path, title, leaves, total }) => (
           <section key={key} className="mt-5 overflow-hidden rounded-2xl border border-[#D9DEE6] bg-white">
             <button type="button" onClick={() => setExpanded((prev) => ({ ...prev, [key]: !(prev[key] ?? (search.trim() ? true : key !== "triviaContent.questionBank")) }))} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-[#F8FAFC]">
               <span><span className="block font-bold text-[#10243E]">{title}</span><span className="mt-1 block text-xs text-[#71809A]">{search ? `${leaves.length} matching` : `${total} editable fields`}</span></span>
               {(expanded[key] ?? (search.trim() ? true : key !== "triviaContent.questionBank")) ? <ChevronDown className="h-5 w-5 shrink-0" /> : <ChevronRight className="h-5 w-5 shrink-0" />}
             </button>
-            {(expanded[key] ?? !search.trim()) && <div className="space-y-4 border-t border-[#E7EBF0] p-5">
+            {(expanded[key] ?? (search.trim() ? true : key !== "triviaContent.questionBank")) && <div className="space-y-4 border-t border-[#E7EBF0] p-5">
               {leaves.map((leaf) => {
-                const label = leafLabel(leaf.path.slice(1));
+                const label = leafLabel(leaf.path.slice(path.length));
                 const id = leaf.path.join(".");
                 const long = !leaf.isNumber && leaf.text.length > 90;
                 return (
