@@ -532,7 +532,7 @@ function GameCard({ id, icon, title, blurb, children }: { id: string; icon: Reac
 export function MiniGames({ content }: { content: SiteContentData }) {
   const text = (key: string, fallback: string) => typeof content.bankCopy[key] === "string" ? content.bankCopy[key] as string : fallback;
   const rawQuestions = content.bankCopy.gameQuestions;
-  const questions = Array.isArray(rawQuestions) && rawQuestions.every((q) => q && typeof q === "object" && !Array.isArray(q) && typeof q.q === "string" && Array.isArray(q.options) && q.options.every((option) => typeof option === "string") && typeof q.answer === "number" && q.answer >= 0 && q.answer < q.options.length && typeof q.why === "string")
+  const questions = Array.isArray(rawQuestions) && rawQuestions.every((q) => q && typeof q === "object" && !Array.isArray(q) && typeof q.q === "string" && Array.isArray(q.options) && q.options.every((option) => typeof option === "string") && typeof q.answer === "number" && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length && typeof q.why === "string")
     ? rawQuestions as unknown as QuizQuestion[] : QUIZ;
   const metrics = METRICS.map((base, index) => {
     const raw = Array.isArray(content.bankCopy.gameMetrics) ? content.bankCopy.gameMetrics[index] : null;
@@ -545,15 +545,15 @@ export function MiniGames({ content }: { content: SiteContentData }) {
       note: typeof item.note === "string" ? item.note : base.note,
       better: item.better === "high" || item.better === "low" ? item.better : base.better,
       values: {
-        stb: typeof values.stb === "number" ? values.stb : base.values.stb,
-        mtro: typeof values.mtro === "number" ? values.mtro : base.values.mtro,
-        arbb: typeof values.arbb === "number" ? values.arbb : base.values.arbb,
+        stb: typeof values.stb === "number" && Number.isFinite(values.stb) ? values.stb : base.values.stb,
+        mtro: typeof values.mtro === "number" && Number.isFinite(values.mtro) ? values.mtro : base.values.mtro,
+        arbb: typeof values.arbb === "number" && Number.isFinite(values.arbb) ? values.arbb : base.values.arbb,
       },
       format: base.format,
     };
   });
   const rawEvents = content.bankCopy.gameEvents;
-  const events = Array.isArray(rawEvents) && rawEvents.every((event) => event && typeof event === "object" && !Array.isArray(event) && typeof event.headline === "string" && typeof event.detail === "string" && Array.isArray(event.options) && event.options.every((option) => option && typeof option === "object" && typeof option.label === "string" && typeof option.result === "string" && typeof option.pbt === "number" && typeof option.cor === "number" && typeof option.cet1 === "number"))
+  const events = Array.isArray(rawEvents) && rawEvents.every((event) => event && typeof event === "object" && !Array.isArray(event) && typeof event.headline === "string" && typeof event.detail === "string" && Array.isArray(event.options) && event.options.every((option) => option && typeof option === "object" && typeof option.label === "string" && typeof option.result === "string" && typeof option.pbt === "number" && Number.isFinite(option.pbt) && typeof option.cor === "number" && Number.isFinite(option.cor) && typeof option.cet1 === "number" && Number.isFinite(option.cet1)))
     ? rawEvents as unknown as typeof EVENTS : EVENTS;
   const splitDefault = {
     stb: { income: 100, costs: 45.2, impairments: 7, profit: 47.8 },
@@ -561,7 +561,13 @@ export function MiniGames({ content }: { content: SiteContentData }) {
     arbb: { income: 100, costs: 86.9, impairments: 1.5, profit: 11.6 },
   };
   const rawSplit = content.bankCopy.gameSplit;
-  const split = rawSplit && typeof rawSplit === "object" && !Array.isArray(rawSplit) ? rawSplit as typeof splitDefault : splitDefault;
+  const validSplit = rawSplit && typeof rawSplit === "object" && !Array.isArray(rawSplit)
+    && (["stb", "mtro", "arbb"] as const).every((key) => {
+      const item = (rawSplit as Record<string, unknown>)[key];
+      return item && typeof item === "object" && !Array.isArray(item)
+        && ["income", "costs", "impairments", "profit"].every((field) => typeof (item as Record<string, unknown>)[field] === "number" && Number.isFinite((item as Record<string, number>)[field]));
+    });
+  const split = validSplit ? rawSplit as typeof splitDefault : splitDefault;
   const bankNames = {
     stb: text("chartBankStb", "Secure Trust Bank"),
     mtro: text("chartBankMetro", "Metro Bank"),
