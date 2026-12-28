@@ -123,7 +123,7 @@ const sets=[
 ["The centripetal force for a mass m moving at speed v in a circle of radius r is","mv²/r","mvr","mr/v²","mv/r²","Centripetal force is mass times centripetal acceleration."],
 ["If a body is in equilibrium, the sum of moments about any point is","zero","equal to its weight","equal to its momentum","always positive","Rotational equilibrium requires zero resultant moment."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const WJEC_ALEVEL_MATHS_1300QS_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
