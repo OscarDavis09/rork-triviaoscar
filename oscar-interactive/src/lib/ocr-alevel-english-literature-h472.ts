@@ -110,6 +110,18 @@ const sets=[
 ["A bibliography records","sources consulted or cited in a piece of academic work","only quotations from the primary text","the sequence of plot events","the characters in the novel","A bibliography provides details of sources used in research."],
 ["A re-creative writing commentary should","explain creative decisions and how they relate to the original text","retell the original plot only","avoid reference to language choices","replace the creative piece","The commentary justifies choices in voice, form, language and context."],
 ["The strongest independent literary study demonstrates","a focused argument, close analysis and engagement with interpretations","a collection of plot summaries","a list of quotations without explanation","a single unsupported opinion","Independent study requires sustained argument and critical engagement."]
+]],
+["Literary movements and intertextuality","genre-and-critical-traditions",[
+["Intertextuality refers to","the ways one text echoes, adapts or responds to other texts","the use of only one narrator","the chronological order of chapters","the absence of literary influence","Texts can create meaning through references and relationships with other texts."],
+["An allusion is","an indirect reference to another text, person or event","a direct summary of the plot","a repeated end rhyme","a stage direction","Allusion relies on readers recognising an external reference."],
+["Pastiche is","a work that imitates the style or conventions of another work or writer","a direct attack using ridicule","a tragic ending","a literal historical document","Pastiche imitates stylistic features, often as homage or experimentation."],
+["Parody differs from neutral imitation because it","uses imitation for comic or critical effect","avoids reference to other texts","must be written in verse","contains no recognisable style","Parody exaggerates or reworks a style to produce humour or critique."],
+["Satire uses","humour, irony or exaggeration to criticise human behaviour or institutions","only sentimental description","a fixed sonnet structure","a neutral chronological account","Satire exposes perceived faults through wit and critical distortion."],
+["Realism generally aims to","represent recognisable social life and plausible experience","present only supernatural events","avoid social context","use exclusively symbolic characters","Realist writing often foregrounds plausible people, settings and social conditions."],
+["Modernist literature often experiments with","fragmented form, subjective perspective and disrupted chronology","strict classical unities only","a single fixed narrative structure","unvarying heroic couplets","Modernism challenges inherited forms and explores fragmented experience."],
+["Metafiction draws attention to","its own status as a constructed text","the author's birthplace only","the weather in the setting","the number of characters","Metafiction makes readers aware of storytelling and textual construction."],
+["A literary canon is","a body of works regarded as culturally or artistically significant","a list of all unpublished manuscripts","a type of narrative voice","a collection of stage directions","The canon is shaped by institutions, criticism and changing cultural values."],
+["A critical lens is","a theoretical perspective used to interpret a text","a physical magnifying instrument","a synonym for plot summary","a fixed list of quotations","Critical approaches direct attention to particular aspects of meaning and context."]
 ]]
 ] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
