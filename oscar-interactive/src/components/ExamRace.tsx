@@ -55,7 +55,7 @@ export default function ExamRace() {
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [score, setScore] = useState(0);
-  const [timeLeft, setTimeLeft] = useState(15);
+  const [timeLeft, setTimeLeft] = useState(30);
   const [answers, setAnswers] = useState<boolean[]>([]);
   const [raceTime, setRaceTime] = useState(0);
 
@@ -83,7 +83,7 @@ export default function ExamRace() {
     setScore(0);
     setAnswers([]);
     setSelected(null);
-    setTimeLeft(15);
+    setTimeLeft(30);
     setRaceTime(0);
     setStage("playing");
   };
@@ -92,10 +92,10 @@ export default function ExamRace() {
     if (stage !== "playing") return;
     setSelected(answer);
     const correct = answer === current.correct;
-    const points = correct ? 100 + timeLeft * 10 : 0;
+    const points = correct ? 500 + Math.round((timeLeft / 30) * 500) : 0;
     setScore((s) => s + points);
     setAnswers((previous) => [...previous, correct]);
-    setRaceTime((t) => t + (15 - timeLeft));
+    setRaceTime((t) => t + (30 - timeLeft));
     setStage("feedback");
   };
 
@@ -113,7 +113,7 @@ export default function ExamRace() {
   const rivalScores = useMemo(() => {
     return RIVALS.map((name) => ({
       name,
-      score: Math.max(0, Math.round(score * (0.45 + Math.random() * 0.85))),
+      score: Math.max(0, Math.round(score * (0.55 + ((index * 29) % 91) / 100))),
     })).sort((a, b) => b.score - a.score);
   }, [score, stage]);
 
@@ -198,7 +198,7 @@ export default function ExamRace() {
               START THE RACE →
             </button>
             <p className="mt-3 text-center text-xs text-slate-500">
-              15 seconds per question · Points for correct and fast answers
+              30 seconds per question · Correct answers always earn points, with a bonus for speed
             </p>
           </section>
         )}
@@ -227,8 +227,8 @@ export default function ExamRace() {
                 <p className="text-2xl font-black text-cyan-300">{score.toLocaleString()}</p>
               </div>
               <div className="text-right">
-                <p className="text-xs uppercase tracking-wider text-slate-400">Time left</p>
-                <p className={`text-3xl font-black ${timeLeft <= 5 ? "text-red-400" : "text-white"}`}>
+                <p className="text-xs uppercase tracking-wider text-slate-400">Time available</p>
+                <p className="text-3xl font-black tabular-nums text-white">
                   {stage === "feedback" ? "—" : `${timeLeft}s`}
                 </p>
               </div>
@@ -266,8 +266,8 @@ export default function ExamRace() {
 
             {stage === "feedback" && (
               <div className="mt-6 rounded-2xl border border-slate-700 bg-slate-800 p-5">
-                <p className={`mb-2 font-bold ${selected === current.correct ? "text-green-400" : "text-red-400"}`}>
-                  {selected === current.correct ? "Correct! Great work." : "Not quite. Keep going!"}
+                <p className={`mb-2 font-bold ${selected === -1 ? "text-amber-300" : selected === current.correct ? "text-green-400" : "text-red-400"}`}>
+                  {selected === -1 ? "Time is up. Take a look at the explanation." : selected === current.correct ? "Correct! Great work." : "Not quite. Keep going!"}
                 </p>
                 <p className="text-sm leading-relaxed text-slate-300">{current.explanation}</p>
                 <button
