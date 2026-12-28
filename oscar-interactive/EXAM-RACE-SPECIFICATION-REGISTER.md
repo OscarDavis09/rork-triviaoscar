@@ -15,7 +15,7 @@ Source: https://www.aqa.org.uk/qualifications
 | GCSE | Maths | 8300 |
 | GCSE | English Language | 8700 |
 
-**GCSE English Language bank planning:** `src/lib/aqa-gcse-english-language-8700-spec.ts` records the current AQA 8700 assessment structure, reading/writing allocations, unseen source periods and spoken-language endorsement. The bank must use original, rights-safe reading extracts and assess AQA's AO1–AO6 skills; the 400-question bank has not yet been written.
+**GCSE English Language bank:** `src/lib/aqa-gcse-english-language-8700-spec.ts` records the current AQA 8700 assessment structure, reading/writing allocations, unseen source periods and spoken-language endorsement. `src/lib/aqa-gcse-english-language-8700.ts` now contains 400 original skills-practice questions across 40 families, using newly written micro-extracts and AO1–AO6 practice plus spoken-language endorsement knowledge. It is connected to Exam Race. Automated uniqueness, answer-option and worked-example checks are running; extended writing and full source-based exam practice still need separate assessment formats.
 | GCSE | English Literature | 8702 |
 | GCSE | Biology | 8461 |
 | GCSE | Chemistry | 8462 |
