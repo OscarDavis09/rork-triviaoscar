@@ -499,3 +499,12 @@ A combination remains unavailable for board-specific play until:
 - Questions focus on transferable literary analysis rather than assuming a particular centre's set-text choices.
 - The bank is connected to the Pearson Edexcel A-level English Literature selector and gated by the common 100-question readiness check.
 - Source: Pearson Edexcel A-level English Literature 9ET0 specification: https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/english-literature-2015.html
+
+
+## OCR GCSE Biology A (J247) and Biology B (J257)
+
+- Specifications: OCR GCSE Biology A (Gateway Science) J247 and Biology B (Twenty First Century Science) J257.
+- The 100-question bank is designed around shared GCSE biology foundations across both routes: cell structure, genes and inheritance, health and disease, ecosystems, photosynthesis, respiration, human body systems, coordination, evolution, and practical/data skills.
+- The bank is connected to the OCR GCSE Biology selector and gated by the common 100-question readiness check.
+- The two specifications have distinct topic structures and some route-specific content. The shared bank should not be described as comprehensive route-specific coverage; a future selector for Biology A versus Biology B would allow dedicated question sets.
+- Official sources: https://www.ocr.org.uk/qualifications/gcse/gateway-science-suite-biology-a-j247-from-2016/ and https://www.ocr.org.uk/qualifications/gcse/twenty-first-century-science-suite-biology-b-j257-from-2016/
