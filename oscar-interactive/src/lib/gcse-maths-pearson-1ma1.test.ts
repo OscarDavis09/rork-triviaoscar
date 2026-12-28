@@ -59,6 +59,18 @@ describe("Pearson Edexcel GCSE Maths 1MA1 question bank", () => {
     }
   });
 
+  it("checks one worked example from each of the additional 20 question families", () => {
+    const questions = PEARSON_GCSE_MATHS_1MA1_QUESTIONS;
+    const expectedAnswers = [
+      "9", "1400", "6", "3/4", "22", "6", "x > 3", "6, 3", "3", "15",
+      "4", "75", "12", "5π", "-3, 4", "0.6", "1/3", "12", "6", "4",
+    ];
+    for (const [offset, expected] of expectedAnswers.entries()) {
+      const question = questions[offset + 20];
+      expect(question.answers[question.correctAnswerIndex]).toBe(expected);
+    }
+  });
+
   it("passes the common bank integrity gate", () => {
     expect(getVerifiedBankStatus(PEARSON_GCSE_MATHS_1MA1_QUESTIONS, {
       qualification: "GCSE",
