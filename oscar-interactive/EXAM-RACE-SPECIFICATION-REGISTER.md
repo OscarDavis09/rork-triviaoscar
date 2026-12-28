@@ -216,3 +216,11 @@ A combination remains unavailable for board-specific play until:
 - It also includes required-practical and working-scientifically questions.
 - The bank is connected to the AQA GCSE Biology selector and gated by the 100-question readiness check.
 - Source: AQA GCSE Biology 8461 specification and subject resources: https://www.aqa.org.uk/subjects/science/gcse/biology-8461
+
+
+## AQA GCSE Chemistry 8462
+
+- Specification: AQA GCSE Chemistry 8462.
+- The 100-question bank covers all ten subject topics: atomic structure and the periodic table; bonding and properties; quantitative chemistry; chemical changes; energy changes; rate and extent of chemical change; organic chemistry; chemical analysis; chemistry of the atmosphere; and using resources.
+- The bank is connected to the AQA GCSE Chemistry selector and gated by the 100-question readiness check.
+- Source: AQA GCSE Chemistry 8462 specification and subject resources: https://www.aqa.org.uk/subjects/science/gcse/chemistry-8462
