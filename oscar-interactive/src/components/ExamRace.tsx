@@ -830,7 +830,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
           <section className="rounded-3xl border border-slate-700 bg-slate-900 p-6 shadow-xl sm:p-8">
             <div className="mb-6 flex items-center justify-between gap-3">
               <span className="rounded-full bg-cyan-400/15 px-3 py-2 text-sm font-bold text-cyan-300">
-                {bankHeaderText}</p>
+                {bankHeaderText}</span>
                 <p className="text-2xl font-black text-cyan-300">{score.toLocaleString()}</p>
               </div>
               <div className="text-center">
