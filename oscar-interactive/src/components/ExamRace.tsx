@@ -58,6 +58,9 @@ export default function ExamRace() {
   const [timeLeft, setTimeLeft] = useState(30);
   const [answers, setAnswers] = useState<boolean[]>([]);
   const [raceTime, setRaceTime] = useState(0);
+  const [streak, setStreak] = useState(0);
+  const [bestStreak, setBestStreak] = useState(0);
+  const [lastPoints, setLastPoints] = useState(0);
 
   const current = questions[index];
 
@@ -65,6 +68,9 @@ export default function ExamRace() {
     if (stage !== "playing") return;
     if (timeLeft <= 0) {
       setSelected(-1);
+      setLastPoints(0);
+      setStreak(0);
+      setRaceTime((t) => t + 30);
       setStage("feedback");
       setAnswers((previous) => [...previous, false]);
       return;
@@ -85,6 +91,9 @@ export default function ExamRace() {
     setSelected(null);
     setTimeLeft(30);
     setRaceTime(0);
+    setStreak(0);
+    setBestStreak(0);
+    setLastPoints(0);
     setStage("playing");
   };
 
@@ -92,7 +101,11 @@ export default function ExamRace() {
     if (stage !== "playing") return;
     setSelected(answer);
     const correct = answer === current.correct;
-    const points = correct ? 500 + Math.round((timeLeft / 30) * 500) : 0;
+    const nextStreak = correct ? streak + 1 : 0;
+    const points = correct ? 500 + Math.round((timeLeft / 30) * 500) + Math.min(streak * 50, 250) : 0;
+    setLastPoints(points);
+    setStreak(nextStreak);
+    setBestStreak((best) => Math.max(best, nextStreak));
     setScore((s) => s + points);
     setAnswers((previous) => [...previous, correct]);
     setRaceTime((t) => t + (30 - timeLeft));
@@ -226,6 +239,10 @@ export default function ExamRace() {
                 <p className="text-xs uppercase tracking-wider text-slate-400">Your score</p>
                 <p className="text-2xl font-black text-cyan-300">{score.toLocaleString()}</p>
               </div>
+              <div className="text-center">
+                <p className="text-xs uppercase tracking-wider text-slate-400">Current streak</p>
+                <p className="text-2xl font-black text-amber-300">{streak} 🔥</p>
+              </div>
               <div className="text-right">
                 <p className="text-xs uppercase tracking-wider text-slate-400">Time available</p>
                 <p className="text-3xl font-black tabular-nums text-white">
@@ -269,6 +286,12 @@ export default function ExamRace() {
                 <p className={`mb-2 font-bold ${selected === -1 ? "text-amber-300" : selected === current.correct ? "text-green-400" : "text-red-400"}`}>
                   {selected === -1 ? "Time is up. Take a look at the explanation." : selected === current.correct ? "Correct! Great work." : "Not quite. Keep going!"}
                 </p>
+                {selected !== -1 && selected === current.correct && (
+                  <p className="mb-2 text-sm font-bold text-cyan-300">+{lastPoints.toLocaleString()} points earned</p>
+                )}
+                {selected !== -1 && selected !== current.correct && (
+                  <p className="mb-2 text-sm text-slate-400">No points this time — there is no penalty beyond missing this question.</p>
+                )}
                 <p className="text-sm leading-relaxed text-slate-300">{current.explanation}</p>
                 <button
                   onClick={nextQuestion}
@@ -293,6 +316,11 @@ export default function ExamRace() {
               <p className="mt-2 text-slate-400">
                 You got {answers.filter(Boolean).length} out of {questions.length} questions correct and beat {20 - position} rivals.
               </p>
+              <div className="mt-6 grid grid-cols-2 gap-3 text-left sm:grid-cols-3">
+                <div className="rounded-xl bg-slate-800 p-4"><p className="text-xs text-slate-400">Accuracy</p><p className="mt-1 text-2xl font-black">{Math.round((answers.filter(Boolean).length / Math.max(questions.length, 1)) * 100)}%</p></div>
+                <div className="rounded-xl bg-slate-800 p-4"><p className="text-xs text-slate-400">Best streak</p><p className="mt-1 text-2xl font-black">{bestStreak} 🔥</p></div>
+                <div className="col-span-2 rounded-xl bg-slate-800 p-4 sm:col-span-1"><p className="text-xs text-slate-400">Average answer time</p><p className="mt-1 text-2xl font-black">{Math.round(raceTime / Math.max(answers.length, 1))}s</p></div>
+              </div>
             </div>
 
             <div className="mt-8">
