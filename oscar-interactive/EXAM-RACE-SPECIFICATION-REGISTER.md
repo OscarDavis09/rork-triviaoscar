@@ -42,7 +42,7 @@ Sources:
 | GCSE | Biology | J247, J257 (A and B routes) |
 | GCSE | Chemistry | J248, J258 (A and B routes) |
 | GCSE | Physics | J249, J259 (A and B routes) |
-| A-level | Maths | H240 |
+| A-level | Maths | H240, H640 (Mathematics A and B/MEI routes) |
 | A-level | English Language | H470 |
 | A-level | English Literature | H472 |
 | A-level | Biology | H420, H422 (A and B routes) |
