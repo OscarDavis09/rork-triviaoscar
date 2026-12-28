@@ -110,6 +110,18 @@ const sets=[
 ["The moment of a force about a point is","force multiplied by perpendicular distance from the point","force divided by distance","mass multiplied by acceleration","work divided by time","Moment equals force times perpendicular distance."],
 ["For a rigid body in equilibrium, the sum of clockwise moments equals","the sum of anticlockwise moments","the resultant force","the mass of the body","the kinetic energy","Rotational equilibrium requires net moment to be zero."],
 ["A projectile's horizontal acceleration is zero when","air resistance is neglected","gravity is zero","its vertical velocity is zero","it reaches maximum height","Only gravity acts vertically, so horizontal velocity remains constant."]
+]],
+["Numerical methods and differential equations","modelling-and-numerical-solutions",[
+["Euler's method estimates a solution by using","the gradient at the start of each small step","the exact integral over the whole interval","the second derivative only","the mean of all previous values","Euler's method advances using the local gradient multiplied by the step size."],
+["For dy/dx = f(x,y), an Euler step of size h is","y(next) = y + h f(x,y)","y(next) = y − h/f(x,y)","y(next) = f(x,y)/h","y(next) = y + f(x,y)/h²","The next estimate adds the current gradient times the step size."],
+["Newton-Raphson iteration uses the formula","x(next) = x − f(x)/f'(x)","x(next) = x + f'(x)/f(x)","x(next) = f(x) − x","x(next) = x/f'(x)","The iteration uses the tangent at the current estimate to approximate a root."],
+["The general solution of dy/dx = 4x³ is","y = x⁴ + C","y = 12x² + C","y = 4x⁴ + C","y = x³ + C","Integrating 4x cubed gives x to the fourth plus a constant."],
+["A solution to dy/dx = ky, where k is constant, has the form","y = Aeᵏˣ","y = A + kx","y = Akx²","y = A ln(kx)","Exponential functions solve differential equations where growth rate is proportional to quantity."],
+["For exponential decay with rate constant k, the half-life is","ln 2 / k","k ln 2","1/k²","2k","Set e to the power −kt equal to one half and solve for t."],
+["An equilibrium solution of dy/dt = f(y) occurs when","f(y) = 0","y = 0 in every case","dy/dt is infinite","t = 1","At equilibrium the rate of change is zero."],
+["The chain rule is used to differentiate","a composite function","a constant only","a sum of unrelated variables only","a definite integral directly","The chain rule differentiates an outer function and multiplies by the inner derivative."],
+["Integration by parts is based on the product rule and is written as","∫u dv = uv − ∫v du","∫u dv = u + v","∫u dv = uv + ∫u du","∫u dv = du/dv","Integration by parts rearranges the product rule for differentiation."],
+["A numerical root-finding method should be checked by","substituting the estimate into the original equation","rounding it before iteration","assuming convergence for every starting value","changing the function after each step","Substitution checks how closely the numerical estimate satisfies the equation."]
 ]]
 ] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
