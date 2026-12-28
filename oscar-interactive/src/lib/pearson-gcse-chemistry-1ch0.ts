@@ -18,7 +18,7 @@ for (let i=0;i<10;i++) {
   const neutrons=mass-protons;
   add("Key concepts in chemistry","atomic-structure-and-isotopes","Pearson 1CH0 Topic 1: atomic structure (1.1–1.12)","Determine the composition of an atom from its atomic and mass numbers.",
     `A neutral atom of ${name} has atomic number ${protons} and mass number ${mass}. How many neutrons does its nucleus contain?`,
-    String(neutrons),[String(protons),String(mass),String(mass+protons)],
+    String(neutrons),[String(protons===neutrons?protons+1:protons),String(mass),String(mass+protons)],
     `Number of neutrons = mass number − atomic number = ${mass} − ${protons} = ${neutrons}. A neutral atom also has ${protons} electrons.`);
 }
 
