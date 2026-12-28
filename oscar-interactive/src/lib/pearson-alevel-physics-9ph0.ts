@@ -123,7 +123,7 @@ const sets=[
 ["Pair production converts photon energy into","a particle and its antiparticle","two protons only","a neutron and neutrino only","two lower-energy photons","Sufficient photon energy can create a particle-antiparticle pair."],
 ["Electron-positron annihilation typically produces","two gamma photons","two alpha particles","a proton and neutron","visible light only","The particle-antiparticle pair converts mass-energy into photons."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const PEARSON_ALEVEL_PHYSICS_9PH0_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
