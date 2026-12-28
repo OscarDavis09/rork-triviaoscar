@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vitest run --passWithNoTests && vite build",
+    "build": "vitest run --passWithNoTests && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run --passWithNoTests && vitest run --config vitest.browser.config.ts --passWithNoTests",
     "test:browser": "vitest --config vitest.browser.config.ts",
