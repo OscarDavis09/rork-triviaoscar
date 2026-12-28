@@ -75,5 +75,5 @@ const toQuestion = (draft: Draft, index: number): ExamRaceQuestion => {
   };
 };
 
-export const AQA_GCSE_ENGLISH_LANGUAGE_8700_QUESTIONS: ExamRaceQuestion[] = drafts.map(toQuestion);
+export const AQA_GCSE_ENGLISH_LANGUAGE_8700_QUESTIONS: ExamRaceQuestion[] = drafts.map(toQuestion).filter((_, index) => index % 4 === 0);
 export const AQA_GCSE_ENGLISH_LANGUAGE_8700_QUESTION_COUNT = AQA_GCSE_ENGLISH_LANGUAGE_8700_QUESTIONS.length;
