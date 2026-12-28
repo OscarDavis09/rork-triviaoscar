@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AQA_GCSE_MATHS_QUESTIONS } from "@/lib/gcse-maths-aqa-8300";
 import { EXAM_RACE_QUESTIONS_PER_ROUND, selectExamRaceRound } from "@/lib/exam-race-round";
+import { calculateExamRaceScore } from "@/lib/exam-race-scoring";
 
 type Question = {
   id?: string;
@@ -196,6 +197,8 @@ export default function ExamRace() {
   const [streak, setStreak] = useState(0);
   const [bestStreak, setBestStreak] = useState(0);
   const [lastPoints, setLastPoints] = useState(0);
+  const [lastSpeedBonus, setLastSpeedBonus] = useState(0);
+  const [lastStreakBonus, setLastStreakBonus] = useState(0);
   const [questionReviews, setQuestionReviews] = useState<QuestionReview[]>([]);
   const [rivalProfiles, setRivalProfiles] = useState<RivalProfile[]>(createRivalProfiles);
 
@@ -235,6 +238,8 @@ export default function ExamRace() {
       markQuestionSeen(level, subject, bankBoard, current);
       setSelected(-1);
       setLastPoints(0);
+      setLastSpeedBonus(0);
+      setLastStreakBonus(0);
       setStreak(0);
       setRaceTime((t) => t + 30);
       setQuestionReviews((previous) => [...previous, {
@@ -273,6 +278,8 @@ export default function ExamRace() {
     setStreak(0);
     setBestStreak(0);
     setLastPoints(0);
+    setLastSpeedBonus(0);
+    setLastStreakBonus(0);
     setQuestionReviews([]);
     setRivalProfiles(createRivalProfiles());
     setStage("playing");
@@ -284,8 +291,11 @@ export default function ExamRace() {
     markQuestionSeen(level, subject, bankBoard, current);
     const correct = answer === current.correct;
     const nextStreak = correct ? streak + 1 : 0;
-    const points = correct ? 500 + Math.round((timeLeft / 30) * 500) + Math.min(streak * 50, 250) : 0;
+    const scoreBreakdown = calculateExamRaceScore(correct, timeLeft, streak);
+    const points = scoreBreakdown.total;
     setLastPoints(points);
+    setLastSpeedBonus(scoreBreakdown.speedBonus);
+    setLastStreakBonus(scoreBreakdown.streakBonus);
     setQuestionReviews((previous) => [...previous, {
       question: current.question,
       chosenAnswer: current.answers[answer],
@@ -530,7 +540,8 @@ export default function ExamRace() {
                   {selected === -1 ? "Time is up. Take a look at the explanation." : selected === current.correct ? "Correct! Great work." : "Not quite. Keep going!"}
                 </p>
                 {selected !== -1 && selected === current.correct && (
-                  <p className="mb-2 text-sm font-bold text-cyan-300">+{lastPoints.toLocaleString()} points earned</p>
+                  <p className="mb-1 text-sm font-bold text-cyan-300">+{lastPoints.toLocaleString()} points earned</p>
+                  <p className="mb-2 text-xs text-slate-400">500 base · +{lastSpeedBonus} speed bonus · +{lastStreakBonus} streak bonus</p>
                 )}
                 {selected !== -1 && selected !== current.correct && (
                   <p className="mb-2 text-sm text-slate-400">No points this time — there is no penalty beyond missing this question.</p>
