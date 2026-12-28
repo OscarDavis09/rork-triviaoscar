@@ -236,7 +236,7 @@ function PodiumGame({ metrics, bankNames, copy }: { metrics: Metric[]; bankNames
     <div>
       <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#71809A]">
         <span>{copy.roundLabel || "Round"} {round + 1} {copy.ofLabel || "of"} {metrics.length}</span>
-        <span>Score {score}</span>
+        <span>{copy.scoreLabel || "Score"} {score}</span>
       </div>
 
       <h3 className="mt-4 text-lg font-bold leading-snug text-[#10243E]">
@@ -403,7 +403,7 @@ const EVENTS: Array<{
   },
 ];
 
-function RunBankGame({ events }: { events: typeof EVENTS }) {
+function RunBankGame({ events, copy }: { events: typeof EVENTS; copy: Record<string, string> }) {
   const [step, setStep] = useState(0);
   const [pbt, setPbt] = useState(30);
   const [cor, setCor] = useState(0.9);
@@ -448,16 +448,16 @@ function RunBankGame({ events }: { events: typeof EVENTS }) {
 
   if (finished) {
     const grade =
-      pbt >= 40 && cor <= 1.1 ? "You grew fast without letting losses run — Secure Trust's playbook."
-      : pbt >= 30 ? "A solid, balanced year. Like the real banks, the trade-offs got harder each quarter."
-      : "A testing year. Cheap funding and easy growth both have a cost — as Metro and Secure Trust each learned.";
+      pbt >= 40 && cor <= 1.1 ? (copy.runGradeStrong || "You grew fast without letting losses run — Secure Trust's playbook.")
+      : pbt >= 30 ? (copy.runGradeBalanced || "A solid, balanced year. Like the real banks, the trade-offs got harder each quarter.")
+      : (copy.runGradeTesting || "A testing year. Cheap funding and easy growth both have a cost — as Metro and Secure Trust each learned.");
     return (
       <div className="text-center">
         <p className="text-5xl font-extrabold tabular-nums text-[#10243E]">£{pbt.toFixed(0)}m</p>
-        <p className="mt-1 text-sm font-medium uppercase tracking-wide text-[#71809A]">Profit before tax after 4 quarters</p>
+        <p className="mt-1 text-sm font-medium uppercase tracking-wide text-[#71809A]">{copy.profitAfterQuarters || "Profit before tax after 4 quarters"}</p>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#3D4A5E]">{grade}</p>
         <button onClick={restart} className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#0E7C7B] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0B5C5B]">
-          <RefreshCw className="h-4 w-4" /> Run the bank again
+          <RefreshCw className="h-4 w-4" /> {copy.runAgain || "Run the bank again"}
         </button>
       </div>
     );
@@ -467,22 +467,22 @@ function RunBankGame({ events }: { events: typeof EVENTS }) {
     <div>
       <div className="grid grid-cols-3 gap-3">
         <div className="rounded-xl bg-[#F2F6F9] px-3 py-3 text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#71809A]">Profit</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#71809A]">{copy.profitLabel || "Profit"}</p>
           <p className="text-lg font-extrabold tabular-nums text-[#10243E]">£{pbt.toFixed(0)}m</p>
         </div>
         <div className="rounded-xl bg-[#F2F6F9] px-3 py-3 text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#71809A]">Cost of risk</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#71809A]">{copy.costOfRiskLabel || "Cost of risk"}</p>
           <p className={"text-lg font-extrabold tabular-nums " + corTone}>{cor.toFixed(2)}%</p>
         </div>
         <div className="rounded-xl bg-[#F2F6F9] px-3 py-3 text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#71809A]">CET1</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#71809A]">{copy.cet1Label || "CET1"}</p>
           <p className={"text-lg font-extrabold tabular-nums " + cet1Tone}>{cet1.toFixed(1)}%</p>
         </div>
       </div>
 
       <div className="mt-5">
         <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#71809A]">
-          <span>Quarter {step + 1} of {events.length}</span>
+          <span>{copy.quarterLabel || "Quarter"} {step + 1} {copy.ofLabel || "of"} {events.length}</span>
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#EDF0F4]">
           <div className="h-full rounded-full bg-[#0E7C7B] transition-all duration-300" style={{ width: String((step / events.length) * 100) + "%" }} />
@@ -509,7 +509,7 @@ function RunBankGame({ events }: { events: typeof EVENTS }) {
         <div className="mt-4 rounded-xl bg-[#F2F6F9] p-4">
           <p className="text-sm leading-relaxed text-[#3D4A5E]">{log[log.length - 1].result}</p>
           <button onClick={advance} className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#10243E] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#1B3A5C]">
-            {step === events.length - 1 ? <><CheckCircle2 className="h-4 w-4" /> See my year</> : <><Pause className="h-4 w-4" /> Next quarter</>}
+            {step === events.length - 1 ? <><CheckCircle2 className="h-4 w-4" /> {copy.seeYear || "See my year"}</> : <><Pause className="h-4 w-4" /> {copy.nextQuarter || "Next quarter"}</>}
           </button>
         </div>
       )}
@@ -582,7 +582,7 @@ export function MiniGames({ content }: { content: SiteContentData }) {
         title={text("gameQuizTitle", "Quiz: how well do you know these banks?")}
         blurb={text("gameQuizBlurb", "Six questions drawn from the review. Every answer comes with the evidence, so you learn even when you guess.")}
       >
-        <QuizGame questions={questions} />
+        <QuizGame questions={questions} copy={copy} />
       </GameCard>
 
       <GameCard
@@ -591,7 +591,7 @@ export function MiniGames({ content }: { content: SiteContentData }) {
         title={text("gamePodiumTitle", "Who wins on each measure?")}
         blurb={text("gamePodiumBlurb", "One metric at a time: guess which bank leads, then see the real bar. Five rounds, from margin to bad-loan charges.")}
       >
-        <PodiumGame metrics={metrics} />
+        <PodiumGame metrics={metrics} bankNames={bankNames} copy={copy} />
       </GameCard>
 
       <GameCard
@@ -609,7 +609,7 @@ export function MiniGames({ content }: { content: SiteContentData }) {
         title={text("gameRunTitle", "Run your own bank for a year")}
         blurb={text("gameRunBlurb", "Four quarters, four decisions. Grow the book, defend the margin, or protect the capital — and see where the year ends.")}
       >
-        <RunBankGame events={events} />
+        <RunBankGame events={events} copy={copy} />
       </GameCard>
     </div>
   );
