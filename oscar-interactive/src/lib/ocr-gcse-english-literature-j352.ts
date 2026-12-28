@@ -139,6 +139,21 @@ const response=[
 for(let i=0;i<10;i++){const [contextLine,answer,d1,d2,d3]=response[i];add("Critical reading and exam skills","planning-and-writing-a-literature-response","OCR J352: exam response skills","Plan and develop a focused literary argument using evidence and analysis.",
  `During an English Literature exam, ${contextLine} Which next step is most effective?`,answer,[d1,d2,d3],`${answer.charAt(0).toUpperCase()+answer.slice(1)}. A focused response selects evidence and analysis that directly addresses the task.`);}
 
+const character=[
+ ["A character gives away their only coat to help someone who is cold.","revealing action","setting description","narrative viewpoint","regular rhyme","The action reveals generosity through behaviour rather than direct description."],
+ ["A confident character is placed beside a hesitant character with contrasting qualities.","foil","protagonist","narrator","chorus","A foil is a character whose contrasting qualities highlight another character's traits."],
+ ["A character changes from trusting to suspicious after repeated betrayals.","character development","static characterisation","pathetic fallacy","rhyme scheme","A change in attitudes and behaviour shows development across the text."],
+ ["A narrator insists they are truthful but repeatedly contradicts their own account.","unreliable narration","omniscient narration","objective stage direction","third-person limited narration","Contradictions make the reader question whether the narrator can be trusted."],
+ ["A character's clenched fists are described before they speak.","indirect characterisation","direct exposition","a change of setting","a narrative flashback","Physical details can imply emotion without naming it directly."],
+ ["A character repeatedly refers to a lost home when explaining their choices.","character motivation","dramatic irony","metre","narrative viewpoint","The repeated reference reveals an underlying reason for the character's behaviour."],
+ ["A minor character challenges the protagonist's assumptions and changes their decision.","catalyst for change","static background figure","unrelated subplot","omniscient narrator","The character's challenge triggers a change in the protagonist's thinking or actions."],
+ ["A character speaks politely in public but uses dismissive language in private.","contrasting public and private presentation","direct exposition","pathetic fallacy","regular stanza form","The contrast suggests the character is managing appearances or concealing their views."],
+ ["A character's speech becomes shorter and more hesitant as pressure increases.","changing speech pattern","fixed chronology","setting symbolism","rhyme scheme","Fragmented or hesitant speech can communicate distress or uncertainty."],
+ ["A relationship is defined by one character controlling the other's choices.","power imbalance","comic relief","narrative flashback","regular metre","The imbalance reveals how power operates within the relationship."],
+] as const;
+for(let i=0;i<10;i++){const [context,answer,d1,d2,d3,why]=character[i];add("Modern prose and drama","characterisation-and-relationships","OCR J352 Component 1: modern prose or drama","Interpret how actions, dialogue and relationships construct character.",
+ `A writer presents a character in this way: ${context} Which analytical concept is most relevant?`,answer,[d1,d2,d3],why);}
+
 const toQuestion=(draft:Draft,index:number):ExamRaceQuestion=>{
  const options=[draft.answer,...draft.distractors],shift=index%4;
  const answers=[...options.slice(shift),...options.slice(0,shift)] as [string,string,string,string];
