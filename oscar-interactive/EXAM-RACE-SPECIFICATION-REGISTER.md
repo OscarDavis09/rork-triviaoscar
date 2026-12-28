@@ -251,3 +251,11 @@ A combination remains unavailable for board-specific play until:
 - Questions focus on transferable analytical skills and exam response methods; they do not replace revision of the set texts selected by a student's centre.
 - The bank is connected to the OCR GCSE English Literature selector and gated by the 100-question readiness check.
 - Source: OCR GCSE English Literature J352 specification and assessment resources: https://www.ocr.org.uk/qualifications/gcse/english-literature-j352-from-2015/
+
+
+## WJEC GCSE Biology 3400QS
+
+- Specification: WJEC GCSE Biology 3400QS.
+- The 100-question bank covers cells and organisation, transport, digestion, disease and response, plant physiology, homeostasis, inheritance, evolution, ecology and practical skills.
+- The bank is connected to the WJEC GCSE Biology selector and gated by the 100-question readiness check.
+- Source: WJEC GCSE Biology 3400QS specification and subject resources: https://www.wjec.co.uk/qualifications/biology-gcse/
