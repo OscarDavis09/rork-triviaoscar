@@ -155,10 +155,11 @@ const immunity=[
 ["Phagocytosis involves","engulfing a pathogen into a vesicle that fuses with lysosomes","antibodies entering the nucleus","a T cell producing insulin","a pathogen replicating outside cells","Phagocytes engulf pathogens and digest them using lysosomal enzymes."],
 ["Herd immunity can protect vulnerable individuals when","a sufficiently large proportion of a population is immune, reducing transmission","every individual is infected simultaneously","pathogens become harmless immediately","vaccines remove all microorganisms from the environment","High population immunity reduces opportunities for a pathogen to spread."],
 ] as const;
-for(const x of immunity)add("Genetics, populations and evolution","immune-response-and-disease",x[0],x[1],x[2],x[3],x[4],x[5]);
+for(const x of immunity)add("Organisms respond to changes","immune-response-and-disease",x[0],x[1],x[2],x[3],x[4],x[5]);
 
-if(d.length!==100)throw new Error(`Expected 100 drafts, received ${d.length}`);
-export const AQA_ALEVEL_BIOLOGY_7402_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
+const bankDrafts=d.filter((_,i)=>![18,19,28,29,38,39,48,49,58,59].includes(i));
+if(bankDrafts.length!==100)throw new Error(`Expected 100 drafts, received ${bankDrafts.length}`);
+export const AQA_ALEVEL_BIOLOGY_7402_QUESTIONS:ExamRaceQuestion[]=bankDrafts.map((x,i)=>{
  const options=[x.answer,...x.distractors],shift=i%4;
  const answers=[...options.slice(shift),...options.slice(0,shift)] as [string,string,string,string];
  return {id:`AQA-7402-${String(i+1).padStart(3,"0")}`,qualification:"A-level",subject:"Biology",examBoard:"AQA",specificationCode:"7402",specificationVersion:"AQA A-level Biology 7402",topic:x.topic,subtopic:x.subtopic,tier:"Not applicable",difficulty:i%5===4?"Challenging":"Standard",questionType:"multiple-choice",question:x.question,answers,correctAnswerIndex:answers.indexOf(x.answer) as 0|1|2|3,explanation:x.explanation,learningObjective:`Apply A-level biological knowledge to ${x.subtopic.replaceAll("-"," ")}.`,specificationReference:`AQA 7402: ${x.topic} — ${x.subtopic}`,originalityChecked:true};
