@@ -111,7 +111,7 @@ const sets=[
 ["A valid investigation should","measure the intended variable while controlling relevant confounding factors","change several variables without recording them","exclude repeated measurements","select only results that support the hypothesis","Validity depends on measuring what the investigation is intended to measure."],
 ["A chi-squared test is commonly used to compare","observed and expected frequencies","two means from paired samples only","two correlation coefficients","the slope of a line","Chi-squared tests whether differences between observed and expected category frequencies are significant."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const OCR_ALEVEL_BIOLOGY_H420_H422_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
