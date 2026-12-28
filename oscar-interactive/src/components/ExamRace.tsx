@@ -229,25 +229,28 @@ export default function ExamRace() {
   const current = questions[index];
   const usesAqaMathsBank = level === "GCSE" && subject === "Maths" && examBoard === "AQA";
   const bankBoard = usesAqaMathsBank ? "AQA" : "General";
-  const selectedBankQuestions: Question[] = usesAqaMathsBank
-    ? AQA_GCSE_MATHS_QUESTIONS
-        .filter((q) => tier === "Higher" || q.tier === "Foundation")
-        .map((q) => ({
-          id: q.id,
-          subject: "Maths",
-          level: "GCSE",
-          examBoard: q.examBoard,
-          topic: q.topic,
-          subtopic: q.subtopic,
-          tier: q.tier,
-          difficulty: q.difficulty,
-          learningObjective: q.learningObjective,
-          question: q.question,
-          answers: q.answers,
-          correct: q.correctAnswerIndex,
-          explanation: q.explanation,
-        }))
-    : GENERAL_EXAM_RACE_QUESTIONS.filter((q) => q.level === level && q.subject === subject);
+  const selectedBankQuestions: Question[] = useMemo(
+    () => usesAqaMathsBank
+      ? AQA_GCSE_MATHS_QUESTIONS
+          .filter((q) => tier === "Higher" || q.tier === "Foundation")
+          .map((q) => ({
+            id: q.id,
+            subject: "Maths",
+            level: "GCSE",
+            examBoard: q.examBoard,
+            topic: q.topic,
+            subtopic: q.subtopic,
+            tier: q.tier,
+            difficulty: q.difficulty,
+            learningObjective: q.learningObjective,
+            question: q.question,
+            answers: q.answers,
+            correct: q.correctAnswerIndex,
+            explanation: q.explanation,
+          }))
+      : GENERAL_EXAM_RACE_QUESTIONS.filter((q) => q.level === level && q.subject === subject),
+    [usesAqaMathsBank, tier, level, subject],
+  );
   const availableQuestionCount = selectedBankQuestions.length;
   const seenQuestionIds = new Set(seenQuestionKeys);
   const unseenQuestionCount = selectedBankQuestions.filter((q) => !seenQuestionIds.has(q.id || q.question)).length;
