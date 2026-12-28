@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GENERAL_EXAM_RACE_QUESTIONS } from "./exam-race-general-questions";
+import { GENERAL_EXAM_RACE_QUESTIONS, getEditableGeneralExamRaceBank } from "./exam-race-general-questions";
 
 const subjects = ["Maths", "English", "Biology", "Chemistry", "Physics"] as const;
 const levels = ["GCSE", "A-level"] as const;
@@ -31,5 +31,23 @@ describe("General Exam Race revision bank", () => {
       expect(question.correct).toBeLessThan(4);
       expect(question.explanation.trim().length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("editable general Exam Race bank", () => {
+  it("uses edited question wording and answer choices", () => {
+    const edited = GENERAL_EXAM_RACE_QUESTIONS.map((question, index) => index === 0
+      ? { ...question, question: "Edited general question", answers: ["A", "B", "C", "D"] }
+      : question);
+    const result = getEditableGeneralExamRaceBank(edited);
+    expect(result[0]?.question).toBe("Edited general question");
+    expect(result[0]?.answers).toEqual(["A", "B", "C", "D"]);
+  });
+
+  it("falls back to defaults if an edited general question is invalid", () => {
+    const malformed = GENERAL_EXAM_RACE_QUESTIONS.map((question, index) => index === 0
+      ? { ...question, correct: 7 }
+      : question);
+    expect(getEditableGeneralExamRaceBank(malformed)).toBe(GENERAL_EXAM_RACE_QUESTIONS);
   });
 });
