@@ -54,9 +54,6 @@ import { PEARSON_GCSE_BIOLOGY_1BI0_QUESTIONS } from "./pearson-gcse-biology-1bi0
 import { PEARSON_GCSE_CHEMISTRY_1CH0_QUESTIONS } from "./pearson-gcse-chemistry-1ch0";
 import { PEARSON_GCSE_PHYSICS_1PH0_QUESTIONS } from "./pearson-gcse-physics-1ph0";
 import { PEARSON_GCSE_ENGLISH_LITERATURE_1ET0_QUESTIONS } from "./pearson-gcse-english-literature-1et0";
-import { getVerifiedBankStatus } from "./exam-race-question-bank";
-import { calculateExamRaceScore } from "./exam-race-scoring";
-import { shuffleQuestionAnswers } from "./exam-race-answers";
 
 /** All 55 board-specific Exam Race banks, keyed by their source module. */
 export const EXAM_RACE_QUESTION_BANKS: Record<string, ExamRaceQuestion[]> = {
@@ -115,7 +112,4 @@ export const EXAM_RACE_QUESTION_BANKS: Record<string, ExamRaceQuestion[]> = {
   "pearson-gcse-chemistry-1ch0": PEARSON_GCSE_CHEMISTRY_1CH0_QUESTIONS,
   "pearson-gcse-physics-1ph0": PEARSON_GCSE_PHYSICS_1PH0_QUESTIONS,
   "pearson-gcse-english-literature-1et0": PEARSON_GCSE_ENGLISH_LITERATURE_1ET0_QUESTIONS,
-  "exam-race-question-bank": getVerifiedBankStatus,
-  "exam-race-scoring": calculateExamRaceScore,
-  "exam-race-answers": shuffleQuestionAnswers,
 };
