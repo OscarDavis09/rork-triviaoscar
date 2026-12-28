@@ -195,3 +195,12 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank samples across all 15 numbered specification topics, including motion, energy, waves, radioactivity, astronomy, circuits, static electricity, magnetism, induction, particle model and forces.
 - The bank is connected to the Pearson Edexcel GCSE Physics selector and gated by the 100-question readiness check.
 - Source: Pearson official specification, Issue 4, March 2024: https://qualifications.pearson.com/content/dam/pdf/GCSE/Science/2016/Specification/gcse-physics-spec.pdf
+
+
+## Pearson Edexcel GCSE English Literature 1ET0
+
+- Specification: Pearson Edexcel GCSE English Literature 1ET0, Issue 2 (June 2019).
+- Component 1 covers Shakespeare and post-1914 literature; Component 2 covers a 19th-century novel and poetry since 1789, including anthology and unseen-poetry comparison.
+- The 100-question bank focuses on language, form, structure, character, setting, dramatic methods, poetic form, comparison, context and assessment objectives. It is text-independent practice; it does not replace revision of the set text selected by a student's centre.
+- The bank is connected to the Pearson Edexcel GCSE English Literature selector and gated by the 100-question readiness check.
+- Source: Pearson official specification: https://qualifications.pearson.com/content/dam/pdf/GCSE/English%20Literature/2015/specification-and-sample-assesment/9781446914359_GCSE_2015_L12_Englit.pdf
