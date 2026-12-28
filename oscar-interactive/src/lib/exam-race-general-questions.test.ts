@@ -44,6 +44,13 @@ describe("editable general Exam Race bank", () => {
     expect(result[0]?.answers).toEqual(["A", "B", "C", "D"]);
   });
 
+  it("merges sparse saved edits over unchanged general questions", () => {
+    const sparse = GENERAL_EXAM_RACE_QUESTIONS.map((_, index) => index === 0 ? { question: "Sparse general edit" } : null);
+    const result = getEditableGeneralExamRaceBank(sparse);
+    expect(result[0]?.question).toBe("Sparse general edit");
+    expect(result[1]?.question).toBe(GENERAL_EXAM_RACE_QUESTIONS[1]?.question);
+  });
+
   it("falls back to defaults if an edited general question is invalid", () => {
     const malformed = GENERAL_EXAM_RACE_QUESTIONS.map((question, index) => index === 0
       ? { ...question, correct: 7 }
