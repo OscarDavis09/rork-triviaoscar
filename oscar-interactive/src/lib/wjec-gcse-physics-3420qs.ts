@@ -139,6 +139,21 @@ const calculations=[
 for(let i=0;i<10;i++){const [context,correct,d1,d2,d3,why,topic]=calculations[i];add(topic,"equation-use-and-quantitative-skills",`WJEC 3420QS: ${topic.toLowerCase()}`,"Select and apply the correct physics equation with consistent units.",
  `A student considers ${context}. Which result is correct?`,correct,[d1,d2,d3],why);}
 
+const resources=[
+ ["a wind turbine","transfers kinetic energy from moving air into electrical energy","uses nuclear fission to heat water","burns coal inside the turbine","creates energy from nothing"],
+ ["a hydroelectric power station","uses falling or flowing water to drive turbines connected to generators","uses sunlight to heat a boiler","burns natural gas to turn a turbine","uses tidal friction to split atoms"],
+ ["a solar cell","transfers energy from sunlight directly into electrical energy","stores sunlight as chemical fuel","uses a turbine to convert wind energy","produces electricity only at night"],
+ ["a geothermal power station","uses thermal energy from hot rocks underground","uses energy from ocean tides only","burns biomass in a boiler","uses a photovoltaic panel"],
+ ["a fossil fuel","is a finite resource formed over millions of years from ancient organic material","is replenished within a few days","produces no carbon dioxide when burned","is a type of nuclear fuel"],
+ ["a nuclear power station","uses energy released by nuclear fission to heat water and generate steam","uses chemical combustion of uranium","uses fusion of carbon atoms in a boiler","converts electricity into coal"],
+ ["the National Grid","transmits electricity at high voltage to reduce current and energy losses in cables","transmits electricity at low voltage to increase current","stores all electricity in the cables","changes direct current into nuclear energy"],
+ ["a step-up transformer at a power station","increases potential difference for transmission through the National Grid","reduces potential difference before transmission","converts alternating current into direct current","increases the frequency of the supply"],
+ ["a renewable energy resource","is replenished naturally on a human timescale","is used faster than it can be replaced","must be a fossil fuel","cannot be used to generate electricity"],
+ ["a disadvantage of wind power","electricity generation depends on wind availability","it releases carbon dioxide by burning coal","it produces radioactive waste","it requires a supply of crude oil"],
+] as const;
+for(let i=0;i<10;i++){const [term,correct,d1,d2,d3]=resources[i];add("Energy","energy-resources-and-electricity-generation","WJEC 3420QS: energy resources and electricity generation","Compare energy resources and explain electricity generation and transmission.",
+ `Which statement about ${term} is correct?`,correct,[d1,d2,d3],`${correct.charAt(0).toUpperCase()+correct.slice(1)}.`);}
+
 const toQuestion=(draft:Draft,index:number):ExamRaceQuestion=>{
  const options=[draft.answer,...draft.distractors],shift=index%4;
  const answers=[...options.slice(shift),...options.slice(0,shift)] as [string,string,string,string];
