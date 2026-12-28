@@ -656,7 +656,7 @@ export default function ExamRace() {
                 <p className={`mb-2 font-bold ${selected === -1 || selected === -2 ? "text-amber-300" : selected === current.correct ? "text-green-400" : "text-red-400"}`}>
                   {selected === -1 ? "Time is up. Take a look at the explanation." : selected === -2 ? "Question skipped. Take a look at the explanation." : selected === current.correct ? "Correct! Great work." : "Not quite. Keep going!"}
                 </p>
-                {selected >= 0 && selected === current.correct && (
+                {selected !== null && selected >= 0 && selected === current.correct && (
                   <>
                     <p className="mb-1 text-sm font-bold text-cyan-300">+{lastPoints.toLocaleString()} points earned</p>
                     <p className="mb-2 text-xs text-slate-400">500 base · +{lastSpeedBonus} speed bonus · +{lastStreakBonus} streak bonus</p>
