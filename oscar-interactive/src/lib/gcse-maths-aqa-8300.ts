@@ -292,10 +292,10 @@ for (let i = 0; i < 10; i += 1) {
     topic: numberTopic, subtopic: "standard-form", tier: "Foundation",
     difficulty: "Standard", spec: "AQA 8300 N9: standard form",
     objective: "Express a number in standard form.",
-    question: `Write ${(i + 2) * 10 ** (i + 2)} in standard form.`,
-    answer: `${i + 2} × 10^${i + 2}`,
-    distractors: [`${i + 3} × 10^${i + 2}`, `${i + 2} × 10^${i + 3}`, `${i + 1} × 10^${i + 2}`],
-    explanation: `Standard form is A × 10ⁿ, where 1 ≤ A < 10. Here A = ${i + 2} and n = ${i + 2}.`,
+    question: `Write ${((i % 8) + 2) * 10 ** (i + 2)} in standard form.`,
+    answer: `${(i % 8) + 2} × 10^${i + 2}`,
+    distractors: [`${(i % 8) + 3} × 10^${i + 2}`, `${(i % 8) + 2} × 10^${i + 3}`, `${(i % 8) + 1} × 10^${i + 2}`],
+    explanation: `Standard form is A × 10ⁿ, where 1 ≤ A < 10. Here A = ${(i % 8) + 2} and n = ${i + 2}.`,
   });
   drafts.push({
     topic: numberTopic, subtopic: "decimals", tier: "Higher",
