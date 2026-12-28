@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Lock, RotateCcw, Save, LogOut, Search, ChevronDown, ChevronRight } from "lucide-react";
 
 import { DEFAULT_CONTENT, type SiteContentData } from "@/lib/content";
@@ -23,6 +23,7 @@ const SECTION_TITLES: Record<string, string> = {
   progressPara: "Game \u2014 Progress paragraph",
   gameCopy: "Game — gameplay buttons, tabs, stats, awards and rankings",
   gameData: "Game — categories, game modes and achievement names/descriptions",
+  questionBank: "Question bank — every question, answer option and explanation",
 };
 
 const KEY_LABELS: Record<string, string> = {
@@ -39,6 +40,11 @@ const KEY_LABELS: Record<string, string> = {
   short: "Short label",
   rules: "Mode rules",
   detail: "Description",
+  text: "Question text",
+  answers: "Answer options",
+  explanation: "Explanation",
+  difficulty: "Difficulty",
+  category: "Category",
   body: "Text",
 };
 
@@ -194,7 +200,7 @@ export default function ContentEditor() {
     );
   }
 
-  const sections = Object.keys(DEFAULT_CONTENT).map((key) => {
+  const sections = useMemo(() => Object.keys(DEFAULT_CONTENT).map((key) => {
     const leaves: Leaf[] = [];
     if (draft) collectLeaves(draft[key as keyof SiteContentData], [key], leaves);
     const title = SECTION_TITLES[key] ?? key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (c) => c.toUpperCase());
@@ -202,7 +208,7 @@ export default function ContentEditor() {
       ? leaves.filter((leaf) => `${title} ${leafLabel(leaf.path.slice(1))} ${leaf.text}`.toLowerCase().includes(search.toLowerCase()))
       : leaves;
     return { key, title, leaves: filtered, total: leaves.length };
-  }).filter((section) => section.leaves.length > 0);
+  }).filter((section) => section.leaves.length > 0), [draft, search]);
 
   return (
     <div className="min-h-[100dvh] bg-[#F6F7F9] font-sans text-[#1B2A3F]">
@@ -234,9 +240,9 @@ export default function ContentEditor() {
 
         {draft && sections.map(({ key, title, leaves, total }) => (
           <section key={key} className="mt-5 overflow-hidden rounded-2xl border border-[#D9DEE6] bg-white">
-            <button type="button" onClick={() => setExpanded((prev) => ({ ...prev, [key]: !(prev[key] ?? !search.trim()) }))} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-[#F8FAFC]">
+            <button type="button" onClick={() => setExpanded((prev) => ({ ...prev, [key]: !(prev[key] ?? (search.trim() ? true : key !== "questionBank")) }))} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-[#F8FAFC]">
               <span><span className="block font-bold text-[#10243E]">{title}</span><span className="mt-1 block text-xs text-[#71809A]">{search ? `${leaves.length} matching` : `${total} editable fields`}</span></span>
-              {(expanded[key] ?? !search.trim()) ? <ChevronDown className="h-5 w-5 shrink-0" /> : <ChevronRight className="h-5 w-5 shrink-0" />}
+              {(expanded[key] ?? (search.trim() ? true : key !== "questionBank")) ? <ChevronDown className="h-5 w-5 shrink-0" /> : <ChevronRight className="h-5 w-5 shrink-0" />}
             </button>
             {(expanded[key] ?? !search.trim()) && <div className="space-y-4 border-t border-[#E7EBF0] p-5">
               {leaves.map((leaf) => {
