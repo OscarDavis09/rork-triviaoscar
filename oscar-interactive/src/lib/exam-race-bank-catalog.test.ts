@@ -21,6 +21,7 @@ describe("Exam Race bank catalogue", () => {
       EXAM_RACE_QUALIFICATIONS.length,
     );
     expect(EXAM_RACE_CATALOG_TOTAL).toBe(72);
+    expect(EXAM_RACE_BANK_CATALOG.every((entry) => entry.targetQuestions === 100)).toBe(true);
   });
 
   it("keeps each combination unique", () => {
