@@ -440,3 +440,12 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers child language acquisition, social and regional variation, gender and identity, historical change, standardisation and World Englishes, institutional power, spoken discourse, research ethics, corpus methods and textual analysis.
 - The bank is connected to the Eduqas A-level English Language selector and gated by the common 100-question readiness check.
 - Source: Eduqas A-level English Language A700QS specification and subject resources: https://www.eduqas.co.uk/qualifications/english-language-as-a-level/
+
+
+## Eduqas A-level English Literature A720QS
+
+- Specification: Eduqas A-level English Literature A720QS.
+- The 100-question bank covers literary form and genre, poetic structure, prose narrative, drama and stagecraft, figurative language, literary context, critical approaches, comparative methods and independent/unseen analysis.
+- Questions focus on transferable literary analysis rather than assuming a particular centre's set-text choices.
+- The bank is connected to the Eduqas A-level English Literature selector and gated by the common 100-question readiness check.
+- Source: Eduqas A-level English Literature A720QS specification and subject resources: https://www.eduqas.co.uk/qualifications/english-literature-as-a-level/
