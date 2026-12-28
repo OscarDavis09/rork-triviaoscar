@@ -9,7 +9,10 @@ type Question = {
   level: "GCSE" | "A-level";
   examBoard?: string;
   topic?: string;
+  subtopic?: string;
   tier?: string;
+  difficulty?: string;
+  learningObjective?: string;
   question: string;
   answers: string[];
   correct: number;
@@ -200,7 +203,10 @@ export default function ExamRace() {
           level: "GCSE",
           examBoard: q.examBoard,
           topic: q.topic,
+          subtopic: q.subtopic,
           tier: q.tier,
+          difficulty: q.difficulty,
+          learningObjective: q.learningObjective,
           question: q.question,
           answers: q.answers,
           correct: q.correctAnswerIndex,
@@ -474,7 +480,7 @@ export default function ExamRace() {
 
             {current.topic && (
               <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-cyan-300">
-                {current.topic}{current.tier ? ` · ${current.tier}` : ""}
+                {current.topic}{current.subtopic ? ` · ${current.subtopic}` : ""}{current.tier ? ` · ${current.tier}` : ""}{current.difficulty ? ` · ${current.difficulty}` : ""}
               </p>
             )}
             <h2 className="mb-7 text-2xl font-bold leading-snug sm:text-3xl">
@@ -519,6 +525,9 @@ export default function ExamRace() {
                   <p className="mb-2 text-sm text-slate-400">No points this time — there is no penalty beyond missing this question.</p>
                 )}
                 <p className="text-sm leading-relaxed text-slate-300">{current.explanation}</p>
+                {current.learningObjective && (
+                  <p className="mt-3 text-xs text-slate-400">Skill focus: {current.learningObjective}</p>
+                )}
                 <button
                   onClick={nextQuestion}
                   className="mt-5 w-full rounded-xl bg-cyan-400 py-3 font-black text-slate-950 hover:bg-cyan-300"
