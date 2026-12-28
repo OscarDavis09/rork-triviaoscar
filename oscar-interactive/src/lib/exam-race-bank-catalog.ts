@@ -139,6 +139,7 @@ export const EXAM_RACE_BANK_CATALOG: readonly ExamRaceCatalogEntry[] =
         const isExistingBank =
           (qualification === "GCSE" && subject === "Biology" && examBoard === "AQA") ||
           (qualification === "GCSE" && subject === "Chemistry" && examBoard === "AQA") ||
+          (qualification === "GCSE" && subject === "Physics" && examBoard === "AQA") ||
           (qualification === "GCSE" &&
             subject === "Maths" &&
             (examBoard === "AQA" || examBoard === "Pearson Edexcel" || examBoard === "OCR")) ||
