@@ -253,8 +253,22 @@ export default function ContentEditor() {
     try {
       const res = await resetContent({ data: { password } });
       if (res.ok) {
-        setDraft(await getEditorContent());
-        setMessage("Back to the original wording.");
+        const nextDraft = await getEditorContent();
+        let triviaReset = true;
+        if (triviaConnected) {
+          const triviaResponse = await fetch("https://triviaoscar.rork.app/api/editor-content", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "reset", password: triviaPassword || password }),
+          });
+          const triviaResult = await triviaResponse.json() as { ok?: boolean; error?: string };
+          triviaReset = triviaResponse.ok && triviaResult.ok === true;
+          if (triviaReset) nextDraft.triviaContent = (triviaResult as { content?: SiteContentData["triviaContent"] }).content ?? {};
+        }
+        setDraft(nextDraft);
+        setMessage(triviaConnected && !triviaReset
+          ? "The main website was reset, but Oscar’s Trivia could not be reset: check its connection and try again."
+          : triviaConnected ? "Both sites have been restored to their original wording and question banks." : "The main website has been restored. Connect Oscar’s Trivia to reset its content too.");
       } else {
         setMessage("Not reset: " + res.error);
       }
