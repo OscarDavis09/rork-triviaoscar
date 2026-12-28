@@ -35,8 +35,18 @@ const readStoredQuestionKeys = (storage: Storage, key: string): string[] => {
 
 const readSeenQuestions = (level: Question["level"], subject: string, board: string): string[] => {
   const key = seenQuestionsStorageKey(level, subject, board);
-  const local = typeof localStorage === "undefined" ? [] : readStoredQuestionKeys(localStorage, key);
-  const session = typeof sessionStorage === "undefined" ? [] : readStoredQuestionKeys(sessionStorage, key);
+  let local: string[] = [];
+  let session: string[] = [];
+  try {
+    local = readStoredQuestionKeys(localStorage, key);
+  } catch {
+    // localStorage may be unavailable during server rendering or in restricted browsers.
+  }
+  try {
+    session = readStoredQuestionKeys(sessionStorage, key);
+  } catch {
+    // sessionStorage is an optional fallback.
+  }
   return [...new Set([...local, ...session])];
 };
 
