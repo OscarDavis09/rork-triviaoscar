@@ -138,7 +138,7 @@ for (let i = 0; i < 20; i += 1) {
   });
   drafts.push({
     topic: algebraTopic, subtopic: "expanding-factorising", tier: "Foundation",
-    difficulty: "Standard", spec: "A4",
+    difficulty: "Standard", spec: "AQA 8300 section 3.2 Algebra: expanding expressions",
     objective: "Expand a single bracket.",
     question: `Expand ${x}(p + ${y}).`,
     answer: `${x}p + ${x * y}`,
@@ -183,6 +183,15 @@ for (let i = 0; i < 20; i += 1) {
     distractors: [i + 2, (i + 2) * 6, 3],
     explanation: `Speed = distance ÷ time = ${(i + 2) * 6} ÷ ${i + 2} = 6 km/h.`,
   });
+  drafts.push({
+    topic: ratioTopic, subtopic: "proportion", tier: "Foundation",
+    difficulty: "Standard", spec: "AQA 8300 section 3.3 Ratio, proportion and rates of change: direct proportion",
+    objective: "Solve a direct proportion problem using a unitary method.",
+    question: `If ${i + 2} identical notebooks cost £${(i + 2) * (i + 3)}, how much do ${i + 5} notebooks cost?`,
+    answer: (i + 5) * (i + 3),
+    distractors: [(i + 2) * (i + 5), (i + 5) + (i + 3), (i + 2) * (i + 3) + (i + 5)],
+    explanation: `One notebook costs £${i + 3}. Multiply by ${i + 5}: ${i + 5} × £${i + 3} = £${(i + 5) * (i + 3)}.`,
+  });
 
   // Geometry and measures.
   drafts.push({
@@ -205,7 +214,7 @@ for (let i = 0; i < 20; i += 1) {
   });
   drafts.push({
     topic: geometryTopic, subtopic: "volume-surface-area", tier: "Foundation",
-    difficulty: "Standard", spec: "G16",
+    difficulty: "Standard", spec: "AQA 8300 section 3.4 Geometry and measures: volume of cuboids",
     objective: "Calculate the volume of a cuboid.",
     question: `A cuboid measures ${x} cm by ${y} cm by ${k} cm. What is its volume?`,
     answer: x * y * k,
