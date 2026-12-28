@@ -71,7 +71,7 @@ Sources:
 | GCSE | Maths | 1MA1 |
 
 **Question-bank progress:** Pearson GCSE Maths 1MA1 now has an initial 100-record bank in `src/lib/gcse-maths-pearson-1ma1.ts`, split across all six specification content areas. Automated integrity tests are being used to catch repeated stems, invalid options and metadata issues before the bank is treated as release-ready. The current generator uses 40 question families with 10 parameter variations each. Automated checks cover 100 unique stems, four distinct options per question, answer-position balance, tier metadata and one worked example from every family. This is an initial bank build, not a substitute for a full subject-expert review.
-| GCSE | English Language | 1EN0 (also check the 1EN2 English Language 2.0 route separately) |
+| GCSE | English Language | 1EN0 and 1EN2 (English Language 2.0) |
 
 **Pearson GCSE English Language 1EN0:** `src/lib/pearson-gcse-english-language-1en0-spec.ts` records the two-paper structure (40% fiction and imaginative writing; 60% non-fiction and transactional writing), question mark allocations, AO weightings and separate spoken-language endorsement. `src/lib/pearson-gcse-english-language-1en0.ts` now contains 100 original questions across 40 families, covering 19th-century fiction, imaginative writing, linked non-fiction, transactional forms and spoken-language knowledge. Automated checks pass for uniqueness, answer options, worked examples and the common bank-readiness gate. Pearson 1EN2 is a distinct route and must be audited separately rather than combined with 1EN0.
 | GCSE | English Literature | 1ET0 |
@@ -204,3 +204,6 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank focuses on language, form, structure, character, setting, dramatic methods, poetic form, comparison, context and assessment objectives. It is text-independent practice; it does not replace revision of the set text selected by a student's centre.
 - The bank is connected to the Pearson Edexcel GCSE English Literature selector and gated by the 100-question readiness check.
 - Source: Pearson official specification: https://qualifications.pearson.com/content/dam/pdf/GCSE/English%20Literature/2015/specification-and-sample-assesment/9781446914359_GCSE_2015_L12_Englit.pdf
+
+
+**Pearson GCSE English Language 2.0 (1EN2):** this is a separate Pearson qualification, not a replacement for 1EN0. Its 100-question bank is connected through a specification selector so students can choose 1EN0 or 1EN2 explicitly. The 1EN2 bank covers Paper 1 non-fiction reading and transactional writing, Paper 2 contemporary fiction and literary non-fiction, imaginative writing, and spoken-language knowledge. Seen-question history is stored separately for the two specification codes. Source: Pearson official 1EN2 Issue 3 (October 2025): https://qualifications.pearson.com/content/dam/pdf/GCSE/English%20Language/2021/specification-and-sample-assessment/9781446966709-gcse-2021-l12-eng-lang-2-0.pdf
