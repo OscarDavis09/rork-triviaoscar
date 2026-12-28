@@ -135,4 +135,18 @@ describe("AQA GCSE Maths question bank", () => {
     }
   });
 
+
+  it("checks each generated simultaneous-equation answer as an ordered pair", () => {
+    const questions = AQA_GCSE_MATHS_QUESTIONS.filter(
+      (question) => question.subtopic === "simultaneous-equations",
+    );
+    expect(questions).toHaveLength(10);
+    for (const question of questions) {
+      const total = Number(question.question.match(/x \+ y = (\d+)/)?.[1]);
+      const [x, y] = question.answers[question.correctAnswerIndex].split(",").map(Number);
+      expect(x + y).toBe(total);
+      expect(x - y).toBe(2);
+    }
+  });
+
 });
