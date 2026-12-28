@@ -245,6 +245,7 @@ export default function TriviaOscarGame({ content }: { content?: GameContentData
 
   /* ---------- category selection ---------- */
   const mixingAll = data.selected.length === CATEGORIES.length;
+  const copy = (key: string, fallback: string) => content.gameCopy?.[key] || fallback;
   const toggleCategory = (id: CategoryId) => {
     const next = cloneData(dataRef.current);
     if (mixingAll) next.selected = [id];
@@ -268,7 +269,7 @@ export default function TriviaOscarGame({ content }: { content?: GameContentData
             game={game} now={now} onAnswer={(i) => answer(i)} onAdvance={advance}
             onClose={() => setConfirmQuit(true)}
             onPlayAgain={game.mode === "daily" ? null : () => startGame(game.mode)}
-            gameTitle={c.gameTitle}
+            gameTitle={c.gameTitle} copy={c.gameCopy}
             onDone={() => { setGame(null); setConfirmQuit(false); }}
           />
         ) : (
@@ -805,22 +806,22 @@ function CategoryChip({ category, streak }: { category: CategoryId; streak: numb
     </div>
   );
 }
-function GameScreen({ game, now, onAnswer, onAdvance, onClose, onPlayAgain, onDone, gameTitle }: {
-  game: GameState; now: number; gameTitle: string;
+function GameScreen({ game, now, onAnswer, onAdvance, onClose, onPlayAgain, onDone, gameTitle, copy }: {
+  game: GameState; now: number; gameTitle: string; copy: Record<string, string>;
   onAnswer: (i: number) => void; onAdvance: () => void; onClose: () => void;
   onPlayAgain: (() => void) | null; onDone: () => void;
 }) {
   if (game.phase === "finished" && game.result) {
-    return <Results result={game.result} onPlayAgain={onPlayAgain} onDone={onDone} gameTitle={gameTitle} />;
+    return <Results result={game.result} onPlayAgain={onPlayAgain} onDone={onDone} gameTitle={gameTitle} copy={copy} />;
   }
   const current = game.current;
   if (!current) {
     return (
       <div className="grid min-h-[60dvh] place-items-center px-4 text-center">
         <div>
-          <p className="text-lg font-bold">No questions found</p>
-          <p className="mt-1 text-sm text-[#A39DB0]">Try mixing all the categories.</p>
-          <GoldButton className="mt-4" onClick={onDone}>Back to stage</GoldButton>
+          <p className="text-lg font-bold">{copy.noQuestions || "No questions found"}</p>
+          <p className="mt-1 text-sm text-[#A39DB0]">{copy.tryMixing || "Try mixing all the categories."}</p>
+          <GoldButton className="mt-4" onClick={onDone}>{copy.backToStage || "Back to stage"}</GoldButton>
         </div>
       </div>
     );
@@ -854,15 +855,15 @@ function GameScreen({ game, now, onAnswer, onAdvance, onClose, onPlayAgain, onDo
             </div>
           </>
         ) : outcome ? (
-          <Reveal game={game} current={current} outcome={outcome} onAdvance={onAdvance} />
+          <Reveal game={game} current={current} outcome={outcome} onAdvance={onAdvance} copy={copy} />
         ) : null}
       </main>
     </div>
   );
 }
 
-function Reveal({ game, current, outcome, onAdvance }: {
-  game: GameState; current: PresentedQuestion; outcome: Outcome; onAdvance: () => void;
+function Reveal({ game, current, outcome, onAdvance, copy }: {
+  game: GameState; current: PresentedQuestion; outcome: Outcome; onAdvance: () => void; copy: Record<string, string>;
 }) {
   const stateFor = (i: number): RowState =>
     i === current.correctIndex ? "correct" : i === outcome.chosen ? "wrong" : "dimmed";
@@ -875,7 +876,7 @@ function Reveal({ game, current, outcome, onAdvance }: {
       <div className="flex items-end gap-2">
         <div className="min-w-0 flex-1">
           <h2 className={`pop text-3xl font-extrabold leading-tight ${outcome.isCorrect ? "" : "text-[#FF5A5F]"}`}>
-            {outcome.isCorrect ? "Correct!" : outcome.chosen === null ? "Time's up!" : "Not quite"}
+            {outcome.isCorrect ? (copy.correct || "Correct!") : outcome.chosen === null ? (copy.timeUp || "Time’s up!") : (copy.notQuite || "Not quite")}
           </h2>
           <p className={`pop font-serif text-6xl font-bold leading-none ${outcome.isCorrect ? "text-[#F4C453]" : "text-[#A39DB0]"}`}>+{outcome.points}</p>
           {outcome.isCorrect ? (
@@ -894,19 +895,19 @@ function Reveal({ game, current, outcome, onAdvance }: {
         ))}
       </div>
       <Card className="mt-4 p-4">
-        <p className="flex items-center gap-2 font-headline font-bold text-[#F4C453]"><Lightbulb className="h-5 w-5" />Did you know?</p>
+        <p className="flex items-center gap-2 font-headline font-bold text-[#F4C453]"><Lightbulb className="h-5 w-5" />{copy.didYouKnow || "Did you know?"}</p>
         <p className="mt-2 text-[15px] leading-relaxed">{current.question.explanation}</p>
       </Card>
       <div className="pt-4">
         <GoldButton onClick={onAdvance} className="w-full">
-          {limit !== null && game.index + 1 >= limit ? "See your score" : "Next question"}
+          {limit !== null && game.index + 1 >= limit ? (copy.seeScore || "See your score") : (copy.nextQuestion || "Next question")}
         </GoldButton>
       </div>
     </div>
   );
 }
 
-function Results({ result, onPlayAgain, onDone, gameTitle }: { result: GameResult; onPlayAgain: (() => void) | null; onDone: () => void; gameTitle: string }) {
+function Results({ result, onPlayAgain, onDone, gameTitle, copy }: { result: GameResult; onPlayAgain: (() => void) | null; onDone: () => void; gameTitle: string; copy: Record<string, string> }) {
   const [shown, setShown] = useState(0);
   const [copied, setCopied] = useState(false);
   useEffect(() => {
@@ -920,10 +921,10 @@ function Results({ result, onPlayAgain, onDone, gameTitle }: { result: GameResul
     return () => cancelAnimationFrame(raf);
   }, [result.score]);
 
-  const headline = result.isNewBest ? "New personal best"
-    : result.answered > 0 && result.correct === result.answered ? "A flawless show"
-    : result.mode === "daily" ? "Tonight's score"
-    : result.correct >= result.answered * 0.6 ? "Bravo!" : "Curtain call";
+  const headline = result.isNewBest ? (copy.newBest || "New personal best")
+    : result.answered > 0 && result.correct === result.answered ? (copy.flawless || "A flawless show")
+    : result.mode === "daily" ? (copy.tonightScore || "Tonight’s score")
+    : result.correct >= result.answered * 0.6 ? (copy.bravo || "Bravo!") : (copy.curtainCall || "Curtain call");
   const shareText = `I scored ${fmt(result.score)} in ${gameTitle} ${modeById(result.mode).title}: ${result.correct}/${result.answered} correct.`;
 
   const share = async () => {
@@ -935,9 +936,9 @@ function Results({ result, onPlayAgain, onDone, gameTitle }: { result: GameResul
   };
 
   const stats: { icon: LucideIcon; color: string; value: string; label: string }[] = [
-    { icon: Check, color: "#35D49A", value: `${result.correct}/${result.answered}`, label: "correct" },
-    { icon: Flame, color: "#F2711C", value: String(result.bestStreak), label: "best streak" },
-    { icon: Timer, color: "#9D6CF0", value: `${result.averageSeconds.toFixed(1)}s`, label: "average" },
+    { icon: Check, color: "#35D49A", value: `${result.correct}/${result.answered}`, label: copy.correctLabel || "correct" },
+    { icon: Flame, color: "#F2711C", value: String(result.bestStreak), label: copy.bestStreak || "best streak" },
+    { icon: Timer, color: "#9D6CF0", value: `${result.averageSeconds.toFixed(1)}s`, label: copy.average || "average" },
   ];
 
   return (
@@ -966,7 +967,7 @@ function Results({ result, onPlayAgain, onDone, gameTitle }: { result: GameResul
           <Card key={id} className="flex items-center gap-4 p-3.5">
             <MedalBadge id={id} unlocked size={58} />
             <div>
-              <p className="text-sm text-[#A39DB0]">Badge unlocked</p>
+              <p className="text-sm text-[#A39DB0]">{copy.badgeUnlocked || "Badge unlocked"}</p>
               <p className="text-lg font-bold leading-tight">{achievementById(id).title}</p>
             </div>
           </Card>
@@ -980,7 +981,7 @@ function Results({ result, onPlayAgain, onDone, gameTitle }: { result: GameResul
         )}
         <button type="button" onClick={() => void share()}
           className="mx-auto flex items-center gap-2 py-2 font-semibold text-[#F4C453] hover:underline">
-          <Share2 className="h-5 w-5" />{copied ? "Copied to clipboard" : "Share score"}
+          <Share2 className="h-5 w-5" />{copied ? (copy.copied || "Copied to clipboard") : (copy.shareScore || "Share score")}
         </button>
         <button type="button" onClick={onDone}
           className="flex w-full items-center justify-center gap-2 rounded-full py-2.5 font-headline font-bold hover:bg-white/5">
