@@ -225,6 +225,7 @@ export default function ContentEditor() {
           <p className="font-bold">Site editor <span className="ml-2 text-sm font-normal text-[#8FA3BC]">only you can see this page</span></p>
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <a href="https://oscarinteractive.com/" className="inline-flex items-center gap-1.5 rounded-full border border-white/35 px-3 py-1.5 font-semibold transition hover:bg-white hover:text-[#10243E]"><ArrowLeft className="h-4 w-4" /> Main page</a>
+            <a href="https://oscarinteractive.com/edit" className="rounded-full border border-white/35 px-3 py-1.5 font-semibold transition hover:bg-white hover:text-[#10243E]">Unified editor</a>
             <a href="/" className="rounded-full border border-white/35 px-3 py-1.5 font-semibold transition hover:bg-white hover:text-[#10243E]">Trivia game</a>
             <button type="button" onClick={onSignOut} className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 font-semibold text-[#10243E] transition hover:bg-[#E8EDF3]"><LogOut className="h-4 w-4" /> Sign out</button>
           </div>
@@ -296,7 +297,7 @@ export default function ContentEditor() {
           </button>
         </div>
         <p className="mt-4 text-sm leading-relaxed text-[#71809A]">
-          These edits apply to the trivia game only. The questions themselves (the question bank and explanations) are not edited here \u2014 ask in chat if you want new questions.
+          The unified editor at oscarinteractive.com/edit lets you edit Trivia questions, answer options and explanations alongside the rest of the website. This page remains available as a legacy editor.
         </p>
       </main>
     </div>
