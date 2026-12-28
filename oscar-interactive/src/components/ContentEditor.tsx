@@ -32,6 +32,7 @@ const SECTION_TITLES: Record<string, string> = {
   recs: "Bank review — recommendations",
   metrics: "Bank review — chart numbers",
   table: "Bank review — comparison table",
+  triviaContent: "Oscar’s Trivia — all registered wording",
 };
 
 const KEY_LABELS: Record<string, string> = {
@@ -92,6 +93,7 @@ export default function ContentEditor() {
   const [busy, setBusy] = useState(false);
   const [search, setSearch] = useState("");
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const [triviaConnected, setTriviaConnected] = useState(false);
 
   async function tryPassword(pw: string): Promise<boolean> {
     const res = await verifyPassword({ data: { password: pw } });
@@ -113,6 +115,24 @@ export default function ContentEditor() {
     setAuthed(true);
     setMessage("");
     const current = await getContent();
+    try {
+      const triviaResponse = await fetch("https://triviaoscar.rork.app/api/editor-content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "get", password: pw }),
+      });
+      const triviaResult = await triviaResponse.json() as { ok?: boolean; content?: Record<string, unknown>; error?: string };
+      if (triviaResponse.ok && triviaResult.ok && triviaResult.content) {
+        current.triviaContent = triviaResult.content as SiteContentData["triviaContent"];
+        setTriviaConnected(true);
+      } else {
+        setTriviaConnected(false);
+        setMessage("Main editor opened. Oscar’s Trivia could not be connected using this password: " + (triviaResult.error ?? "check its editor password/configuration."));
+      }
+    } catch {
+      setTriviaConnected(false);
+      setMessage("Main editor opened, but Oscar’s Trivia could not be reached. Its wording is not loaded.");
+    }
     setDraft(current);
     return true;
   }
@@ -141,7 +161,23 @@ export default function ContentEditor() {
     setBusy(true);
     try {
       const res = await saveContent({ data: { password, content: draft } });
-      setMessage(res.ok ? "Saved — the live site now shows your changes." : "Not saved: " + res.error);
+      if (!res.ok) {
+        setMessage("Main website not saved: " + res.error);
+        return;
+      }
+      if (!triviaConnected) {
+        setMessage("Main website saved. Oscar’s Trivia was not connected, so its changes were not saved.");
+        return;
+      }
+      const triviaResponse = await fetch("https://triviaoscar.rork.app/api/editor-content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "save", password, content: draft.triviaContent }),
+      });
+      const triviaResult = await triviaResponse.json() as { ok?: boolean; error?: string };
+      setMessage(triviaResponse.ok && triviaResult.ok
+        ? "Saved — main website and Oscar’s Trivia wording have both been updated."
+        : "Main website saved, but Oscar’s Trivia was not saved: " + (triviaResult.error ?? "connection error."));
     } finally {
       setBusy(false);
     }
@@ -218,7 +254,6 @@ export default function ContentEditor() {
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <a href="/" className="inline-flex items-center gap-1.5 rounded-full border border-white/35 px-3 py-1.5 font-semibold transition hover:bg-white hover:text-[#10243E]"><ArrowLeft className="h-4 w-4" /> Main page</a>
             <a href="/bank-review" className="rounded-full border border-white/35 px-3 py-1.5 font-semibold transition hover:bg-white hover:text-[#10243E]">Bank review</a>
-            <a href="https://triviaoscar.rork.app/edit" className="rounded-full border border-white/35 px-3 py-1.5 font-semibold transition hover:bg-white hover:text-[#10243E]">Oscar’s Trivia wording</a>
             <button type="button" onClick={onSignOut} className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 font-semibold text-[#10243E] transition hover:bg-[#E8EDF3]"><LogOut className="h-4 w-4" /> Sign out</button>
           </div>
         </div>
@@ -226,8 +261,9 @@ export default function ContentEditor() {
 
       <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
         <p className="leading-relaxed text-[#3D4A5E]">
-          Edit all registered wording and figures for the main website below. Sections are generated from the site’s content fields, so newly added fields appear here automatically when they are connected to the content system. Oscar’s Trivia currently has its own content store and editor, accessible from the link above. Save your edits, then refresh the relevant live page to check them.
+          Edit registered wording and figures across the main website, Exam Race, bank review and Oscar’s Trivia. New registered content fields appear automatically. Both apps keep their existing content stores; the same editor password must be configured on both apps for the unified save to work.
         </p>
+        <p className="mt-3 text-xs font-medium text-[#71809A]" role="status">Oscar’s Trivia connection: {triviaConnected ? "connected" : "not connected — check password and deployment"}</p>
         {message && <p className="mt-4 rounded-xl bg-[#E9F4F3] px-4 py-3 text-sm font-medium text-[#0B4F4E]" role="status">{message}</p>}
 
         {draft && (
