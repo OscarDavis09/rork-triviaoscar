@@ -58,7 +58,10 @@ function collectLeaves(value: unknown, path: string[], out: Leaf[]) {
   } else if (Array.isArray(value)) {
     value.forEach((item, i) => collectLeaves(item, [...path, String(i)], out));
   } else if (typeof value === "object" && value !== null) {
-    Object.entries(value).forEach(([k, v]) => {\n      if (path.includes("questionBank") && ["id", "category", "difficulty"].includes(k)) return;\n      collectLeaves(v, [...path, k], out);\n    });
+    Object.entries(value).forEach(([k, v]) => {
+      if (path.includes("questionBank") && ["id", "category", "difficulty"].includes(k)) return;
+      collectLeaves(v, [...path, k], out);
+    });
   }
 }
 
