@@ -61,7 +61,7 @@ export const DEFAULT_CONTENT: SiteContentData = {
     ranksTitle: "Ranks", modeLabel: "Mode",
     finishModePrompt: "Finish a", toTakeFirst: "game to take first place.",
     startStreak: "Start a streak", dayStreakLabel: "day streak", pointsLabel: "points",
-    gameModes: "Game modes", mixAll: "Mix all", bestLabel: "Best", questionsLabel: "questions",
+    gameModes: "Game modes", mixAll: "Mix all", bestLabel: "Best", streakLabel: "streak", questionsLabel: "questions",
     suddenDeath: "Sudden death", levelLabel: "Level", livesLabel: "lives", lifeLeft: "1 life left", livesLeft: "lives left",
     secondsLeft: "seconds left", scoreLabel: "Score", correctCountLabel: "correct",
     answerPoints: "answer", speedPoints: "speed", streakPoints: "streak",
