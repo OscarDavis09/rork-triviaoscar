@@ -1,31 +1,36 @@
 
 import { useEffect, useMemo, useState } from "react";
+import { AQA_GCSE_MATHS_QUESTIONS } from "@/lib/gcse-maths-aqa-8300";
 
 type Question = {
+  id?: string;
   subject: string;
   level: "GCSE" | "A-level";
+  examBoard?: string;
+  topic?: string;
+  tier?: string;
   question: string;
   answers: string[];
   correct: number;
   explanation: string;
 };
 
-const seenQuestionsStorageKey = (level: Question["level"], subject: string) =>
-  `exam-race-seen-v1:${level}:${subject}`;
+const seenQuestionsStorageKey = (level: Question["level"], subject: string, board: string) =>
+  `exam-race-seen-v2:${level}:${subject}:${board}`;
 
-const readSeenQuestions = (level: Question["level"], subject: string): string[] => {
+const readSeenQuestions = (level: Question["level"], subject: string, board: string): string[] => {
   try {
-    return JSON.parse(localStorage.getItem(seenQuestionsStorageKey(level, subject)) || "[]");
+    return JSON.parse(localStorage.getItem(seenQuestionsStorageKey(level, subject, board)) || "[]");
   } catch {
     return [];
   }
 };
 
-const markQuestionSeen = (level: Question["level"], subject: string, question: string) => {
+const markQuestionSeen = (level: Question["level"], subject: string, board: string, question: Question) => {
   try {
-    const seen = new Set(readSeenQuestions(level, subject));
-    seen.add(question);
-    localStorage.setItem(seenQuestionsStorageKey(level, subject), JSON.stringify([...seen]));
+    const seen = new Set(readSeenQuestions(level, subject, board));
+    seen.add(question.id || question.question);
+    localStorage.setItem(seenQuestionsStorageKey(level, subject, board), JSON.stringify([...seen]));
   } catch {
     // The game remains playable if browser storage is unavailable.
   }
@@ -166,6 +171,8 @@ type Stage = "setup" | "playing" | "feedback" | "results";
 export default function ExamRace() {
   const [level, setLevel] = useState<"GCSE" | "A-level">("GCSE");
   const [subject, setSubject] = useState("Maths");
+  const [examBoard, setExamBoard] = useState("AQA");
+  const [tier, setTier] = useState<"Foundation" | "Higher">("Foundation");
   const [stage, setStage] = useState<Stage>("setup");
   const [questions, setQuestions] = useState<Question[]>([]);
   const [index, setIndex] = useState(0);
@@ -180,12 +187,30 @@ export default function ExamRace() {
   const [missedQuestions, setMissedQuestions] = useState<MissedQuestion[]>([]);
 
   const current = questions[index];
-  const availableQuestionCount = QUESTIONS.filter((q) => q.level === level && q.subject === subject).length;
+  const usesAqaMathsBank = level === "GCSE" && subject === "Maths" && examBoard === "AQA";
+  const bankBoard = usesAqaMathsBank ? "AQA" : "General";
+  const selectedBankQuestions: Question[] = usesAqaMathsBank
+    ? AQA_GCSE_MATHS_QUESTIONS
+        .filter((q) => tier === "Higher" || q.tier === "Foundation")
+        .map((q) => ({
+          id: q.id,
+          subject: "Maths",
+          level: "GCSE",
+          examBoard: q.examBoard,
+          topic: q.topic,
+          tier: q.tier,
+          question: q.question,
+          answers: q.answers,
+          correct: q.correctAnswerIndex,
+          explanation: q.explanation,
+        }))
+    : QUESTIONS.filter((q) => q.level === level && q.subject === subject);
+  const availableQuestionCount = selectedBankQuestions.length;
 
   useEffect(() => {
     if (stage !== "playing") return;
     if (timeLeft <= 0) {
-      markQuestionSeen(level, subject, current.question);
+      markQuestionSeen(level, subject, bankBoard, current);
       setSelected(-1);
       setLastPoints(0);
       setStreak(0);
@@ -202,14 +227,12 @@ export default function ExamRace() {
     }
     const timer = window.setTimeout(() => setTimeLeft((t) => t - 1), 1000);
     return () => window.clearTimeout(timer);
-  }, [stage, timeLeft, current, level, subject]);
+  }, [stage, timeLeft, current, level, subject, bankBoard]);
 
   const startRace = () => {
-    const available = QUESTIONS.filter(
-      (q) => q.level === level && q.subject === subject
-    );
-    const seen = new Set(readSeenQuestions(level, subject));
-    const unseen = available.filter((q) => !seen.has(q.question));
+    const available = selectedBankQuestions;
+    const seen = new Set(readSeenQuestions(level, subject, bankBoard));
+    const unseen = available.filter((q) => !seen.has(q.id || q.question));
     // Exhaust the unseen questions before starting a fresh shuffled cycle.
     const shuffled = [...(unseen.length > 0 ? unseen : available)];
     for (let i = shuffled.length - 1; i > 0; i--) {
