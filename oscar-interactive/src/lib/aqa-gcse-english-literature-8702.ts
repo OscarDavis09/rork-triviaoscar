@@ -106,7 +106,7 @@ const context=[
  ["A modern play explores the effects of social pressure on a family.","consider how the social environment shapes conflict and decisions","assume the family is isolated from society","ignore the writer's purpose","describe the plot only"],
  ["A reader uses historical knowledge to interpret an unfamiliar reference.","link relevant context to specific words, events and interpretations","include every fact known about the period","replace close reading with biography","assume context has one fixed effect"],
 ] as const;
-for(let i=0;i<10;i++){const [contextLine,answer,d1,d2,d3]=context[i];add(i<4?"Shakespeare and 19th-century texts":"Modern texts and poetry","literary-context","AQA 8702: understanding context","Relate relevant social, historical and cultural contexts to textual evidence.",
+for(let i=0;i<10;i++){const [contextLine,answer,d1,d2,d3]=context[i];add("Literary context and interpretation","literary-context","AQA 8702: understanding context","Relate relevant social, historical and cultural contexts to textual evidence.",
  `A reader considers this contextual issue: ${contextLine} Which approach is most effective?`,answer,[d1,d2,d3],`${answer.charAt(0).toUpperCase()+answer.slice(1)}. Context should deepen interpretation and remain connected to the text.`);}
 
 const methods=[
