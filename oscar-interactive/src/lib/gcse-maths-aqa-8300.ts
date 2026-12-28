@@ -62,7 +62,7 @@ const makeQuestion = (
 
 const drafts: Draft[] = [];
 
-for (let i = 0; i < 20; i += 1) {
+for (let i = 0; i < 10; i += 1) {
   const a = 18 + i * 3;
   const b = 4 + (i % 7);
   const percent = 10 + (i % 8) * 5;
@@ -268,6 +268,188 @@ for (let i = 0; i < 20; i += 1) {
     answer: 12,
     distractors: [10, 14, 24],
     explanation: `Range = maximum − minimum = (${i + 14}) − (${i + 2}) = 12.`,
+  });
+
+  // Further coverage: accuracy, number, algebra, geometry, probability and statistics.
+  drafts.push({
+    topic: numberTopic, subtopic: "rounding-estimation", tier: "Higher",
+    difficulty: "Challenging", spec: "AQA 8300 N16: upper and lower bounds (Higher only)",
+    objective: "Find the lower bound of a value rounded to the nearest whole number.",
+    question: `A length is recorded as ${30 + i} cm to the nearest centimetre. What is its lower bound?`,
+    answer: (30 + i) - 0.5,
+    distractors: [(30 + i) + 0.5, (30 + i) - 1, (30 + i) - 0.05],
+    explanation: `Rounding to the nearest centimetre means the true value is within 0.5 cm of ${30 + i}. The lower bound is ${30 + i} − 0.5 = ${(30 + i) - 0.5} cm.`,
+  });
+  drafts.push({
+    topic: numberTopic, subtopic: "factors-multiples-primes", tier: "Foundation",
+    difficulty: "Standard", spec: "AQA 8300 N4: highest common factor",
+    objective: "Find the highest common factor of two integers.",
+    question: `Find the highest common factor of ${12 * (i + 1)} and ${18 * (i + 1)}.`,
+    answer: 6 * (i + 1),
+    distractors: [3 * (i + 1), 12 * (i + 1), 18 * (i + 1)],
+    explanation: `The HCF of 12 and 18 is 6. Multiplying both numbers by ${i + 1} multiplies their HCF by the same factor, giving ${6 * (i + 1)}.`,
+  });
+  drafts.push({
+    topic: numberTopic, subtopic: "standard-form", tier: "Foundation",
+    difficulty: "Standard", spec: "AQA 8300 N9: standard form",
+    objective: "Express a number in standard form.",
+    question: `Write ${(i + 2) * 10 ** (i + 2)} in standard form.`,
+    answer: `${i + 2} × 10^${i + 2}`,
+    distractors: [`${i + 3} × 10^${i + 2}`, `${i + 2} × 10^${i + 3}`, `${i + 1} × 10^${i + 2}`],
+    explanation: `Standard form is A × 10ⁿ, where 1 ≤ A < 10. Here A = ${i + 2} and n = ${i + 2}.`,
+  });
+  drafts.push({
+    topic: numberTopic, subtopic: "decimals", tier: "Higher",
+    difficulty: "Challenging", spec: "AQA 8300 N10: recurring decimals and fractions (Higher only)",
+    objective: "Convert a recurring decimal with a two-digit recurring block into a fraction.",
+    question: `Convert the recurring decimal 0.(${i + 10}) into a fraction. The two digits in brackets repeat.`,
+    answer: `${i + 10}/99`,
+    distractors: [`${i + 10}/100`, `${i + 10}/9`, `99/${i + 10}`],
+    explanation: `A two-digit recurring block over and over has denominator 99, so 0.(${i + 10}) = ${i + 10}/99.`,
+  });
+  drafts.push({
+    topic: numberTopic, subtopic: "percentages", tier: "Foundation",
+    difficulty: "Standard", spec: "AQA 8300 N12: percentage multipliers",
+    objective: "Calculate compound percentage growth over two periods.",
+    question: `An investment of £${100 + 10 * i} increases by 10% each year. What is its value after two years?`,
+    answer: ((100 + 10 * i) * 1.21).toFixed(2),
+    distractors: [((100 + 10 * i) * 1.2).toFixed(2), ((100 + 10 * i) * 1.1).toFixed(2), ((100 + 10 * i) * 1.21 + 10).toFixed(2)],
+    explanation: `Apply the 1.10 multiplier twice: £${100 + 10 * i} × 1.1 × 1.1 = £${((100 + 10 * i) * 1.21).toFixed(2)}.`,
+  });
+  drafts.push({
+    topic: algebraTopic, subtopic: "simultaneous-equations", tier: "Higher",
+    difficulty: "Challenging", spec: "AQA 8300 section 3.2 Algebra: simultaneous equations (Higher)",
+    objective: "Solve two simultaneous linear equations by elimination.",
+    question: `Solve x + y = ${10 + 2 * i} and x − y = 2.`,
+    answer: `${i + 6}, ${i + 4}`,
+    distractors: [`${i + 4}, ${i + 6}`, `${i + 5}, ${i + 5}`, `${i + 6}, ${i + 6}`],
+    explanation: `Add the equations to get 2x = ${12 + 2 * i}, so x = ${i + 6}. Then y = ${10 + 2 * i} − ${i + 6} = ${i + 4}.`,
+  });
+  drafts.push({
+    topic: algebraTopic, subtopic: "quadratics", tier: "Higher",
+    difficulty: "Challenging", spec: "AQA 8300 A4: factorising quadratic expressions with a non-unit coefficient (Higher)",
+    objective: "Factorise a quadratic expression of the form ax² + bx + c.",
+    question: `Factorise 2x² + ${2 * (2 * i + 5)}x + ${2 * (i + 2) * (i + 3)}.`,
+    answer: `2(x + ${i + 2})(x + ${i + 3})`,
+    distractors: [`2(x - ${i + 2})(x - ${i + 3})`, `(2x + ${i + 2})(x + ${i + 3})`, `2(x + ${i + 1})(x + ${i + 4})`],
+    explanation: `The two numbers add to ${2 * i + 5} and multiply to ${(i + 2) * (i + 3)}. Therefore the expression is 2(x + ${i + 2})(x + ${i + 3}).`,
+  });
+  drafts.push({
+    topic: algebraTopic, subtopic: "inequalities", tier: "Foundation",
+    difficulty: "Standard", spec: "AQA 8300 section 3.2 Algebra: inequalities",
+    objective: "Solve a linear inequality and express the solution using an inequality sign.",
+    question: `Solve 3x − 2 > ${3 * (i + 2) - 2}.`,
+    answer: `x > ${i + 2}`,
+    distractors: [`x < ${i + 2}`, `x > ${3 * (i + 2)}`, `x ≥ ${i + 2}`],
+    explanation: `Add 2 to both sides, then divide by 3: 3x > ${3 * (i + 2)}, so x > ${i + 2}.`,
+  });
+  drafts.push({
+    topic: algebraTopic, subtopic: "sequences", tier: "Foundation",
+    difficulty: "Standard", spec: "AQA 8300 section 3.2 Algebra: nth term of a linear sequence",
+    objective: "Find the nth term of an arithmetic sequence.",
+    question: `A sequence begins ${i + 2}, ${i + 6}, ${i + 10}, ${i + 14}. Find its nth term.`,
+    answer: `4n + ${i - 2}`,
+    distractors: [`4n + ${i + 2}`, `3n + ${i - 1}`, `4n - ${i + 2}`],
+    explanation: `The common difference is 4, so the nth term begins 4n. The first term is ${i + 2}, giving 4n + ${i - 2}.`,
+  });
+  drafts.push({
+    topic: ratioTopic, subtopic: "proportion", tier: "Foundation",
+    difficulty: "Standard", spec: "AQA 8300 section 3.3 Ratio, proportion and rates of change: inverse proportion",
+    objective: "Solve a simple inverse proportion problem.",
+    question: `y is inversely proportional to x. When x = ${i + 2}, y = 6. What is y when x = ${2 * (i + 2)}?`,
+    answer: 3,
+    distractors: [6, 12, 1.5],
+    explanation: `For inverse proportion, xy is constant. Doubling x halves y, so y changes from 6 to 3.`,
+  });
+  drafts.push({
+    topic: geometryTopic, subtopic: "circles", tier: "Foundation",
+    difficulty: "Foundation", spec: "AQA 8300 G17: circumference of a circle",
+    objective: "Calculate the circumference of a circle using its diameter.",
+    question: `A circle has diameter ${i + 2} cm. What is its circumference in terms of π?`,
+    answer: `${i + 2}π`,
+    distractors: [`${2 * (i + 2)}π`, `${(i + 2) / 2}π`, `${i + 2}²π`],
+    explanation: `Circumference = π × diameter = π × ${i + 2} = ${i + 2}π cm.`,
+  });
+  drafts.push({
+    topic: geometryTopic, subtopic: "perimeter-area", tier: "Foundation",
+    difficulty: "Foundation", spec: "AQA 8300 G16: area of a triangle",
+    objective: "Calculate the area of a triangle using its base and perpendicular height.",
+    question: `A triangle has base ${2 * (i + 2)} cm and perpendicular height ${i + 3} cm. Find its area.`,
+    answer: (i + 2) * (i + 3),
+    distractors: [2 * (i + 2) * (i + 3), (i + 2) + (i + 3), (i + 2) * (i + 3) + 10],
+    explanation: `Area = ½ × base × height = ½ × ${2 * (i + 2)} × ${i + 3} = ${(i + 2) * (i + 3)} cm².`,
+  });
+  drafts.push({
+    topic: geometryTopic, subtopic: "congruence-similarity", tier: "Higher",
+    difficulty: "Challenging", spec: "AQA 8300 G19: area scale factors in similar shapes (Higher)",
+    objective: "Use the square of a linear scale factor to find an area scale factor.",
+    question: `Two shapes are similar with linear scale factor ${i + 2}. What is the area scale factor?`,
+    answer: (i + 2) ** 2,
+    distractors: [i + 2, 2 * (i + 2), (i + 2) ** 3],
+    explanation: `Area scale factor = (linear scale factor)² = ${i + 2}² = ${(i + 2) ** 2}.`,
+  });
+  drafts.push({
+    topic: geometryTopic, subtopic: "trigonometry", tier: "Foundation",
+    difficulty: "Standard", spec: "AQA 8300 G20: trigonometric ratios in right-angled triangles",
+    objective: "Calculate a sine ratio using opposite and hypotenuse lengths.",
+    question: `In a right-angled triangle, the opposite side is ${3 * (i + 1)} cm and the hypotenuse is ${5 * (i + 1)} cm. What is sin θ?`,
+    answer: "0.6",
+    distractors: ["0.8", "1.67", "0.4"],
+    explanation: `sin θ = opposite ÷ hypotenuse = ${3 * (i + 1)} ÷ ${5 * (i + 1)} = 0.6.`,
+  });
+  drafts.push({
+    topic: geometryTopic, subtopic: "polygons", tier: "Foundation",
+    difficulty: "Standard", spec: "AQA 8300 G3: interior angles of regular polygons",
+    objective: "Calculate the interior angle of a regular polygon.",
+    question: `Find each interior angle of a regular ${i + 5}-sided polygon.`,
+    answer: `${180 * (i + 3)}/${i + 5}°`,
+    distractors: [`${360}/${i + 5}°`, `${180 * (i + 4)}/${i + 5}°`, `${180 * (i + 3)}/${i + 6}°`],
+    explanation: `Each interior angle = (n − 2) × 180° ÷ n = (${i + 5} − 2) × 180° ÷ ${i + 5} = ${180 * (i + 3)}/${i + 5}°.`,
+  });
+  drafts.push({
+    topic: probabilityTopic, subtopic: "conditional-probability", tier: "Higher",
+    difficulty: "Challenging", spec: "AQA 8300 section 3.5 Probability: probability without replacement (Higher)",
+    objective: "Calculate the probability of two events without replacement.",
+    question: `A bag contains ${i + 2} red counters and ${i + 3} blue counters. Two counters are taken without replacement. What is the probability both are red?`,
+    answer: `${(i + 2) * (i + 1)}/${(2 * i + 5) * (2 * i + 4)}`,
+    distractors: [`${(i + 2) ** 2}/${(2 * i + 5) ** 2}`, `${(i + 3) * (i + 2)}/${(2 * i + 5) * (2 * i + 4)}`, `${i + 2}/${2 * i + 5}`],
+    explanation: `P(first red) = ${i + 2}/${2 * i + 5}. Then ${i + 1} red counters remain out of ${2 * i + 4}, so multiply the probabilities.`,
+  });
+  drafts.push({
+    topic: probabilityTopic, subtopic: "tree-diagrams", tier: "Foundation",
+    difficulty: "Standard", spec: "AQA 8300 section 3.5 Probability: combined independent events",
+    objective: "Multiply probabilities for two independent events.",
+    question: `A spinner lands on green with probability 1/${i + 2}. A coin lands on heads with probability 1/3. What is the probability of green and heads?`,
+    answer: `1/${3 * (i + 2)}`,
+    distractors: [`1/${i + 2}`, "1/3", `1/${2 * (i + 2)}`],
+    explanation: `For independent events, multiply: 1/${i + 2} × 1/3 = 1/${3 * (i + 2)}.`,
+  });
+  drafts.push({
+    topic: statisticsTopic, subtopic: "averages-spread", tier: "Foundation",
+    difficulty: "Foundation", spec: "AQA 8300 section 3.6 Statistics: median",
+    objective: "Find the median of an ordered data set.",
+    question: `Find the median of ${i + 1}, ${i + 4}, ${i + 6}, ${i + 8}, ${i + 10}.`,
+    answer: i + 6,
+    distractors: [i + 4, i + 8, i + 5,],
+    explanation: `There are five ordered values, so the median is the middle (third) value: ${i + 6}.`,
+  });
+  drafts.push({
+    topic: statisticsTopic, subtopic: "histograms", tier: "Higher",
+    difficulty: "Standard", spec: "AQA 8300 section 3.6 Statistics: frequency density (Higher)",
+    objective: "Calculate frequency density from frequency and class width.",
+    question: `A histogram class has width ${i + 2} and frequency ${4 * (i + 2)}. What is its frequency density?`,
+    answer: 4,
+    distractors: [3, 5, 10],
+    explanation: `Frequency density = frequency ÷ class width = ${4 * (i + 2)} ÷ ${i + 2} = 4.`,
+  });
+  drafts.push({
+    topic: statisticsTopic, subtopic: "averages-spread", tier: "Foundation",
+    difficulty: "Standard", spec: "AQA 8300 section 3.6 Statistics: interquartile range",
+    objective: "Calculate the interquartile range from an ordered data set.",
+    question: `An ordered data set is ${Array.from({ length: 8 }, (_, j) => i + j + 1).join(", ")}. What is its interquartile range?`,
+    answer: 4,
+    distractors: [2, 6, 8],
+    explanation: `For eight ordered values, Q1 is the mean of the 2nd and 3rd values and Q3 is the mean of the 6th and 7th. Their difference is 4.`,
   });
 }
 
