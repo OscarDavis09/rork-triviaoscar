@@ -111,7 +111,7 @@ const sets=[
 ["A re-creative writing commentary should","explain creative decisions and how they relate to the original text","retell the original plot only","avoid reference to language choices","replace the creative piece","The commentary justifies choices in voice, form, language and context."],
 ["The strongest independent literary study demonstrates","a focused argument, close analysis and engagement with interpretations","a collection of plot summaries","a list of quotations without explanation","a single unsupported opinion","Independent study requires sustained argument and critical engagement."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const OCR_ALEVEL_ENGLISH_LITERATURE_H472_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
