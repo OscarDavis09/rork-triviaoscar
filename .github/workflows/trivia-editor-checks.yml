@@ -1,0 +1,38 @@
+name: Trivia app checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "triviaoscar-web/**"
+      - ".github/workflows/trivia-editor-checks.yml"
+
+concurrency:
+  group: trivia-app-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Trivia unit tests, production build and TypeScript
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: triviaoscar-web
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+      - name: Run unit tests
+        run: bun run test
+      - name: Build production Worker
+        run: bun run build
+      - name: TypeScript check
+        run: bunx tsc --noEmit
