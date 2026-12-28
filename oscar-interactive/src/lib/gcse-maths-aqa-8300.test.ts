@@ -55,8 +55,8 @@ describe("AQA GCSE Maths question bank", () => {
   it("keeps Foundation and Higher eligibility explicit", () => {
     const foundation = AQA_GCSE_MATHS_QUESTIONS.filter((question) => question.tier === "Foundation");
     const higher = AQA_GCSE_MATHS_QUESTIONS.filter((question) => question.tier === "Higher");
-    expect(foundation).toHaveLength(320);
-    expect(higher).toHaveLength(80);
+    expect(foundation).toHaveLength(340);
+    expect(higher).toHaveLength(60);
     expect(foundation.length + higher.length).toBe(AQA_GCSE_MATHS_QUESTIONS.length);
   });
 
