@@ -76,8 +76,8 @@ const unseen=[
  ["A poem begins with a question and ends with an image rather than an answer.","the ending may leave the question open for the reader","the poem has no structure","the question must be rhetorical in every context","the final image is irrelevant"],
  ["A speaker describes an ordinary object in unusually intense language.","the language may reveal the speaker's emotional response","the object must be magical","the description is necessarily factual","the poem contains no imagery"],
 ] as const;
-for(let i=0;i<10;i++){const [context,answer,d1,d2,d3,why]=unseen[i];add("Unseen poetry","unseen-poetry-analysis","AQA 8702 Paper 2: unseen poetry","Interpret unfamiliar poems using evidence, methods and informed inference.",
- `When analysing an unseen poem, a reader notices that ${context} Which response is strongest?`,answer,[d1,d2,d3],why);}
+for(let i=0;i<10;i++){const [context,answer,d1,d2,d3]=unseen[i];add("Unseen poetry","unseen-poetry-analysis","AQA 8702 Paper 2: unseen poetry","Interpret unfamiliar poems using evidence, methods and informed inference.",
+ `When analysing an unseen poem, a reader notices that ${context} Which response is strongest?`,answer,[d1,d2,d3],`${answer.charAt(0).toUpperCase()+answer.slice(1)}. Use precise evidence from the poem to support the interpretation.`);}
 
 const comparison=[
  ["Both poems explore belonging, but one presents it as secure while the other presents it as fragile.","develop a comparison that explains both a shared theme and a difference","write two separate summaries","assume the poets have identical viewpoints","compare titles only"],
