@@ -124,11 +124,11 @@ export default function ExamRace() {
   };
 
   const rivalScores = useMemo(() => {
-    return RIVALS.map((name) => ({
+    return RIVALS.map((name, rivalIndex) => ({
       name,
-      score: Math.max(0, Math.round(score * (0.55 + ((index * 29) % 91) / 100))),
+      score: Math.max(0, Math.round(score * (0.55 + ((rivalIndex * 37 + index * 13) % 91) / 100))),
     })).sort((a, b) => b.score - a.score);
-  }, [score, stage]);
+  }, [score, stage, index]);
 
   const leaderboard = [
     ...rivalScores,
