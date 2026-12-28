@@ -74,7 +74,7 @@ for (let i = 1; i <= 20; i += 1) {
   const ratioA = 2 + (i % 4);
   const ratioB = 3 + (i % 5);
   const shareUnit = i + 2;
-  number("Ratio, proportion and rates of change", "ratio-sharing", `£${(ratioA + ratioB) * shareUnit} is shared in the ratio ${ratioA}:${ratioB}. How much does the first person receive?`, ratioA * shareUnit, [ratioB * shareUnit, (ratioA + ratioB) * shareUnit / ratioA, ratioA * (shareUnit + 1)], `There are ${ratioA + ratioB} parts. Each part is worth £${shareUnit}. The first person receives ${ratioA} parts: £${ratioA * shareUnit}.`, "Divide an amount in a given ratio.", "Pearson 1MA1 Ratio: ratio notation and sharing");
+  number("Ratio, proportion and rates of change", "ratio-sharing", `£${(ratioA + ratioB) * shareUnit} is shared in the ratio ${ratioA}:${ratioB}. How much does the first person receive?`, ratioA * shareUnit, [ratioA * shareUnit + 1, ratioA * shareUnit + 2, ratioA * shareUnit + 3], `There are ${ratioA + ratioB} parts. Each part is worth £${shareUnit}. The first person receives ${ratioA} parts: £${ratioA * shareUnit}.`, "Divide an amount in a given ratio.", "Pearson 1MA1 Ratio: ratio notation and sharing");
 
   const unitCost = i + 3;
   const units = i % 4 + 2;
