@@ -162,11 +162,17 @@ export const EXAM_RACE_BANK_CATALOG: readonly ExamRaceCatalogEntry[] =
 
 export const EXAM_RACE_CATALOG_TOTAL = EXAM_RACE_BANK_CATALOG.length;
 
+export const EXAM_RACE_CATALOG_NOT_OFFERED =
+  EXAM_RACE_BANK_CATALOG.filter((entry) => entry.availability === "not-offered").length;
+
+export const EXAM_RACE_CATALOG_ELIGIBLE =
+  EXAM_RACE_CATALOG_TOTAL - EXAM_RACE_CATALOG_NOT_OFFERED;
+
 export const EXAM_RACE_CATALOG_READY =
   EXAM_RACE_BANK_CATALOG.filter((entry) => entry.status === "ready").length;
 
 export const EXAM_RACE_CATALOG_REMAINING =
-  EXAM_RACE_CATALOG_TOTAL - EXAM_RACE_CATALOG_READY;
+  EXAM_RACE_CATALOG_ELIGIBLE - EXAM_RACE_CATALOG_READY;
 
 export const EXAM_RACE_CATALOG_AVAILABILITY_CONFIRMED =
   EXAM_RACE_BANK_CATALOG.filter((entry) => entry.availability === "confirmed").length;
