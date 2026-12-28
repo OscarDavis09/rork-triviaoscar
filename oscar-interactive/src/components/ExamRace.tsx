@@ -376,7 +376,8 @@ export default function ExamRace() {
                 <button
                   key={item}
                   onClick={() => setLevel(item)}
-                  className={`rounded-xl border p-4 font-bold transition ${
+                  aria-pressed={level === item}
+                  className={`rounded-xl border p-4 font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 ${
                     level === item
                       ? "border-cyan-400 bg-cyan-400/15 text-cyan-300"
                       : "border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-500"
@@ -393,7 +394,8 @@ export default function ExamRace() {
                 <button
                   key={item}
                   onClick={() => setSubject(item)}
-                  className={`rounded-xl border p-4 font-semibold transition ${
+                  aria-pressed={subject === item}
+                  className={`rounded-xl border p-4 font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 ${
                     subject === item
                       ? "border-cyan-400 bg-cyan-400/15 text-cyan-300"
                       : "border-slate-700 bg-slate-800 text-slate-300 hover:border-slate-500"
@@ -467,7 +469,7 @@ export default function ExamRace() {
             <button
               onClick={startRace}
               disabled={availableQuestionCount === 0}
-              className="w-full rounded-xl bg-cyan-400 py-4 text-lg font-black text-slate-950 transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-xl bg-cyan-400 py-4 text-lg font-black text-slate-950 transition hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
             >
               START THE RACE →
             </button>
@@ -506,7 +508,7 @@ export default function ExamRace() {
               </div>
               <div className="text-right">
                 <p className="text-xs uppercase tracking-wider text-slate-400">Time available</p>
-                <p className="text-3xl font-black tabular-nums text-white">
+                <p aria-live="polite" className="text-3xl font-black tabular-nums text-white">
                   {stage === "feedback" ? "—" : `${timeLeft}s`}
                 </p>
               </div>
@@ -534,7 +536,7 @@ export default function ExamRace() {
                     key={answer}
                     disabled={stage !== "playing"}
                     onClick={() => chooseAnswer(i)}
-                    className={`rounded-xl border p-4 text-left font-semibold transition ${style}`}
+                    className={`rounded-xl border p-4 text-left font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 ${style}`}
                   >
                     <span className="mr-3 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-700 text-sm">
                       {String.fromCharCode(65 + i)}
@@ -548,7 +550,7 @@ export default function ExamRace() {
             </div>
 
             {stage === "feedback" && (
-              <div className="mt-6 rounded-2xl border border-slate-700 bg-slate-800 p-5">
+              <div role="status" aria-live="polite" className="mt-6 rounded-2xl border border-slate-700 bg-slate-800 p-5">
                 <p className={`mb-2 font-bold ${selected === -1 ? "text-amber-300" : selected === current.correct ? "text-green-400" : "text-red-400"}`}>
                   {selected === -1 ? "Time is up. Take a look at the explanation." : selected === current.correct ? "Correct! Great work." : "Not quite. Keep going!"}
                 </p>
@@ -565,7 +567,7 @@ export default function ExamRace() {
                 )}
                 <button
                   onClick={nextQuestion}
-                  className="mt-5 w-full rounded-xl bg-cyan-400 py-3 font-black text-slate-950 hover:bg-cyan-300"
+                  className="mt-5 w-full rounded-xl bg-cyan-400 py-3 font-black text-slate-950 hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
                 >
                   {index + 1 === questions.length ? "SEE MY RESULTS →" : "NEXT QUESTION →"}
                 </button>
@@ -652,7 +654,7 @@ export default function ExamRace() {
 
             <button
               onClick={() => setStage("setup")}
-              className="mt-7 w-full rounded-xl bg-cyan-400 py-4 font-black text-slate-950 hover:bg-cyan-300"
+              className="mt-7 w-full rounded-xl bg-cyan-400 py-4 font-black text-slate-950 hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
             >
               RACE AGAIN →
             </button>
