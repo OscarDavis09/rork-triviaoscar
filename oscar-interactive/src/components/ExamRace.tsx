@@ -138,6 +138,8 @@ const RIVALS = [
   "ExamPro", "QuickFire", "BrainStorm", "NumberOne",
 ];
 
+type MissedQuestion = { question: string; chosenAnswer: string; correctAnswer: string; explanation: string };
+
 type Stage = "setup" | "playing" | "feedback" | "results";
 
 export default function ExamRace() {
@@ -154,6 +156,7 @@ export default function ExamRace() {
   const [streak, setStreak] = useState(0);
   const [bestStreak, setBestStreak] = useState(0);
   const [lastPoints, setLastPoints] = useState(0);
+  const [missedQuestions, setMissedQuestions] = useState<MissedQuestion[]>([]);
 
   const current = questions[index];
   const availableQuestionCount = QUESTIONS.filter((q) => q.level === level && q.subject === subject).length;
@@ -165,6 +168,12 @@ export default function ExamRace() {
       setLastPoints(0);
       setStreak(0);
       setRaceTime((t) => t + 30);
+      setMissedQuestions((previous) => [...previous, {
+        question: current.question,
+        chosenAnswer: "No answer submitted",
+        correctAnswer: current.answers[current.correct],
+        explanation: current.explanation,
+      }]);
       setStage("feedback");
       setAnswers((previous) => [...previous, false]);
       return;
@@ -192,6 +201,7 @@ export default function ExamRace() {
     setStreak(0);
     setBestStreak(0);
     setLastPoints(0);
+    setMissedQuestions([]);
     setStage("playing");
   };
 
@@ -202,6 +212,14 @@ export default function ExamRace() {
     const nextStreak = correct ? streak + 1 : 0;
     const points = correct ? 500 + Math.round((timeLeft / 30) * 500) + Math.min(streak * 50, 250) : 0;
     setLastPoints(points);
+    if (!correct) {
+      setMissedQuestions((previous) => [...previous, {
+        question: current.question,
+        chosenAnswer: current.answers[answer],
+        correctAnswer: current.answers[current.correct],
+        explanation: current.explanation,
+      }]);
+    }
     setStreak(nextStreak);
     setBestStreak((best) => Math.max(best, nextStreak));
     setScore((s) => s + points);
@@ -431,6 +449,25 @@ export default function ExamRace() {
                 <div className="col-span-2 rounded-xl bg-slate-800 p-4 sm:col-span-1"><p className="text-xs text-slate-400">Average answer time</p><p className="mt-1 text-2xl font-black">{Math.round(raceTime / Math.max(answers.length, 1))}s</p></div>
               </div>
             </div>
+
+            {missedQuestions.length > 0 && (
+              <div className="mt-8 rounded-2xl border border-amber-400/30 bg-amber-400/5 p-5">
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <h3 className="text-xl font-bold">Review your learning</h3>
+                  <span className="rounded-full bg-amber-400/15 px-3 py-1 text-sm font-bold text-amber-300">{missedQuestions.length} to revisit</span>
+                </div>
+                <div className="space-y-4">
+                  {missedQuestions.map((item, i) => (
+                    <div key={`${i}-${item.question}`} className="rounded-xl bg-slate-800 p-4">
+                      <p className="font-semibold">{item.question}</p>
+                      <p className="mt-2 text-sm text-red-300">Your answer: {item.chosenAnswer}</p>
+                      <p className="mt-1 text-sm font-semibold text-green-300">Correct answer: {item.correctAnswer}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.explanation}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="mt-8">
               <h3 className="mb-4 text-xl font-bold">Final leaderboard</h3>
