@@ -224,3 +224,12 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers all ten subject topics: atomic structure and the periodic table; bonding and properties; quantitative chemistry; chemical changes; energy changes; rate and extent of chemical change; organic chemistry; chemical analysis; chemistry of the atmosphere; and using resources.
 - The bank is connected to the AQA GCSE Chemistry selector and gated by the 100-question readiness check.
 - Source: AQA GCSE Chemistry 8462 specification and subject resources: https://www.aqa.org.uk/subjects/science/gcse/chemistry-8462
+
+
+## AQA GCSE Physics 8463
+
+- Specification: AQA GCSE Physics 8463.
+- The 100-question bank covers all eight subject topics: energy; electricity; particle model of matter; atomic structure; forces; waves; magnetism and electromagnetism; and space physics.
+- It also includes required-practical and working-scientifically questions.
+- The bank is connected to the AQA GCSE Physics selector and gated by the 100-question readiness check.
+- Source: AQA GCSE Physics 8463 specification and subject resources: https://www.aqa.org.uk/subjects/science/gcse/physics-8463
