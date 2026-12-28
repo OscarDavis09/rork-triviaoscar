@@ -482,3 +482,11 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers algebra and functions, coordinate geometry, sequences and series, trigonometry, differentiation, integration, exponentials and logarithms, vectors, probability and statistics, and mechanics.
 - The bank is connected to the Pearson Edexcel A-level Mathematics selector and gated by the common 100-question readiness check.
 - Source: Pearson Edexcel A-level Mathematics 9MA0 specification: https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/mathematics-2017.html
+
+
+## Pearson Edexcel A-level English Language 9EN0
+
+- Specification: Pearson Edexcel A-level English Language 9EN0.
+- The 100-question bank covers child language acquisition, regional and social variation, gender and identity, historical and semantic change, standardisation and World Englishes, institutional power, spoken discourse, research methods and corpus analysis.
+- The bank is connected to the Pearson Edexcel A-level English Language selector and gated by the common 100-question readiness check.
+- Source: Pearson Edexcel A-level English Language 9EN0 specification: https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/english-language-2015.html
