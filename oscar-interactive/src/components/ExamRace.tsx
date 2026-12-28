@@ -806,7 +806,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
               <p className="text-2xl font-black text-cyan-300">{unseenQuestionCount > 0 ? unseenQuestionCount : availableQuestionCount}</p>
               <p className="text-xs text-slate-400">{usesBoardSpecificBank
                 ? unseenQuestionCount > 0
-                  ? `${unseenQuestionCount} ${copy("questionsLeftBoard", "unseen questions left")} ${examBoard} ${tier}`
+                  ? `${unseenQuestionCount} ${copy("questionsLeftBoard", "unseen questions left")} ${displayBoard(examBoard)} ${displayTier(tier)}`
                   : `All ${availableQuestionCount} ${copy("allBoardQuestionsDone", "questions completed · fresh shuffled cycle ready")}`
                 : unseenQuestionCount > 0
                   ? `${unseenQuestionCount} ${copy("questionsLeftGeneral", "unseen general revision questions left")}`
