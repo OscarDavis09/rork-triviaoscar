@@ -131,9 +131,32 @@ Sources:
 
 The current verification pass has not confirmed separate Eduqas GCSE Biology, Chemistry or Physics qualifications, nor Eduqas A-level Mathematics. Those combinations remain unconfirmed rather than borrowing WJEC or another board's specification.
 
-## Still to verify
+## CCEA (Northern Ireland)
 
-CCEA's qualification codes and current specification versions still need direct verification. Do not infer any unverified route from another awarding body's syllabus.
+CCEA's official qualification directories and past-paper index confirm that the following subjects are offered in the relevant qualification families. This establishes subject availability, but the exact current specification codes and version documents still need to be checked before any CCEA bank is marked specification-confirmed.
+
+Official sources:
+- GCSE qualification directory: https://ccea.org.uk/key-stage-4/gcse
+- GCE qualification directory: https://ccea.org.uk/post-16/gce
+- CCEA past papers A–Z: https://apps.ccea.org.uk/pastpapers/
+
+| Qualification | Subject | Availability evidence | Specification code |
+|---|---|---|---|
+| GCSE | Maths | Listed by CCEA; GCSE Mathematics past papers from September 2017 | Awaiting direct specification verification |
+| GCSE | English Language | Listed by CCEA; GCSE papers from September 2017 | Awaiting direct specification verification |
+| GCSE | English Literature | Listed by CCEA; GCSE papers from September 2017 | Awaiting direct specification verification |
+| GCSE | Biology | Listed by CCEA; GCSE papers from September 2017 | Awaiting direct specification verification |
+| GCSE | Chemistry | Listed by CCEA; GCSE papers from September 2017 | Awaiting direct specification verification |
+| GCSE | Physics | Listed by CCEA; GCSE papers from September 2017 | Awaiting direct specification verification |
+| A-level | Maths | Listed by CCEA; GCE Mathematics papers from September 2018 | Awaiting direct specification verification |
+| A-level | English Language | Not listed in CCEA's current GCE subject directory or past-paper index | Not currently evidenced |
+| A-level | English Literature | Listed by CCEA; GCE papers from September 2016 | Awaiting direct specification verification |
+| A-level | Biology | Listed by CCEA; GCE papers from September 2016 | Awaiting direct specification verification |
+| A-level | Chemistry | Listed by CCEA; GCE papers from September 2016 | Awaiting direct specification verification |
+| A-level | Physics | Listed by CCEA; GCE papers from September 2016 | Awaiting direct specification verification |
+
+CCEA's subject directory and past-paper index confirm which subject/qualification routes exist, but they do not expose the specification codes in the indexed content available for this review. No CCEA code has therefore been guessed or added to the machine-readable catalogue. The A-level English Language combination remains unconfirmed and should not be treated as a valid CCEA bank until CCEA provides evidence of a current qualification.
+
 
 ## Release rule
 
