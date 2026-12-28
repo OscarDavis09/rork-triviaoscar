@@ -137,9 +137,10 @@ export const EXAM_RACE_BANK_CATALOG: readonly ExamRaceCatalogEntry[] =
         const specificationCodes = CONFIRMED_SPECIFICATIONS[key] ?? [];
         const isNotOffered = NOT_OFFERED.includes(key);
         const isExistingBank =
-          qualification === "GCSE" &&
-          subject === "Maths" &&
-          (examBoard === "AQA" || examBoard === "Pearson Edexcel" || examBoard === "OCR");
+          (qualification === "GCSE" &&
+            subject === "Maths" &&
+            (examBoard === "AQA" || examBoard === "Pearson Edexcel" || examBoard === "OCR")) ||
+          (qualification === "GCSE" && subject === "English Language" && examBoard === "AQA");
 
         return {
           qualification,
