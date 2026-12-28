@@ -233,3 +233,12 @@ A combination remains unavailable for board-specific play until:
 - It also includes required-practical and working-scientifically questions.
 - The bank is connected to the AQA GCSE Physics selector and gated by the 100-question readiness check.
 - Source: AQA GCSE Physics 8463 specification and subject resources: https://www.aqa.org.uk/subjects/science/gcse/physics-8463
+
+
+## AQA GCSE English Literature 8702
+
+- Specification: AQA GCSE English Literature 8702.
+- The 100-question bank covers Shakespeare, the 19th-century novel, modern texts, anthology poetry, unseen poetry, comparison, context, and analysis of language, form and structure.
+- Questions focus on transferable analytical skills and exam response methods. They do not replace revision of the set texts selected by a student's centre.
+- The bank is connected to the AQA GCSE English Literature selector and gated by the 100-question readiness check.
+- Source: AQA GCSE English Literature 8702 specification and subject resources: https://www.aqa.org.uk/subjects/english/gcse/english-literature-8702
