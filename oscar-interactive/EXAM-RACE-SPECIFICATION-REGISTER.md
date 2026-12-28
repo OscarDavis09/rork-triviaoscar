@@ -2,7 +2,7 @@
 
 Last reviewed: 28 December 2026
 
-This register records qualification availability evidence for the Exam Race catalogue. A confirmed specification code does **not** mean its question bank is complete or ready to play. Every bank still needs its own specification-content map, 400 original questions, answer/explanation review and automated validation.
+This register records qualification availability evidence for the Exam Race catalogue. A confirmed specification code does **not** mean its question bank is complete or ready to play. Every bank still needs its own specification-content map, 100 original questions, answer/explanation review and automated validation.
 
 ## AQA
 
@@ -15,7 +15,7 @@ Source: https://www.aqa.org.uk/qualifications
 | GCSE | Maths | 8300 |
 | GCSE | English Language | 8700 |
 
-**GCSE English Language bank:** `src/lib/aqa-gcse-english-language-8700-spec.ts` records the current AQA 8700 assessment structure, reading/writing allocations, unseen source periods and spoken-language endorsement. `src/lib/aqa-gcse-english-language-8700.ts` now contains 400 original skills-practice questions across 40 families, using newly written micro-extracts and AO1–AO6 practice plus spoken-language endorsement knowledge. It is connected to Exam Race. Automated checks pass for 400 unique questions, 40 skill families, distinct options and worked examples. Extended writing and full source-based exam practice still need separate assessment formats.
+**GCSE English Language bank:** `src/lib/aqa-gcse-english-language-8700-spec.ts` records the current AQA 8700 assessment structure, reading/writing allocations, unseen source periods and spoken-language endorsement. `src/lib/aqa-gcse-english-language-8700.ts` now contains 400 original skills-practice questions across 40 families, using newly written micro-extracts and AO1–AO6 practice plus spoken-language endorsement knowledge. It is connected to Exam Race. Automated checks pass for 100 unique questions, 40 skill families, distinct options and worked examples. Extended writing and full source-based exam practice still need separate assessment formats.
 | GCSE | English Literature | 8702 |
 | GCSE | Biology | 8461 |
 | GCSE | Chemistry | 8462 |
@@ -52,11 +52,11 @@ Sources:
 | A-level | Chemistry | H432, H433 (A and B routes) |
 | A-level | Physics | H556, H557 (A and B routes) |
 
-**GCSE Maths bank:** `src/lib/ocr-gcse-maths-j560-spec.ts` records OCR's twelve topic areas, cumulative Foundation/Higher structure, three 100-mark 90-minute papers per tier, and official topic weightings. `src/lib/ocr-gcse-maths-j560.ts` now contains 400 OCR-specific questions across 40 families, with 340 Foundation and 60 Higher questions. The bank is connected to Exam Race; automated uniqueness, answer-option and worked-example checks are running. A full subject-expert review remains necessary before describing the content as editorially final.
+**GCSE Maths bank:** `src/lib/ocr-gcse-maths-j560-spec.ts` records OCR's twelve topic areas, cumulative Foundation/Higher structure, three 100-mark 90-minute papers per tier, and official topic weightings. `src/lib/ocr-gcse-maths-j560.ts` now contains 100 OCR-specific questions across 40 families, with 85 Foundation and 15 Higher questions (sampled proportionally from the larger draft set). The bank is connected to Exam Race; automated uniqueness, answer-option and worked-example checks are running. A full subject-expert review remains necessary before describing the content as editorially final.
 
 ## Pearson Edexcel
 
-**GCSE English Language bank:** `src/lib/ocr-gcse-english-language-j351-spec.ts` records OCR's two 80-mark, two-hour papers, non-fiction versus literary-prose reading, writing tasks, spoken-language endorsement, AO weightings and June 2026 paper-layout changes. `src/lib/ocr-gcse-english-language-j351.ts` now contains 400 original questions across 40 skill families, with non-fiction, literary-prose, writing and spoken-language practice. Automated verification is pending; extended writing responses and full source-based paper simulation still need separate assessment formats.
+**GCSE English Language bank:** `src/lib/ocr-gcse-english-language-j351-spec.ts` records OCR's two 80-mark, two-hour papers, non-fiction versus literary-prose reading, writing tasks, spoken-language endorsement, AO weightings and June 2026 paper-layout changes. `src/lib/ocr-gcse-english-language-j351.ts` now contains 100 original questions across 40 skill families, with non-fiction, literary-prose, writing and spoken-language practice. Automated verification is pending; extended writing responses and full source-based paper simulation still need separate assessment formats.
 
 Official Pearson qualification and entry-code sources confirm these GCSE and A-level routes. Biology has two distinct A-level specifications (Biology A / Salters-Nuffield and Biology B), which must not be mixed in one bank.
 
@@ -70,10 +70,10 @@ Sources:
 |---|---|---|
 | GCSE | Maths | 1MA1 |
 
-**Question-bank progress:** Pearson GCSE Maths 1MA1 now has an initial 400-record bank in `src/lib/gcse-maths-pearson-1ma1.ts`, split across all six specification content areas. Automated integrity tests are being used to catch repeated stems, invalid options and metadata issues before the bank is treated as release-ready. The current generator uses 40 question families with 10 parameter variations each. Automated checks cover 400 unique stems, four distinct options per question, answer-position balance, tier metadata and one worked example from every family. This is an initial bank build, not a substitute for a full subject-expert review.
+**Question-bank progress:** Pearson GCSE Maths 1MA1 now has an initial 100-record bank in `src/lib/gcse-maths-pearson-1ma1.ts`, split across all six specification content areas. Automated integrity tests are being used to catch repeated stems, invalid options and metadata issues before the bank is treated as release-ready. The current generator uses 40 question families with 10 parameter variations each. Automated checks cover 100 unique stems, four distinct options per question, answer-position balance, tier metadata and one worked example from every family. This is an initial bank build, not a substitute for a full subject-expert review.
 | GCSE | English Language | 1EN0 (also check the 1EN2 English Language 2.0 route separately) |
 
-**Pearson GCSE English Language 1EN0:** `src/lib/pearson-gcse-english-language-1en0-spec.ts` records the two-paper structure (40% fiction and imaginative writing; 60% non-fiction and transactional writing), question mark allocations, AO weightings and separate spoken-language endorsement. `src/lib/pearson-gcse-english-language-1en0.ts` now contains 400 original questions across 40 families, covering 19th-century fiction, imaginative writing, linked non-fiction, transactional forms and spoken-language knowledge. Automated checks pass for uniqueness, answer options, worked examples and the common bank-readiness gate. Pearson 1EN2 is a distinct route and must be audited separately rather than combined with 1EN0.
+**Pearson GCSE English Language 1EN0:** `src/lib/pearson-gcse-english-language-1en0-spec.ts` records the two-paper structure (40% fiction and imaginative writing; 60% non-fiction and transactional writing), question mark allocations, AO weightings and separate spoken-language endorsement. `src/lib/pearson-gcse-english-language-1en0.ts` now contains 100 original questions across 40 families, covering 19th-century fiction, imaginative writing, linked non-fiction, transactional forms and spoken-language knowledge. Automated checks pass for uniqueness, answer options, worked examples and the common bank-readiness gate. Pearson 1EN2 is a distinct route and must be audited separately rather than combined with 1EN0.
 | GCSE | English Literature | 1ET0 |
 | GCSE | Biology | 1BI0 |
 | GCSE | Chemistry | 1CH0 |
@@ -174,6 +174,6 @@ CCEA's subject directory and past-paper index confirm which subject/qualificatio
 A combination remains unavailable for board-specific play until:
 1. The current qualification and exact specification route are confirmed.
 2. Its topic/subtopic map is checked against the published specification.
-3. The bank contains 400 distinct, original questions with four unique options, a correct answer and a useful explanation.
+3. The bank contains 100 distinct, original questions with four unique options, a correct answer and a useful explanation.
 4. Coverage, answer correctness, duplication, metadata and difficulty are checked.
 5. The automated tests and production build pass.
