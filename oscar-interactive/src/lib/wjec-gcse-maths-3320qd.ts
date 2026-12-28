@@ -129,7 +129,7 @@ const higherProblem=[
  ["The nth term of a sequence is 2n² + 1. Find the 4th term.","33","17","25","49","Substitute n = 4: 2 × 16 + 1 = 33."],
  ["A curve is modelled by y = 3x² − 12x + 7. Find the x-coordinate of its turning point.","2","−2","4","−4","The turning point x-coordinate is −b/(2a) = 12/6 = 2."],
 ] as const;
-for(let i=0;i<10;i++){const [q,a,d1,d2,d3,why]=higherProblem[i];add("Higher","multi-step-problem-solving","WJEC 3320QD: higher problem solving","Solve multi-step problems involving bounds, surds, quadratics and proportion.",q,a,[d1,d2,d3],why);}
+for(let i=0;i<10;i++){const [q,a,d1,d2,d3,why]=higherProblem[i];add("Higher","Algebra","multi-step-problem-solving","WJEC 3320QD: higher problem solving","Solve multi-step problems involving bounds, surds, quadratics and proportion.",q,a,[d1,d2,d3],why);}
 
 const measurement=[
  ["Convert 4500 g into kilograms.","4.5 kg","45 kg","0.45 kg","450 kg","Divide grams by 1000 to convert to kilograms."],
