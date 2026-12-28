@@ -458,7 +458,7 @@ export default function ExamRace() {
           <section className="rounded-3xl border border-slate-700 bg-slate-900 p-6 shadow-xl sm:p-8">
             <div className="mb-6 flex items-center justify-between gap-3">
               <span className="rounded-full bg-cyan-400/15 px-3 py-2 text-sm font-bold text-cyan-300">
-                {level} · {subject}{usesAqaMathsBank ? ` · AQA · ${tier}` : " · General revision"}
+                {level} · {subject}{usesAqaMathsBank ? ` · AQA 8300 · ${tier}` : " · General revision"}
               </span>
               <span className="text-sm text-slate-400">
                 Question {index + 1} of {questions.length}
@@ -555,7 +555,7 @@ export default function ExamRace() {
             <div className="text-center">
               <div className="mb-3 text-6xl">{position === 1 ? "🏆" : position <= 5 ? "🥈" : "🏁"}</div>
               <h2 className="text-3xl font-black">RACE COMPLETE!</h2>
-              <p className="mt-2 text-slate-400">{level} · {subject}</p>
+              <p className="mt-2 text-slate-400">{level} · {subject}{usesAqaMathsBank ? ` · AQA 8300 · ${tier}` : " · General revision"}</p>
               <p className="mt-6 text-5xl font-black text-cyan-300">{position}{position === 1 ? "st" : position === 2 ? "nd" : position === 3 ? "rd" : "th"}</p>
               <p className="mt-1 text-slate-400">out of 20 players</p>
               <p className="mt-5 text-2xl font-bold">{score.toLocaleString()} points</p>
@@ -590,7 +590,7 @@ export default function ExamRace() {
                         </span>
                       </div>
                       {(item.topic || item.subtopic) && (
-                        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-cyan-300">{item.topic}{item.subtopic ? ` · ${item.subtopic}` : ""}</p>
+                        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-cyan-300">{item.topic}{item.subtopic ? ` · ${item.subtopic.replaceAll("-", " ")}` : ""}</p>
                       )}
                       <p className="mt-2 text-sm text-slate-300">Your answer: {item.chosenAnswer}</p>
                       {!item.isCorrect && (
