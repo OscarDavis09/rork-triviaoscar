@@ -110,6 +110,18 @@ const sets=[
 ["A PET scan detects","gamma photons produced following positron annihilation","ultrasound reflected from tissue","visible light from blood","electrons emitted by the skin","A positron annihilates with an electron, producing two gamma photons."],
 ["A practical measurement is more reliable when","repeated readings are consistent and anomalies are investigated","only one reading is taken","uncertainty is ignored","the expected result is selected","Repeats help assess consistency and identify anomalous measurements."],
 ["A gradient on a graph with a straight-line relationship can represent","a physical constant or parameter determined by the axes","the number of data points only","the uncertainty alone","the intercept in every case","The gradient's physical meaning depends on the quantities plotted on the axes."]
+]],
+["Quantum phenomena and oscillations","quantum-and-periodic-motion",[
+["The Heisenberg uncertainty principle states that it is impossible to know simultaneously with arbitrary precision a particle's","position and momentum","mass and charge","energy and temperature","speed and acceleration","Position and momentum uncertainties satisfy a lower bound set by Planck's constant."],
+["Pair production converts photon energy into","a particle and its antiparticle","two protons only","a neutron and neutrino only","two lower-energy photons","Sufficient photon energy can create a particle-antiparticle pair."],
+["Electron-positron annihilation typically produces","two gamma photons","two alpha particles","a proton and neutron","visible light only","The pair's mass-energy is converted into photons, typically two gamma rays."],
+["The threshold frequency for photoelectric emission is","the minimum frequency that can eject electrons from a metal","the frequency at maximum intensity","the frequency of an electron in orbit","the frequency at which electrons stop","Below threshold, photon energy is insufficient to overcome the work function."],
+["Increasing the intensity of light above threshold frequency increases","the rate of photoelectron emission","the maximum kinetic energy of each electron","the work function","the threshold frequency","Higher intensity means more photons arrive per second."],
+["In simple harmonic motion, the acceleration is","proportional to displacement and directed towards equilibrium","proportional to displacement and away from equilibrium","constant throughout the cycle","proportional to speed only","The defining SHM condition is a = −ω²x."],
+["The angular frequency of an oscillator is related to its period by","ω = 2π/T","ω = T/2π","ω = 2πT","ω = 1/T²","One complete oscillation corresponds to 2π radians in one period."],
+["At resonance, the amplitude of a driven oscillator is greatest when","the driving frequency is close to the natural frequency","the driving frequency is zero","the driving force is removed","the damping is infinite","Energy transfer is most effective near the natural frequency."],
+["The de Broglie wavelength of a particle decreases when","its momentum increases","its momentum decreases","its mass becomes zero","its speed becomes zero","Wavelength equals h divided by momentum."],
+["A photon has momentum even though it has","zero rest mass","zero energy","zero frequency","no wave properties","Photon momentum is E/c despite zero rest mass."]
 ]]
 ] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
