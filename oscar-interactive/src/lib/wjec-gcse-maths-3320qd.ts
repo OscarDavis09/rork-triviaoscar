@@ -95,7 +95,7 @@ const statistics=[
  ["Find the mode of 2, 4, 4, 5, 6, 4 and 7.","4","5","6","7","The mode is the value that occurs most frequently."],
  ["Find the range of 12, 18, 9, 21 and 15.","12","9","15","21","Range = maximum − minimum = 21 − 9 = 12."],
  ["Which average is most affected by an extreme value?","mean","median","mode","range is an average","The mean uses every value, so an unusually high or low value can change it substantially."],
- ["A scatter graph shows points close to a rising straight line. What correlation is shown?","strong positive correlation","strong negative correlation","no correlation","weak negative correlation"],
+ ["A scatter graph shows points close to a rising straight line. What correlation is shown?","strong positive correlation","strong negative correlation","no correlation","weak negative correlation","The points cluster closely around an upward trend, indicating strong positive correlation."],
  ["A sample is selected by choosing every tenth person on a list. Which method is this?","systematic sampling","simple random sampling","quota sampling","stratified sampling"],
  ["A frequency table shows a value occurs 7 times out of 20. What is its relative frequency?","0.35","0.7","0.07","2.85"],
  ["A pie chart sector represents 25% of the data. Find its angle.","90°","45°","120°","180°"],
