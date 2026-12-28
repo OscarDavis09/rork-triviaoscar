@@ -185,7 +185,8 @@ export const GENERAL_EXAM_RACE_QUESTIONS: Question[] = [
 
 ];
 
-const SUBJECTS = ["Maths", "English", "Biology", "Chemistry", "Physics"];
+const SUBJECTS = ["Maths", "English Language", "English Literature", "Biology", "Chemistry", "Physics"];
+const EXAM_BOARDS = ["AQA", "Pearson Edexcel", "OCR", "WJEC", "Eduqas", "CCEA"];
 
 const AQA_GCSE_MATHS_BANK_READY = getVerifiedBankStatus(AQA_GCSE_MATHS_QUESTIONS, {
   qualification: "GCSE",
@@ -256,7 +257,7 @@ export default function ExamRace() {
             correct: q.correctAnswerIndex,
             explanation: q.explanation,
           }))
-      : GENERAL_EXAM_RACE_QUESTIONS.filter((q) => q.level === level && q.subject === subject),
+      : GENERAL_EXAM_RACE_QUESTIONS.filter((q) => q.level === level && (q.subject === subject || (q.subject === "English" && (subject === "English Language" || subject === "English Literature")))),
     [usesAqaMathsBank, tier, level, subject],
   );
   const availableQuestionCount = selectedBankQuestions.length;
@@ -494,18 +495,20 @@ export default function ExamRace() {
               ))}
             </div>
 
-            {level === "GCSE" && subject === "Maths" ? (
-              <div className="mb-7 grid gap-4 rounded-2xl border border-cyan-400/30 bg-cyan-400/5 p-4 sm:grid-cols-2">
-                <label className="block text-sm font-semibold text-slate-200">
-                  Exam board
-                  <select
-                    value={examBoard}
-                    onChange={(event) => setExamBoard(event.target.value)}
-                    className="mt-2 w-full rounded-xl border border-slate-600 bg-slate-800 p-3 text-white"
-                  >
-                    <option value="AQA">AQA GCSE Maths (8300)</option>
-                  </select>
-                </label>
+            <div className="mb-7 grid gap-4 rounded-2xl border border-cyan-400/30 bg-cyan-400/5 p-4 sm:grid-cols-2">
+              <label className="block text-sm font-semibold text-slate-200">
+                Exam board
+                <select
+                  value={examBoard}
+                  onChange={(event) => setExamBoard(event.target.value)}
+                  className="mt-2 w-full rounded-xl border border-slate-600 bg-slate-800 p-3 text-white"
+                >
+                  {EXAM_BOARDS.map((board) => (
+                    <option key={board} value={board}>{board}</option>
+                  ))}
+                </select>
+              </label>
+              {level === "GCSE" && subject === "Maths" && examBoard === "AQA" ? (
                 <label className="block text-sm font-semibold text-slate-200">
                   Exam tier
                   <select
@@ -517,17 +520,13 @@ export default function ExamRace() {
                     <option value="Higher">Higher</option>
                   </select>
                 </label>
-                <p className="text-xs leading-relaxed text-slate-400 sm:col-span-2">
-                  {usesAqaMathsBank
-                    ? "Board-specific practice bank · Original questions aligned to AQA 8300."
-                    : "The AQA bank is not currently verified as complete, so general revision questions will be used instead."}
-                </p>
-              </div>
-            ) : (
-              <div className="mb-7 rounded-xl border border-slate-700 bg-slate-800/70 p-4 text-sm text-slate-400">
-                General revision practice. A verified exam-board-specific bank for this selection is not available yet.
-              </div>
-            )}
+              ) : null}
+              <p className="text-xs leading-relaxed text-slate-400 sm:col-span-2">
+                {usesAqaMathsBank
+                  ? "Verified board-specific bank · AQA GCSE Maths (8300)."
+                  : "General revision practice for now. This selection's board-specific question bank is still being built and will not be presented as exam-board-verified."}
+              </p>
+            </div>
 
             <div className="mb-6 rounded-2xl bg-slate-800 p-5">
               <div className="mb-3 flex items-center justify-between">
