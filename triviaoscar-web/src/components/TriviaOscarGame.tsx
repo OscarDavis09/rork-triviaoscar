@@ -492,7 +492,7 @@ function Home({ content, data, onPlay, onToggle, onMixAll }: {
 
       <section>
         <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 className="text-xl font-bold">{content.categoriesHeading}</h2>
+          <h2 className="text-xl font-bold">{content.gameCopy?.categoriesHeading || content.categoriesHeading}</h2>
           <button type="button" onClick={onMixAll}
             className="inline-flex items-center gap-1.5 rounded-full bg-[#C98F22]/25 px-3 py-2 text-sm font-semibold text-[#F4C453] transition active:scale-95">
             <Shuffle className="h-4 w-4" />{mixingAll ? `Mixing all ${CATEGORIES.length}` : `Mix all ${CATEGORIES.length}`}
@@ -708,11 +708,11 @@ function Ranks({ data }: { data: PlayerData }) {
 }
 
 /* ============================== Game ============================== */
-function GameHeader({ game, onClose }: { game: GameState; onClose: () => void }) {
+function GameHeader({ game, onClose, copy }: { game: GameState; onClose: () => void; copy: Record<string, string> }) {
   const def = modeById(game.mode);
   return (
     <div className="flex items-center gap-3 px-4 py-2.5">
-      <button type="button" onClick={onClose} aria-label="Leave game"
+      <button type="button" onClick={onClose} aria-label={copy.leaveGame || "Leave game"}
         className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#1C1826] transition hover:bg-white/10 active:scale-90">
         <X className="h-5 w-5" />
       </button>
@@ -734,7 +734,7 @@ function GameHeader({ game, onClose }: { game: GameState; onClose: () => void })
           ))}
         </div>
       ) : (
-        <p className="flex-1 text-sm font-semibold">Question {game.index + 1}</p>
+        <p className="flex-1 text-sm font-semibold">{copy.question || "Question"} {game.index + 1}</p>
       )}
       <p className="shrink-0 font-mono text-lg font-bold tabular-nums text-[#F4C453]" aria-label={`Score ${game.score}`}>{fmt(game.score)}</p>
     </div>
@@ -830,7 +830,7 @@ function GameScreen({ game, now, onAnswer, onAdvance, onClose, onPlayAgain, onDo
 
   return (
     <div key={game.phase === "question" ? game.index : "reveal"} className="q-enter">
-      <GameHeader game={game} onClose={onClose} />
+      <GameHeader game={game} onClose={onClose} copy={copy} />
       <main className="space-y-3.5 px-4 pb-4 pt-2">
         {game.phase === "question" ? (
           <>
