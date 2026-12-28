@@ -458,12 +458,14 @@ export default function ExamRace() {
             </div>
 
             <div className="mb-4 rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-3 text-center">
-              <p className="text-2xl font-black text-cyan-300">{availableQuestionCount}</p>
+              <p className="text-2xl font-black text-cyan-300">{unseenQuestionCount > 0 ? unseenQuestionCount : availableQuestionCount}</p>
               <p className="text-xs text-slate-400">{usesAqaMathsBank
                 ? unseenQuestionCount > 0
                   ? `${unseenQuestionCount} unseen AQA ${tier} questions left`
                   : `All ${availableQuestionCount} questions completed · fresh shuffled cycle ready`
-                : "general revision questions available"}</p>
+                : unseenQuestionCount > 0
+                  ? `${unseenQuestionCount} unseen general revision questions left`
+                  : `All ${availableQuestionCount} general questions completed · fresh shuffled cycle ready`}</p>
             </div>
             <p className="mb-4 text-center text-xs text-slate-400">Next race: {nextRoundQuestionCount} question{nextRoundQuestionCount === 1 ? "" : "s"} · shuffled from your unseen questions</p>
             <button
