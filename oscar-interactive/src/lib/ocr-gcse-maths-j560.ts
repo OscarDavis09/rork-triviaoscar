@@ -1,4 +1,4 @@
-import type { ExamRaceQuestion } from "./exam-race-question-bank";
+import { selectHundredQuestionSample, type ExamRaceQuestion } from "./exam-race-question-bank";
 
 /**
  * Original OCR GCSE Mathematics J560 practice bank.
@@ -226,5 +226,5 @@ const toQuestion = (draft: Draft, index: number): ExamRaceQuestion => {
   };
 };
 
-export const OCR_GCSE_MATHS_J560_QUESTIONS: ExamRaceQuestion[] = drafts.map(toQuestion).filter((_, index) => index % 4 === 0);
+export const OCR_GCSE_MATHS_J560_QUESTIONS: ExamRaceQuestion[] = selectHundredQuestionSample(drafts.map(toQuestion));
 export const OCR_GCSE_MATHS_J560_QUESTION_COUNT = OCR_GCSE_MATHS_J560_QUESTIONS.length;
