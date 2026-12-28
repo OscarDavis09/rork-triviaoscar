@@ -68,7 +68,7 @@ for (let i = 1; i <= 20; i += 1) {
 
   const factorA = i % 5 + 1;
   const factorB = i % 7 + 2;
-  number("Algebra", "factorising-quadratics", `Factorise x² + ${factorA + factorB}x + ${factorA * factorB}.`, `(x + ${factorA})(x + ${factorB})`, [`(x − ${factorA})(x − ${factorB})`, `(x + ${factorA})(x − ${factorB})`, `(x + ${factorA + 1})(x + ${factorB - 1})`], `The two numbers are ${factorA} and ${factorB}: they add to ${factorA + factorB} and multiply to ${factorA * factorB}. So the factorisation is (x + ${factorA})(x + ${factorB}).`, "Factorise a monic quadratic expression.", "Pearson 1MA1 Algebra: factorising quadratics", "Higher", "Challenging");
+  number("Algebra", "factorising-quadratics", `Factorise x² + ${factorA + factorB}x + ${factorA * factorB}.`, `(x + ${factorA})(x + ${factorB})`, [`(x − ${factorA})(x − ${factorB})`, `(x + ${factorA})(x − ${factorB})`, `(x + ${factorA + 2})(x + ${factorB + 2})`], `The two numbers are ${factorA} and ${factorB}: they add to ${factorA + factorB} and multiply to ${factorA * factorB}. So the factorisation is (x + ${factorA})(x + ${factorB}).`, "Factorise a monic quadratic expression.", "Pearson 1MA1 Algebra: factorising quadratics", "Higher", "Challenging");
 
   // Ratio, proportion and rates of change
   const ratioA = 2 + (i % 4);
@@ -111,7 +111,7 @@ for (let i = 1; i <= 20; i += 1) {
   // Statistics
   const values = [i + 1, i + 3, i + 5, i + 7];
   const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
-  number("Statistics", "averages", `Find the mean of ${values.join(", ")}.`, mean, [mean + 1, mean - 1, values[2]], `Add the four values to get ${values.reduce((sum, value) => sum + value, 0)}. Divide by 4: the mean is ${mean}.`, "Calculate the mean of a small data set.", "Pearson 1MA1 Statistics: averages and measures of spread");
+  number("Statistics", "averages", `Find the mean of ${values.join(", ")}.`, mean, [mean + 1, mean - 1, mean + 2], `Add the four values to get ${values.reduce((sum, value) => sum + value, 0)}. Divide by 4: the mean is ${mean}.`, "Calculate the mean of a small data set.", "Pearson 1MA1 Statistics: averages and measures of spread");
 
   const low = i + 2;
   const high = i + 14;
@@ -122,8 +122,8 @@ const toQuestion = (draft: Draft, index: number): ExamRaceQuestion => {
   const correct = String(draft.answer);
   const options = [correct, ...draft.distractors.map(String)];
   const uniqueOptions = [...new Set(options)];
-  for (let fallback = 1; uniqueOptions.length < 4; fallback += 1) {
-    uniqueOptions.push(`Not ${correct} (${fallback})`);
+  if (uniqueOptions.length < 4) {
+    throw new Error(`Pearson 1MA1 question ${index + 1} has fewer than four distinct options.`);
   }
   const selected = uniqueOptions.slice(0, 4);
   const rotation = index % 4;
