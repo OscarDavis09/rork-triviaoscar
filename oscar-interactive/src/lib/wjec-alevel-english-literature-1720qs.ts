@@ -112,6 +112,18 @@ const sets=[
 ["A strong unseen-text response should","build a coherent argument from close analysis","list techniques mechanically","avoid effects","assume the first reading is final","Analysis explains how choices shape meaning and response."]
 ]]
 ] as const;
+for(const row of [
+ ["A critic argues that a character's silence is more revealing than their speech.","test the claim against patterns of action, dialogue and omission","accept it without evidence","ignore the character's actions","treat silence as meaningless"],
+ ["Two narrators describe the same event in incompatible ways.","consider how perspective and reliability shape the reader's understanding","assume both accounts are fully objective","ignore the disagreement","replace analysis with biography"],
+ ["A recurring symbol changes meaning after a major event.","trace how the symbol's associations develop through the text","define the symbol once and never revisit it","assume its meaning is fixed by the title","count its repetitions only"],
+ ["A domestic setting appears to restrict a character's choices.","analyse how space, movement and relationships construct this restriction","treat the setting as decorative only","assume all domestic settings have the same meaning","ignore the text's context"],
+ ["An ending supports two plausible interpretations.","weigh both readings using structural and thematic evidence","choose the most unusual reading without support","assume the writer made a mistake","avoid making a judgement"],
+ ["A character's apparent transformation is challenged by the final scene.","consider whether the ending questions the permanence of change","ignore the final scene","assume no change occurred","treat the ending as unrelated"],
+ ["A critic links a text's form to its political meaning.","explain how formal choices shape representations of power","discuss politics without reference to form","assume form and content are unrelated","list terminology only"],
+ ["A retelling gives a marginalised figure the central narrative voice.","consider how the shift challenges inherited authority","assume the source is reproduced unchanged","ignore the new viewpoint","treat the narrator as historically neutral"],
+ ["The explicit message of a text conflicts with its recurring imagery.","analyse how the tension complicates the apparent position","accept the explicit message only","assume imagery is accidental","claim the text has no structure"],
+ ["Two critics disagree about a character's motives.","compare the evidence and assumptions supporting each interpretation","choose the critic with the longest quotation","assume both readings are equally supported","avoid the text"]
+])add("Critical approaches","evaluating-interpretations",row[0],row[1],row[2],row[3],row[4],`A well-supported critical interpretation should be tested against textual evidence and the work as a whole. ${row[1]}.`);
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const WJEC_ALEVEL_ENGLISH_LITERATURE_1720QS_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
