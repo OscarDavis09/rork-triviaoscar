@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AQA_GCSE_MATHS_QUESTIONS } from "@/lib/gcse-maths-aqa-8300";
 import { getVerifiedBankStatus } from "@/lib/exam-race-question-bank";
-import { EXAM_RACE_QUESTIONS_PER_ROUND, selectExamRaceRound } from "@/lib/exam-race-round";
+import { EXAM_RACE_QUESTIONS_PER_ROUND, selectExamRaceRound, selectIncorrectQuestions } from "@/lib/exam-race-round";
 import { calculateExamRaceScore } from "@/lib/exam-race-scoring";
 import { shuffleQuestionAnswers } from "@/lib/exam-race-answers";
 
@@ -313,6 +313,34 @@ export default function ExamRace() {
       EXAM_RACE_QUESTIONS_PER_ROUND,
     ).map((question) => shuffleQuestionAnswers(question, Math.random));
     setQuestions(round);
+    setIndex(0);
+    setScore(0);
+    setAnswers([]);
+    setSelected(null);
+    setTimeLeft(30);
+    setRaceTime(0);
+    setStreak(0);
+    setBestStreak(0);
+    setLastPoints(0);
+    setLastSpeedBonus(0);
+    setLastStreakBonus(0);
+    setQuestionReviews([]);
+    setRivalProfiles(createRivalProfiles());
+    setStage("playing");
+  };
+
+  const startRetryRace = () => {
+    const missed = selectIncorrectQuestions(questions, answers);
+    if (missed.length === 0) return;
+
+    const retryRound = selectExamRaceRound(
+      missed,
+      [],
+      Math.random,
+      missed.length,
+    ).map((question) => shuffleQuestionAnswers(question, Math.random));
+
+    setQuestions(retryRound);
     setIndex(0);
     setScore(0);
     setAnswers([]);
@@ -689,6 +717,15 @@ export default function ExamRace() {
                 ))}
               </div>
             </div>
+
+            {answers.some((answer) => !answer) && (
+              <button
+                onClick={startRetryRace}
+                className="mt-7 w-full rounded-xl border border-amber-400/50 bg-amber-400/10 py-4 font-black text-amber-200 hover:bg-amber-400/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+              >
+                RETRY {answers.filter((answer) => !answer).length} MISSED QUESTION{answers.filter((answer) => !answer).length === 1 ? "" : "S"} →
+              </button>
+            )}
 
             <button
               onClick={() => setStage("setup")}
