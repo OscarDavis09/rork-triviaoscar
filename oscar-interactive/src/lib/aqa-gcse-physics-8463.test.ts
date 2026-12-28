@@ -6,6 +6,8 @@ describe("AQA GCSE Physics 8463",()=>{
  it("contains 100 uniquely identified and uniquely worded questions",()=>{
   expect(AQA_GCSE_PHYSICS_8463_QUESTION_COUNT).toBe(100);
   expect(new Set(AQA_GCSE_PHYSICS_8463_QUESTIONS.map(q=>q.id)).size).toBe(100);
+  const duplicates = AQA_GCSE_PHYSICS_8463_QUESTIONS.filter((q,index,all)=>all.findIndex(other=>other.question===q.question)!==index).map(q=>`${q.id}: ${q.question}`);
+  expect(duplicates, duplicates.join(" || ")).toEqual([]);
   expect(new Set(AQA_GCSE_PHYSICS_8463_QUESTIONS.map(q=>q.question)).size).toBe(100);
  });
  it("covers all eight specification topics",()=>{
