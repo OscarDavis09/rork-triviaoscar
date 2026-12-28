@@ -71,7 +71,8 @@ function loadData(): PlayerData {
 }
 
 export default function TriviaOscarGame({ content }: { content?: GameContentData }) {
-  const c = content ?? DEFAULT_CONTENT;\n  const questionBank = c.questionBank?.length ? c.questionBank : QUESTIONS;
+  const c = content ?? DEFAULT_CONTENT;
+  const questionBank = c.questionBank?.length ? c.questionBank : QUESTIONS;
   const [data, setData] = useState<PlayerData>(() => emptyData());
   const [tab, setTab] = useState<"play" | "stats" | "awards" | "ranks">("play");
   const [game, setGame] = useState<GameState | null>(null);
