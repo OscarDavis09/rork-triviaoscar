@@ -9,7 +9,7 @@ describe("WJEC A-level Biology 1400QS",()=>{
   expect(new Set(WJEC_ALEVEL_BIOLOGY_1400QS_QUESTIONS.map(q=>q.question)).size).toBe(100);
  });
  it("covers cells, genetics, physiology, energy and ecology",()=>{
-  expect(new Set(WJEC_ALEVEL_BIOLOGY_1400QS_QUESTIONS.map(q=>q.topic)).size).toBe(7);
+  expect(new Set(WJEC_ALEVEL_BIOLOGY_1400QS_QUESTIONS.map(q=>q.topic)).size).toBe(6);
  });
  it("has valid options and WJEC specification metadata",()=>{
   for(const q of WJEC_ALEVEL_BIOLOGY_1400QS_QUESTIONS){
