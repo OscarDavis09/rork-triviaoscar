@@ -775,7 +775,7 @@ export default function ExamRace() {
             <div className="text-center">
               <div className="mb-3 text-6xl">{position === 1 ? "🏆" : position <= 5 ? "🥈" : "🏁"}</div>
               <h2 className="text-3xl font-black">RACE COMPLETE!</h2>
-              <p className="mt-2 text-slate-400">{level} · {subject}{usesBoardSpecificBank ? (usesAqaEnglishLanguageBank ? " · AQA 8700" : usesAqaMathsBank ? ` · AQA 8300 · ${tier}` : usesPearsonMathsBank ? ` · Pearson Edexcel 1MA1 · ${tier}` : ` · OCR J560 · ${tier}`) : " · General revision"}</p>
+              <p className="mt-2 text-slate-400">{level} · {subject}{usesBoardSpecificBank ? (usesOcrEnglishLanguageBank ? " · OCR J351" : usesAqaEnglishLanguageBank ? " · AQA 8700" : usesPearsonEnglishLanguageBank ? ` · Pearson Edexcel ${pearsonEnglishLanguageSpec}` : usesPearsonEnglishLiteratureBank ? " · Pearson Edexcel 1ET0" : usesPearsonBiologyBank ? " · Pearson Edexcel 1BI0" : usesPearsonChemistryBank ? " · Pearson Edexcel 1CH0" : usesPearsonPhysicsBank ? " · Pearson Edexcel 1PH0" : usesAqaMathsBank ? ` · AQA 8300 · ${tier}` : usesPearsonMathsBank ? ` · Pearson Edexcel 1MA1 · ${tier}` : " · OCR J560") : " · General revision"}</p>
               <p className="mt-6 text-5xl font-black text-cyan-300">{position}{position === 1 ? "st" : position === 2 ? "nd" : position === 3 ? "rd" : "th"}</p>
               <p className="mt-1 text-slate-400">out of 20 players</p>
               <p className="mt-5 text-2xl font-bold">{score.toLocaleString()} points</p>
