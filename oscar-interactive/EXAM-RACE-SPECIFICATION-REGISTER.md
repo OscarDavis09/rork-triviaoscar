@@ -49,7 +49,7 @@ Sources:
 | A-level | Chemistry | H432, H433 (A and B routes) |
 | A-level | Physics | H556, H557 (A and B routes) |
 
-**GCSE Maths bank planning:** `src/lib/ocr-gcse-maths-j560-spec.ts` records OCR's twelve topic areas, cumulative Foundation/Higher structure, three 100-mark 90-minute papers per tier, and official topic weightings. The 400-question J560 bank has not yet been written; it must follow OCR's topic weighting and tier progression rather than reuse another board's bank.
+**GCSE Maths bank:** `src/lib/ocr-gcse-maths-j560-spec.ts` records OCR's twelve topic areas, cumulative Foundation/Higher structure, three 100-mark 90-minute papers per tier, and official topic weightings. `src/lib/ocr-gcse-maths-j560.ts` now contains 400 OCR-specific questions across 40 families, with 340 Foundation and 60 Higher questions. The bank is connected to Exam Race; automated uniqueness, answer-option and worked-example checks are running. A full subject-expert review remains necessary before describing the content as editorially final.
 
 ## Pearson Edexcel
 
