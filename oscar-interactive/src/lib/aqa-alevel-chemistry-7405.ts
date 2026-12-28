@@ -123,7 +123,7 @@ const sets=[
 ["A multi-step synthesis can improve overall yield by","maximising the yield at each individual step","using the lowest yield in the first step","ignoring purification losses","increasing the number of unnecessary steps","Overall yield is the product of fractional yields at each stage."],
 ["A reflux condenser is used to","heat a reaction mixture for an extended time without losing volatile substances","distil a liquid into a separate flask","measure pH continuously","remove all water from a reaction","Reflux condenses vapours and returns them to the reaction flask."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [q,a,b,c,e,why] of rows)add(topic,subtopic,q,a,b,c,e,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const AQA_ALEVEL_CHEMISTRY_7405_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
