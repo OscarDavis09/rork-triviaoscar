@@ -72,6 +72,12 @@ function collectLeaves(value: unknown, path: string[], out: Leaf[]) {
 }
 
 function leafLabel(path: string[]): string {
+  const answerIndex = path.lastIndexOf("answers");
+  if (answerIndex >= 0 && /^\d+$/.test(path[answerIndex + 1] ?? "")) {
+    const option = Number(path[answerIndex + 1]) + 1;
+    const before = path.slice(0, answerIndex).map((seg) => /^\d+$/.test(seg) ? "#" + String(Number(seg) + 1) : KEY_LABELS[seg] ?? seg);
+    return [...before, option === 1 ? "Option 1 — correct answer" : `Option ${option}`].join(" · ");
+  }
   return path
     .map((seg) => {
       if (/^\d+$/.test(seg)) return "#" + String(Number(seg) + 1);
@@ -79,7 +85,6 @@ function leafLabel(path: string[]): string {
     })
     .join(" · ");
 }
-
 function getByPath(root: unknown, path: string[]): unknown {
   return path.reduce<unknown>((value, key) => value && typeof value === "object" ? (value as Record<string, unknown>)[key] : undefined, root);
 }
