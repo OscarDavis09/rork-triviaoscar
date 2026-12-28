@@ -1,10 +1,10 @@
 /**
  * Exam Race question-bank configuration.
  *
- * GCSE Mathematics subject content is common across the main awarding
- * organisations in England, Wales and Northern Ireland. Questions still
- * carry a board/specification tag where board-specific wording, tiering or
- * coverage matters. Never label a general question as board-specific.
+ * Question targets apply to each qualification + subject + exam-board
+ * combination, not to individual topics. Topic tags organise and balance
+ * the bank. Questions are original and specification-aligned; never label
+ * general revision questions as board-specific.
  */
 
 export type ExamBoard =
@@ -13,6 +13,8 @@ export type ExamBoard =
   | "OCR"
   | "WJEC / Eduqas"
   | "CCEA";
+
+export const EXAM_RACE_QUESTION_TARGET_PER_BOARD_SUBJECT_QUALIFICATION = 400;
 
 export type GcseMathsTopic = {
   id: string;
@@ -29,8 +31,9 @@ export const GCSE_MATHS_EXAM_BOARDS: ExamBoard[] = [
 ];
 
 /**
- * Detailed topic units are the level at which the 200-question target applies.
- * The six parent areas follow the shared GCSE Mathematics subject content.
+ * Topic tags organise the 400-question bank for each board. They are not
+ * separate 400-question targets. Foundation/Higher eligibility is tagged
+ * on each question in the question data.
  */
 export const GCSE_MATHS_TOPICS: GcseMathsTopic[] = [
   {
@@ -121,8 +124,6 @@ export const GCSE_MATHS_TOPICS: GcseMathsTopic[] = [
     ],
   },
 ];
-
-export const GCSE_MATHS_QUESTION_TARGET_PER_SUBTOPIC = 200;
 
 export const GCSE_MATHS_SPECIFICATION_REFERENCE = {
   sharedContent:
