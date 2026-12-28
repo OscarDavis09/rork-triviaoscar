@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GENERAL_EXAM_RACE_QUESTIONS } from "../components/ExamRace";
+import { GENERAL_EXAM_RACE_QUESTIONS } from "./exam-race-general-questions";
 
 const subjects = ["Maths", "English", "Biology", "Chemistry", "Physics"] as const;
 const levels = ["GCSE", "A-level"] as const;
