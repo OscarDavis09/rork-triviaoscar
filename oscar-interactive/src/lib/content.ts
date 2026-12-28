@@ -1,6 +1,7 @@
 // Editable site content: defaults live here in code; owner edits made on the hidden /edit page
 // are stored on the server and merged over these defaults.
 import { EXAM_RACE_QUESTION_BANKS } from "./exam-race-question-banks";
+import { GENERAL_EXAM_RACE_QUESTIONS } from "./exam-race-general-questions";
 export type MetricSet = { stb: number; mtro: number; arbb: number };
 export type StatItem = { label: string; value: string; sub: string };
 export type TableRow = { label: string; stb: string; mtro: string; arbb: string };
@@ -13,6 +14,7 @@ export type SiteContentData = {
   hubExamRaceSummary: string;
   examRaceCopy: Record<string, string>;
   examRaceQuestionBanks: { [key: string]: ContentJsonValue };
+  examRaceGeneralQuestions: ContentJsonValue[];
   hubBankSummary: string;
   homeHeroIntro: string;
   homeProjectsIntro: string;
@@ -71,6 +73,7 @@ export const DEFAULT_CONTENT: SiteContentData = {
     retrySingular: "RETRY MISSED QUESTION →", retryPlural: "RETRY MISSED QUESTIONS →"
   },
   examRaceQuestionBanks: EXAM_RACE_QUESTION_BANKS as unknown as { [key: string]: ContentJsonValue },
+  examRaceGeneralQuestions: GENERAL_EXAM_RACE_QUESTIONS as unknown as ContentJsonValue[],
   hubBankSummary:
     "An independent review of three small listed UK banks — Secure Trust, Metro and Arbuthnot — compared on margin, costs, capital and returns. Includes a Secure Trust deep dive, five recommendations, a what-if profitability tool and linked sources for every figure.",
   homeHeroIntro:
