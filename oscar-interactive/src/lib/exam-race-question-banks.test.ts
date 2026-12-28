@@ -33,6 +33,15 @@ describe("editable Exam Race question-bank registry", () => {
     expect(result?.[0]?.explanation).toBe("Editor test explanation");
   });
 
+  it("merges sparse saved edits over the unchanged bank", () => {
+    const key = Object.keys(EXAM_RACE_QUESTION_BANKS)[0]!;
+    const original = EXAM_RACE_QUESTION_BANKS[key]!;
+    const sparse = original.map((_, index) => index === 0 ? { question: "Sparse saved edit" } : null);
+    const result = getEditableExamRaceQuestionBank(key, { [key]: sparse });
+    expect(result?.[0]?.question).toBe("Sparse saved edit");
+    expect(result?.[1]?.question).toBe(original[1]?.question);
+  });
+
   it("falls back to the original bank if an edited question is malformed", () => {
     const key = Object.keys(EXAM_RACE_QUESTION_BANKS)[0]!;
     const original = EXAM_RACE_QUESTION_BANKS[key]!;
