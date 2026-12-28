@@ -40,6 +40,7 @@ Sources:
 |---|---|---|
 | GCSE | Maths | J560 |
 | GCSE | English Language | J351 |
+| GCSE | English Language | J351 |
 | GCSE | English Literature | J352 |
 | GCSE | Biology | J247, J257 (A and B routes) |
 | GCSE | Chemistry | J248, J258 (A and B routes) |
@@ -54,6 +55,8 @@ Sources:
 **GCSE Maths bank:** `src/lib/ocr-gcse-maths-j560-spec.ts` records OCR's twelve topic areas, cumulative Foundation/Higher structure, three 100-mark 90-minute papers per tier, and official topic weightings. `src/lib/ocr-gcse-maths-j560.ts` now contains 400 OCR-specific questions across 40 families, with 340 Foundation and 60 Higher questions. The bank is connected to Exam Race; automated uniqueness, answer-option and worked-example checks are running. A full subject-expert review remains necessary before describing the content as editorially final.
 
 ## Pearson Edexcel
+
+**GCSE English Language bank planning:** `src/lib/ocr-gcse-english-language-j351-spec.ts` records OCR's two 80-mark, two-hour papers, non-fiction versus literary-prose reading, writing tasks, spoken-language endorsement, AO weightings and June 2026 paper-layout changes. The 400-question J351 bank has not yet been written; it will use original unseen extracts and OCR-specific AO coverage.
 
 Official Pearson qualification and entry-code sources confirm these GCSE and A-level routes. Biology has two distinct A-level specifications (Biology A / Salters-Nuffield and Biology B), which must not be mixed in one bank.
 
