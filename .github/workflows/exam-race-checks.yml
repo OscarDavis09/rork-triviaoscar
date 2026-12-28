@@ -1,0 +1,37 @@
+name: Exam Race checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "oscar-interactive/**"
+      - ".github/workflows/exam-race-checks.yml"
+  push:
+    branches: [exam-race-redesign]
+    paths:
+      - "oscar-interactive/**"
+      - ".github/workflows/exam-race-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Unit tests, production build and TypeScript
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: oscar-interactive
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: oscar-interactive/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run unit tests, production build and TypeScript check
+        run: npm run build
