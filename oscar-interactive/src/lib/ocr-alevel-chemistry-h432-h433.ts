@@ -110,6 +110,18 @@ const sets=[
 ["The rate constant k generally changes when","temperature changes","initial concentration changes","a catalyst is added without changing mechanism","the reaction vessel is made larger at constant conditions","The rate constant depends on temperature and activation energy."],
 ["A buffer is most effective when","the concentrations of weak acid and conjugate base are similar","only strong acid is present","the solution contains no ions","the pH is always 7","Buffer capacity is greatest near pKa when conjugate pair concentrations are comparable."],
 ["A good practical evaluation should","identify limitations and suggest specific improvements","claim the method is perfect","ignore uncertainty","change results to fit the expected value","Evaluation considers uncertainty, limitations and realistic methodological improvements."]
+]],
+["Entropy and free energy","thermodynamic-feasibility",[
+["Entropy is a measure of","the dispersal of energy and the number of accessible arrangements","the total mass of a system","the rate of a reaction","the concentration of hydrogen ions","Entropy describes energy dispersal and the number of possible microscopic arrangements."],
+["For a reaction, Gibbs free energy change is calculated using","ΔG = ΔH − TΔS","ΔG = ΔH + TΔS","ΔG = TΔH − ΔS","ΔG = ΔS − TΔH","Gibbs free energy combines enthalpy and entropy contributions."],
+["A reaction is thermodynamically feasible at constant temperature and pressure when","ΔG is negative","ΔG is positive","ΔG is always zero","ΔH is positive in every case","A negative Gibbs free energy change indicates a feasible forward reaction."],
+["The units of entropy are commonly","J K−1 mol−1","kJ mol−1 only","mol dm−3","Pa m3","Molar entropy is expressed as energy per mole per kelvin."],
+["Increasing temperature makes the TΔS term","larger in magnitude for a fixed entropy change","equal to zero","independent of entropy change","always negative","The entropy contribution to Gibbs energy is proportional to absolute temperature."],
+["A reaction that produces more moles of gas often has","a positive entropy change","a negative entropy change in every case","zero entropy change","no enthalpy change","More gas particles generally provide more accessible arrangements and higher entropy."],
+["A Born-Haber cycle uses Hess's law to determine","lattice enthalpy","reaction rate constant","pH of a buffer","molecular dipole moment","Born-Haber cycles combine enthalpy changes for formation of an ionic solid."],
+["Lattice enthalpy of formation is the enthalpy change when","one mole of an ionic solid forms from its gaseous ions","one mole of gaseous ions forms from a solid","one mole of a gas condenses","one mole of atoms ionises","The formation definition describes gaseous ions combining to form one mole of ionic solid."],
+["Standard enthalpy of combustion is the enthalpy change when","one mole of a substance is completely burned in oxygen under standard conditions","one mole of a substance dissolves in water","one mole of ions forms from atoms","one mole of a compound is formed from its elements","Combustion enthalpy refers to complete burning of one mole of substance."],
+["The standard entropy change of a reaction is calculated using","sum of standard entropies of products minus sum for reactants","sum for reactants minus sum for products","products multiplied by reactants","enthalpy change divided by temperature","Entropy change is the products total minus the reactants total, with stoichiometric coefficients."]
 ]]
 ] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
