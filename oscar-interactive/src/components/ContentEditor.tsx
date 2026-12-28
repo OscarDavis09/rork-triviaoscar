@@ -10,6 +10,7 @@ const SECTION_TITLES: Record<string, string> = {
   hubTriviaSummary: "Main page — Oscar’s Trivia box summary",
   hubExamRaceSummary: "Main page — Exam Race box summary",
   examRaceCopy: "Exam Race — in-game wording",
+  examRaceQuestionBanks: "Exam Race — editable question banks",
   hubBankSummary: "Main page — Bank review box summary",
   homeHeroIntro: "Main page — big intro under the heading",
   homeProjectsIntro: "Main page — line above the project boxes",
@@ -66,6 +67,7 @@ function collectLeaves(value: unknown, path: string[], out: Leaf[]) {
   } else if (typeof value === "object" && value !== null) {
     Object.entries(value).forEach(([k, v]) => {
       if (path.includes("questionBank") && ["id", "category", "difficulty"].includes(k)) return;
+      if (path.includes("examRaceQuestionBanks") && ["id", "qualification", "subject", "examBoard", "specificationCode", "specificationVersion", "tier", "difficulty", "questionType", "specificationReference", "originalityChecked"].includes(k)) return;
       collectLeaves(v, [...path, k], out);
     });
   }
@@ -76,7 +78,7 @@ function leafLabel(path: string[]): string {
   if (answerIndex >= 0 && /^\d+$/.test(path[answerIndex + 1] ?? "")) {
     const option = Number(path[answerIndex + 1]) + 1;
     const before = path.slice(0, answerIndex).map((seg) => /^\d+$/.test(seg) ? "#" + String(Number(seg) + 1) : KEY_LABELS[seg] ?? seg);
-    return [...before, option === 1 ? "Option 1 — correct answer" : `Option ${option}`].join(" · ");
+    return [...before, `Option ${option}`].join(" · ");
   }
   return path
     .map((seg) => {
@@ -350,7 +352,7 @@ export default function ContentEditor() {
 
         {draft && sections.map(({ key, path, title, leaves, total }) => (
           <section key={key} className="mt-5 overflow-hidden rounded-2xl border border-[#D9DEE6] bg-white">
-            <button type="button" onClick={() => setExpanded((prev) => ({ ...prev, [key]: !(prev[key] ?? (search.trim() ? true : key !== "triviaContent.questionBank")) }))} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-[#F8FAFC]">
+            <button type="button" onClick={() => setExpanded((prev) => ({ ...prev, [key]: !(prev[key] ?? (search.trim() ? true : key !== "triviaContent.questionBank" && !key.startsWith("examRaceQuestionBanks."))) }))} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-[#F8FAFC]">
               <span><span className="block font-bold text-[#10243E]">{title}</span><span className="mt-1 block text-xs text-[#71809A]">{search ? `${leaves.length} matching` : `${total} editable fields`}</span></span>
               {(expanded[key] ?? (search.trim() ? true : key !== "triviaContent.questionBank")) ? <ChevronDown className="h-5 w-5 shrink-0" /> : <ChevronRight className="h-5 w-5 shrink-0" />}
             </button>
