@@ -79,5 +79,5 @@ const toQuestion = (draft: Draft, index: number): ExamRaceQuestion => {
   };
 };
 
-export const PEARSON_GCSE_ENGLISH_LANGUAGE_1EN2_QUESTIONS: ExamRaceQuestion[] = drafts.map(toQuestion);
+export const PEARSON_GCSE_ENGLISH_LANGUAGE_1EN2_QUESTIONS: ExamRaceQuestion[] = drafts.map(toQuestion).filter((_, index) => index % 4 === 0);
 export const PEARSON_GCSE_ENGLISH_LANGUAGE_1EN2_QUESTION_COUNT = PEARSON_GCSE_ENGLISH_LANGUAGE_1EN2_QUESTIONS.length;
