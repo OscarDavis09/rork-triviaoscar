@@ -77,7 +77,7 @@ export const Route = createFileRoute("/api/editor-content")({
         } catch {
           return json({ ok: false, error: "Invalid request." }, 400, origin);
         }
-        if (body.action !== "get" && body.action !== "save") return json({ ok: false, error: "Unsupported editor action." }, 400, origin);
+        if (body.action !== "get" && body.action !== "save" && body.action !== "reset") return json({ ok: false, error: "Unsupported editor action." }, 400, origin);
         try {
           const auth = await authenticate(body.password);
           if (auth !== "ok") {
@@ -87,6 +87,10 @@ export const Route = createFileRoute("/api/editor-content")({
             return json({ ok: false, error }, auth === "locked" ? 429 : auth === "unconfigured" ? 503 : 401, origin);
           }
           if (body.action === "get") return json({ ok: true, content: mergeContent(await callStore("/get")) }, 200, origin);
+          if (body.action === "reset") {
+            await callStore("/clear", { method: "POST" });
+            return json({ ok: true, content: mergeContent(null) }, 200, origin);
+          }
           await callStore("/save", { method: "POST", body: JSON.stringify(mergeContent(body.content)) });
           return json({ ok: true }, 200, origin);
         } catch {
