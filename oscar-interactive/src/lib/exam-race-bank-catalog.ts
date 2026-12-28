@@ -84,7 +84,7 @@ const CONFIRMED_SPECIFICATIONS: Partial<Record<CombinationKey, readonly string[]
   "A-level|Physics|OCR": ["H556", "H557"],
 
   "GCSE|Maths|Pearson Edexcel": ["1MA1"],
-  "GCSE|English Language|Pearson Edexcel": ["1EN0"],
+  "GCSE|English Language|Pearson Edexcel": ["1EN0", "1EN2"],
   "GCSE|English Literature|Pearson Edexcel": ["1ET0"],
   "GCSE|Biology|Pearson Edexcel": ["1BI0"],
   "GCSE|Chemistry|Pearson Edexcel": ["1CH0"],
