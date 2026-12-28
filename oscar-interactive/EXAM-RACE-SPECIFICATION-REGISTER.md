@@ -490,3 +490,12 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers child language acquisition, regional and social variation, gender and identity, historical and semantic change, standardisation and World Englishes, institutional power, spoken discourse, research methods and corpus analysis.
 - The bank is connected to the Pearson Edexcel A-level English Language selector and gated by the common 100-question readiness check.
 - Source: Pearson Edexcel A-level English Language 9EN0 specification: https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/english-language-2015.html
+
+
+## Pearson Edexcel A-level English Literature 9ET0
+
+- Specification: Pearson Edexcel A-level English Literature 9ET0.
+- The 100-question bank covers literary forms and genres, poetic structure, prose narrative, drama and stagecraft, figurative language, literary context, critical approaches, comparative methods and independent/unseen analysis.
+- Questions focus on transferable literary analysis rather than assuming a particular centre's set-text choices.
+- The bank is connected to the Pearson Edexcel A-level English Literature selector and gated by the common 100-question readiness check.
+- Source: Pearson Edexcel A-level English Literature 9ET0 specification: https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/english-literature-2015.html
