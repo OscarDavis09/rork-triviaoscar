@@ -129,7 +129,7 @@ Sources:
 | A-level | Chemistry | A410QS |
 | A-level | Physics | A420QS |
 
-The current verification pass has not confirmed separate Eduqas GCSE Biology, Chemistry or Physics qualifications, nor Eduqas A-level Mathematics. Those combinations remain unconfirmed rather than borrowing WJEC or another board's specification.
+The current Eduqas qualification catalogue review found no separate Eduqas GCSE Biology, Chemistry or Physics qualifications, and no Eduqas A-level Mathematics qualification. These four routes are recorded as **not offered** in the machine-readable catalogue, rather than being confused with routes that exist but still need specification-code verification. Do not borrow WJEC or another board's specification.
 
 ## CCEA (Northern Ireland)
 
