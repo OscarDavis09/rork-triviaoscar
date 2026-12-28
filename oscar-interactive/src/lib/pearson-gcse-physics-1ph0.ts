@@ -42,7 +42,7 @@ for(let i=0;i<10;i++){
 
 const waveData=[
  ["sound wave",2,340],["water wave",4,1.5],["radio wave",3,3e8],["ultrasound wave",0.5,1500],["wave on a rope",2.5,4],
- ["microwave",0.01,3e8],["seismic wave",5,6000],["light wave",6e-7,3e8],["ripple tank wave",0.2,0.8],["ultrasound in tissue",1e-3,1540],
+ ["microwave",3e10,3e8],["seismic wave",5,6000],["light wave",5e14,3e8],["ripple tank wave",0.2,0.8],["ultrasound in tissue",1e6,1540],
 ] as const;
 for(let i=0;i<10;i++){
  const [kind,frequency,waveSpeed]=waveData[i],wavelength=waveSpeed/frequency;
