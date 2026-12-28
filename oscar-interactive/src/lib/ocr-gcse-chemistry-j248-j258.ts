@@ -109,7 +109,8 @@ const sets=[
 ["In a chemical test, hydrogen gas is identified by","a squeaky pop with a lit splint","turning limewater milky","relighting a glowing splint","bleaching damp litmus paper","Hydrogen burns with a characteristic squeaky pop."],
 ["Carbon dioxide is identified because it","turns limewater cloudy","relights a glowing splint","makes a squeaky pop","turns blue cobalt chloride paper pink","Carbon dioxide reacts with limewater to form insoluble calcium carbonate."],
 ["Why should a practical investigation repeat measurements?","To improve reliability and identify anomalous results.","To guarantee the expected result.","To change the independent variable each time.","To remove the need for controls.","Repeats help assess consistency and reveal unusual measurements."],
-["A fair test changes","one independent variable while controlling other relevant factors","all variables at once","only the measured result","no variables","Changing one factor at a time helps identify its effect."],
+["A fair test changes","one independent variable while controlling other relevant factors","all variables at once","only the measured result","no variables","Changing one factor at a time helps identify its effect."]
+]],
 ["Quantitative chemistry","formulae-and-amounts",[
 ["Relative formula mass is calculated by","adding the relative atomic masses of all atoms in the formula","multiplying the atomic numbers","subtracting the number of neutrons","dividing the formula by its charge","Relative formula mass is the sum of the relative atomic masses in a formula unit."],
 ["The relative formula mass of CO2 is","44","28","32","12","Carbon contributes 12 and two oxygen atoms contribute 32, giving 44."],
