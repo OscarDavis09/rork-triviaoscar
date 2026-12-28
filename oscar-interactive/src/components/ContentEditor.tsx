@@ -5,6 +5,7 @@ import type { SiteContentData } from "@/lib/content";
 import { getEditorContent, resetContent, saveContent, verifyPassword } from "@/lib/content.functions";
 
 const SESSION_KEY = "oi-edit-password";
+const TRIVIA_SESSION_KEY = "oi-trivia-edit-password";
 
 const SECTION_TITLES: Record<string, string> = {
   hubTriviaSummary: "Main page — Oscar’s Trivia box summary",
@@ -191,8 +192,8 @@ export default function ContentEditor() {
     }
   }
 
-  async function connectTrivia() {
-    const pw = triviaPassword.trim();
+  async function connectTrivia(savedPassword?: string) {
+    const pw = (savedPassword ?? triviaPassword).trim();
     if (!pw) return;
     setTriviaConnecting(true);
     try {
@@ -204,13 +205,16 @@ export default function ContentEditor() {
       const result = await response.json() as { ok?: boolean; content?: Record<string, unknown>; error?: string };
       if (response.ok && result.ok && result.content) {
         setDraft((current) => current ? { ...current, triviaContent: result.content as SiteContentData["triviaContent"] } : current);
+        sessionStorage.setItem(TRIVIA_SESSION_KEY, pw);
         setTriviaConnected(true);
         setMessage("Oscar’s Trivia is connected. Its wording is now loaded into this editor.");
       } else {
+        sessionStorage.removeItem(TRIVIA_SESSION_KEY);
         setTriviaConnected(false);
         setMessage("Oscar’s Trivia did not accept that password: " + (result.error ?? "check the password and try again."));
       }
     } catch {
+      sessionStorage.removeItem(TRIVIA_SESSION_KEY);
       setTriviaConnected(false);
       setMessage("Oscar’s Trivia could not be reached. Its editor API may not be deployed yet.");
     } finally {
@@ -279,6 +283,7 @@ export default function ContentEditor() {
 
   function onSignOut() {
     sessionStorage.removeItem(SESSION_KEY);
+    sessionStorage.removeItem(TRIVIA_SESSION_KEY);
     setPassword("");
     setTriviaPassword("");
     setTriviaConnected(false);
