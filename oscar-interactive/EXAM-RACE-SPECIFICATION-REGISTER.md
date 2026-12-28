@@ -474,3 +474,11 @@ A combination remains unavailable for board-specific play until:
 - The current bank focuses on shared core biological concepts across both routes; route-specific enrichment still requires a separate specification-level audit.
 - The bank is connected to the Pearson Edexcel A-level Biology selector and gated by the common 100-question readiness check.
 - Sources: Pearson Edexcel Biology A 9BI0 and Biology B 9BN0 specifications: https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/biology-a-2015.html and https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/biology-b-2015.html
+
+
+## Pearson Edexcel A-level Mathematics 9MA0
+
+- Specification: Pearson Edexcel A-level Mathematics 9MA0.
+- The 100-question bank covers algebra and functions, coordinate geometry, sequences and series, trigonometry, differentiation, integration, exponentials and logarithms, vectors, probability and statistics, and mechanics.
+- The bank is connected to the Pearson Edexcel A-level Mathematics selector and gated by the common 100-question readiness check.
+- Source: Pearson Edexcel A-level Mathematics 9MA0 specification: https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/mathematics-2017.html
