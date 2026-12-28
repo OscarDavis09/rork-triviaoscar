@@ -93,7 +93,7 @@ describe("Exam Race bank catalogue", () => {
     expect(getExamRaceCatalogEntry("A-level", "Biology", "Eduqas")?.specificationCodes)
       .toEqual(["A400QS"]);
     expect(getExamRaceCatalogEntry("GCSE", "Biology", "Eduqas")?.availability)
-      .toBe("awaiting-confirmation");
+      .toBe("not-offered");
     expect(getExamRaceCatalogEntry("GCSE", "English Language", "WJEC")?.availability)
       .toBe("awaiting-confirmation");
   });
