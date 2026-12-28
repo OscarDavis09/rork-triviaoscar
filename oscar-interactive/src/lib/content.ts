@@ -262,14 +262,17 @@ function isRecord(v: unknown): v is Record<string, unknown> {
 
 function mergeInto(base: unknown, override: unknown): unknown {
   if (Array.isArray(base)) {
-    if (!Array.isArray(override)) return base;
-    return base.map((item, i) => (i < override.length ? mergeInto(item, override[i]) : item));
+    const changes = Array.isArray(override) ? override : [];
+    return base.map((item, index) => mergeInto(item, index < changes.length ? changes[index] : undefined));
   }
   if (isRecord(base)) {
-    if (!isRecord(override)) return base;
-    const out: Record<string, unknown> = { ...base };
-    for (const key of Object.keys(override)) {
-      out[key] = key in base ? mergeInto(base[key], override[key]) : override[key];
+    const changes = isRecord(override) ? override : {};
+    const out: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(base)) {
+      out[key] = mergeInto(value, key in changes ? changes[key] : undefined);
+    }
+    for (const key of Object.keys(changes)) {
+      if (!(key in base)) out[key] = changes[key];
     }
     return out;
   }
