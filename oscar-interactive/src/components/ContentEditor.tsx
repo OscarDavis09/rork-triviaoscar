@@ -96,6 +96,8 @@ export default function ContentEditor() {
   const [search, setSearch] = useState("");
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [triviaConnected, setTriviaConnected] = useState(false);
+  const [triviaPassword, setTriviaPassword] = useState("");
+  const [triviaConnecting, setTriviaConnecting] = useState(false);
 
   async function tryPassword(pw: string): Promise<boolean> {
     const res = await verifyPassword({ data: { password: pw } });
@@ -114,6 +116,7 @@ export default function ContentEditor() {
     }
     sessionStorage.setItem(SESSION_KEY, pw);
     setPassword(pw);
+    setTriviaPassword(pw);
     setAuthed(true);
     setMessage("");
     const current = await getContent();
@@ -158,6 +161,33 @@ export default function ContentEditor() {
     }
   }
 
+  async function connectTrivia() {
+    const pw = triviaPassword.trim();
+    if (!pw) return;
+    setTriviaConnecting(true);
+    try {
+      const response = await fetch("https://triviaoscar.rork.app/api/editor-content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "get", password: pw }),
+      });
+      const result = await response.json() as { ok?: boolean; content?: Record<string, unknown>; error?: string };
+      if (response.ok && result.ok && result.content) {
+        setDraft((current) => current ? { ...current, triviaContent: result.content as SiteContentData["triviaContent"] } : current);
+        setTriviaConnected(true);
+        setMessage("Oscar’s Trivia is connected. Its wording is now loaded into this editor.");
+      } else {
+        setTriviaConnected(false);
+        setMessage("Oscar’s Trivia did not accept that password: " + (result.error ?? "check the password and try again."));
+      }
+    } catch {
+      setTriviaConnected(false);
+      setMessage("Oscar’s Trivia could not be reached. Its editor API may not be deployed yet.");
+    } finally {
+      setTriviaConnecting(false);
+    }
+  }
+
   async function onSave() {
     if (!draft) return;
     setBusy(true);
@@ -174,7 +204,7 @@ export default function ContentEditor() {
       const triviaResponse = await fetch("https://triviaoscar.rork.app/api/editor-content", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "save", password, content: draft.triviaContent }),
+        body: JSON.stringify({ action: "save", password: triviaPassword || password, content: draft.triviaContent }),
       });
       const triviaResult = await triviaResponse.json() as { ok?: boolean; error?: string };
       setMessage(triviaResponse.ok && triviaResult.ok
@@ -204,6 +234,8 @@ export default function ContentEditor() {
   function onSignOut() {
     sessionStorage.removeItem(SESSION_KEY);
     setPassword("");
+    setTriviaPassword("");
+    setTriviaConnected(false);
     setAuthed(false);
     setDraft(null);
     setMessage("");
@@ -263,9 +295,24 @@ export default function ContentEditor() {
 
       <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
         <p className="leading-relaxed text-[#3D4A5E]">
-          Edit registered wording and figures across the main website, Exam Race, bank review and Oscar’s Trivia. New registered content fields appear automatically. Both apps keep their existing content stores; the same editor password must be configured on both apps for the unified save to work.
+          Edit registered wording and figures across the main website, Exam Race, bank review and Oscar’s Trivia. New registered content fields appear automatically. Both apps keep their existing content stores. If they use different passwords, enter the Oscar’s Trivia password below to connect it.
         </p>
         <p className="mt-3 text-xs font-medium text-[#71809A]" role="status">Oscar’s Trivia connection: {triviaConnected ? "connected" : "not connected — check password and deployment"}</p>
+        {!triviaConnected && (
+          <div className="mt-4 flex flex-wrap items-end gap-3 rounded-2xl border border-[#D9DEE6] bg-white p-4">
+            <div className="min-w-[220px] flex-1">
+              <label htmlFor="trivia-editor-password" className="block text-sm font-semibold text-[#10243E]">Oscar’s Trivia editor password</label>
+              <input id="trivia-editor-password" type="password" autoComplete="current-password" value={triviaPassword}
+                onChange={(e) => setTriviaPassword(e.target.value)}
+                placeholder="Use the same password or its separate password"
+                className="mt-1.5 w-full rounded-xl border border-[#D9DEE6] px-3 py-2.5 outline-none focus:border-[#0E7C7B]" />
+            </div>
+            <button type="button" onClick={() => void connectTrivia()} disabled={busy || triviaConnecting || !triviaPassword.trim()}
+              className="rounded-full bg-[#10243E] px-5 py-2.5 font-semibold text-white disabled:opacity-50">
+              {triviaConnecting ? "Connecting…" : "Connect Oscar’s Trivia"}
+            </button>
+          </div>
+        )}
         {message && <p className="mt-4 rounded-xl bg-[#E9F4F3] px-4 py-3 text-sm font-medium text-[#0B4F4E]" role="status">{message}</p>}
 
         {draft && (
