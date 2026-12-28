@@ -382,6 +382,10 @@ type Stage = "setup" | "playing" | "feedback" | "results";
 
 export default function ExamRace({ content }: { content?: SiteContentData }) {
   const copy = (key: string, fallback: string) => content?.examRaceCopy?.[key] || fallback;
+  const displaySubject = (value: string) => copy("subject" + value.replace(/[^A-Za-z0-9]/g, ""), value);
+  const displayBoard = (value: string) => copy("board" + value.replace(/[^A-Za-z0-9]/g, ""), value);
+  const displayLevel = (value: "GCSE" | "A-level") => copy(value === "GCSE" ? "gcseLabel" : "aLevelLabel", value);
+  const displayTier = (value: "Foundation" | "Higher") => copy(value === "Foundation" ? "foundationTier" : "higherTier", value);
   const [level, setLevel] = useState<"GCSE" | "A-level">("GCSE");
   const [subject, setSubject] = useState("Maths");
   const [examBoard, setExamBoard] = useState("AQA");
