@@ -296,20 +296,14 @@ function PodiumGame({ metrics }: { metrics: Metric[] }) {
 
 // ---------------------------------------------------------------- Where does the pound go?
 
-function PoundSplit() {
-  const bank: Record<BankKey, { income: number; costs: number; impairments: number; profit: number }> = {
-    stb: { income: 100, costs: 45.2, impairments: 7.0, profit: 47.8 },
-    mtro: { income: 100, costs: 72.5, impairments: 1.6, profit: 25.9 },
-    arbb: { income: 100, costs: 86.9, impairments: 1.5, profit: 11.6 },
-  };
-
+function PoundSplit({ split, bankNames, copy }: { split: Record<BankKey, { income: number; costs: number; impairments: number; profit: number }>; bankNames: Record<BankKey, string>; copy: Record<string, string> }) {
   const [selected, setSelected] = useState<BankKey>("stb");
-  const b = bank[selected];
+  const b = split[selected];
 
   const segments = [
-    { label: "Running costs", value: b.costs, color: "#C98A1B" },
-    { label: "Bad-loan charges", value: b.impairments, color: "#C0392B" },
-    { label: "Profit before tax", value: b.profit, color: "#0E7C7B" },
+    { label: copy.splitCosts || "Running costs", value: b.costs, color: "#C98A1B" },
+    { label: copy.splitImpairments || "Bad-loan charges", value: b.impairments, color: "#C0392B" },
+    { label: copy.splitProfit || "Profit before tax", value: b.profit, color: "#0E7C7B" },
   ];
 
   return (
@@ -321,16 +315,16 @@ function PoundSplit() {
             onClick={() => setSelected(k)}
             className={"rounded-full border px-4 py-1.5 text-sm font-semibold transition " + (selected === k ? "border-[#10243E] bg-[#10243E] text-white" : "border-[#D9DEE6] bg-white text-[#3D4A5E] hover:border-[#10243E]")}
           >
-            {BANKS[k].name}
+            {bankNames[k]}
           </button>
         ))}
       </div>
 
       <p className="mt-4 text-sm leading-relaxed text-[#3D4A5E]">
-        Out of every <strong>£1</strong> these three banks earned in 2025, here is where it went. The pill shows the split; hover or tap each segment for the exact figure.
+        {copy.splitIntro || "Out of every £1 these three banks earned in 2025, here is where it went. The pill shows the split; hover or tap each segment for the exact figure."}
       </p>
 
-      <div className="mt-5 flex h-14 w-full overflow-hidden rounded-full" role="img" aria-label={"Split of each £1 of income for " + BANKS[selected].name}>
+      <div className="mt-5 flex h-14 w-full overflow-hidden rounded-full" role="img" aria-label={"Split of each £1 of income for " + bankNames[selected]}>
         {segments.map((s) => (
           <div
             key={s.label}
@@ -355,11 +349,10 @@ function PoundSplit() {
       </div>
 
       <p className="mt-4 rounded-xl bg-[#F2F6F9] p-4 text-sm leading-relaxed text-[#3D4A5E]">
-        Arbuthnot keeps just <strong>11.6p</strong> of each pound after costs and bad-loan charges — against Secure Trust's <strong>47.8p</strong>.
-        That gap is what "cost-to-income" means in practice, and why Metro's cheapest-in-the-high-street deposits matter: they are the raw material every other cost has to fit around.
+        {copy.splitAnalysis || "Arbuthnot keeps just 11.6p of each pound after costs and bad-loan charges — against Secure Trust’s 47.8p. That gap is what cost-to-income means in practice, and why Metro’s cheapest-in-the-high-street deposits matter: they are the raw material every other cost has to fit around."}
       </p>
       <p className="mt-2 text-xs leading-relaxed text-[#71809A]">
-        Illustrative split from FY2025 reported figures: STB continuing (cost-to-income 45.2%, cost of risk 1.0%), Metro underlying (2026 guidance midpoint 72.5%, cost of risk 0.16%), Arbuthnot calculated (86.9%, ~£2.5m impairments on £169.5m income).
+        {copy.splitNote || "Illustrative split from FY2025 reported figures: STB continuing (cost-to-income 45.2%, cost of risk 1.0%), Metro underlying (2026 guidance midpoint 72.5%, cost of risk 0.16%), Arbuthnot calculated (86.9%, ~£2.5m impairments on £169.5m income)."}
       </p>
     </div>
   );
@@ -562,6 +555,19 @@ export function MiniGames({ content }: { content: SiteContentData }) {
   const rawEvents = content.bankCopy.gameEvents;
   const events = Array.isArray(rawEvents) && rawEvents.every((event) => event && typeof event === "object" && !Array.isArray(event) && typeof event.headline === "string" && typeof event.detail === "string" && Array.isArray(event.options) && event.options.every((option) => option && typeof option === "object" && typeof option.label === "string" && typeof option.result === "string" && typeof option.pbt === "number" && typeof option.cor === "number" && typeof option.cet1 === "number"))
     ? rawEvents as unknown as typeof EVENTS : EVENTS;
+  const splitDefault = {
+    stb: { income: 100, costs: 45.2, impairments: 7, profit: 47.8 },
+    mtro: { income: 100, costs: 72.5, impairments: 1.6, profit: 25.9 },
+    arbb: { income: 100, costs: 86.9, impairments: 1.5, profit: 11.6 },
+  };
+  const rawSplit = content.bankCopy.gameSplit;
+  const split = rawSplit && typeof rawSplit === "object" && !Array.isArray(rawSplit) ? rawSplit as typeof splitDefault : splitDefault;
+  const bankNames = {
+    stb: text("chartBankStb", "Secure Trust Bank"),
+    mtro: text("chartBankMetro", "Metro Bank"),
+    arbb: text("chartBankArb", "Arbuthnot"),
+  };
+  const copy = content.bankCopy as Record<string, string>;
   return (
     <div className="space-y-6">
       <GameCard
@@ -588,7 +594,7 @@ export function MiniGames({ content }: { content: SiteContentData }) {
         title={text("gamePoundTitle", "Follow the pound")}
         blurb={text("gamePoundBlurb", "Every £1 a bank earns is split three ways: running costs, bad-loan charges and profit. Switch banks and watch the balance shift.")}
       >
-        <PoundSplit />
+        <PoundSplit split={split} bankNames={bankNames} copy={copy} />
       </GameCard>
 
       <GameCard
