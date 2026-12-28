@@ -535,7 +535,7 @@ export default function ExamRace() {
               </div>
               <div className="text-right">
                 <p className="text-xs uppercase tracking-wider text-slate-400">Time available</p>
-                <p aria-live="polite" className="text-3xl font-black tabular-nums text-white">
+                <p className="text-3xl font-black tabular-nums text-white">
                   {stage === "feedback" ? "—" : `${timeLeft}s`}
                 </p>
               </div>
