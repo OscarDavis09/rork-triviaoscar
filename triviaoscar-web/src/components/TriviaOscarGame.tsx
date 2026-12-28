@@ -529,13 +529,13 @@ function Home({ content, data, onPlay, onToggle, onMixAll }: {
       </section>
 
       <p className="flex items-center gap-2 pt-1 text-xs text-[#A39DB0]">
-        <Timer className="h-4 w-4 shrink-0" /> {content.footerLine} {questionBank.length} questions
+        <Timer className="h-4 w-4 shrink-0" /> {content.footerLine} {content.questionBank?.length ?? QUESTIONS.length} questions
       </p>
 
       <section className="space-y-3 border-t border-white/10 pt-5 text-[15px] leading-relaxed text-[#CFC9DC]" aria-label={content.aboutHeading}>
         <h2 className="text-xl font-bold text-white">{content.aboutHeading}</h2>
         <p>
-          {content.aboutPara1} {questionBank.length} {content.aboutPara2}</p>
+          {content.aboutPara1} {content.questionBank?.length ?? QUESTIONS.length} {content.aboutPara2}</p>
         <h2 className="pt-1 text-xl font-bold text-white">{content.howHeading}</h2>
         <p>
           {content.howPara}</p>
