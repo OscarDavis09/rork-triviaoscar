@@ -9,7 +9,7 @@ describe("Pearson Edexcel A-level Mathematics 9MA0",()=>{
   expect(new Set(PEARSON_ALEVEL_MATHS_9MA0_QUESTIONS.map(q=>q.question)).size).toBe(100);
  });
  it("covers pure mathematics, statistics and mechanics",()=>{
-  expect(new Set(PEARSON_ALEVEL_MATHS_9MA0_QUESTIONS.map(q=>q.topic)).toEqual(new Set(["Pure mathematics","Statistics and mechanics"]));
+  expect(new Set(PEARSON_ALEVEL_MATHS_9MA0_QUESTIONS.map(q=>q.topic))).toEqual(new Set(["Pure mathematics","Statistics and mechanics"]));
  });
  it("has valid options and Pearson specification metadata",()=>{
   for(const q of PEARSON_ALEVEL_MATHS_9MA0_QUESTIONS){
