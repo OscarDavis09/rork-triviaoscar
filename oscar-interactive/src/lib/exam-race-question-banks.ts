@@ -113,3 +113,29 @@ export const EXAM_RACE_QUESTION_BANKS: Record<string, ExamRaceQuestion[]> = {
   "pearson-gcse-physics-1ph0": PEARSON_GCSE_PHYSICS_1PH0_QUESTIONS,
   "pearson-gcse-english-literature-1et0": PEARSON_GCSE_ENGLISH_LITERATURE_1ET0_QUESTIONS,
 };
+
+export function isEditableExamRaceQuestionBank(value: unknown): value is ExamRaceQuestion[] {
+  return Array.isArray(value) && value.length > 0 && value.every((item) => {
+    if (!item || typeof item !== "object" || Array.isArray(item)) return false;
+    const question = item as Record<string, unknown>;
+    const answers = question.answers;
+    const correctAnswerIndex = question.correctAnswerIndex;
+    return typeof question.question === "string"
+      && typeof question.explanation === "string"
+      && typeof question.learningObjective === "string"
+      && typeof question.topic === "string"
+      && typeof question.subtopic === "string"
+      && Array.isArray(answers) && answers.length === 4 && answers.every((answer) => typeof answer === "string")
+      && typeof correctAnswerIndex === "number" && Number.isInteger(correctAnswerIndex) && correctAnswerIndex >= 0 && correctAnswerIndex < 4;
+  });
+}
+
+export function getEditableExamRaceQuestionBank(
+  key: string,
+  overrides?: Record<string, unknown>,
+): ExamRaceQuestion[] | undefined {
+  const fallback = EXAM_RACE_QUESTION_BANKS[key];
+  if (!fallback) return undefined;
+  const override = overrides?.[key];
+  return isEditableExamRaceQuestionBank(override) ? override : fallback;
+}
