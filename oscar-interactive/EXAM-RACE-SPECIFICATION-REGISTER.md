@@ -508,3 +508,12 @@ A combination remains unavailable for board-specific play until:
 - The bank is connected to the OCR GCSE Biology selector and gated by the common 100-question readiness check.
 - The two specifications have distinct topic structures and some route-specific content. The shared bank should not be described as comprehensive route-specific coverage; a future selector for Biology A versus Biology B would allow dedicated question sets.
 - Official sources: https://www.ocr.org.uk/qualifications/gcse/gateway-science-suite-biology-a-j247-from-2016/ and https://www.ocr.org.uk/qualifications/gcse/twenty-first-century-science-suite-biology-b-j257-from-2016/
+
+
+## OCR GCSE Chemistry A (J248) and Chemistry B (J258)
+
+- Specifications: OCR GCSE Chemistry A (Gateway Science) J248 and Chemistry B (Twenty First Century Science) J258.
+- The 100-question bank covers shared GCSE chemistry foundations: particles and atomic structure, periodic trends, bonding and materials, reactions and equations, acids and salts, electrolysis, rates and energetics, metals and extraction, organic chemistry, environmental chemistry, analysis and practical skills.
+- The bank is connected to the OCR GCSE Chemistry selector and gated by the common 100-question readiness check.
+- The two specifications have distinct topic structures and some route-specific content. The shared bank should not be described as comprehensive route-specific coverage; a future selector for Chemistry A versus Chemistry B would allow dedicated question sets.
+- Official sources: https://www.ocr.org.uk/qualifications/gcse/gateway-science-suite-chemistry-a-j248-from-2016/ and https://www.ocr.org.uk/qualifications/gcse/twenty-first-century-science-suite-chemistry-b-j258-from-2016/
