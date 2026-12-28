@@ -621,8 +621,10 @@ export default function ExamRace() {
                   {selected === -1 ? "Time is up. Take a look at the explanation." : selected === current.correct ? "Correct! Great work." : "Not quite. Keep going!"}
                 </p>
                 {selected !== -1 && selected === current.correct && (
-                  <p className="mb-1 text-sm font-bold text-cyan-300">+{lastPoints.toLocaleString()} points earned</p>
-                  <p className="mb-2 text-xs text-slate-400">500 base · +{lastSpeedBonus} speed bonus · +{lastStreakBonus} streak bonus</p>
+                  <>
+                    <p className="mb-1 text-sm font-bold text-cyan-300">+{lastPoints.toLocaleString()} points earned</p>
+                    <p className="mb-2 text-xs text-slate-400">500 base · +{lastSpeedBonus} speed bonus · +{lastStreakBonus} streak bonus</p>
+                  </>
                 )}
                 {selected !== -1 && selected !== current.correct && (
                   <p className="mb-2 text-sm text-slate-400">No points this time — there is no penalty beyond missing this question.</p>
