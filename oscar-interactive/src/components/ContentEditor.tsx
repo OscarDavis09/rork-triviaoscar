@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Lock, RotateCcw, Save, LogOut, Search, ChevronDown, ChevronRight } from "lucide-react";
 
 import type { SiteContentData } from "@/lib/content";
@@ -88,6 +88,24 @@ function collectLeaves(value: unknown, path: string[], out: Leaf[]) {
       collectLeaves(v, [...path, k], out);
     });
   }
+}
+
+
+function updateByPath(root: SiteContentData, path: string[], raw: string, isNumber: boolean): SiteContentData {
+  const next = { ...root } as SiteContentData;
+  let source: unknown = root;
+  let target: unknown = next;
+  for (let i = 0; i < path.length - 1; i++) {
+    const key = path[i] as string;
+    const sourceChild = (source as Record<string, unknown>)[key];
+    const targetChild = Array.isArray(sourceChild) ? [...sourceChild] : { ...(sourceChild as Record<string, unknown>) };
+    (target as Record<string, unknown>)[key] = targetChild;
+    source = sourceChild;
+    target = targetChild;
+  }
+  const last = path[path.length - 1] as string;
+  (target as Record<string, unknown>)[last] = isNumber ? Number(raw) : raw;
+  return next;
 }
 
 function leafLabel(path: string[]): string {
@@ -295,19 +313,19 @@ export default function ContentEditor() {
     setMessage("");
   }
 
-  const sections = useMemo(() => {
-    const specs = Object.keys(draft ?? {}).flatMap((key) => {
-      if (key === "triviaContent" && draft?.triviaContent && typeof draft.triviaContent === "object") {
-        return Object.keys(draft.triviaContent).map((subkey) => ({ key: key + "." + subkey, path: [key, subkey] }));
+  // Defer the expensive 5,600-question index while the user is typing.\n  const deferredDraft = useDeferredValue(draft);\n  const deferredSearch = useDeferredValue(search);\n\n  const sections = useMemo(() => {
+    const specs = Object.keys(deferredDraft ?? {}).flatMap((key) => {
+      if (key === "triviaContent" && deferredDraft?.triviaContent && typeof deferredDraft.triviaContent === "object") {
+        return Object.keys(deferredDraft.triviaContent).map((subkey) => ({ key: key + "." + subkey, path: [key, subkey] }));
       }
-      if (key === "examRaceQuestionBanks" && draft?.examRaceQuestionBanks && typeof draft.examRaceQuestionBanks === "object") {
-        return Object.keys(draft.examRaceQuestionBanks).map((subkey) => ({ key: key + "." + subkey, path: [key, subkey] }));
+      if (key === "examRaceQuestionBanks" && deferredDraft?.examRaceQuestionBanks && typeof deferredDraft.examRaceQuestionBanks === "object") {
+        return Object.keys(deferredDraft.examRaceQuestionBanks).map((subkey) => ({ key: key + "." + subkey, path: [key, subkey] }));
       }
       return [{ key, path: [key] }];
     });
     return specs.map(({ key, path }) => {
       const leaves: Leaf[] = [];
-      if (draft) collectLeaves(getByPath(draft, path), path, leaves);
+      if (deferredDraft) collectLeaves(getByPath(deferredDraft, path), path, leaves);
       const title = SECTION_TITLES[key] ?? (path[0] === "examRaceQuestionBanks"
         ? "Exam Race — " + path[1].split("-").map((part) => ["gcse", "aqa", "ocr", "wjec"].includes(part.toLowerCase()) ? part.toUpperCase() : part.charAt(0).toUpperCase() + part.slice(1)).join(" ")
         : path.length > 1
@@ -318,7 +336,7 @@ export default function ContentEditor() {
         : leaves;
       return { key, path, title, leaves: filtered, total: leaves.length };
     }).filter((section) => section.leaves.length > 0);
-  }, [draft, search]);
+  }, [deferredDraft, deferredSearch]);
 
   if (!authed) {
     return (
@@ -404,21 +422,21 @@ export default function ContentEditor() {
               {leaves.map((leaf) => {
                 const label = leafLabel(leaf.path.slice(path.length));
                 const id = leaf.path.join(".");
-                const long = !leaf.isNumber && leaf.text.length > 90;
+                const currentValue = getByPath(draft, leaf.path);\n                const currentText = String(currentValue ?? "");\n                const long = !leaf.isNumber && currentText.length > 90;
                 const answerIndexField = ["answer", "correct", "correctAnswerIndex"].includes(leaf.path[leaf.path.length - 1] ?? "");
                 return (
                   <div key={id}>
                     <label htmlFor={"f-" + id} className="text-sm font-medium text-[#3D4A5E]">{label}</label>
                     {leaf.isNumber ? (
                       <input
-                        id={"f-" + id} type="number" min={answerIndexField ? 0 : undefined} max={answerIndexField ? 3 : undefined} step={answerIndexField ? 1 : "any"} value={leaf.text}
-                        onChange={(e) => { const next = structuredClone(draft); setByPath(next, leaf.path, e.target.value, true); setDraft(next); }}
+                        id={"f-" + id} type="number" min={answerIndexField ? 0 : undefined} max={answerIndexField ? 3 : undefined} step={answerIndexField ? 1 : "any"} value={currentText}
+                        onChange={(e) => { setDraft((current) => current ? updateByPath(current, leaf.path, e.target.value, true) : current); }}
                         className="mt-1 w-full rounded-xl border border-[#D9DEE6] px-3 py-2 outline-none focus:border-[#0E7C7B]"
                       />
                     ) : long ? (
                       <textarea
                         id={"f-" + id} rows={4} value={leaf.text}
-                        onChange={(e) => { const next = structuredClone(draft); setByPath(next, leaf.path, e.target.value, false); setDraft(next); }}
+                        onChange={(e) => { setDraft((current) => current ? updateByPath(current, leaf.path, e.target.value, false) : current); }}
                         className="mt-1 w-full rounded-xl border border-[#D9DEE6] px-3 py-2 leading-relaxed outline-none focus:border-[#0E7C7B]"
                       />
                     ) : (
