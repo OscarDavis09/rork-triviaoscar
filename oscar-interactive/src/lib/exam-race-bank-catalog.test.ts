@@ -60,8 +60,8 @@ describe("Exam Race bank catalogue", () => {
   });
 
   it("separates confirmed qualification availability from bank readiness", () => {
-    expect(EXAM_RACE_CATALOG_READY).toBe(4);
-    expect(EXAM_RACE_CATALOG_REMAINING).toBe(64);
+    expect(EXAM_RACE_CATALOG_READY).toBe(5);
+    expect(EXAM_RACE_CATALOG_REMAINING).toBe(63);
     expect(EXAM_RACE_CATALOG_NOT_OFFERED).toBe(4);
     expect(EXAM_RACE_CATALOG_ELIGIBLE).toBe(68);
     expect(EXAM_RACE_CATALOG_AVAILABILITY_CONFIRMED).toBe(54);
@@ -83,6 +83,11 @@ describe("Exam Race bank catalogue", () => {
     });
     expect(getExamRaceCatalogEntry("GCSE", "English Language", "AQA")).toMatchObject({
       specificationCodes: ["8700"],
+      availability: "confirmed",
+      status: "ready",
+    });
+    expect(getExamRaceCatalogEntry("GCSE", "English Language", "OCR")).toMatchObject({
+      specificationCodes: ["J351"],
       availability: "confirmed",
       status: "ready",
     });
