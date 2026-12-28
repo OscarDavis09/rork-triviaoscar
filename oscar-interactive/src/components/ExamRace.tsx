@@ -224,6 +224,7 @@ export default function ExamRace() {
   const [lastStreakBonus, setLastStreakBonus] = useState(0);
   const [questionReviews, setQuestionReviews] = useState<QuestionReview[]>([]);
   const [rivalProfiles, setRivalProfiles] = useState<RivalProfile[]>(createRivalProfiles);
+  const [seenQuestionKeys, setSeenQuestionKeys] = useState<string[]>([]);
 
   const current = questions[index];
   const usesAqaMathsBank = level === "GCSE" && subject === "Maths" && examBoard === "AQA";
@@ -248,7 +249,7 @@ export default function ExamRace() {
         }))
     : GENERAL_EXAM_RACE_QUESTIONS.filter((q) => q.level === level && q.subject === subject);
   const availableQuestionCount = selectedBankQuestions.length;
-  const seenQuestionIds = new Set(readSeenQuestions(level, subject, bankBoard));
+  const seenQuestionIds = new Set(seenQuestionKeys);
   const unseenQuestionCount = selectedBankQuestions.filter((q) => !seenQuestionIds.has(q.id || q.question)).length;
   const nextRoundQuestionCount = Math.min(
     EXAM_RACE_QUESTIONS_PER_ROUND,
@@ -256,9 +257,15 @@ export default function ExamRace() {
   );
 
   useEffect(() => {
+    setSeenQuestionKeys(readSeenQuestions(level, subject, bankBoard));
+  }, [level, subject, bankBoard]);
+
+  useEffect(() => {
     if (stage !== "playing") return;
     if (timeLeft <= 0) {
       markQuestionSeen(level, subject, bankBoard, current);
+      const seenKey = current.id || current.question;
+      setSeenQuestionKeys((previous) => previous.includes(seenKey) ? previous : [...previous, seenKey]);
       setSelected(-1);
       setLastPoints(0);
       setLastSpeedBonus(0);
@@ -312,6 +319,8 @@ export default function ExamRace() {
     if (stage !== "playing" || timeLeft <= 0) return;
     setSelected(answer);
     markQuestionSeen(level, subject, bankBoard, current);
+    const seenKey = current.id || current.question;
+    setSeenQuestionKeys((previous) => previous.includes(seenKey) ? previous : [...previous, seenKey]);
     const correct = answer === current.correct;
     const nextStreak = correct ? streak + 1 : 0;
     const scoreBreakdown = calculateExamRaceScore(correct, timeLeft, streak);
