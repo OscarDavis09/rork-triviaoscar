@@ -483,6 +483,17 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
     [usesAqaMathsBank, usesPearsonMathsBank, usesOcrMathsBank, usesOcrBiologyBank, usesOcrChemistryBank, usesOcrPhysicsBank, usesOcrAlevelEnglishLanguageBank, usesOcrAlevelBiologyBank, usesOcrAlevelChemistryBank, usesOcrAlevelPhysicsBank, usesOcrAlevelMathsBank, usesOcrAlevelEnglishLiteratureBank, usesWjecMathsBank, usesEduqasMathsBank, usesEduqasEnglishLanguageBank, usesEduqasEnglishLiteratureBank, usesAqaAlevelBiologyBank, usesAqaAlevelChemistryBank, usesAqaAlevelPhysicsBank, usesAqaAlevelMathsBank, usesAqaAlevelEnglishLanguageBank, usesAqaAlevelEnglishLiteratureBank, usesAqaEnglishLanguageBank, usesAqaBiologyBank, usesAqaChemistryBank, usesAqaPhysicsBank, usesAqaEnglishLiteratureBank, usesOcrEnglishLanguageBank, usesPearsonEnglishLanguageBank, usesPearsonAlevelEnglishLiteratureBank, usesPearsonAlevelEnglishLanguageBank, usesPearsonAlevelMathsBank, usesPearsonAlevelBiologyBank, usesPearsonAlevelPhysicsBank, usesPearsonAlevelChemistryBank, pearsonEnglishLanguageSpec, usesPearsonBiologyBank, usesPearsonChemistryBank, usesPearsonPhysicsBank, usesPearsonEnglishLiteratureBank, isGcseMathsSelection, tier, level, subject, content?.examRaceQuestionBanks, content?.examRaceGeneralQuestions],
   );
   const availableQuestionCount = selectedBankQuestions.length;
+  const specificationCode = selectedBankQuestions[0]?.specificationCode ?? "";
+  const bankHeaderText = usesBoardSpecificBank
+    ? copy("bankHeaderTemplate", "{qualification} · {subject} · {board} {specification}")
+      .replace("{qualification}", displayLevel(level))
+      .replace("{subject}", displaySubject(subject))
+      .replace("{board}", displayBoard(examBoard))
+      .replace("{specification}", specificationCode) + (isGcseMathsSelection ? " · " + displayTier(tier) : "")
+    : copy("generalRevisionTemplate", "{qualification} · {subject} · {general}")
+      .replace("{qualification}", displayLevel(level))
+      .replace("{subject}", displaySubject(subject))
+      .replace("{general}", copy("generalRevisionLabel", "General revision"));
   const seenQuestionIds = useMemo(() => new Set(seenQuestionKeys), [seenQuestionKeys]);
   const unseenQuestionCount = useMemo(
     () => selectedBankQuestions.filter((q) => !seenQuestionIds.has(q.id || q.question)).length,
@@ -819,23 +830,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
           <section className="rounded-3xl border border-slate-700 bg-slate-900 p-6 shadow-xl sm:p-8">
             <div className="mb-6 flex items-center justify-between gap-3">
               <span className="rounded-full bg-cyan-400/15 px-3 py-2 text-sm font-bold text-cyan-300">
-                {level} · {subject}{usesBoardSpecificBank ? (usesOcrAlevelEnglishLiteratureBank ? " · OCR H472" : usesOcrAlevelMathsBank ? " · OCR H240/H640" : usesOcrAlevelPhysicsBank ? " · OCR H556/H557" : usesOcrAlevelChemistryBank ? " · OCR H432/H433" : usesOcrAlevelBiologyBank ? " · OCR H420/H422" : usesOcrAlevelEnglishLanguageBank ? " · OCR H470" : usesOcrPhysicsBank ? " · OCR J249/J259" : usesOcrChemistryBank ? " · OCR J248/J258" : usesOcrBiologyBank ? " · OCR J247/J257" : usesOcrEnglishLanguageBank ? " · OCR J351" : usesOcrEnglishLiteratureBank ? " · OCR J352" : usesWjecBiologyBank ? " · WJEC 3400QS" : usesWjecChemistryBank ? " · WJEC 3410QS" : usesWjecPhysicsBank ? " · WJEC 3420QS" : usesWjecMathsBank ? ` · WJEC 3320QD · ${tier}` : usesEduqasMathsBank ? ` · Eduqas C300QS · ${tier}` : usesEduqasEnglishLanguageBank ? " · Eduqas C700QS" : usesEduqasEnglishLiteratureBank ? " · Eduqas C720QS" : usesAqaEnglishLanguageBank ? " · AQA 8700" : usesAqaBiologyBank ? " · AQA 8461" : usesAqaChemistryBank ? " · AQA 8462" : usesAqaPhysicsBank ? " · AQA 8463" : usesAqaEnglishLiteratureBank ? " · AQA 8702" : usesPearsonEnglishLanguageBank ? ` · Pearson Edexcel ${pearsonEnglishLanguageSpec}` : usesPearsonBiologyBank ? " · Pearson Edexcel 1BI0" : usesPearsonChemistryBank ? " · Pearson Edexcel 1CH0" : usesPearsonPhysicsBank ? " · Pearson Edexcel 1PH0" : usesPearsonEnglishLiteratureBank ? " · Pearson Edexcel 1ET0" : usesAqaMathsBank ? ` · AQA 8300 · ${tier}` : usesPearsonMathsBank ? ` · Pearson Edexcel 1MA1 · ${tier}` : ` · OCR J560 · ${tier}`) : ` · ${copy("generalRevisionLabel", "General revision")}`}
-              </span>
-              <span className="text-sm text-slate-400">
-                {copy("questionLabel", "Question")} {index + 1} {copy("questionOf", "of")} {questions.length}
-              </span>
-            </div>
-
-            <div className="mb-6 h-2 overflow-hidden rounded-full bg-slate-700">
-              <div
-                className="h-full rounded-full bg-cyan-400 transition-all"
-                style={{ width: `${((index + (stage === "feedback" ? 1 : 0)) / questions.length) * 100}%` }}
-              />
-            </div>
-
-            <div className="mb-6 flex items-center justify-between rounded-2xl bg-slate-800 p-4">
-              <div>
-                <p className="text-xs uppercase tracking-wider text-slate-400">{copy("score", "Your score")}</p>
+                {bankHeaderText}</p>
                 <p className="text-2xl font-black text-cyan-300">{score.toLocaleString()}</p>
               </div>
               <div className="text-center">
@@ -929,7 +924,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
             <div className="text-center">
               <div className="mb-3 text-6xl">{position === 1 ? "🏆" : position <= 5 ? "🥈" : "🏁"}</div>
               <h2 className="text-3xl font-black">{copy("raceComplete", "RACE COMPLETE!")}</h2>
-              <p className="mt-2 text-slate-400">{level} · {subject}{usesBoardSpecificBank ? (usesOcrEnglishLanguageBank ? " · OCR J351" : usesOcrEnglishLiteratureBank ? " · OCR J352" : usesWjecBiologyBank ? " · WJEC 3400QS" : usesWjecChemistryBank ? " · WJEC 3410QS" : usesWjecPhysicsBank ? " · WJEC 3420QS" : usesWjecMathsBank ? ` · WJEC 3320QD · ${tier}` : usesEduqasMathsBank ? ` · Eduqas C300QS · ${tier}` : usesEduqasEnglishLanguageBank ? " · Eduqas C700QS" : usesEduqasEnglishLiteratureBank ? " · Eduqas C720QS" : usesAqaEnglishLanguageBank ? " · AQA 8700" : usesAqaBiologyBank ? " · AQA 8461" : usesAqaChemistryBank ? " · AQA 8462" : usesAqaPhysicsBank ? " · AQA 8463" : usesAqaEnglishLiteratureBank ? " · AQA 8702" : usesPearsonEnglishLanguageBank ? ` · Pearson Edexcel ${pearsonEnglishLanguageSpec}` : usesPearsonEnglishLiteratureBank ? " · Pearson Edexcel 1ET0" : usesPearsonBiologyBank ? " · Pearson Edexcel 1BI0" : usesPearsonChemistryBank ? " · Pearson Edexcel 1CH0" : usesPearsonPhysicsBank ? " · Pearson Edexcel 1PH0" : usesAqaMathsBank ? ` · AQA 8300 · ${tier}` : usesPearsonMathsBank ? ` · Pearson Edexcel 1MA1 · ${tier}` : " · OCR J560") : " · General revision"}</p>
+              <p className="mt-2 text-slate-400">{bankHeaderText}</p>
               <p className="mt-6 text-5xl font-black text-cyan-300">{position}{position === 1 ? "st" : position === 2 ? "nd" : position === 3 ? "rd" : "th"}</p>
               <p className="mt-1 text-slate-400">{copy("outOfPlayers", "out of 20 players")}</p>
               <p className="mt-5 text-2xl font-bold">{score.toLocaleString()} {copy("pointsLabel", "points")}</p>
