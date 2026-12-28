@@ -44,4 +44,22 @@ describe("Exam Race round selection", () => {
     const textOnly = [{ question: "Unique text question" }];
     expect(selectExamRaceRound(textOnly, ["Unique text question"])).toEqual(textOnly);
   });
+
+  it("never repeats a question across consecutive rounds before the bank is exhausted", () => {
+    const first = selectExamRaceRound(questions, [], () => 0.999999);
+    const second = selectExamRaceRound(
+      questions,
+      first.map((question) => question.id),
+      () => 0.999999,
+    );
+    const third = selectExamRaceRound(
+      questions,
+      [...first, ...second].map((question) => question.id),
+      () => 0.999999,
+    );
+    const played = [...first, ...second, ...third].map((question) => question.id);
+    expect(new Set(played).size).toBe(25);
+    expect(third).toHaveLength(5);
+  });
+
 });
