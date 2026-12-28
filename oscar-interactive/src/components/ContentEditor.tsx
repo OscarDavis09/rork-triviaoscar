@@ -263,7 +263,9 @@ export default function ContentEditor() {
           });
           const triviaResult = await triviaResponse.json() as { ok?: boolean; error?: string };
           triviaReset = triviaResponse.ok && triviaResult.ok === true;
-          if (triviaReset) nextDraft.triviaContent = (triviaResult as { content?: SiteContentData["triviaContent"] }).content ?? {};
+          nextDraft.triviaContent = triviaReset
+            ? (triviaResult as { content?: SiteContentData["triviaContent"] }).content ?? {}
+            : draft.triviaContent;
         }
         setDraft(nextDraft);
         setMessage(triviaConnected && !triviaReset
