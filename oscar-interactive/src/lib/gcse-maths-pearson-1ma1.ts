@@ -36,12 +36,12 @@ for (let i = 1; i <= 20; i += 1) {
 
   const a = 3 * i + 19;
   const b = i + 4;
-  number("Number", "structure-calculation-place-value", `Work out ${a} − 2 × ${b}.`, a - 2 * b, [a - b, (a - b) * 2, a + 2 * b], `Use the order of operations: multiply first, so 2 × ${b} = ${2 * b}. Then ${a} − ${2 * b} = ${a - 2 * b}.`, "Apply the order of operations to integer calculations.", "Pearson 1MA1 Number: structure, calculation and place value");
+  number("Number", "structure-calculation-place-value", `Work out ${a} − 2 × ${b}.`, a - 2 * b, [a - b, (a - b) * 2, a + 3 * b], `Use the order of operations: multiply first, so 2 × ${b} = ${2 * b}. Then ${a} − ${2 * b} = ${a - 2 * b}.`, "Apply the order of operations to integer calculations.", "Pearson 1MA1 Number: structure, calculation and place value");
 
   const denominator = 4 + (i % 3);
   const numerator = 1 + (i % (denominator - 1));
   const whole = denominator * (i + 5);
-  number("Number", "fractions-decimals-percentages", `Find ${numerator}/${denominator} of ${whole}.`, numerator * whole / denominator, [whole / denominator, numerator * whole, whole - numerator], `Divide ${whole} by ${denominator}, then multiply by ${numerator}: ${whole} ÷ ${denominator} × ${numerator} = ${numerator * whole / denominator}.`, "Find a fraction of an amount.", "Pearson 1MA1 Number: fractions, decimals and percentages");
+  number("Number", "fractions-decimals-percentages", `Find ${numerator}/${denominator} of ${whole}.`, numerator * whole / denominator, [whole / denominator + 1, numerator * whole, whole - numerator], `Divide ${whole} by ${denominator}, then multiply by ${numerator}: ${whole} ÷ ${denominator} × ${numerator} = ${numerator * whole / denominator}.`, "Find a fraction of an amount.", "Pearson 1MA1 Number: fractions, decimals and percentages");
 
   const coefficient = 1.2 + (i % 7) / 10;
   const power = 3 + (i % 4);
@@ -91,7 +91,7 @@ for (let i = 1; i <= 20; i += 1) {
 
   const angleA = 35 + i;
   const angleB = 55 + (i % 10);
-  number("Geometry and measures", "angle-facts", `Two angles in a triangle are ${angleA}° and ${angleB}°. Find the third angle.`, 180 - angleA - angleB, [180 - angleA, 180 - angleB, angleA + angleB], `Angles in a triangle add to 180°. The missing angle is 180 − ${angleA} − ${angleB} = ${180 - angleA - angleB}°.`, "Use the angle sum of a triangle.", "Pearson 1MA1 Geometry: geometric properties and angle facts");
+  number("Geometry and measures", "angle-facts", `Two angles in a triangle are ${angleA}° and ${angleB}°. Find the third angle.`, 180 - angleA - angleB, [180 - angleA + 1, 180 - angleB - 1, angleA + angleB + 5], `Angles in a triangle add to 180°. The missing angle is 180 − ${angleA} − ${angleB} = ${180 - angleA - angleB}°.`, "Use the angle sum of a triangle.", "Pearson 1MA1 Geometry: geometric properties and angle facts");
 
   const height = i % 6 + 2;
   const depth = i + 3;
@@ -102,7 +102,7 @@ for (let i = 1; i <= 20; i += 1) {
   // Probability
   const outcomes = i + 4;
   const favourable = 1 + (i % (outcomes - 1));
-  number("Probability", "theoretical-probability", `A fair spinner has ${outcomes} equal sections, of which ${favourable} are blue. What is the probability of landing on blue?`, `${favourable}/${outcomes}`, [`${outcomes - favourable}/${outcomes}`, `${favourable}/${outcomes - 1}`, `${outcomes}/${favourable}`], `Probability = favourable outcomes ÷ total outcomes = ${favourable}/${outcomes}.`, "Calculate probability from equally likely outcomes.", "Pearson 1MA1 Probability: theoretical probability");
+  number("Probability", "theoretical-probability", `A fair spinner has ${outcomes} equal sections, of which ${favourable} are blue. What is the probability of landing on blue?`, `${favourable}/${outcomes}`, ["0", `${favourable}/${outcomes - 1}`, `${outcomes}/${favourable}`], `Probability = favourable outcomes ÷ total outcomes = ${favourable}/${outcomes}.`, "Calculate probability from equally likely outcomes.", "Pearson 1MA1 Probability: theoretical probability");
 
   const red = i + 2;
   const blue = i + 4;
