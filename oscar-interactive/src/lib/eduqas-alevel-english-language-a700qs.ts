@@ -111,7 +111,19 @@ const sets=[
 ["A research question should be","focused and manageable","too broad to answer","designed only for yes-or-no answers","unrelated to data","A focused question keeps the investigation relevant."],
 ["Recordings should be stored securely to","protect participant privacy and confidentiality","make data public","increase sample size","alter the original speech","Secure storage protects sensitive participant information."]
 ]]
-];
+] as const;
+for(const row of [
+ ["A corpus is","a structured collection of spoken or written language data","a single grammatical rule","a list of all phonemes","a literary genre","Corpora provide searchable collections of real language use."],
+ ["A concordance line displays","a search term in its surrounding textual context","a speaker's full biography","the pronunciation of every word","a list of grammatical rules only","Concordance lines show a word or phrase in context."],
+ ["A collocation is","a tendency for words to occur together","a word with several spellings","a type of sentence boundary","a historical sound change","Collocations are recurring combinations of words."],
+ ["A frequency count measures","how often a linguistic item occurs","the emotional effect only","the identity of every speaker","the origin of each word","Frequency data can reveal patterns of language use."],
+ ["A semantic field groups","words associated with a shared area of meaning","words with the same first letter only","unrelated homophones","grammatical endings only","Semantic fields group vocabulary by conceptual association."],
+ ["Discourse analysis examines","how language choices create meaning across a text or interaction","individual sounds only","spelling conventions only","the number of pages","Discourse analysis considers language in context and how ideas are organised."],
+ ["A multimodal analysis investigates","how language combines with images, sound, layout or gesture","words without context","historical spelling only","one clause's grammar only","Multimodal texts create meaning through interacting modes."],
+ ["A reliable coding scheme should","use clear and consistent categories","change definitions to fit results","exclude contradictory examples","depend on unrecorded judgement","Consistent operational definitions improve research reliability."],
+ ["A conclusion should","answer the research question and acknowledge limitations","claim certainty beyond the data","ignore contradictory evidence","introduce unrelated findings","Conclusions should be proportionate to the evidence collected."],
+ ["A synchronic study examines language","at a particular point or period in time","only across several centuries","only in child development","without context","Synchronic analysis focuses on language at a given time."]
+])add("Language investigation","corpus-and-textual-analysis",row[0],row[1],row[2],row[3],row[4],row[5]);
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const EDUQAS_ALEVEL_ENGLISH_LANGUAGE_A700QS_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
