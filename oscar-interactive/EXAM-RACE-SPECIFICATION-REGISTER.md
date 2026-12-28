@@ -56,7 +56,7 @@ Sources:
 
 ## Pearson Edexcel
 
-**GCSE English Language bank planning:** `src/lib/ocr-gcse-english-language-j351-spec.ts` records OCR's two 80-mark, two-hour papers, non-fiction versus literary-prose reading, writing tasks, spoken-language endorsement, AO weightings and June 2026 paper-layout changes. The 400-question J351 bank has not yet been written; it will use original unseen extracts and OCR-specific AO coverage.
+**GCSE English Language bank:** `src/lib/ocr-gcse-english-language-j351-spec.ts` records OCR's two 80-mark, two-hour papers, non-fiction versus literary-prose reading, writing tasks, spoken-language endorsement, AO weightings and June 2026 paper-layout changes. `src/lib/ocr-gcse-english-language-j351.ts` now contains 400 original questions across 40 skill families, with non-fiction, literary-prose, writing and spoken-language practice. Automated verification is pending; extended writing responses and full source-based paper simulation still need separate assessment formats.
 
 Official Pearson qualification and entry-code sources confirm these GCSE and A-level routes. Biology has two distinct A-level specifications (Biology A / Salters-Nuffield and Biology B), which must not be mixed in one bank.
 
