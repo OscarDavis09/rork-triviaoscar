@@ -251,7 +251,7 @@ for (let i = 0; i < 10; i += 1) {
     topic: probabilityTopic, subtopic: "basic-probability", tier: "Foundation",
     difficulty: "Foundation", spec: "AQA 8300 P7: theoretical probability for equally likely outcomes",
     objective: "Calculate probability from equally likely outcomes.",
-    question: `A fair ${n}-sided spinner has ${redSections} red sections. What is the probability of landing on red?`,
+    question: `A fair ${n}-sided spinner has ${redSections} red section${redSections === 1 ? "" : "s"}. What is the probability of landing on red?`,
     answer: formatFraction(redSections, n),
     distractors: [formatFraction(n - redSections, n), "0", "1"],
     explanation: `Probability = favourable outcomes ÷ total outcomes = ${formatFraction(redSections, n)}.`,
