@@ -15,7 +15,7 @@ export type ExamBoard =
   | "Eduqas"
   | "CCEA";
 
-export const EXAM_RACE_QUESTION_TARGET_PER_BOARD_SUBJECT_QUALIFICATION = 400;
+export const EXAM_RACE_QUESTION_TARGET_PER_BOARD_SUBJECT_QUALIFICATION = 100;
 
 export type GcseMathsTopic = {
   id: string;
@@ -33,7 +33,7 @@ export const GCSE_MATHS_EXAM_BOARDS: ExamBoard[] = [
 ];
 
 /**
- * Topic tags organise the 400-question bank for each board. They are not
+ * Topic tags organise the 100-question bank for each board. They are not
  * separate 400-question targets. Foundation/Higher eligibility is tagged
  * on each question in the question data.
  */
