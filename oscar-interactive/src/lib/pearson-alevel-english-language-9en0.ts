@@ -111,7 +111,19 @@ const sets=[
 ["A collocation is","a tendency for words to occur together","a word with several spellings","a sentence boundary","a historical sound change","Collocations are recurring combinations of words."],
 ["A frequency count measures","how often a linguistic item occurs","emotional effect only","the identity of every speaker","the origin of each word","Frequency data can reveal patterns of language use."]
 ]]
-];
+] as const;
+for(const row of [
+ ["A semantic field groups","words associated with a shared area of meaning","words with the same first letter only","unrelated homophones","grammatical endings only","Semantic fields group vocabulary by conceptual association."],
+ ["Discourse analysis examines","how language choices create meaning across a text or interaction","individual sounds only","spelling conventions only","page count","Discourse analysis considers language in context and how ideas are organised."],
+ ["A multimodal analysis investigates","how language combines with images, sound, layout or gesture","words without context","historical spelling only","one clause's grammar only","Multimodal texts create meaning through interacting modes."],
+ ["A reliable coding scheme should","use clear and consistent categories","change definitions to fit results","exclude contradictory examples","depend on unrecorded judgement","Consistent operational definitions improve research reliability."],
+ ["A longitudinal study follows","the same participants or cohort over time","different participants at one moment only","a historical text only","no participants","Longitudinal research tracks change across time."],
+ ["A convenience sample may be limited because","it may not represent the wider population","it always removes bias","it guarantees generalisation","it cannot collect qualitative data","Convenience sampling may introduce selection bias."],
+ ["A synchronic study examines language","at a particular point or period in time","only across several centuries","only in child development","without context","Synchronic analysis focuses on language at a given time."],
+ ["A conclusion should","answer the research question and acknowledge limitations","claim certainty beyond the data","ignore contradictory evidence","introduce unrelated findings","Conclusions should be proportionate to the evidence collected."],
+ ["A corpus comparison should control for","differences in sample size, genre and collection method","the spelling of the researcher only","the number of vowels in the alphabet","the colour of the interface","Comparable corpora need consistent sampling and contextual controls."],
+ ["A researcher's reflexivity involves","considering how their position and assumptions may influence the study","removing all participant consent","changing results to match a theory","avoiding methodological notes","Reflexivity recognises the researcher's role in data collection and interpretation."]
+])add("Language investigation","research-methods-and-corpus-analysis",row[0],row[1],row[2],row[3],row[4],row[5]);
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const PEARSON_ALEVEL_ENGLISH_LANGUAGE_9EN0_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
