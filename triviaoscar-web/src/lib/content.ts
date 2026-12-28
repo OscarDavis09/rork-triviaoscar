@@ -1,6 +1,8 @@
 // Editable game wording: defaults live here in code; owner edits made on the hidden /edit page
 // The gameCopy group also supplies shared labels for tabs, statistics, awards, rankings and confirmation dialogs.
 // are stored on the server and merged over these defaults.
+export type ContentJsonValue = string | number | boolean | null | ContentJsonValue[] | { [key: string]: ContentJsonValue };
+
 export type SiteContentData = {
   gameTitle: string;
   dailyTitle: string;
@@ -17,6 +19,7 @@ export type SiteContentData = {
   progressHeading: string;
   progressPara: string;
   gameCopy: Record<string, string>;
+  gameData: { [key: string]: ContentJsonValue };
 };
 
 export const DEFAULT_CONTENT: SiteContentData = {
@@ -67,6 +70,15 @@ export function mergeContent(overrides: unknown): SiteContentData {
   (Object.keys(DEFAULT_CONTENT) as (keyof SiteContentData)[]).forEach((key) => {
     const v = rec[key];
     if (typeof v === "string") (out as Record<string, unknown>)[key] = v;
+    else if (key === "gameData" && typeof v === "object" && v !== null && !Array.isArray(v)) {
+      out.gameData = { ...DEFAULT_CONTENT.gameData };
+      for (const [groupKey, groupValue] of Object.entries(v)) {
+        const baseGroup = out.gameData[groupKey];
+        if (typeof groupValue === "object" && groupValue !== null && !Array.isArray(groupValue) && typeof baseGroup === "object" && baseGroup !== null && !Array.isArray(baseGroup)) {
+          out.gameData[groupKey] = { ...baseGroup, ...groupValue } as ContentJsonValue;
+        }
+      }
+    }
     else if (key === "gameCopy" && typeof v === "object" && v !== null && !Array.isArray(v)) {
       out.gameCopy = { ...DEFAULT_CONTENT.gameCopy };
       for (const [copyKey, copyValue] of Object.entries(v)) if (typeof copyValue === "string" && copyKey in out.gameCopy) out.gameCopy[copyKey] = copyValue;
