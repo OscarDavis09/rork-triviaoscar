@@ -52,6 +52,7 @@ export const DEFAULT_CONTENT: SiteContentData = {
     catalogCompletedSuffix: "eligible combinations completed", catalogRemaining: "eligible combinations still need specification review and question writing.", catalogNotOffered: "tracked combinations are currently marked as not offered by their board.",
     catalogProgressAria: "Tracked Exam Race combinations with completed question banks", qualificationConfirmed: "Qualification codes confirmed so far:", qualificationSuffix: "combinations. This is separate from completed question banks.",
     verifiedBankTemplate: "Verified board-specific bank · {board} {qualification} {subject}.", onlyCompletedBanks: "Only completed, checked banks will unlock as board-specific practice.", generalRevisionLabel: "General revision", noAnswerSubmitted: "No answer submitted", skippedAnswer: "Skipped",
+    englishLanguage1EN0: "English Language (1EN0)", englishLanguage1EN2: "English Language 2.0 (1EN2)",
     examBoardLabel: "Exam board", specificationLabel: "Specification", tierLabel: "Exam tier", foundationTier: "Foundation", higherTier: "Higher",
     generalBankNote: "General revision practice for now. This selection's board-specific question bank is still being built and will not be presented as exam-board-verified.",
     youLabel: "YOU", questionsLeftBoard: "unseen questions left", allBoardQuestionsDone: "questions completed · fresh shuffled cycle ready", questionsLeftGeneral: "unseen general revision questions left",
