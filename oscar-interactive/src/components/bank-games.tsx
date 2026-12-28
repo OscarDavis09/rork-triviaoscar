@@ -90,7 +90,7 @@ const QUIZ: QuizQuestion[] = [
   },
 ];
 
-function QuizGame({ questions }: { questions: QuizQuestion[] }) {
+function QuizGame({ questions, copy }: { questions: QuizQuestion[]; copy: Record<string, string> }) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -127,13 +127,13 @@ function QuizGame({ questions }: { questions: QuizQuestion[] }) {
         <p className="text-5xl font-extrabold tabular-nums text-[#10243E]">{score}/{questions.length}</p>
         <p className="mt-2 font-medium text-[#3D4A5E]">
           {score === questions.length
-            ? "Perfect — an honorary bank analyst."
+            ? (copy.quizPerfect || "Perfect — an honorary bank analyst.")
             : score >= 4
-              ? "Strong result. You read the numbers well."
-              : "A good start — the charts above will help."}
+              ? (copy.quizStrong || "Strong result. You read the numbers well.")
+              : (copy.quizStart || "A good start — the charts above will help.")}
         </p>
         <button onClick={restart} className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#0E7C7B] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0B5C5B]">
-          <RefreshCw className="h-4 w-4" /> Play again
+          <RefreshCw className="h-4 w-4" /> {copy.quizPlayAgain || "Play again"}
         </button>
       </div>
     );
@@ -142,8 +142,8 @@ function QuizGame({ questions }: { questions: QuizQuestion[] }) {
   return (
     <div>
       <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#71809A]">
-        <span>Question {index + 1} of {questions.length}</span>
-        <span>Score {score}</span>
+        <span>{copy.questionLabel || "Question"} {index + 1} {copy.ofLabel || "of"} {questions.length}</span>
+        <span>{copy.scoreLabel || "Score"} {score}</span>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#EDF0F4]">
         <div className="h-full rounded-full bg-[#0E7C7B] transition-all duration-300" style={{ width: String((index / questions.length) * 100) + "%" }} />
@@ -180,7 +180,7 @@ function QuizGame({ questions }: { questions: QuizQuestion[] }) {
             {question.why}
           </p>
           <button onClick={next} className="mt-3 rounded-full bg-[#10243E] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#1B3A5C]">
-            {isLast ? "See my score" : "Next question"}
+            {isLast ? (copy.seeScore || "See my score") : (copy.nextQuestion || "Next question")}
           </button>
         </div>
       )}
@@ -208,7 +208,7 @@ const BANKS: Record<BankKey, { name: string; color: string }> = {
   arbb: { name: "Arbuthnot", color: "#8C3A46" },
 };
 
-function PodiumGame({ metrics }: { metrics: Metric[] }) {
+function PodiumGame({ metrics, bankNames, copy }: { metrics: Metric[]; bankNames: Record<BankKey, string>; copy: Record<string, string> }) {
   const [round, setRound] = useState(0);
   const [picked, setPicked] = useState<BankKey | null>(null);
   const [score, setScore] = useState(0);
@@ -235,12 +235,12 @@ function PodiumGame({ metrics }: { metrics: Metric[] }) {
   return (
     <div>
       <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[#71809A]">
-        <span>Round {round + 1} of {metrics.length}</span>
+        <span>{copy.roundLabel || "Round"} {round + 1} {copy.ofLabel || "of"} {metrics.length}</span>
         <span>Score {score}</span>
       </div>
 
       <h3 className="mt-4 text-lg font-bold leading-snug text-[#10243E]">
-        Which bank {metric.better === "high" ? "scores highest" : "scores lowest"} on <span className="text-[#0E7C7B]">{metric.label.toLowerCase()}</span>?
+        {copy.whichBank || "Which bank"} {metric.better === "high" ? (copy.scoresHighest || "scores highest") : (copy.scoresLowest || "scores lowest")} on <span className="text-[#0E7C7B]">{metric.label.toLowerCase()}</span>?
       </h3>
 
       <div className="mt-5 space-y-2.5">
@@ -258,7 +258,7 @@ function PodiumGame({ metrics }: { metrics: Metric[] }) {
               className={"w-full rounded-xl border px-4 py-3 text-left transition " + cls}
             >
               <span className="flex items-baseline justify-between gap-3">
-                <span className="text-sm font-semibold text-[#10243E]">{BANKS[k].name}</span>
+                <span className="text-sm font-semibold text-[#10243E]">{bankNames[k]}</span>
                 {picked !== null && <span className="text-sm font-bold tabular-nums text-[#10243E]">{metric.format(metric.values[k])}</span>}
               </span>
               {picked !== null && (
@@ -277,18 +277,18 @@ function PodiumGame({ metrics }: { metrics: Metric[] }) {
       {picked !== null && (
         <div className="mt-4 rounded-xl bg-[#F2F6F9] p-4">
           <p className="text-sm font-semibold text-[#10243E]">
-            {picked === best ? "Correct! " : "Not this time. "}
-            {BANKS[best].name} leads with {metric.format(metric.values[best])}.
+            {picked === best ? (copy.correctPrefix || "Correct! ") : (copy.notThisTime || "Not this time. ")}
+            {bankNames[best]} {copy.leadsWith || "leads with"} {metric.format(metric.values[best])}.
           </p>
           <p className="mt-1 text-sm leading-relaxed text-[#3D4A5E]">{metric.note}</p>
           <button onClick={next} className="mt-3 rounded-full bg-[#10243E] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#1B3A5C]">
-            {round + 1 === metrics.length ? "See my score" : "Next round"}
+            {round + 1 === metrics.length ? (copy.seeScore || "See my score") : (copy.nextRound || "Next round")}
           </button>
         </div>
       )}
 
       {round >= metrics.length && (
-        <p className="mt-4 text-center text-sm font-medium text-[#3D4A5E]">You scored {score} out of {metrics.length} across all rounds — play again to beat it.</p>
+        <p className="mt-4 text-center text-sm font-medium text-[#3D4A5E]">{copy.podiumSummaryPrefix || "You scored"} {score} {copy.outOf || "out of"} {metrics.length} {copy.podiumSummarySuffix || "across all rounds — play again to beat it."}</p>
       )}
     </div>
   );
