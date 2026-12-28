@@ -64,7 +64,7 @@ const sets=[
 ["The emf of a source is","energy supplied per unit charge","charge supplied per unit energy","terminal p.d. at every current","internal resistance divided by current","Emf is energy supplied by the source per coulomb."]
 ]],
 ["Electricity","capacitors-and-electric-fields",[
-["Capacitance is defined as","charge stored divided by potential difference","potential difference divided by charge","energy divided by current","resistance multiplied by voltage","C = Q/V."],
+["Capacitance is defined as","charge stored divided by potential difference","potential difference divided by charge","energy divided by current","resistance multiplied by voltage","Capacitance is the charge stored per unit potential difference, C = Q/V."],
 ["The energy stored in a capacitor is","½CV²","CV²","2CV","C/V","The stored energy is one half capacitance multiplied by voltage squared."],
 ["The capacitance of parallel plates increases if","plate area increases","plate separation increases","the dielectric constant decreases","plate area decreases","Capacitance is proportional to plate area and inversely proportional to separation."],
 ["The electric field strength between parallel plates is","V/d","Vd","d/V","Qd","For a uniform field, electric field strength equals potential difference divided by separation."],
