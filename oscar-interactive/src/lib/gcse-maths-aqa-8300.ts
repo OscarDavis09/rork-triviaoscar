@@ -15,8 +15,8 @@ type Draft = {
   spec: string;
   objective: string;
   question: string;
-  answer: number;
-  distractors: number[];
+  answer: string | number;
+  distractors: (string | number)[];
   explanation: string;
 };
 
@@ -24,15 +24,15 @@ const makeQuestion = (
   id: number,
   draft: Draft,
 ): ExamRaceQuestion => {
-  const values = [draft.answer, ...draft.distractors];
+  const values = [draft.answer, ...draft.distractors].map(String);
   const unique = [...new Set(values)];
   let offset = 0;
   while (unique.length < 4) {
-    const candidate = draft.answer + 17 + unique.length * 7 + offset;
+    const candidate = String(Number(draft.answer) + 17 + unique.length * 7 + offset);
     if (!unique.includes(candidate)) unique.push(candidate);
     offset += 1;
   }
-  const answers = unique.slice(0, 4).map(String) as [string, string, string, string];
+  const answers = unique.slice(0, 4) as [string, string, string, string];
   const correctAnswerIndex = answers.indexOf(String(draft.answer)) as 0 | 1 | 2 | 3;
   return {
     id: `AQA-8300-${String(id).padStart(3, "0")}`,
@@ -67,7 +67,7 @@ for (let i = 0; i < 20; i += 1) {
   const y = 3 + (i % 6);
   const k = 2 + (i % 5);
   const n = 3 + (i % 8);
-  const m = 5 + (i % 9);
+  const m = 5 + i;
   const numberTopic = "Number";
   const algebraTopic = "Algebra";
   const ratioTopic = "Ratio, proportion and rates of change";
@@ -108,8 +108,8 @@ for (let i = 0; i < 20; i += 1) {
     difficulty: "Standard", spec: "N6",
     objective: "Apply the index law for multiplying powers with the same base.",
     question: `Simplify ${k}³ × ${k}².`,
-    answer: 5,
-    distractors: [6, 1, 9],
+    answer: `${k}⁵`,
+    distractors: [`${k}⁶`, `${k}²`, `${k}⁸`],
     explanation: `When multiplying powers with the same base, add the indices: 3 + 2 = 5, so the result is ${k}⁵.`,
   });
 
@@ -137,8 +137,8 @@ for (let i = 0; i < 20; i += 1) {
     difficulty: "Standard", spec: "A4",
     objective: "Expand a single bracket.",
     question: `Expand ${x}(p + ${y}).`,
-    answer: x * y,
-    distractors: [x + y, x * (x + y), x * y + x],
+    answer: `${x}p + ${x * y}`,
+    distractors: [`${x}p + ${y}`, `${x + y}p`, `${x}p + ${x + y}`],
     explanation: `Multiply each term inside the bracket by ${x}: ${x}p + ${x * y}.`,
   });
   drafts.push({
@@ -174,10 +174,10 @@ for (let i = 0; i < 20; i += 1) {
     topic: ratioTopic, subtopic: "speed-density-pressure", tier: "Foundation",
     difficulty: "Standard", spec: "R-measures",
     objective: "Use the relationship speed = distance ÷ time.",
-    question: `A cyclist travels ${(x + 2) * 6} km in ${x + 2} hours. What is the average speed in km/h?`,
+    question: `A cyclist travels ${(i + 2) * 6} km in ${i + 2} hours. What is the average speed in km/h?`,
     answer: 6,
-    distractors: [x + 2, (x + 2) * 6, 3],
-    explanation: `Speed = distance ÷ time = ${(x + 2) * 6} ÷ ${x + 2} = 6 km/h.`,
+    distractors: [i + 2, (i + 2) * 6, 3],
+    explanation: `Speed = distance ÷ time = ${(i + 2) * 6} ÷ ${i + 2} = 6 km/h.`,
   });
 
   // Geometry and measures.
@@ -212,10 +212,10 @@ for (let i = 0; i < 20; i += 1) {
     topic: geometryTopic, subtopic: "pythagoras", tier: "Higher",
     difficulty: "Standard", spec: "G20",
     objective: "Use Pythagoras' theorem to find the hypotenuse.",
-    question: `A right-angled triangle has shorter sides ${3 * (i % 4 + 1)} cm and ${4 * (i % 4 + 1)} cm. Find the hypotenuse.`,
-    answer: 5 * (i % 4 + 1),
-    distractors: [7 * (i % 4 + 1), 12 * (i % 4 + 1), 25 * (i % 4 + 1)],
-    explanation: `By Pythagoras, c² = ${9 * (i % 4 + 1) ** 2} + ${16 * (i % 4 + 1) ** 2} = ${25 * (i % 4 + 1) ** 2}. Therefore c = ${5 * (i % 4 + 1)} cm.`,
+    question: `A right-angled triangle has shorter sides ${3 * (i + 1)} cm and ${4 * (i + 1)} cm. Find the hypotenuse.`,
+    answer: 5 * (i + 1),
+    distractors: [7 * (i + 1), 12 * (i + 1), 25 * (i + 1)],
+    explanation: `By Pythagoras, c² = ${9 * (i + 1) ** 2} + ${16 * (i + 1) ** 2} = ${25 * (i + 1) ** 2}. Therefore c = ${5 * (i + 1)} cm.`,
   });
 
   // Probability and statistics.
@@ -224,18 +224,18 @@ for (let i = 0; i < 20; i += 1) {
     difficulty: "Foundation", spec: "P1",
     objective: "Calculate probability from equally likely outcomes.",
     question: `A fair ${n}-sided spinner has ${k} red sections. What is the probability of landing on red?`,
-    answer: k,
-    distractors: [n - k, n, 1],
+    answer: `${k}/${n}`,
+    distractors: [`${n - k}/${n}`, `${k}/${n - k}`, `1/${n}`],
     explanation: `Probability = favourable outcomes ÷ total outcomes = ${k}/${n}.`,
   });
   drafts.push({
     topic: probabilityTopic, subtopic: "relative-frequency", tier: "Foundation",
     difficulty: "Standard", spec: "P2",
     objective: "Estimate an outcome using relative frequency.",
-    question: `A biased coin lands on heads 18 times in 30 throws. What is the relative frequency of heads?`,
-    answer: 0.6,
-    distractors: [0.4, 0.3, 1.8],
-    explanation: `Relative frequency = number of heads ÷ number of throws = 18 ÷ 30 = 0.6.`,
+    question: `A biased coin lands on heads ${12 + i} times in ${20 + i} throws. What is the relative frequency of heads? (Give your answer to 2 decimal places.)`,
+    answer: ((12 + i) / (20 + i)).toFixed(2),
+    distractors: [((8) / (20 + i)).toFixed(2), ((12 + i) / 20).toFixed(2), ((20 + i) / (12 + i)).toFixed(2)],
+    explanation: `Relative frequency = number of heads ÷ number of throws = ${12 + i} ÷ ${20 + i} = ${((12 + i) / (20 + i)).toFixed(2)} to 2 decimal places.`,
   });
   drafts.push({
     topic: statisticsTopic, subtopic: "averages-spread", tier: "Foundation",
