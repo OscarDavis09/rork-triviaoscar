@@ -284,3 +284,12 @@ A combination remains unavailable for board-specific play until:
 - It contains 70 Foundation questions and 30 Higher questions. Foundation selections use the Foundation bank; Higher selections can include both Foundation and Higher questions.
 - The bank is connected to the WJEC GCSE Maths selector with a Foundation/Higher tier control and the 100-question readiness check.
 - Source: WJEC GCSE Mathematics and Numeracy 3320QD specification and subject resources: https://www.wjec.co.uk/qualifications/mathematics-gcse/
+
+
+## Eduqas GCSE Mathematics C300QS
+
+- Specification: Eduqas GCSE Mathematics C300QS.
+- The 100-question bank covers number, ratio and proportion, algebra, geometry and measures, statistics and probability.
+- It contains 70 Foundation questions and 30 Higher questions. Foundation selections use the Foundation bank; Higher selections can include both Foundation and Higher questions.
+- The bank is connected to the Eduqas GCSE Maths selector with a Foundation/Higher tier control and the 100-question readiness check.
+- Source: Eduqas GCSE Mathematics C300QS specification and subject resources: https://www.eduqas.co.uk/qualifications/mathematics-gcse/
