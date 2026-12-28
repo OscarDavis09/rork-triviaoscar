@@ -111,7 +111,7 @@ const sets=[
 ["A practical measurement is more reliable when","repeated readings are consistent and anomalies are investigated","only one reading is taken","uncertainty is ignored","the expected result is selected","Repeats help assess consistency and identify anomalous measurements."],
 ["A gradient on a graph with a straight-line relationship can represent","a physical constant or parameter determined by the axes","the number of data points only","the uncertainty alone","the intercept in every case","The gradient's physical meaning depends on the quantities plotted on the axes."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const OCR_ALEVEL_PHYSICS_H556_H557_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
