@@ -142,13 +142,13 @@ const rates = [
  ["a reaction profile for an exothermic reaction","the products have less energy than the reactants","the products have more energy than the reactants","the activation energy is negative","the temperature of the surroundings must decrease"],
  ["a reaction profile for an endothermic reaction","the products have more energy than the reactants","the products have less energy than the reactants","no energy is transferred","the activation energy is zero"],
  ["a reversible reaction at dynamic equilibrium","forward and reverse reactions occur at equal rates in a closed system","both reactions stop completely","the amounts of reactants and products must be equal","the system must be open to the atmosphere"],
- ["increasing pressure in a gaseous equilibrium","equilibrium shifts towards the side with fewer gas molecules","equilibrium always shifts to the right","equilibrium shifts towards the side with more gas molecules","pressure has no effect on any gaseous equilibrium"],
- ["an increase in reactant concentration","equilibrium shifts to use up some of the added reactant","equilibrium shifts to make more of the added reactant","the reaction stops","the catalyst is consumed"],
- ["a reaction rate measured by gas volume","rate can be estimated from change in gas volume divided by time","rate is measured only by the final gas volume","rate is always equal to the reaction temperature","rate is independent of time"],
+ ["extracting iron from iron oxide","carbon monoxide removes oxygen from iron oxide in a reduction reaction","iron oxide is reduced by adding oxygen","iron is extracted by filtering molten iron oxide","hydrogen is the only substance that can reduce iron oxide"],
+ ["extracting aluminium from aluminium oxide","electrolysis is required because aluminium is more reactive than carbon","carbon reduction is always used because aluminium is less reactive than carbon","aluminium is separated by filtration from solid aluminium oxide","aluminium is produced at the anode during electrolysis"],
+ ["a transition metal catalyst","can increase reaction rate without being used up","is always a reactant that is permanently consumed","cannot form coloured compounds","is less effective than every non-metal catalyst in all reactions"],
 ] as const;
 for (let i=0;i<10;i++) {
  const [factor,correct,d1,d2,d3]=rates[i];
- add(i >= 7 ? "Extracting metals and equilibria" : "Rates of reaction and energy changes",i >= 7 ? "reversible-reactions-and-equilibrium" : "rates-and-energy-changes",i >= 7 ? "Pearson 1CH0 Topic 4: extracting metals and equilibria (4.13–4.17)" : "Pearson 1CH0 Topic 7: rates of reaction and energy changes (7.1–7.16)","Explain reaction rates, energy profiles and equilibrium changes.",
+ add(i >= 6 ? "Extracting metals and equilibria" : "Rates of reaction and energy changes",i >= 6 ? "extraction-and-equilibrium" : "rates-and-energy-changes",i >= 6 ? "Pearson 1CH0 Topic 4: extracting metals and equilibria (4.1–4.17)" : "Pearson 1CH0 Topic 7: rates of reaction and energy changes (7.1–7.16)","Explain reaction rates, energy profiles and equilibrium changes.",
   `A chemist considers ${factor}. Which explanation is scientifically correct?`,correct,[d1,d2,d3],
   `${correct.charAt(0).toUpperCase()+correct.slice(1)}.`);
 }
