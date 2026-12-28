@@ -123,7 +123,7 @@ const sets=[
 ["A conclusion should","answer the research question and acknowledge limitations","claim certainty beyond the data","ignore contradictory evidence","introduce unrelated findings","Conclusions should be proportionate to the evidence collected."],
 ["A diachronic analysis compares language","across different time periods","at one single moment only","without any historical evidence","only between two speakers in one conversation","Diachronic analysis studies language change over time."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const WJEC_ALEVEL_ENGLISH_LANGUAGE_1700QS_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
