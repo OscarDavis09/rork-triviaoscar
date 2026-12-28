@@ -45,7 +45,7 @@ export type ExamRaceCatalogEntry = {
   status: ExamRaceCatalogStatus;
   /** Official qualification codes confirmed on the awarding body's site. */
   specificationCodes: readonly string[];
-  availability: "confirmed" | "awaiting-confirmation";
+  availability: "confirmed" | "awaiting-confirmation" | "not-offered";
 };
 
 type CombinationKey = `${ExamRaceQualification}|${ExamRaceSubject}|${ExamRaceBoard}`;
@@ -117,12 +117,25 @@ const CONFIRMED_SPECIFICATIONS: Partial<Record<CombinationKey, readonly string[]
   "A-level|Physics|Eduqas": ["A420QS"],
 };
 
+/**
+ * Routes explicitly absent from the current Eduqas subject catalogue checked
+ * for this register. Keep these distinct from combinations still awaiting
+ * verification; they are not simply unfinished banks.
+ */
+const NOT_OFFERED: readonly CombinationKey[] = [
+  "GCSE|Biology|Eduqas",
+  "GCSE|Chemistry|Eduqas",
+  "GCSE|Physics|Eduqas",
+  "A-level|Maths|Eduqas",
+];
+
 export const EXAM_RACE_BANK_CATALOG: readonly ExamRaceCatalogEntry[] =
   EXAM_RACE_QUALIFICATIONS.flatMap((qualification) =>
     EXAM_RACE_SUBJECTS.flatMap((subject) =>
       EXAM_RACE_BOARDS.map((examBoard) => {
         const key = `${qualification}|${subject}|${examBoard}` as CombinationKey;
         const specificationCodes = CONFIRMED_SPECIFICATIONS[key] ?? [];
+        const isNotOffered = NOT_OFFERED.includes(key);
         const isExistingBank =
           qualification === "GCSE" &&
           subject === "Maths" &&
@@ -139,7 +152,9 @@ export const EXAM_RACE_BANK_CATALOG: readonly ExamRaceCatalogEntry[] =
           specificationCodes,
           availability: specificationCodes.length > 0
             ? ("confirmed" as const)
-            : ("awaiting-confirmation" as const),
+            : isNotOffered
+              ? ("not-offered" as const)
+              : ("awaiting-confirmation" as const),
         };
       }),
     ),
