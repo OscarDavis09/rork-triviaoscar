@@ -1,8 +1,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { SiteContentData } from "@/lib/content";
-import { EXAM_RACE_QUESTION_BANKS } from "@/lib/exam-race-question-banks";
-import type { ExamRaceQuestion } from "@/lib/exam-race-question-bank";
+import { EXAM_RACE_QUESTION_BANKS, getEditableExamRaceQuestionBank } from "@/lib/exam-race-question-banks";
 import { AQA_GCSE_MATHS_QUESTIONS } from "@/lib/gcse-maths-aqa-8300";
 import { PEARSON_GCSE_MATHS_1MA1_QUESTIONS } from "@/lib/gcse-maths-pearson-1ma1";
 import { PEARSON_ALEVEL_CHEMISTRY_9CH0_QUESTIONS } from "@/lib/pearson-alevel-chemistry-9ch0";
@@ -79,22 +78,6 @@ type Question = {
   correct: number;
   explanation: string;
 };
-
-function isEditableExamRaceBank(value: unknown): value is ExamRaceQuestion[] {
-  return Array.isArray(value) && value.length > 0 && value.every((item) => {
-    if (!item || typeof item !== "object" || Array.isArray(item)) return false;
-    const question = item as Record<string, unknown>;
-    const answers = question.answers;
-    const correctAnswerIndex = question.correctAnswerIndex;
-    return typeof question.question === "string"
-      && typeof question.explanation === "string"
-      && typeof question.learningObjective === "string"
-      && typeof question.topic === "string"
-      && typeof question.subtopic === "string"
-      && Array.isArray(answers) && answers.length === 4 && answers.every((answer) => typeof answer === "string")
-      && typeof correctAnswerIndex === "number" && Number.isInteger(correctAnswerIndex) && correctAnswerIndex >= 0 && correctAnswerIndex < 4;
-  });
-}
 
 const seenQuestionsStorageKey = (level: Question["level"], subject: string, board: string) =>
   `exam-race-seen-v2:${level}:${subject}:${board}`;
@@ -600,8 +583,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
     () => {
       const defaultSource = usesOcrAlevelEnglishLiteratureBank ? OCR_ALEVEL_ENGLISH_LITERATURE_H472_QUESTIONS : usesOcrAlevelMathsBank ? OCR_ALEVEL_MATHS_H240_H640_QUESTIONS : usesOcrAlevelPhysicsBank ? OCR_ALEVEL_PHYSICS_H556_H557_QUESTIONS : usesOcrAlevelChemistryBank ? OCR_ALEVEL_CHEMISTRY_H432_H433_QUESTIONS : usesOcrAlevelBiologyBank ? OCR_ALEVEL_BIOLOGY_H420_H422_QUESTIONS : usesOcrAlevelEnglishLanguageBank ? OCR_ALEVEL_ENGLISH_LANGUAGE_H470_QUESTIONS : usesOcrPhysicsBank ? OCR_GCSE_PHYSICS_J249_J259_QUESTIONS : usesOcrChemistryBank ? OCR_GCSE_CHEMISTRY_J248_J258_QUESTIONS : usesOcrBiologyBank ? OCR_GCSE_BIOLOGY_J247_J257_QUESTIONS : usesPearsonAlevelEnglishLiteratureBank ? PEARSON_ALEVEL_ENGLISH_LITERATURE_9ET0_QUESTIONS : usesPearsonAlevelEnglishLanguageBank ? PEARSON_ALEVEL_ENGLISH_LANGUAGE_9EN0_QUESTIONS : usesPearsonAlevelMathsBank ? PEARSON_ALEVEL_MATHS_9MA0_QUESTIONS : usesPearsonAlevelBiologyBank ? PEARSON_ALEVEL_BIOLOGY_9BI0_9BN0_QUESTIONS : usesPearsonAlevelPhysicsBank ? PEARSON_ALEVEL_PHYSICS_9PH0_QUESTIONS : usesPearsonAlevelChemistryBank ? PEARSON_ALEVEL_CHEMISTRY_9CH0_QUESTIONS : usesEduqasAlevelEnglishLiteratureBank ? EDUQAS_ALEVEL_ENGLISH_LITERATURE_A720QS_QUESTIONS : usesEduqasAlevelEnglishLanguageBank ? EDUQAS_ALEVEL_ENGLISH_LANGUAGE_A700QS_QUESTIONS : usesEduqasAlevelPhysicsBank ? EDUQAS_ALEVEL_PHYSICS_A420QS_QUESTIONS : usesEduqasAlevelChemistryBank ? EDUQAS_ALEVEL_CHEMISTRY_A410QS_QUESTIONS : usesEduqasAlevelBiologyBank ? EDUQAS_ALEVEL_BIOLOGY_A400QS_QUESTIONS : usesWjecAlevelEnglishLiteratureBank ? WJEC_ALEVEL_ENGLISH_LITERATURE_1720QS_QUESTIONS : usesWjecAlevelEnglishLanguageBank ? WJEC_ALEVEL_ENGLISH_LANGUAGE_1700QS_QUESTIONS : usesWjecAlevelPhysicsBank ? WJEC_ALEVEL_PHYSICS_1420QS_QUESTIONS : usesWjecAlevelChemistryBank ? WJEC_ALEVEL_CHEMISTRY_1410QS_QUESTIONS : usesWjecAlevelBiologyBank ? WJEC_ALEVEL_BIOLOGY_1400QS_QUESTIONS : usesWjecAlevelMathsBank ? WJEC_ALEVEL_MATHS_1300QS_QUESTIONS : usesAqaMathsBank ? AQA_GCSE_MATHS_QUESTIONS : usesPearsonMathsBank ? PEARSON_GCSE_MATHS_1MA1_QUESTIONS : usesOcrMathsBank ? OCR_GCSE_MATHS_J560_QUESTIONS : usesWjecMathsBank ? WJEC_GCSE_MATHS_3320QD_QUESTIONS : usesEduqasMathsBank ? EDUQAS_GCSE_MATHS_C300QS_QUESTIONS : usesEduqasEnglishLanguageBank ? EDUQAS_GCSE_ENGLISH_LANGUAGE_C700QS_QUESTIONS : usesEduqasEnglishLiteratureBank ? EDUQAS_GCSE_ENGLISH_LITERATURE_C720QS_QUESTIONS : usesAqaAlevelEnglishLiteratureBank ? AQA_ALEVEL_ENGLISH_LITERATURE_7712_7717_QUESTIONS : usesAqaAlevelEnglishLanguageBank ? AQA_ALEVEL_ENGLISH_LANGUAGE_7702_QUESTIONS : usesAqaAlevelMathsBank ? AQA_ALEVEL_MATHS_7357_QUESTIONS : usesAqaAlevelPhysicsBank ? AQA_ALEVEL_PHYSICS_7408_QUESTIONS : usesAqaAlevelChemistryBank ? AQA_ALEVEL_CHEMISTRY_7405_QUESTIONS : usesAqaAlevelBiologyBank ? AQA_ALEVEL_BIOLOGY_7402_QUESTIONS : usesAqaBiologyBank ? AQA_GCSE_BIOLOGY_8461_QUESTIONS : usesAqaChemistryBank ? AQA_GCSE_CHEMISTRY_8462_QUESTIONS : usesAqaPhysicsBank ? AQA_GCSE_PHYSICS_8463_QUESTIONS : usesAqaEnglishLiteratureBank ? AQA_GCSE_ENGLISH_LITERATURE_8702_QUESTIONS : usesAqaEnglishLanguageBank ? AQA_GCSE_ENGLISH_LANGUAGE_8700_QUESTIONS : usesOcrEnglishLanguageBank ? OCR_GCSE_ENGLISH_LANGUAGE_J351_QUESTIONS : usesOcrEnglishLiteratureBank ? OCR_GCSE_ENGLISH_LITERATURE_J352_QUESTIONS : usesWjecBiologyBank ? WJEC_GCSE_BIOLOGY_3400QS_QUESTIONS : usesWjecChemistryBank ? WJEC_GCSE_CHEMISTRY_3410QS_QUESTIONS : usesWjecPhysicsBank ? WJEC_GCSE_PHYSICS_3420QS_QUESTIONS : usesPearsonEnglishLanguageBank ? (pearsonEnglishLanguageSpec === "1EN2" ? PEARSON_GCSE_ENGLISH_LANGUAGE_1EN2_QUESTIONS : PEARSON_GCSE_ENGLISH_LANGUAGE_1EN0_QUESTIONS) : usesPearsonBiologyBank ? PEARSON_GCSE_BIOLOGY_1BI0_QUESTIONS : usesPearsonChemistryBank ? PEARSON_GCSE_CHEMISTRY_1CH0_QUESTIONS : usesPearsonPhysicsBank ? PEARSON_GCSE_PHYSICS_1PH0_QUESTIONS : usesPearsonEnglishLiteratureBank ? PEARSON_GCSE_ENGLISH_LITERATURE_1ET0_QUESTIONS : null;
       const bankKey = defaultSource ? Object.keys(EXAM_RACE_QUESTION_BANKS).find((key) => EXAM_RACE_QUESTION_BANKS[key] === defaultSource) : undefined;
-      const overrideSource = bankKey ? content?.examRaceQuestionBanks?.[bankKey] : undefined;
-      const source = isEditableExamRaceBank(overrideSource) ? overrideSource : defaultSource;
+      const source = bankKey ? getEditableExamRaceQuestionBank(bankKey, content?.examRaceQuestionBanks) : defaultSource;
       return source
         ? source.filter((q) => !isGcseMathsSelection || tier === "Higher" || q.tier === "Foundation").map((q) => ({
             id: q.id, subject: q.subject, level: q.qualification, examBoard: q.examBoard,
