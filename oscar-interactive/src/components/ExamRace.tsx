@@ -1,6 +1,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AQA_GCSE_MATHS_QUESTIONS } from "@/lib/gcse-maths-aqa-8300";
+import { PEARSON_GCSE_MATHS_1MA1_QUESTIONS } from "@/lib/gcse-maths-pearson-1ma1";
 import { getVerifiedBankStatus } from "@/lib/exam-race-question-bank";
 import { EXAM_RACE_QUESTIONS_PER_ROUND, selectExamRaceRound, selectIncorrectQuestions } from "@/lib/exam-race-round";
 import { calculateExamRaceScore } from "@/lib/exam-race-scoring";
@@ -195,6 +196,12 @@ const AQA_GCSE_MATHS_BANK_READY = getVerifiedBankStatus(AQA_GCSE_MATHS_QUESTIONS
   examBoard: "AQA",
 }).ready;
 
+const PEARSON_GCSE_MATHS_BANK_READY = getVerifiedBankStatus(PEARSON_GCSE_MATHS_1MA1_QUESTIONS, {
+  qualification: "GCSE",
+  subject: "Maths",
+  examBoard: "Pearson Edexcel",
+}).ready;
+
 const RIVALS = [
   "QuizMaster", "EinsteinJr", "Brainiac", "RapidRev", "The Scholar",
   "AlphaMind", "FlashThink", "TopOfClass", "Nova", "The Professor",
@@ -236,30 +243,24 @@ export default function ExamRace() {
   const [seenQuestionKeys, setSeenQuestionKeys] = useState<string[]>([]);
 
   const current = questions[index];
-  const isAqaMathsSelection = level === "GCSE" && subject === "Maths" && examBoard === "AQA";
-  const usesAqaMathsBank = isAqaMathsSelection && AQA_GCSE_MATHS_BANK_READY;
-  const bankBoard = usesAqaMathsBank ? "AQA" : "General";
+  const isGcseMathsSelection = level === "GCSE" && subject === "Maths";
+  const usesAqaMathsBank = isGcseMathsSelection && examBoard === "AQA" && AQA_GCSE_MATHS_BANK_READY;
+  const usesPearsonMathsBank = isGcseMathsSelection && examBoard === "Pearson Edexcel" && PEARSON_GCSE_MATHS_BANK_READY;
+  const usesBoardSpecificMathsBank = usesAqaMathsBank || usesPearsonMathsBank;
+  const bankBoard = usesAqaMathsBank ? "AQA" : usesPearsonMathsBank ? "Pearson Edexcel" : "General";
   const selectedBankQuestions: Question[] = useMemo(
-    () => usesAqaMathsBank
-      ? AQA_GCSE_MATHS_QUESTIONS
-          .filter((q) => tier === "Higher" || q.tier === "Foundation")
-          .map((q) => ({
-            id: q.id,
-            subject: "Maths",
-            level: "GCSE",
-            examBoard: q.examBoard,
-            topic: q.topic,
-            subtopic: q.subtopic,
-            tier: q.tier,
-            difficulty: q.difficulty,
-            learningObjective: q.learningObjective,
-            question: q.question,
-            answers: q.answers,
-            correct: q.correctAnswerIndex,
-            explanation: q.explanation,
+    () => {
+      const source = usesAqaMathsBank ? AQA_GCSE_MATHS_QUESTIONS : usesPearsonMathsBank ? PEARSON_GCSE_MATHS_1MA1_QUESTIONS : null;
+      return source
+        ? source.filter((q) => tier === "Higher" || q.tier === "Foundation").map((q) => ({
+            id: q.id, subject: "Maths", level: "GCSE", examBoard: q.examBoard,
+            topic: q.topic, subtopic: q.subtopic, tier: q.tier, difficulty: q.difficulty,
+            learningObjective: q.learningObjective, question: q.question, answers: q.answers,
+            correct: q.correctAnswerIndex, explanation: q.explanation,
           }))
-      : GENERAL_EXAM_RACE_QUESTIONS.filter((q) => q.level === level && (q.subject === subject || (q.subject === "English" && (subject === "English Language" || subject === "English Literature")))),
-    [usesAqaMathsBank, tier, level, subject],
+        : GENERAL_EXAM_RACE_QUESTIONS.filter((q) => q.level === level && (q.subject === subject || (q.subject === "English" && (subject === "English Language" || subject === "English Literature"))));
+    },
+    [usesAqaMathsBank, usesPearsonMathsBank, tier, level, subject],
   );
   const availableQuestionCount = selectedBankQuestions.length;
   const seenQuestionIds = useMemo(() => new Set(seenQuestionKeys), [seenQuestionKeys]);
@@ -525,7 +526,7 @@ export default function ExamRace() {
                   ))}
                 </select>
               </label>
-              {level === "GCSE" && subject === "Maths" && examBoard === "AQA" ? (
+              {level === "GCSE" && subject === "Maths" && ["AQA", "Pearson Edexcel"].includes(examBoard) ? (
                 <label className="block text-sm font-semibold text-slate-200">
                   Exam tier
                   <select
@@ -539,8 +540,8 @@ export default function ExamRace() {
                 </label>
               ) : null}
               <p className="text-xs leading-relaxed text-slate-400 sm:col-span-2">
-                {usesAqaMathsBank
-                  ? "Verified board-specific bank · AQA GCSE Maths (8300)."
+                {usesBoardSpecificMathsBank
+                  ? usesAqaMathsBank ? "Verified board-specific bank · AQA GCSE Maths (8300)." : "Verified board-specific bank · Pearson Edexcel GCSE Maths (1MA1)."
                   : "General revision practice for now. This selection's board-specific question bank is still being built and will not be presented as exam-board-verified."}
               </p>
             </div>
@@ -565,9 +566,9 @@ export default function ExamRace() {
 
             <div className="mb-4 rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-3 text-center">
               <p className="text-2xl font-black text-cyan-300">{unseenQuestionCount > 0 ? unseenQuestionCount : availableQuestionCount}</p>
-              <p className="text-xs text-slate-400">{usesAqaMathsBank
+              <p className="text-xs text-slate-400">{usesBoardSpecificMathsBank
                 ? unseenQuestionCount > 0
-                  ? `${unseenQuestionCount} unseen AQA ${tier} questions left`
+                  ? `${unseenQuestionCount} unseen ${examBoard} ${tier} questions left`
                   : `All ${availableQuestionCount} questions completed · fresh shuffled cycle ready`
                 : unseenQuestionCount > 0
                   ? `${unseenQuestionCount} unseen general revision questions left`
@@ -591,7 +592,7 @@ export default function ExamRace() {
           <section className="rounded-3xl border border-slate-700 bg-slate-900 p-6 shadow-xl sm:p-8">
             <div className="mb-6 flex items-center justify-between gap-3">
               <span className="rounded-full bg-cyan-400/15 px-3 py-2 text-sm font-bold text-cyan-300">
-                {level} · {subject}{usesAqaMathsBank ? ` · AQA 8300 · ${tier}` : " · General revision"}
+                {level} · {subject}{usesBoardSpecificMathsBank ? (usesAqaMathsBank ? ` · AQA 8300 · ${tier}` : ` · Pearson Edexcel 1MA1 · ${tier}`) : " · General revision"}
               </span>
               <span className="text-sm text-slate-400">
                 Question {index + 1} of {questions.length}
