@@ -49,7 +49,7 @@ const KEY_LABELS: Record<string, string> = {
   arbb: "Arbuthnot",
   nim: "Net interest margin chart",
   cir: "Cost-to-income chart",
-  cet1: "CET1 chart",
+  cet1: "CET1 capital ratio / impact",
   label: "Label",
   value: "Value",
   sub: "Note underneath",
@@ -62,7 +62,6 @@ const KEY_LABELS: Record<string, string> = {
   better: "Better result",
   pbt: "Profit impact",
   cor: "Cost-of-risk impact",
-  cet1: "CET1 impact",
   question: "Question text",
   explanation: "Explanation",
   learningObjective: "Learning objective",
@@ -265,7 +264,7 @@ export default function ContentEditor() {
           triviaReset = triviaResponse.ok && triviaResult.ok === true;
           nextDraft.triviaContent = triviaReset
             ? (triviaResult as { content?: SiteContentData["triviaContent"] }).content ?? {}
-            : draft.triviaContent;
+            : draft?.triviaContent ?? {};
         }
         setDraft(nextDraft);
         setMessage(triviaConnected && !triviaReset
