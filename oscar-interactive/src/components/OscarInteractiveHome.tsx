@@ -219,7 +219,7 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
               </p>
               <p className="mt-5">
                 <span className="inline-flex cursor-default items-center rounded-full bg-[#F1EFE8] px-3 py-1.5 text-sm font-medium text-[#8A8D94]" aria-disabled="true">
-                  Coming soon
+                  {homeText(content, "comingSoonLabel", "Coming soon")}
                 </span>
               </p>
             </article>
@@ -235,12 +235,12 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
               </p>
               <p>
                 {content?.aboutPara2Before ?? "Everything runs in your browser on a phone, tablet or computer — no downloads, no accounts and no fuss. The first project in the collection is"}{" "}
-                <a href={TRIVIA_URL} className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">Oscar’s Trivia</a>
+                <a href={TRIVIA_URL} className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">{homeText(content, "aboutTriviaLink", "Oscar’s Trivia")}</a>
                 {content?.aboutPara2After ?? ", a timed trivia game hosted by Oscar the owl, and new projects will join it here as they are ready. Bookmark oscarinteractive.com and you’ll always know where to find what’s new."}
               </p>
               <p>
                 {content?.aboutBankBefore ?? "Interactive Education is not only games. It also publishes independent research — most recently"}{" "}
-                <a href="/bank-review" className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">Small banks, big questions</a>
+                <a href="/bank-review" className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">{homeText(content, "aboutBankLink", "Small banks, big questions")}</a>
                 {content?.aboutBankAfter ?? ", a close look at three small listed UK banks — Secure Trust, Metro and Arbuthnot — compared on margin, costs, capital and returns, with a source linked for every figure. It is analysis of published information, not financial advice, and it sits in its own box above like everything else here."}
               </p>
             </div>
