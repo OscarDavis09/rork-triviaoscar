@@ -112,6 +112,18 @@ const sets=[
 ["A conclusion in an investigation should","answer the research question while acknowledging evidence and limitations","claim certainty beyond the data","ignore contradictory findings","introduce unrelated data","Conclusions should be proportionate to the evidence and recognise limitations."]
 ]]
 ] as const;
+for(const row of [
+ ["An online discussion uses hashtags to group posts around a shared topic.","a searchable marker that links related content","a grammatical tense marker","a phonetic transcription","a type of inflection","Hashtags categorise and connect posts across a platform."],
+ ["A user writes 'u' instead of 'you' in a text message.","graphological and lexical abbreviation","a change in grammatical person","a semantic narrowing","a regional phoneme","Text messaging often uses abbreviated spellings to reduce typing effort."],
+ ["A social media post combines a caption, photograph and emoji.","multimodality","monolingualism","prescriptivism","phonological assimilation","Meaning is created through the interaction of written language and visual modes."],
+ ["An emoji is used to soften a potentially critical message.","a pragmatic cue that can signal stance or tone","a morpheme that changes verb tense","a phoneme","a syntactic constituent","Emoji can contribute pragmatic meaning and help indicate intended tone."],
+ ["A user changes register between a public post and a private message.","audience design and context-sensitive language choice","a loss of linguistic competence","a fixed idiolect with no variation","a change in language family","Writers adapt style and register to audience, purpose and platform."],
+ ["A platform's character limit encourages users to shorten words and phrases.","technological constraints shaping language choices","a universal change in syntax","the disappearance of pragmatics","the removal of all discourse structure","Platform affordances can influence brevity and stylistic choices."],
+ ["A conversation thread allows later users to quote and respond to earlier messages.","asynchronous interaction","simultaneous face-to-face turn-taking","a monologue with no audience","a phonological process","Asynchronous communication allows contributions at different times."],
+ ["A user deliberately writes in capitals to make a message appear louder.","graphological emphasis","morphological derivation","semantic bleaching","convergence","Capitalisation can be used graphologically to represent emphasis or shouting."],
+ ["A digital community develops specialised abbreviations understood by members.","in-group linguistic identity","the loss of all social meaning","a standard language without variation","a universal grammatical rule","Shared digital vocabulary can strengthen group identity and solidarity."],
+ ["A researcher compares language in public posts and private messages.","a comparison of register across contexts","a controlled test of phoneme production only","a diachronic study of spelling","a test of working memory","Comparing contexts can reveal how audience and purpose shape language."]
+])add("Language, the individual and society","language-and-technology",row[0],row[1],row[2],row[3],row[4],row[5]);
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const AQA_ALEVEL_ENGLISH_LANGUAGE_7702_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
