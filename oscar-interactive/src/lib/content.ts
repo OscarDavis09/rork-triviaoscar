@@ -34,6 +34,7 @@ export type SiteContentData = {
   metrics: { nim: MetricSet; cir: MetricSet; cet1: MetricSet };
   table: TableRow[];
   triviaContent: { [key: string]: ContentJsonValue };
+  homeCopy: { [key: string]: ContentJsonValue };
 };
 
 export const DEFAULT_CONTENT: SiteContentData = {
@@ -110,6 +111,25 @@ export const DEFAULT_CONTENT: SiteContentData = {
     cet1: { stb: 12.9, mtro: 12.5, arbb: 13.3 },
   },
   triviaContent: {},
+  homeCopy: {
+    brand: "Interactive Education", navProjects: "Projects", navAbout: "About",
+    heroEyebrow: "Interactive Education", heroTitle: "Project Centre",
+    browseButton: "Browse the projects", aboutButton: "About Interactive Education",
+    projectsHeading: "Projects", projectsAvailable: "3 available · more coming soon",
+    nextProjectTitle: "The next project", comingSoonLabel: "Coming soon",
+    aboutHeading: "About Interactive Education", footerCopyright: "Interactive Education. All projects in one place.",
+    footerBack: "Back to the projects",
+    triviaTitle: "Oscar’s Trivia", triviaKind: "Game · Trivia",
+    triviaChips: ["1,000+ questions", "22 categories", "4 game modes", "Daily Challenge", "Free · no downloads"],
+    triviaAlt: "Oscar the owl in a gold bow tie, presenting Oscar’s Trivia", triviaCta: "Play Oscar’s Trivia",
+    bankTitle: "Small banks, big questions", bankKind: "Finance · Research",
+    bankChips: ["3 banks compared", "Secure Trust deep dive", "What-if tool", "Every figure sourced"],
+    bankAlt: "Bar charts comparing three UK banks on margin, costs and capital", bankCta: "Read the review",
+    raceTitle: "Exam Race", raceKind: "Education · Revision game",
+    raceChips: ["GCSE & A-level", "19 rivals", "5 subjects", "Timed questions", "Free · no downloads"],
+    raceAlt: "Exam Race — compete against 19 rivals", raceCta: "Play Exam Race",
+    raceRivalsLabel: "Rivals", raceVsLabel: "VS", raceYouLabel: "YOU", raceWord: "Race",
+  },
   table: [
     { label: "Profit before tax, FY2025", stb: "£59.3m (continuing)", mtro: "£98.1m (underlying)", arbb: "£24.2m" },
     { label: "Lending book", stb: "£3,296m net lending", mtro: "£8,823m loans", arbb: "Private banking + leasing" },
