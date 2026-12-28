@@ -259,3 +259,11 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers cells and organisation, transport, digestion, disease and response, plant physiology, homeostasis, inheritance, evolution, ecology and practical skills.
 - The bank is connected to the WJEC GCSE Biology selector and gated by the 100-question readiness check.
 - Source: WJEC GCSE Biology 3400QS specification and subject resources: https://www.wjec.co.uk/qualifications/biology-gcse/
+
+
+## WJEC GCSE Chemistry 3410QS
+
+- Specification: WJEC GCSE Chemistry 3410QS.
+- The 100-question bank covers atomic structure, bonding, quantitative chemistry, chemical changes, energy changes, rates and equilibrium, organic chemistry, chemical analysis, the atmosphere and resources.
+- The bank is connected to the WJEC GCSE Chemistry selector and gated by the 100-question readiness check.
+- Source: WJEC GCSE Chemistry 3410QS specification and subject resources: https://www.wjec.co.uk/qualifications/chemistry-gcse/
