@@ -94,7 +94,7 @@ for (let i = 1; i <= 20; i += 1) {
   number("Geometry and measures", "angle-facts", `Two angles in a triangle are ${angleA}° and ${angleB}°. Find the third angle.`, 180 - angleA - angleB, [180 - angleA, 180 - angleB, angleA + angleB], `Angles in a triangle add to 180°. The missing angle is 180 − ${angleA} − ${angleB} = ${180 - angleA - angleB}°.`, "Use the angle sum of a triangle.", "Pearson 1MA1 Geometry: geometric properties and angle facts");
 
   const height = i % 6 + 2;
-  const depth = i % 5 + 3;
+  const depth = i + 3;
   number("Geometry and measures", "volume-surface-area", `A cuboid measures ${length} cm by ${width} cm by ${height} cm. Find its volume.`, length * width * height, [2 * (length * width + length * height + width * height), length + width + height, length * width + height], `Volume = length × width × height = ${length} × ${width} × ${height} = ${length * width * height} cm³.`, "Calculate the volume of a cuboid.", "Pearson 1MA1 Geometry: volume and measures");
 
   number("Geometry and measures", "pythagoras", `A right-angled triangle has shorter sides ${3 * depth} cm and ${4 * depth} cm. Find the hypotenuse.`, 5 * depth, [7 * depth, 12 * depth, 25 * depth], `By Pythagoras, c² = (${3 * depth})² + (${4 * depth})² = ${25 * depth * depth}. Therefore c = ${5 * depth} cm.`, "Use Pythagoras' theorem to find the hypotenuse.", "Pearson 1MA1 Geometry: Pythagoras", "Higher", "Challenging");
