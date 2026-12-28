@@ -156,6 +156,7 @@ export default function ExamRace() {
   const [lastPoints, setLastPoints] = useState(0);
 
   const current = questions[index];
+  const availableQuestionCount = QUESTIONS.filter((q) => q.level === level && q.subject === subject).length;
 
   useEffect(() => {
     if (stage !== "playing") return;
@@ -176,7 +177,11 @@ export default function ExamRace() {
     const available = QUESTIONS.filter(
       (q) => q.level === level && q.subject === subject
     );
-    const shuffled = [...available].sort(() => Math.random() - 0.5);
+    const shuffled = [...available];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
     setQuestions(shuffled);
     setIndex(0);
     setScore(0);
@@ -297,9 +302,14 @@ export default function ExamRace() {
               </div>
             </div>
 
+            <div className="mb-4 rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-3 text-center">
+              <p className="text-2xl font-black text-cyan-300">{availableQuestionCount}</p>
+              <p className="text-xs text-slate-400">questions available in this subject and level</p>
+            </div>
             <button
               onClick={startRace}
-              className="w-full rounded-xl bg-cyan-400 py-4 text-lg font-black text-slate-950 transition hover:bg-cyan-300"
+              disabled={availableQuestionCount === 0}
+              className="w-full rounded-xl bg-cyan-400 py-4 text-lg font-black text-slate-950 transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-50"
             >
               START THE RACE →
             </button>
