@@ -111,7 +111,19 @@ const sets=[
 ["Hooke's law applies when","extension is proportional to applied force","extension is proportional to force squared","stress is constant","strain is zero","Hooke's law describes the proportional region of elastic behaviour."],
 ["Young modulus is","tensile stress divided by tensile strain","strain divided by stress","force multiplied by extension","energy divided by time","Young modulus measures stiffness in the linear elastic region."]
 ]]
-];
+] as const;
+for(const row of [
+ ["The photoelectric effect occurs when","electrons are emitted from a metal after absorbing photons","protons are emitted from a nucleus","light is reflected by a mirror","electrons are absorbed by a metal","Photons transfer energy to electrons and can release them from a metal surface."],
+ ["The energy of a photon is","hf","h/f","f/h","mc/f","Photon energy equals Planck's constant multiplied by frequency."],
+ ["The work function is","the minimum energy needed to release an electron from a metal surface","the maximum kinetic energy of an emitted electron","the energy of an electron at rest","the energy needed to melt the metal","The work function is the minimum energy needed for photoelectric emission."],
+ ["The threshold frequency is","the minimum frequency of incident radiation that can cause photoemission","the frequency at which intensity is maximum","the frequency of an electron in orbit","the frequency at which all electrons stop","Below threshold frequency, photons do not have enough energy to overcome the work function."],
+ ["Increasing the frequency of light above threshold increases","the maximum kinetic energy of emitted electrons","the work function","the number of metal atoms","the threshold frequency","Higher photon energy gives emitted electrons greater maximum kinetic energy."],
+ ["Increasing intensity above threshold frequency increases","the rate of photoelectron emission","the maximum kinetic energy per electron","the work function","the threshold frequency","Greater intensity means more photons incident per second."],
+ ["The de Broglie wavelength of a particle is","h/p","p/h","hp","h/p²","Matter wavelength is Planck's constant divided by momentum."],
+ ["Electron diffraction provides evidence that electrons","have wave-like properties","have no momentum","are photons","cannot be particles","Diffraction is a wave phenomenon and demonstrates electron wave behaviour."],
+ ["Pair production converts photon energy into","a particle and its antiparticle","two protons only","a neutron and neutrino only","two lower-energy photons","Sufficient photon energy can create a particle-antiparticle pair."],
+ ["Electron-positron annihilation typically produces","two gamma photons","two alpha particles","a proton and neutron","visible light only","The particle-antiparticle pair converts mass-energy into photons."]
+])add("Quantum physics","photons-and-matter-waves",row[0],row[1],row[2],row[3],row[4],row[5]);
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const EDUQAS_ALEVEL_PHYSICS_A420QS_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
