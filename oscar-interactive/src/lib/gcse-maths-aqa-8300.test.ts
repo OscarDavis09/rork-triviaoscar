@@ -106,4 +106,33 @@ describe("AQA GCSE Maths question bank", () => {
     }
   });
 
+
+  it("presents probability fractions in their simplest form", () => {
+    for (const question of AQA_GCSE_MATHS_QUESTIONS.filter(
+      (item) => ["basic-probability", "dependent-events"].includes(item.subtopic),
+    )) {
+      const answer = question.answers[question.correctAnswerIndex];
+      const match = answer.match(/^(\d+)\/(\d+)$/);
+      expect(match).not.toBeNull();
+      const numerator = Number(match?.[1]);
+      const denominator = Number(match?.[2]);
+      let a = numerator;
+      let b = denominator;
+      while (b !== 0) [a, b] = [b, a % b];
+      expect(a).toBe(1);
+    }
+  });
+
+  it("uses accurate, readable interior-angle answers for regular polygons", () => {
+    const polygonQuestions = AQA_GCSE_MATHS_QUESTIONS.filter(
+      (question) => question.subtopic === "polygons",
+    );
+    expect(polygonQuestions).toHaveLength(10);
+    for (const question of polygonQuestions) {
+      const sides = Number(question.question.match(/regular (\d+)-sided/)?.[1]);
+      const answer = Number(question.answers[question.correctAnswerIndex].replace("°", ""));
+      expect(answer).toBeCloseTo(((sides - 2) * 180) / sides, 2);
+    }
+  });
+
 });
