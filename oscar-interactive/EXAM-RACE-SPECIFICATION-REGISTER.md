@@ -301,3 +301,12 @@ A combination remains unavailable for board-specific play until:
 - The 100-question bank covers reading comprehension, inference and evidence, language analysis, structure, viewpoint and tone, comparison, transactional writing, creative writing, technical accuracy and exam strategy.
 - The bank is connected to the Eduqas GCSE English Language selector and gated by the 100-question readiness check.
 - Source: Eduqas GCSE English Language C700QS specification and subject resources: https://www.eduqas.co.uk/qualifications/english-language-gcse/
+
+
+## Eduqas GCSE English Literature C720QS
+
+- Specification: Eduqas GCSE English Literature C720QS.
+- The 100-question bank covers Shakespeare, 19th-century prose, modern prose and drama, poetry, unseen poetry, comparison, characterisation, literary context, language/form/structure and exam response skills.
+- Questions focus on transferable analytical skills and do not replace revision of the set texts selected by a student's centre.
+- The bank is connected to the Eduqas GCSE English Literature selector and gated by the 100-question readiness check.
+- Source: Eduqas GCSE English Literature C720QS specification and subject resources: https://www.eduqas.co.uk/qualifications/english-literature-gcse/
