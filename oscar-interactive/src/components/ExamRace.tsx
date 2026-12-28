@@ -210,6 +210,10 @@ export default function ExamRace() {
   const availableQuestionCount = selectedBankQuestions.length;
   const seenQuestionIds = new Set(readSeenQuestions(level, subject, bankBoard));
   const unseenQuestionCount = selectedBankQuestions.filter((q) => !seenQuestionIds.has(q.id || q.question)).length;
+  const nextRoundQuestionCount = Math.min(
+    EXAM_RACE_QUESTIONS_PER_ROUND,
+    unseenQuestionCount > 0 ? unseenQuestionCount : availableQuestionCount,
+  );
 
   useEffect(() => {
     if (stage !== "playing") return;
@@ -255,7 +259,7 @@ export default function ExamRace() {
   };
 
   const chooseAnswer = (answer: number) => {
-    if (stage !== "playing") return;
+    if (stage !== "playing" || timeLeft <= 0) return;
     setSelected(answer);
     markQuestionSeen(level, subject, bankBoard, current);
     const correct = answer === current.correct;
@@ -319,7 +323,7 @@ export default function ExamRace() {
             EXAM <span className="text-cyan-400">RACE</span>
           </h1>
           <p className="mt-3 text-slate-400">
-            20 competitors. 10 questions. One winner. Can you beat all 19 practice rivals?
+            20 competitors. Up to 10 questions. One winner. Can you beat all 19 practice rivals?
           </p>
         </header>
 
@@ -411,8 +415,13 @@ export default function ExamRace() {
 
             <div className="mb-4 rounded-xl border border-slate-700 bg-slate-800/70 px-4 py-3 text-center">
               <p className="text-2xl font-black text-cyan-300">{availableQuestionCount}</p>
-              <p className="text-xs text-slate-400">{usesAqaMathsBank ? `${unseenQuestionCount} unseen AQA ${tier} questions left` : "general revision questions available"}</p>
+              <p className="text-xs text-slate-400">{usesAqaMathsBank
+                ? unseenQuestionCount > 0
+                  ? `${unseenQuestionCount} unseen AQA ${tier} questions left`
+                  : `All ${availableQuestionCount} questions completed · fresh shuffled cycle ready`
+                : "general revision questions available"}</p>
             </div>
+            <p className="mb-4 text-center text-xs text-slate-400">Next race: {nextRoundQuestionCount} question{nextRoundQuestionCount === 1 ? "" : "s"} · shuffled from your unseen questions</p>
             <button
               onClick={startRace}
               disabled={availableQuestionCount === 0}
