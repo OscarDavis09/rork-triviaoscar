@@ -123,7 +123,7 @@ const sets=[
 ["A research question should be","focused, researchable and appropriate to the available data","so broad that it cannot be answered","based on a conclusion already chosen","unrelated to the method","A focused question guides data selection and analysis."],
 ["Reflexivity in research involves","considering how the researcher's position may influence the study","removing all context from data","pretending the researcher has no perspective","using only numerical data","Reflexivity recognises the researcher's influence on research choices and interpretation."]
 ]]
-];
+] as const;
 for(const [topic,subtopic,rows] of sets)for(const [question,answer,a,b,c,why] of rows)add(topic,subtopic,question,answer,a,b,c,why);
 if(d.length!==100)throw new Error(`Expected 100 questions, got ${d.length}`);
 export const OCR_ALEVEL_ENGLISH_LANGUAGE_H470_QUESTIONS:ExamRaceQuestion[]=d.map((x,i)=>{
