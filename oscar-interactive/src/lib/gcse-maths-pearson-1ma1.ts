@@ -2,8 +2,8 @@ import type { ExamRaceQuestion } from "./exam-race-question-bank";
 
 /**
  * Original Pearson Edexcel GCSE Mathematics (1MA1) practice bank.
- * 20 independently written question families, each parameterised across
- * 20 values. This is a generated first content batch; release readiness
+ * 40 independently written question families, each parameterised across
+ * 10 values. This is a generated first content batch; release readiness
  * still depends on the companion tests and detailed editorial review.
  * Specification map: Pearson 1MA1 Issue 2, June 2015.
  */
@@ -34,7 +34,7 @@ const formatLinearExpression = (coefficient: number, constant: number): string =
 
 const drafts: Draft[] = [];
 
-for (let i = 1; i <= 20; i += 1) {
+for (let i = 1; i <= 10; i += 1) {
   const number = (topic: string, subtopic: string, question: string, answer: string | number, distractors: (string | number)[], explanation: string, objective: string, reference: string, tier: "Foundation" | "Higher" = "Foundation", difficulty: Draft["difficulty"] = "Standard") => {
     drafts.push({ topic, subtopic, question, answer, distractors, explanation, objective, reference, tier, difficulty });
   };
@@ -127,6 +127,81 @@ for (let i = 1; i <= 20; i += 1) {
   const low = i + 2;
   const high = i + 14;
   number("Statistics", "range", `A data set has a minimum of ${low} and a maximum of ${high}. What is the range?`, high - low, [high - low + 1, high - low - 1, high + low], `Range = maximum − minimum = ${high} − ${low} = ${high - low}.`, "Find the range of a data set.", "Pearson 1MA1 Statistics: averages and measures of spread");
+  // Additional Number families
+  const hcfScale = i + 2;
+  number("Number", "factors-multiples-hcf", `Find the highest common factor of ${6 * hcfScale} and ${9 * hcfScale}.`, 3 * hcfScale, [2 * hcfScale, 6 * hcfScale, 9 * hcfScale], `The highest common factor of 6 and 9 is 3. Multiplying both numbers by ${hcfScale} gives an HCF of ${3 * hcfScale}.`, "Find the highest common factor of two integers.", "Pearson 1MA1 Number: structure and calculation");
+
+  const roundValue = 1234 + 137 * i;
+  const rounded = Math.round(roundValue / 100) * 100;
+  number("Number", "rounding-estimation", `Round ${roundValue} to the nearest 100.`, rounded, [rounded + 10, rounded - 10, rounded + 100], `${roundValue} is closer to ${rounded} than to the adjacent hundreds, so it rounds to ${rounded}.`, "Round an integer to a given power of ten.", "Pearson 1MA1 Number: measures, accuracy, estimation and rounding");
+
+  const squareRoot = i + 5;
+  number("Number", "powers-roots", `What is the square root of ${squareRoot * squareRoot}?`, squareRoot, [squareRoot + 1, squareRoot - 1, squareRoot * 2], `The square root is the positive number that squares to ${squareRoot * squareRoot}. Since ${squareRoot} × ${squareRoot} = ${squareRoot * squareRoot}, the answer is ${squareRoot}.`, "Evaluate a square root.", "Pearson 1MA1 Number: powers and roots");
+
+  const fractionDenominator = i + 3;
+  number("Number", "fractions-decimals-percentages", `Work out 1/2 + 1/${fractionDenominator}.`, formatFraction(fractionDenominator + 2, 2 * fractionDenominator), ["1/2", formatFraction(1, fractionDenominator), formatFraction(1, 2 * fractionDenominator)], `Use a common denominator of ${2 * fractionDenominator}: ${fractionDenominator}/${2 * fractionDenominator} + 2/${2 * fractionDenominator} = ${formatFraction(fractionDenominator + 2, 2 * fractionDenominator)}.`, "Add fractions using a common denominator.", "Pearson 1MA1 Number: fractions, decimals and percentages");
+
+  // Additional Algebra families
+  const substitutionX = i + 2;
+  const substitutionAnswer = 3 * substitutionX * substitutionX - 2 * substitutionX + 1;
+  number("Algebra", "substitution-formulae", `Evaluate 3x² − 2x + 1 when x = ${substitutionX}.`, substitutionAnswer, [3 * substitutionX * substitutionX + 2 * substitutionX + 1, substitutionAnswer - 2, 2 * substitutionX * substitutionX - 2 * substitutionX + 1], `Substitute x = ${substitutionX}: 3 × ${substitutionX}² − 2 × ${substitutionX} + 1 = ${substitutionAnswer}.`, "Substitute a value into a quadratic expression.", "Pearson 1MA1 Algebra: notation, substitution and formulae");
+
+  const bracketSolution = i + 5;
+  number("Algebra", "linear-equations", `Solve 2(x + ${i}) = ${4 * i + 10}.`, bracketSolution, [bracketSolution + 1, bracketSolution - 1, 2 * i + 7], `Divide both sides by 2 to get x + ${i} = ${2 * i + 5}. Subtract ${i}, giving x = ${bracketSolution}.`, "Solve a linear equation containing brackets.", "Pearson 1MA1 Algebra: equations");
+
+  const inequalityBoundary = i + 2;
+  number("Algebra", "inequalities", `Solve 3x + 2 > ${3 * inequalityBoundary + 2}.`, `x > ${inequalityBoundary}`, [`x < ${inequalityBoundary}`, `x > ${inequalityBoundary + 1}`, `x ≥ ${inequalityBoundary}`], `Subtract 2 from both sides and divide by 3: x > ${inequalityBoundary}. The inequality remains strict.`, "Solve a linear inequality and preserve its direction.", "Pearson 1MA1 Algebra: inequalities");
+
+  const simultaneousX = i + 5;
+  const simultaneousY = i + 2;
+  number("Algebra", "simultaneous-equations", `Solve x + y = ${simultaneousX + simultaneousY} and x − y = 3.`, `${simultaneousX}, ${simultaneousY}`, [`${simultaneousY}, ${simultaneousX}`, `${simultaneousX - 1}, ${simultaneousY + 1}`, `${simultaneousX + 1}, ${simultaneousY - 1}`], `Add the equations to get 2x = ${2 * simultaneousX}, so x = ${simultaneousX}. Subtract to find y = ${simultaneousY}.`, "Solve a pair of simultaneous linear equations.", "Pearson 1MA1 Algebra: simultaneous equations", "Higher", "Challenging");
+
+  number("Algebra", "coordinates-linear-graphs", `Find the gradient of the line joining (${i}, ${2 * i + 1}) and (${i + 2}, ${2 * i + 7}).`, 3, [2, 4, 6], `Gradient = change in y ÷ change in x = (${2 * i + 7} − ${2 * i + 1}) ÷ (${i + 2} − ${i}) = 6 ÷ 2 = 3.`, "Calculate the gradient between two coordinates.", "Pearson 1MA1 Algebra: graphs and gradients");
+
+  // Additional Ratio, proportion and rates families
+  const unitPrice = i + 2;
+  number("Ratio, proportion and rates of change", "direct-proportion", `Three apples cost £${3 * unitPrice}. At the same rate, how much do five apples cost?`, 5 * unitPrice, [3 * unitPrice, 5 * (unitPrice + 1), unitPrice + 7], `One apple costs £${unitPrice}. Five apples cost 5 × £${unitPrice} = £${5 * unitPrice}.`, "Solve a direct proportion problem using a unitary method.", "Pearson 1MA1 Ratio: direct proportion");
+
+  const workerCount = i + 2;
+  const workDays = 2 * (i + 3);
+  number("Ratio, proportion and rates of change", "inverse-proportion", `${workerCount} workers take ${workDays} days to complete a job. At the same rate, how many days would twice as many workers take?`, i + 3, [workDays, i + 4, i + 2], `The total work is constant: doubling the number of workers halves the time. ${workDays} ÷ 2 = ${i + 3} days.`, "Solve an inverse proportion problem.", "Pearson 1MA1 Ratio: inverse proportion", "Higher", "Challenging");
+
+  const increaseAmount = 50 + 10 * i;
+  const increasePercent = 20 + 5 * (i % 4);
+  const increasedTotal = increaseAmount * (1 + increasePercent / 100);
+  number("Ratio, proportion and rates of change", "percentage-change", `A ticket costs £${increaseAmount}. Its price increases by ${increasePercent}%. What is the new price?`, increasedTotal, [increasedTotal + 10, increasedTotal - 10, increaseAmount], `The multiplier is 1 + ${increasePercent}/100 = ${1 + increasePercent / 100}. Multiply £${increaseAmount} by this to get £${increasedTotal}.`, "Calculate a percentage increase using a multiplier.", "Pearson 1MA1 Ratio: percentages and proportional reasoning");
+
+  // Additional Geometry and measures families
+  const triangleBase = 2 * (i + 2);
+  const triangleHeight = i + 3;
+  const triangleArea = (triangleBase * triangleHeight) / 2;
+  number("Geometry and measures", "area-perimeter", `A triangle has base ${triangleBase} cm and perpendicular height ${triangleHeight} cm. Find its area.`, triangleArea, [triangleArea * 2, triangleBase + triangleHeight, triangleArea + 1], `Area = 1/2 × base × perpendicular height = 1/2 × ${triangleBase} × ${triangleHeight} = ${triangleArea} cm².`, "Calculate the area of a triangle.", "Pearson 1MA1 Geometry: perimeter and area");
+
+  const circleDiameter = i + 4;
+  number("Geometry and measures", "circles", `A circle has diameter ${circleDiameter} cm. What is its circumference in terms of π?`, `${circleDiameter}π`, [`${circleDiameter + 1}π`, `${circleDiameter - 1}π`, `${2 * circleDiameter}π`], `Circumference = π × diameter = π × ${circleDiameter} = ${circleDiameter}π cm.`, "Calculate circumference using the diameter.", "Pearson 1MA1 Geometry: circles");
+
+  const pointX = i + 2;
+  const pointY = i + 3;
+  number("Geometry and measures", "transformations", `The point (${pointX}, ${pointY}) is reflected in the y-axis. What are its new coordinates?`, `${-pointX}, ${pointY}`, [`${pointX}, ${pointY}`, `${-pointX}, ${-pointY}`, `${pointY}, ${-pointX}`], `A reflection in the y-axis changes the sign of the x-coordinate but leaves the y-coordinate unchanged. The image is (${-pointX}, ${pointY}).`, "Reflect a coordinate in the y-axis.", "Pearson 1MA1 Geometry: transformations");
+
+  const trigScale = i + 2;
+  number("Geometry and measures", "trigonometry", `In a right-angled triangle, the opposite side is ${3 * trigScale} cm and the hypotenuse is ${5 * trigScale} cm. What is sin θ?`, "0.6", ["0.8", "1.67", "0.4"], `sin θ = opposite ÷ hypotenuse = ${3 * trigScale} ÷ ${5 * trigScale} = 0.6.`, "Use the sine ratio in a right-angled triangle.", "Pearson 1MA1 Geometry: trigonometry", "Higher", "Challenging");
+
+  // Additional Probability families
+  const observedFrequency = i + 3;
+  const totalTrials = 2 * i + 10;
+  number("Probability", "relative-frequency", `A biased coin lands on heads ${observedFrequency} times in ${totalTrials} throws. What is the relative frequency of heads?`, formatFraction(observedFrequency, totalTrials), [formatFraction(totalTrials - observedFrequency, totalTrials), formatFraction(observedFrequency + 1, totalTrials), formatFraction(observedFrequency, totalTrials - 1)], `Relative frequency = number of heads ÷ total throws = ${observedFrequency}/${totalTrials} = ${formatFraction(observedFrequency, totalTrials)}.`, "Estimate probability using relative frequency.", "Pearson 1MA1 Probability: experimental probability");
+
+  const expectedProbabilityDenominator = i + 2;
+  const expectedTrials = 12 * expectedProbabilityDenominator;
+  number("Probability", "expected-frequency", `A spinner lands on green with probability 1/${expectedProbabilityDenominator}. It is spun ${expectedTrials} times. How many green outcomes would you expect?`, 12, [13, 11, 14], `Expected frequency = probability × number of trials = 1/${expectedProbabilityDenominator} × ${expectedTrials} = 12.`, "Calculate expected frequency from a probability.", "Pearson 1MA1 Probability: expected frequency");
+
+  // Additional Statistics families
+  const medianValues = [i + 1, i + 3, i + 5, i + 7, i + 9];
+  number("Statistics", "median", `Find the median of ${medianValues.join(", ")}.`, i + 5, [i + 3, i + 7, i + 4], `The five values are already in order. The median is the middle (third) value, ${i + 5}.`, "Find the median of an ordered data set.", "Pearson 1MA1 Statistics: averages and measures of spread");
+
+  const orderedValues = Array.from({ length: 8 }, (_, index) => i + index + 1);
+  number("Statistics", "interquartile-range", `An ordered data set contains ${orderedValues.join(", ")}. Find its interquartile range.`, 4, [2, 6, 8], `For eight values, Q1 is the mean of the 2nd and 3rd values and Q3 is the mean of the 6th and 7th. Q3 − Q1 = 4.`, "Calculate the interquartile range of an ordered data set.", "Pearson 1MA1 Statistics: averages and measures of spread");
 }
 
 const toQuestion = (draft: Draft, index: number): ExamRaceQuestion => {
