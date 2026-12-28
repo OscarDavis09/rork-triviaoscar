@@ -135,15 +135,15 @@ function WhatIfTool({ content }: { content: SiteContentData }) {
         </div>
         <div>
           <dl className="divide-y divide-[#EDF0F4]">
-            {rows.map(([label, value]) => (
+            {rows.map(([label, value], index) => (
               <div key={label} className="flex items-baseline justify-between py-2.5">
                 <dt className="text-sm text-[#3D4A5E]">{label}</dt>
-                <dd className={label === "Profit before tax" ? "text-xl font-extrabold tabular-nums text-[#10243E]" : "font-bold tabular-nums text-[#10243E]"}>{value}</dd>
+                <dd className={index === 3 ? "text-xl font-extrabold tabular-nums text-[#10243E]" : "font-bold tabular-nums text-[#10243E]"}>{value}</dd>
               </div>
             ))}
           </dl>
           <p className="mt-4 rounded-xl bg-[#F2F6F9] p-4 text-sm leading-relaxed text-[#3D4A5E]">
-            {bankText(content, "toolGrowthSentence", "At")} <strong>{growth}%</strong> {bankText(content, "toolGrowthTail", "annual growth the book reaches about")} <strong>£{book3.toFixed(1)} billion</strong> {bankText(content, "toolGrowthEnd", "in three years.")}
+            {bankText(content, "toolGrowthSentence", "At")} <strong>{growth}%</strong> {bankText(content, "toolGrowthTail", "annual growth the book reaches about")} <strong>£{book3.toFixed(1)} billion</strong> {bankText(content, "toolGrowthEnd", "in three years.")}{" "}
             {bankText(content, "toolRule", "A useful rule of thumb: every")} <strong>0.1%</strong> {bankText(content, "toolRuleMiddle", "of margin on a")} <strong>£{book.toFixed(1)}bn</strong> {bankText(content, "toolRuleEnd", "book is worth about")}{" "}
             <strong>£{money.format(book * 10)}m</strong> {bankText(content, "toolRuleTail", "of yearly profit before tax — if the loans stay good.")}
           </p>
