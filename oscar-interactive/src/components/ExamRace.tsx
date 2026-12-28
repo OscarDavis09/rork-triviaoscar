@@ -1,6 +1,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AQA_GCSE_MATHS_QUESTIONS } from "@/lib/gcse-maths-aqa-8300";
+import { getVerifiedBankStatus } from "@/lib/exam-race-question-bank";
 import { EXAM_RACE_QUESTIONS_PER_ROUND, selectExamRaceRound } from "@/lib/exam-race-round";
 import { calculateExamRaceScore } from "@/lib/exam-race-scoring";
 import { shuffleQuestionAnswers } from "@/lib/exam-race-answers";
@@ -186,6 +187,12 @@ export const GENERAL_EXAM_RACE_QUESTIONS: Question[] = [
 
 const SUBJECTS = ["Maths", "English", "Biology", "Chemistry", "Physics"];
 
+const AQA_GCSE_MATHS_BANK_READY = getVerifiedBankStatus(AQA_GCSE_MATHS_QUESTIONS, {
+  qualification: "GCSE",
+  subject: "Maths",
+  examBoard: "AQA",
+}).ready;
+
 const RIVALS = [
   "QuizMaster", "EinsteinJr", "Brainiac", "RapidRev", "The Scholar",
   "AlphaMind", "FlashThink", "TopOfClass", "Nova", "The Professor",
@@ -227,7 +234,8 @@ export default function ExamRace() {
   const [seenQuestionKeys, setSeenQuestionKeys] = useState<string[]>([]);
 
   const current = questions[index];
-  const usesAqaMathsBank = level === "GCSE" && subject === "Maths" && examBoard === "AQA";
+  const isAqaMathsSelection = level === "GCSE" && subject === "Maths" && examBoard === "AQA";
+  const usesAqaMathsBank = isAqaMathsSelection && AQA_GCSE_MATHS_BANK_READY;
   const bankBoard = usesAqaMathsBank ? "AQA" : "General";
   const selectedBankQuestions: Question[] = useMemo(
     () => usesAqaMathsBank
@@ -455,7 +463,9 @@ export default function ExamRace() {
                   </select>
                 </label>
                 <p className="text-xs leading-relaxed text-slate-400 sm:col-span-2">
-                  Board-specific practice bank · Questions are original practice questions aligned to AQA 8300.
+                  {usesAqaMathsBank
+                    ? "Board-specific practice bank · Original questions aligned to AQA 8300."
+                    : "The AQA bank is not currently verified as complete, so general revision questions will be used instead."}
                 </p>
               </div>
             ) : (
