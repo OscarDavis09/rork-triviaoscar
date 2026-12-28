@@ -109,6 +109,7 @@ export const DEFAULT_CONTENT: SiteContentData = {
       allRounder: { title: "All-Rounder", detail: "A correct answer in all 22 categories" },
     },
   },
+  questionBank: QUESTIONS,
 };
 
 export function mergeContent(overrides: unknown): SiteContentData {
@@ -118,7 +119,10 @@ export function mergeContent(overrides: unknown): SiteContentData {
   (Object.keys(DEFAULT_CONTENT) as (keyof SiteContentData)[]).forEach((key) => {
     const v = rec[key];
     if (typeof v === "string") (out as Record<string, unknown>)[key] = v;
-    else if (key === "questionBank" && Array.isArray(v)) {\n      out.questionBank = v as Question[];\n    }\n    else if (key === "gameData" && typeof v === "object" && v !== null && !Array.isArray(v)) {
+    else if (key === "questionBank" && Array.isArray(v)) {
+      out.questionBank = v as Question[];
+    }
+    else if (key === "gameData" && typeof v === "object" && v !== null && !Array.isArray(v)) {
       out.gameData = { ...DEFAULT_CONTENT.gameData };
       for (const [groupKey, groupValue] of Object.entries(v)) {
         const baseGroup = out.gameData[groupKey];
