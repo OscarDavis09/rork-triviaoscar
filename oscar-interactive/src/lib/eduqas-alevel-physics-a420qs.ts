@@ -88,7 +88,7 @@ const sets=[
 ["The strong nuclear force is","attractive at typical nucleon separations and short-ranged","long-range and only repulsive","weaker than gravity inside nuclei","a force acting only on electrons","The strong interaction binds nucleons over a very short range."]
 ]],
 ["Fields and astrophysics","gravitational-and-electric-fields",[
-["Gravitational field strength is","force per unit mass","energy per unit charge","mass per unit force","power per unit area","Field strength is gravitational force per kilogram."],
+["The gravitational field strength at a point is","force per unit mass","energy per unit charge","mass per unit force","power per unit area","Field strength is gravitational force per kilogram."],
 ["The gravitational force between point masses varies as","1/r²","1/r","r","r²","Newton's law gives an inverse-square relationship."],
 ["The gravitational potential at infinity is conventionally","zero","maximum positive","maximum negative","equal to g","Potential energy is defined as zero at infinite separation."],
 ["For a circular orbit, gravity provides","the centripetal force","the tangential acceleration","the orbital energy only","engine thrust","Gravity supplies the inward force required for circular motion."],
