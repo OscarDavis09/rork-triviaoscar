@@ -212,7 +212,8 @@ function PodiumGame({ metrics, bankNames, copy }: { metrics: Metric[]; bankNames
   const [round, setRound] = useState(0);
   const [picked, setPicked] = useState<BankKey | null>(null);
   const [score, setScore] = useState(0);
-  const metric = metrics[round % metrics.length];
+  const [done, setDone] = useState(false);
+  const metric = metrics[round];
 
   const best = useMemo(() => {
     const entries = (Object.keys(metric.values) as BankKey[]).map((k) => ({ k, v: metric.values[k] }));
@@ -226,9 +227,38 @@ function PodiumGame({ metrics, bankNames, copy }: { metrics: Metric[]; bankNames
   };
 
   const next = () => {
+    if (round === metrics.length - 1) {
+      setDone(true);
+      return;
+    }
     setPicked(null);
     setRound((r) => r + 1);
   };
+
+  const restart = () => {
+    setRound(0);
+    setPicked(null);
+    setScore(0);
+    setDone(false);
+  };
+
+  if (done) {
+    return (
+      <div className="text-center">
+        <p className="text-5xl font-extrabold tabular-nums text-[#10243E]">{score}/{metrics.length}</p>
+        <p className="mt-2 font-medium text-[#3D4A5E]">
+          {score === metrics.length
+            ? (copy.quizPerfect || "Perfect — an honorary bank analyst.")
+            : score >= Math.ceil(metrics.length * 0.67)
+              ? (copy.quizStrong || "Strong result. You read the numbers well.")
+              : (copy.quizStart || "A good start — the charts above will help.")}
+        </p>
+        <button onClick={restart} className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#0E7C7B] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0B5C5B]">
+          <RefreshCw className="h-4 w-4" /> {copy.quizPlayAgain || "Play again"}
+        </button>
+      </div>
+    );
+  }
 
   const max = Math.max(...Object.values(metric.values));
 
@@ -287,9 +317,6 @@ function PodiumGame({ metrics, bankNames, copy }: { metrics: Metric[]; bankNames
         </div>
       )}
 
-      {round >= metrics.length && (
-        <p className="mt-4 text-center text-sm font-medium text-[#3D4A5E]">{copy.podiumSummaryPrefix || "You scored"} {score} {copy.outOf || "out of"} {metrics.length} {copy.podiumSummarySuffix || "across all rounds — play again to beat it."}</p>
-      )}
     </div>
   );
 }
