@@ -10,10 +10,10 @@ export default createServerEntry({
   fetch(request, opts) {
     const url = new URL(request.url);
 
-    // Temporarily redirect the old public domains to the new canonical domain.
+    // Permanently redirect the old public domains to the new canonical domain.
     // Keep the original path and query string so existing deep links continue to work.
     if (url.hostname === "oscarinteractive.com" || url.hostname === "www.oscarinteractive.com") {
-      return Response.redirect(`https://interactiveeducation.org${url.pathname}${url.search}`, 302);
+      return Response.redirect(`https://interactiveeducation.org${url.pathname}${url.search}`, 301);
     }
 
     // One address per page: /about/, /about// and //about move permanently to /about. pagePath always starts the
