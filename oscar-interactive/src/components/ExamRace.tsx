@@ -62,7 +62,7 @@ import { getVerifiedBankStatus } from "@/lib/exam-race-question-bank";
 import { EXAM_RACE_QUESTIONS_PER_ROUND, selectExamRaceRound, selectIncorrectQuestions } from "@/lib/exam-race-round";
 import { calculateExamRaceScore } from "@/lib/exam-race-scoring";
 import { shuffleQuestionAnswers } from "@/lib/exam-race-answers";
-import { EXAM_RACE_CATALOG_READY, EXAM_RACE_CATALOG_TOTAL, EXAM_RACE_CATALOG_REMAINING, EXAM_RACE_CATALOG_AVAILABILITY_CONFIRMED, EXAM_RACE_CATALOG_NOT_OFFERED, EXAM_RACE_CATALOG_ELIGIBLE } from "@/lib/exam-race-bank-catalog";
+
 
 type Question = {
   id?: string;
@@ -708,22 +708,6 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
                   {displayLevel(item)}
                 </button>
               ))}
-            </div>
-
-            <div className="mb-6 rounded-2xl border border-slate-700 bg-slate-800/70 p-4" aria-live="polite">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="font-bold text-white">{copy("bankHeading", "Board-specific bank development")}</p>
-                <p className="text-sm font-semibold text-cyan-300">{EXAM_RACE_CATALOG_READY} / {EXAM_RACE_CATALOG_ELIGIBLE} {copy("catalogCompletedSuffix", "eligible combinations completed")}</p>
-              </div>
-              <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-700" role="progressbar" aria-label={copy("catalogProgressAria", "Tracked Exam Race combinations with completed question banks")} aria-valuemin={0} aria-valuemax={EXAM_RACE_CATALOG_ELIGIBLE} aria-valuenow={EXAM_RACE_CATALOG_READY}>
-                <div className="h-full rounded-full bg-cyan-400 transition-all" style={{ width: `${(EXAM_RACE_CATALOG_READY / EXAM_RACE_CATALOG_TOTAL) * 100}%` }} />
-              </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                {EXAM_RACE_CATALOG_REMAINING} {copy("catalogRemaining", "eligible combinations still need specification review and question writing.")} {EXAM_RACE_CATALOG_NOT_OFFERED} {copy("catalogNotOffered", "tracked combinations are currently marked as not offered by their board.")} {copy("onlyCompletedBanks", "Only completed, checked banks will unlock as board-specific practice.")}
-              </p>
-              <p className="mt-2 text-xs text-slate-500">
-                {copy("qualificationConfirmed", "Qualification codes confirmed so far:")} {EXAM_RACE_CATALOG_AVAILABILITY_CONFIRMED} of {EXAM_RACE_CATALOG_TOTAL} {copy("qualificationSuffix", "combinations. This is separate from completed question banks.")}
-              </p>
             </div>
 
             <h2 className="mb-3 text-lg font-bold">{copy("chooseSubject", "Choose your subject")}</h2>
