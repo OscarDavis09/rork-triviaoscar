@@ -50,7 +50,7 @@ function AboutContent({ content }: { content?: SiteContentData }) {
         }),
       });
       const result = await response.json() as { success?: string | boolean; message?: string };
-      if (!response.ok || result.success === false) throw new Error(result.message || "The feedback could not be sent.");
+      if (!response.ok || result.success === false || result.success === "false") throw new Error(result.message || "The feedback could not be sent.");
       setStatus("success");
       setRating(0);
       setEmail("");
