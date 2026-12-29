@@ -378,7 +378,7 @@ const createRivalProfiles = (): RivalProfile[] => RIVALS.map((name) => ({
   accuracy: 0.62 + Math.random() * 0.32,
 }));
 
-type Stage = "setup" | "playing" | "feedback" | "results";
+type Stage = "setup" | "playing" | "feedback" | "midpoint" | "results";
 
 export default function ExamRace({ content }: { content?: SiteContentData }) {
   const copy = (key: string, fallback: string) => content?.examRaceCopy?.[key] || fallback;
@@ -653,6 +653,8 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
   const nextQuestion = () => {
     if (index + 1 >= questions.length) {
       setStage("results");
+    } else if (index + 1 === 5) {
+      setStage("midpoint");
     } else {
       setIndex((i) => i + 1);
       setSelected(null);
@@ -662,12 +664,19 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
   };
 
   const rivalScores = useMemo(() => {
-    const completedQuestions = index + (stage === "feedback" || stage === "results" ? 1 : 0);
+    const completedQuestions = index + (stage === "feedback" || stage === "midpoint" || stage === "results" ? 1 : 0);
     return rivalProfiles.map((rival) => ({
       name: rival.name,
       score: Math.round(completedQuestions * (500 + rival.speed * 350) * rival.accuracy),
     })).sort((a, b) => b.score - a.score);
   }, [stage, index, rivalProfiles]);
+
+  const continueAfterMidpoint = () => {
+    setIndex((i) => i + 1);
+    setSelected(null);
+    setTimeLeft(30);
+    setStage("playing");
+  };
 
   const leaderboard = [
     ...rivalScores,
@@ -916,6 +925,48 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
                 </button>
               </div>
             )}
+          </section>
+        )}
+
+
+        {stage === "midpoint" && (
+          <section className="rounded-3xl border border-slate-700 bg-slate-900 p-6 shadow-xl sm:p-8">
+            <div className="text-center">
+              <div className="mb-3 text-6xl">🏁</div>
+              <h2 className="text-3xl font-black">HALFWAY LEADERBOARD</h2>
+              <p className="mt-2 text-slate-400">{bankHeaderText}</p>
+              <p className="mt-4 text-slate-300">5 questions down. See how you’re doing before the second half!</p>
+              <p className="mt-5 text-4xl font-black text-cyan-300">{position}{position === 1 ? "st" : position === 2 ? "nd" : position === 3 ? "rd" : "th"}</p>
+              <p className="mt-1 text-slate-400">{copy("outOfPlayers", "out of 20 players")}</p>
+              <p className="mt-3 text-xl font-bold">{score.toLocaleString()} {copy("pointsLabel", "points")}</p>
+            </div>
+            <div className="mt-8">
+              <h3 className="mb-4 text-xl font-bold">Leaderboard at halfway</h3>
+              <div className="space-y-2">
+                {leaderboard.map((player, i) => (
+                  <div
+                    key={player.name}
+                    className={`flex items-center justify-between rounded-xl p-3 ${
+                      player.name === "YOU" ? "border border-cyan-400 bg-cyan-400/15" : "bg-slate-800"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="w-7 font-bold text-slate-400">{i + 1}.</span>
+                      <span className={`font-semibold ${player.name === "YOU" ? "text-cyan-300" : ""}`}>
+                        {player.name === "YOU" ? copy("youLabel", "YOU") : player.name}
+                      </span>
+                    </div>
+                    <span className="font-bold">{player.score.toLocaleString()}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <button
+              onClick={continueAfterMidpoint}
+              className="mt-7 w-full rounded-xl bg-cyan-400 py-4 text-lg font-black text-slate-950 transition hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+            >
+              CONTINUE THE RACE →
+            </button>
           </section>
         )}
 
