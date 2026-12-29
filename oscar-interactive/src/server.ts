@@ -9,8 +9,15 @@ import { pagePath } from "@/lib/seo";
 export default createServerEntry({
   fetch(request, opts) {
     const url = new URL(request.url);
+
+    // Temporarily redirect the old public domains to the new canonical domain.
+    // Keep the original path and query string so existing deep links continue to work.
+    if (url.hostname === "oscarinteractive.com" || url.hostname === "www.oscarinteractive.com") {
+      return Response.redirect(`https://interactiveeducation.org${url.pathname}${url.search}`, 302);
+    }
+
     // One address per page: /about/, /about// and //about move permanently to /about. pagePath always starts the
-    // location with exactly one slash, so a path such as //evil.com/ (or /\evil.com/, which the URL parser reads the
+    // location with exactly one slash, so a path such as //evil.com/ (or /\\evil.com/, which the URL parser reads the
     // same way) never becomes a location another host answers (2026-11-18; the same guard as getNormalizedURL in
     // @tanstack/router-core 1.170.46, which this redirect runs before).
     const path = pagePath(url.pathname);
