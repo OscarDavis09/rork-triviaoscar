@@ -1,5 +1,5 @@
 
-import { ArrowRight, ArrowDown, Gamepad2, Play, TrendingUp, Zap, Mail, MessageSquareText, Info } from "lucide-react";
+import { ArrowRight, ArrowDown, Gamepad2, Play, TrendingUp, Zap, Info } from "lucide-react";
 
 import type { SiteContentData } from "@/lib/content";
 
