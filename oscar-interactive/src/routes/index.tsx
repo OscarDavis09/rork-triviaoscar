@@ -14,7 +14,7 @@ function structuredData(siteOrigin: string) {
       name: "Interactive Education",
       description:
         "Interactive Education is the home of Oscar's digital experiences and interactive projects. Every project is listed here with a brief summary and a Play button, starting with Oscar’s Trivia.",
-      logo: "/icon.png",
+      logo: absolute("/icon.png"),
     },
     {
       "@type": "WebSite",
