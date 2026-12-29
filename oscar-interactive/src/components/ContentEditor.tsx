@@ -22,6 +22,7 @@ const SECTION_TITLES: Record<string, string> = {
   aboutPara2After: "Main page — About paragraph 2 (after the Oscar’s Trivia link)",
   aboutBankBefore: "Main page — About bank paragraph (before the bank review link)",
   aboutBankAfter: "Main page — About bank paragraph (after the bank review link)",
+  aboutRaceProject: "About page — Exam Race project description",
   heroIntro: "Bank review — opening paragraph",
   verdict: "Bank review — verdict box",
   stats: "Bank review — headline figures (Secure Trust)",
