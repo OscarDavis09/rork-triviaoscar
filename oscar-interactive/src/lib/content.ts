@@ -22,6 +22,7 @@ export type SiteContentData = {
   aboutPara2After: string;
   aboutBankBefore: string;
   aboutBankAfter: string;
+  aboutRaceProject: string;
   heroIntro: string;
   verdict: string;
   stats: StatItem[];
@@ -94,6 +95,7 @@ export const DEFAULT_CONTENT: SiteContentData = {
     "Interactive Education is not only games. It also publishes independent research — most recently",
   aboutBankAfter:
     ", a close look at three small listed UK banks — Secure Trust, Metro and Arbuthnot — compared on margin, costs, capital and returns, with a source linked for every figure. It is analysis of published information, not financial advice, and it sits in its own box above like everything else here.",
+  aboutRaceProject: "",
   heroIntro:
     "Three small listed UK banks, one deep dive. Secure Trust Bank earns like a specialist and spends like a big bank; Metro Bank is trying to sell itself at exactly the moment its turnaround starts to show; Arbuthnot is safe, private — and expensive to run. Here is the evidence, in plain English.",
   verdict:
