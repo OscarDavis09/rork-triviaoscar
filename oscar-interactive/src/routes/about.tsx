@@ -104,6 +104,16 @@ function AboutContent({ content }: { content?: SiteContentData }) {
           </div>
         </section>
 
+        {content?.aboutRaceProject?.trim() && (
+          <section id="race-project" className="mt-8 scroll-mt-8 rounded-2xl border border-[#E4E1D8] bg-white p-6 shadow-[0_1px_3px_rgba(23,24,28,0.04)] sm:p-9">
+            <div className="max-w-3xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8A5E0B]">Our education project</p>
+              <h2 className="mt-1 text-2xl font-bold tracking-tight">About Exam Race</h2>
+              <p className="mt-4 whitespace-pre-line text-base leading-8 text-[#4B4E57]">{content.aboutRaceProject}</p>
+            </div>
+          </section>
+        )}
+
         <section id="feedback" className="mt-8 scroll-mt-8 rounded-2xl border border-[#E4E1D8] bg-white p-6 shadow-[0_1px_3px_rgba(23,24,28,0.04)] sm:p-9">
           <div className="flex items-start gap-4">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#F1EFE8] text-[#8A5E0B]"><MessageSquareText className="h-5 w-5" /></span>
