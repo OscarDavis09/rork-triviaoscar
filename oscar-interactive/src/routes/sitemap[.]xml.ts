@@ -5,7 +5,7 @@ import { createFileRoute } from "@tanstack/react-router";
 const SITE_ORIGIN = "https://interactiveeducation.org";
 
 // Keep this list limited to public, indexable pages. Private tools and API routes stay excluded.
-const PUBLIC_PAGES = ["/", "/exam-race", "/bank-review"] as const;
+const PUBLIC_PAGES = ["/", "/about", "/exam-race", "/bank-review"] as const;
 
 function escapeXml(text: string): string {
   return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
