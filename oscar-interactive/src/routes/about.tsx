@@ -91,28 +91,30 @@ function AboutContent({ content }: { content?: SiteContentData }) {
         <section id="about" className="mt-10 scroll-mt-8 rounded-2xl border border-[#E4E1D8] bg-white p-6 shadow-[0_1px_3px_rgba(23,24,28,0.04)] sm:p-9">
           <div className="max-w-3xl space-y-5 text-base leading-8 text-[#4B4E57]">
             <p>{aboutPara1}</p>
-            <p>
-              {aboutPara2Before}{" "}
-              <a href="https://triviaoscar.rork.app" className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">{content?.homeCopy?.aboutTriviaLink as string || "Oscar’s Trivia"}</a>
-              {aboutPara2After}
-            </p>
-            <p>
-              {aboutBankBefore}{" "}
-              <Link to="/bank-review" className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">{content?.homeCopy?.aboutBankLink as string || "Small banks, big questions"}</Link>
-              {aboutBankAfter}
-            </p>
+            <div>
+              <h2 className="mb-2 text-xl font-bold tracking-tight text-[#17181C]">{content?.homeCopy?.triviaTitle as string || "Oscar’s Trivia"}</h2>
+              <p>
+                {aboutPara2Before}{" "}
+                <a href="https://triviaoscar.rork.app" className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">{content?.homeCopy?.aboutTriviaLink as string || "Oscar’s Trivia"}</a>
+                {aboutPara2After}
+              </p>
+            </div>
+            <div>
+              <h2 className="mb-2 text-xl font-bold tracking-tight text-[#17181C]">{content?.homeCopy?.bankTitle as string || "Small banks, big questions"}</h2>
+              <p>
+                {aboutBankBefore}{" "}
+                <Link to="/bank-review" className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">{content?.homeCopy?.aboutBankLink as string || "Small banks, big questions"}</Link>
+                {aboutBankAfter}
+              </p>
+            </div>
+            {content?.aboutRaceProject?.trim() && (
+              <div id="race-project" className="scroll-mt-8">
+                <h2 className="mb-2 text-xl font-bold tracking-tight text-[#17181C]">{content?.homeCopy?.raceTitle as string || "Exam Race"}</h2>
+                <p className="whitespace-pre-line">{content.aboutRaceProject}</p>
+              </div>
+            )}
           </div>
         </section>
-
-        {content?.aboutRaceProject?.trim() && (
-          <section id="race-project" className="mt-8 scroll-mt-8 rounded-2xl border border-[#E4E1D8] bg-white p-6 shadow-[0_1px_3px_rgba(23,24,28,0.04)] sm:p-9">
-            <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8A5E0B]">Our education project</p>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight">About Exam Race</h2>
-              <p className="mt-4 whitespace-pre-line text-base leading-8 text-[#4B4E57]">{content.aboutRaceProject}</p>
-            </div>
-          </section>
-        )}
 
         <section id="feedback" className="mt-8 scroll-mt-8 rounded-2xl border border-[#E4E1D8] bg-white p-6 shadow-[0_1px_3px_rgba(23,24,28,0.04)] sm:p-9">
           <div className="flex items-start gap-4">
