@@ -167,7 +167,7 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
             {homeText(content, "heroTitle", "Project Centre")}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#5C5F66]">
-            {content?.homeHeroIntro ?? "The home of Oscar’s digital experiences and interactive projects. Each project has its own box below with a short summary — pick one, and you’re in. Everything runs in your browser: no downloads and no accounts."}
+            {content?.homeHeroIntro ?? "Interactive Education brings together interactive games, learning experiences and independent projects. Explore each one below and jump straight in — no downloads or accounts needed."}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-[#17181C] px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-[#2A2C33] active:translate-y-px">
@@ -236,7 +236,7 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
               <p>
                 {content?.aboutPara2Before ?? "Everything runs in your browser on a phone, tablet or computer — no downloads, no accounts and no fuss. The first project in the collection is"}{" "}
                 <a href={TRIVIA_URL} className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">{homeText(content, "aboutTriviaLink", "Oscar’s Trivia")}</a>
-                {content?.aboutPara2After ?? ", a timed trivia game hosted by Oscar the owl, and new projects will join it here as they are ready. Bookmark oscarinteractive.com and you’ll always know where to find what’s new."}
+                {content?.aboutPara2After ?? ", a timed trivia game hosted by Oscar the owl, and new projects will join it here as they are ready. Bookmark interactiveeducation.org and you’ll always know where to find what’s new."}
               </p>
               <p>
                 {content?.aboutBankBefore ?? "Interactive Education is not only games. It also publishes independent research — most recently"}{" "}
