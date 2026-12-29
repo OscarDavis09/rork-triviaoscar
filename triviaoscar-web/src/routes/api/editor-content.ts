@@ -18,7 +18,7 @@ function json(data: unknown, status: number, origin: string | null) {
 }
 
 function allowedOrigin(origin: string | null): string | null {
-  return origin === "https://oscarinteractive.com" || origin === "https://www.oscarinteractive.com" || origin === "http://localhost:8080" ? origin : null;
+  return origin === "https://interactiveeducation.org" || origin === "https://www.interactiveeducation.org" || origin === "https://oscarinteractive.com" || origin === "https://www.oscarinteractive.com" || origin === "http://localhost:8080" ? origin : null;
 }
 
 function store(): StoreStub | undefined {
