@@ -1,5 +1,5 @@
 
-import { ArrowRight, ArrowDown, Gamepad2, Play, TrendingUp, Zap } from "lucide-react";
+import { ArrowRight, ArrowDown, Gamepad2, Play, TrendingUp, Zap, Mail, MessageSquareText, Info } from "lucide-react";
 
 import type { SiteContentData } from "@/lib/content";
 
@@ -155,7 +155,7 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
           <BrandMark content={content} />
           <nav aria-label="Main" className="flex items-center gap-1 text-sm font-medium">
             <a href="#projects" className="rounded-full px-3 py-2 text-[#4B4E57] transition hover:bg-[#F1EFE8] hover:text-[#17181C]">{homeText(content, "navProjects", "Projects")}</a>
-            <a href="#about" className="rounded-full px-3 py-2 text-[#4B4E57] transition hover:bg-[#F1EFE8] hover:text-[#17181C]">{homeText(content, "navAbout", "About")}</a>
+            <a href="/about" className="rounded-full px-3 py-2 text-[#4B4E57] transition hover:bg-[#F1EFE8] hover:text-[#17181C]">{homeText(content, "navAbout", "About")}</a>
           </nav>
         </div>
       </header>
@@ -173,7 +173,7 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
             <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-[#17181C] px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-[#2A2C33] active:translate-y-px">
               {homeText(content, "browseButton", "Browse the projects")}<ArrowDown className="h-4 w-4" />
             </a>
-            <a href="#about" className="inline-flex items-center gap-1.5 rounded-full border border-[#D8D3C6] bg-white px-5 py-3 font-medium text-[#17181C] transition hover:border-[#17181C]">
+            <a href="/about" className="inline-flex items-center gap-1.5 rounded-full border border-[#D8D3C6] bg-white px-5 py-3 font-medium text-[#17181C] transition hover:border-[#17181C]">
               {homeText(content, "aboutButton", "About Interactive Education")}<ArrowRight className="h-4 w-4" />
             </a>
           </div>
@@ -226,34 +226,29 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
           </div>
         </section>
 
-        <section id="about" className="scroll-mt-6 border-t border-[#E4E1D8] py-12" aria-labelledby="about-heading">
-          <div className="grid gap-6 sm:grid-cols-[0.4fr_0.6fr]">
-            <h2 id="about-heading" className="text-2xl font-bold tracking-tight">{homeText(content, "aboutHeading", "About Interactive Education")}</h2>
-            <div className="space-y-4 leading-relaxed text-[#4B4E57]">
-              <p>
-                {content?.aboutPara1 ?? "Interactive Education is an independent project creating short games and interactive experiences for the web. This page is the one place to find them all: every project gets its own box above, with a brief summary and a button to jump in."}
-              </p>
-              <p>
-                {content?.aboutPara2Before ?? "Everything runs in your browser on a phone, tablet or computer — no downloads, no accounts and no fuss. The first project in the collection is"}{" "}
-                <a href={TRIVIA_URL} className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">{homeText(content, "aboutTriviaLink", "Oscar’s Trivia")}</a>
-                {content?.aboutPara2After ?? ", a timed trivia game hosted by Oscar the owl, and new projects will join it here as they are ready. Bookmark interactiveeducation.org and you’ll always know where to find what’s new."}
-              </p>
-              <p>
-                {content?.aboutBankBefore ?? "Interactive Education is not only games. It also publishes independent research — most recently"}{" "}
-                <a href="/bank-review" className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">{homeText(content, "aboutBankLink", "Small banks, big questions")}</a>
-                {content?.aboutBankAfter ?? ", a close look at three small listed UK banks — Secure Trust, Metro and Arbuthnot — compared on margin, costs, capital and returns, with a source linked for every figure. It is analysis of published information, not financial advice, and it sits in its own box above like everything else here."}
-              </p>
-            </div>
-          </div>
+        <section id="about" className="scroll-mt-6 border-t border-[#E4E1D8] py-10" aria-labelledby="about-heading">
+          <a href="/about" className="group flex flex-col gap-3 rounded-2xl border border-[#E4E1D8] bg-white p-6 shadow-[0_1px_3px_rgba(23,24,28,0.04)] transition hover:-translate-y-0.5 hover:border-[#D8D3C6] hover:shadow-[0_10px_28px_rgba(23,24,28,0.08)] sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <span className="flex items-start gap-4">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#F1EFE8] text-[#8A5E0B]"><Info className="h-5 w-5" /></span>
+              <span>
+                <span id="about-heading" className="block text-xl font-bold tracking-tight text-[#17181C]">{homeText(content, "aboutHeading", "About Interactive Education")}</span>
+                <span className="mt-1 block text-sm leading-relaxed text-[#5C5F66]">Learn more about the projects, get in touch or share your feedback.</span>
+              </span>
+            </span>
+            <span className="inline-flex items-center gap-2 font-semibold text-[#8A5E0B] sm:shrink-0">Explore About, Contact & Feedback <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+          </a>
         </section>
       </main>
 
       <footer className="border-t border-[#E4E1D8] bg-white">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-[#8A8D94] sm:px-6">
           <p>© {year} {homeText(content, "footerCopyright", "Interactive Education. All projects in one place.")}</p>
-          <a href="#projects" className="inline-flex items-center gap-1.5 font-medium text-[#4B4E57] transition hover:text-[#17181C]">
-            {homeText(content, "footerBack", "Back to the projects")}<ArrowRight className="h-4 w-4" />
-          </a>
+          <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2 font-medium text-[#4B4E57]">
+            <a href="/about" className="transition hover:text-[#17181C]">About</a>
+            <a href="/about#feedback" className="transition hover:text-[#17181C]">Feedback</a>
+            <a href="/about#contact" className="transition hover:text-[#17181C]">Contact us</a>
+            <a href="#projects" className="inline-flex items-center gap-1.5 transition hover:text-[#17181C]">{homeText(content, "footerBack", "Back to the projects")}<ArrowRight className="h-4 w-4" /></a>
+          </nav>
         </div>
       </footer>
     </div>
