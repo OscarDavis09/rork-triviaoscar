@@ -2,8 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import OscarInteractiveHome from "@/components/OscarInteractiveHome";
 import { getContent } from "@/lib/content.functions";
 import { seo } from "@/lib/seo";
+import { getSiteOrigin } from "@/lib/site.functions";
 
-const structuredData = {
+function structuredData(siteOrigin: string) {
+  const absolute = (path: string) => new URL(path, siteOrigin).toString();
+  return {
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -11,12 +14,12 @@ const structuredData = {
       name: "Interactive Education",
       description:
         "Interactive Education is the home of Oscar's digital experiences and interactive projects. Every project is listed here with a brief summary and a Play button, starting with Oscar’s Trivia.",
-      logo: "/icon.png",
+      logo: absolute("/icon.png"),
     },
     {
       "@type": "WebSite",
       name: "Interactive Education",
-      url: "https://oscarinteractive.com/",
+      url: absolute("/"),
       description:
         "The main website for Interactive Education: every project listed in its own box with a brief summary and a Play button, starting with Oscar’s Trivia.",
       publisher: { "@type": "Organization", name: "Interactive Education" },
@@ -45,7 +48,7 @@ const structuredData = {
           item: {
             "@type": "Article",
             name: "Small banks, big questions",
-            url: "https://oscarinteractive.com/bank-review",
+            url: absolute("/bank-review"),
             description:
               "An independent review comparing three small listed UK banks — Secure Trust Bank, Metro Bank and Arbuthnot — on net interest margin, cost-to-income ratio, capital and returns, with a Secure Trust deep dive, recommendations and a what-if profitability tool.",
             isAccessibleForFree: true,
@@ -54,7 +57,8 @@ const structuredData = {
       ],
     },
   ],
-};
+  };
+}
 
 export const Route = createFileRoute("/")({
   head: (ctx) => ({
@@ -65,9 +69,12 @@ export const Route = createFileRoute("/")({
       image: "/og-image.jpg",
       imageAlt: "Interactive Education — home of Oscar's digital experiences and interactive projects",
     }).meta,
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(structuredData) }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(structuredData(ctx.loaderData?.siteOrigin ?? "https://interactiveeducation.org")) }],
   }),
-  loader: async () => ({ content: await getContent() }),
+  loader: async () => {
+    const [content, siteOrigin] = await Promise.all([getContent(), getSiteOrigin()]);
+    return { content, siteOrigin };
+  },
   component: HomePage,
 });
 
