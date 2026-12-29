@@ -69,7 +69,7 @@ export const Route = createFileRoute("/")({
       image: "/og-image.jpg",
       imageAlt: "Interactive Education — home of Oscar's digital experiences and interactive projects",
     }).meta,
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(structuredData(ctx.loaderData.siteOrigin)) }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(structuredData(ctx.loaderData?.siteOrigin ?? "https://interactiveeducation.org")) }],
   }),
   loader: async () => {
     const [content, siteOrigin] = await Promise.all([getContent(), getSiteOrigin()]);
