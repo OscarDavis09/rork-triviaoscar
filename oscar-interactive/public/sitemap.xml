@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://oscarinteractive.com/</loc>
+    <loc>https://interactiveeducation.org/</loc>
   </url>
   <url>
-    <loc>https://oscarinteractive.com/exam-race</loc>
+    <loc>https://interactiveeducation.org/exam-race</loc>
+  </url>
+  <url>
+    <loc>https://interactiveeducation.org/bank-review</loc>
   </url>
 </urlset>
