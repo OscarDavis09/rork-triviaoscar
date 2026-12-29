@@ -89,7 +89,7 @@ export const DEFAULT_CONTENT: SiteContentData = {
   aboutPara2Before:
     "Everything runs in your browser on a phone, tablet or computer — no downloads, no accounts and no fuss. The first project in the collection is",
   aboutPara2After:
-    ", a timed trivia game hosted by Oscar the owl, and new projects will join it here as they are ready. Bookmark oscarinteractive.com and you’ll always know where to find what’s new.",
+    ", a timed trivia game hosted by Oscar the owl, and new projects will join it here as they are ready. Bookmark interactiveeducation.org and you’ll always know where to find what’s new.",
   aboutBankBefore:
     "Interactive Education is not only games. It also publishes independent research — most recently",
   aboutBankAfter:
@@ -157,7 +157,7 @@ export const DEFAULT_CONTENT: SiteContentData = {
     recommendationsHeading: "Recommendations for Secure Trust Bank", sourcesHeading: "Sources",
     sourcesIntro: "Every figure above comes from these published documents. Definitions differ by bank (continuing vs underlying vs adjusted), which the charts and table flag. Figures are as reported; ratios calculated from reported income and expenses are marked as such.",
     closingDisclaimer: "Interactive Education is an independent research project. This review is analysis of published information, not investment advice, and is not affiliated with any bank mentioned.",
-    footerLine: "Interactive Education · Small banks, big questions · December 2026", footerLink: "oscarinteractive.com",
+    footerLine: "Interactive Education · Small banks, big questions · December 2026", footerLink: "interactiveeducation.org",
     chartNimTitle: "Net interest margin", chartNimNote: "FY2025. STB continuing business; Arbuthnot average margin.",
     chartCirTitle: "Cost-to-income ratio", chartCirNote: "FY2025 for STB and Arbuthnot (calculated). Metro bar shows the midpoint of its 70–75% guidance for 2026. Lower is better.",
     chartCet1Title: "CET1 capital ratio", chartCet1Note: "31 December 2025. Higher means a bigger capital buffer.",
