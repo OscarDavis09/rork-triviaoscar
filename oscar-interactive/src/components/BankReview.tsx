@@ -348,7 +348,7 @@ export default function BankReview({ content = DEFAULT_CONTENT }: { content?: Si
       <footer className="border-t border-[#D9DEE6] bg-white">
         <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-[#71809A] sm:px-6">
           <p>© {bankText(content, "footerLine", "Interactive Education · Small banks, big questions · December 2026")}</p>
-          <a href={MAIN_PAGE} className="font-medium text-[#10243E] underline-offset-4 hover:underline">{bankText(content, "footerLink", "oscarinteractive.com")}</a>
+          <a href={MAIN_PAGE} className="font-medium text-[#10243E] underline-offset-4 hover:underline">{bankText(content, "footerLink", "interactiveeducation.org")}</a>
         </div>
       </footer>
     </div>
