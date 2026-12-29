@@ -37,20 +37,19 @@ function AboutContent({ content }: { content?: SiteContentData }) {
     setSending(true);
     setStatus("idle");
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${OWNER_EMAIL}`, {
+      const response = await fetch("https://forminit.com/f/vid5u8dx08y", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          email: email.trim(),
-          rating: `${rating} out of 5 stars`,
-          feedback: feedback.trim(),
-          _subject: "New Interactive Education website feedback",
-          _template: "table",
-          _honey: "",
+          blocks: [
+            { type: "sender", properties: { email: email.trim() } },
+            { type: "rating", name: "rating", value: rating },
+            { type: "text", name: "feedback", value: feedback.trim() },
+          ],
         }),
       });
-      const result = await response.json() as { success?: string | boolean; message?: string };
-      if (!response.ok || result.success === false || result.success === "false") throw new Error(result.message || "The feedback could not be sent.");
+      const result = await response.json() as { success?: boolean; message?: string };
+      if (!response.ok || result.success !== true) throw new Error(result.message || "The feedback could not be sent.");
       setStatus("success");
       setRating(0);
       setEmail("");
@@ -146,7 +145,7 @@ function AboutContent({ content }: { content?: SiteContentData }) {
               {sending ? "Sending feedback…" : "Send feedback"} <ArrowRight className="h-4 w-4" />
             </button>
             <p className="text-xs leading-relaxed text-[#8A8D94]">Your rating, comments and email address are processed by our form-delivery provider and emailed to Interactive Education.</p>
-            {status === "success" && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">Thank you — your feedback has been submitted. If this is the first submission, the site owner will need to complete the one-time email activation before delivery begins.</p>}
+            {status === "success" && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">Thank you — your feedback has been submitted successfully.</p>}
             {status === "error" && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">We couldn’t submit that just now. Please try again, or email us directly using the link above.</p>}
           </form>
         </section>
