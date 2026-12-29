@@ -79,7 +79,7 @@ export const DEFAULT_CONTENT: SiteContentData = {
   hubBankSummary:
     "An independent review of three small listed UK banks — Secure Trust, Metro and Arbuthnot — compared on margin, costs, capital and returns. Includes a Secure Trust deep dive, five recommendations, a what-if profitability tool and linked sources for every figure.",
   homeHeroIntro:
-    "The home of Oscar’s digital experiences and interactive projects. Each project has its own box below with a short summary — pick one, and you’re in. Everything runs in your browser: no downloads and no accounts.",
+    "Interactive Education brings together interactive games, learning experiences and independent projects. Explore each one below and jump straight in — no downloads or accounts needed.",
   homeProjectsIntro:
     "A short summary on every box — press a box, or its button, to jump in.",
   comingSoonText:
