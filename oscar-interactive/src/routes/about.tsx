@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Mail, MessageSquareText, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, MessageSquareText, Star } from "lucide-react";
 
 import type { SiteContentData } from "@/lib/content";
 import { getContent } from "@/lib/content.functions";
@@ -105,28 +105,15 @@ function AboutContent({ content }: { content?: SiteContentData }) {
           </div>
         </section>
 
-        <section id="contact" className="mt-8 scroll-mt-8 rounded-2xl border border-[#E4E1D8] bg-white p-6 shadow-[0_1px_3px_rgba(23,24,28,0.04)] sm:p-9">
-          <div className="flex items-start gap-4">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#F1EFE8] text-[#8A5E0B]"><Mail className="h-5 w-5" /></span>
-            <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8A5E0B]">Get in touch</p>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight">Contact us</h2>
-              <p className="mt-2 max-w-2xl leading-relaxed text-[#5C5F66]">Have a question, spotted something that needs fixing, or interested in a project? Send an email and we’ll get back to you.</p>
-              <a href={`mailto:${OWNER_EMAIL}?subject=Enquiry%20about%20Interactive%20Education`} className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#17181C] px-5 py-3 font-semibold text-white transition hover:bg-[#2A2C33]">
-                Email Interactive Education <ArrowRight className="h-4 w-4" />
-              </a>
-              <p className="mt-3 text-sm text-[#8A8D94]">{OWNER_EMAIL}</p>
-            </div>
-          </div>
-        </section>
-
         <section id="feedback" className="mt-8 scroll-mt-8 rounded-2xl border border-[#E4E1D8] bg-white p-6 shadow-[0_1px_3px_rgba(23,24,28,0.04)] sm:p-9">
           <div className="flex items-start gap-4">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#F1EFE8] text-[#8A5E0B]"><MessageSquareText className="h-5 w-5" /></span>
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8A5E0B]">Help us improve</p>
               <h2 className="mt-1 text-2xl font-bold tracking-tight">Share your feedback</h2>
-              <p className="mt-2 max-w-2xl leading-relaxed text-[#5C5F66]">Tell us what you think. Your rating and comments are sent directly to the Interactive Education team.</p>
+              <div id="contact" className="scroll-mt-8">
+                <p className="mt-2 max-w-2xl leading-relaxed text-[#5C5F66]">Have a question, spotted something that needs fixing, or simply want to get in touch? We’d love to hear from you. Share your thoughts below to help us improve Interactive Education, or <a href={`mailto:${OWNER_EMAIL}?subject=Enquiry%20about%20Interactive%20Education`} className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">email us directly</a>.</p>
+              </div>
             </div>
           </div>
 
@@ -160,7 +147,7 @@ function AboutContent({ content }: { content?: SiteContentData }) {
             </button>
             <p className="text-xs leading-relaxed text-[#8A8D94]">Your rating, comments and email address are processed by our form-delivery provider and emailed to Interactive Education.</p>
             {status === "success" && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">Thank you — your feedback has been submitted. If this is the first submission, the site owner will need to complete the one-time email activation before delivery begins.</p>}
-            {status === "error" && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">We couldn’t submit that just now. Please try again, or email us directly using the Contact section above.</p>}
+            {status === "error" && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">We couldn’t submit that just now. Please try again, or email us directly using the link above.</p>}
           </form>
         </section>
 
