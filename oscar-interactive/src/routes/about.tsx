@@ -162,6 +162,38 @@ function AboutContent({ content }: { content?: SiteContentData }) {
           </form>
         </section>
 
+
+        <section id="privacy" className="mt-8 scroll-mt-8 rounded-2xl border border-[#E4E1D8] bg-white p-6 shadow-[0_1px_3px_rgba(23,24,28,0.04)] sm:p-9">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8A5E0B]">Your information</p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#17181C]">Privacy & analytics</h2>
+            <div className="mt-4 space-y-4 text-sm leading-7 text-[#5C5F66]">
+              <p>
+                Interactive Education uses Google Analytics 4 (GA4) to understand how visitors use this website,
+                such as which pages are visited, how visitors interact with the site, and general information about
+                their browser, device and approximate location. This helps us improve the website.
+              </p>
+              <p>
+                Analytics is optional. Google Analytics is not loaded and analytics data is not sent to Google
+                unless you select “Accept analytics” in the cookie message. If you select “Reject”, the choice is
+                saved in this browser and analytics remains off.
+              </p>
+              <p>
+                Google may process analytics information on our behalf. For more information about how Google
+                handles data, see the{" "}
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer" className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">
+                  Google Privacy Policy
+                </a>.
+              </p>
+              <p>
+                You can change your choice by clearing this website’s saved site data in your browser and
+                revisiting the website; the choice message will then appear again. The feedback form on this page
+                is separate from Google Analytics and is used only when you choose to submit feedback.
+              </p>
+            </div>
+          </div>
+        </section>
+
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#E4E1D8] pt-7">
           <p className="text-sm text-[#8A8D94]">Interactive Education · Independent projects, built to explore.</p>
           <Link to="/" className="inline-flex items-center gap-2 font-semibold text-[#8A5E0B] hover:text-[#17181C]">Back to all projects <ArrowRight className="h-4 w-4" /></Link>
