@@ -85,7 +85,7 @@ function CookieConsent() {
     document.head.appendChild(script);
 
     const trackPageView = () => {
-      gtag("event", "page_view", { page_path: router.state.location.href });
+      gtag("event", "page_view", { page_location: window.location.href, page_title: document.title });
     };
     trackPageView();
     const unsubscribe = router.subscribe("onResolved", trackPageView);
