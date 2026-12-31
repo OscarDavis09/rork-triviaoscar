@@ -69,11 +69,15 @@ function CookieConsent() {
     if (choice !== "accepted") return;
 
     const analyticsWindow = window as Window & {
-      dataLayer?: unknown[];
+      dataLayer?: IArguments[];
       gtag?: (...args: unknown[]) => void;
     };
     analyticsWindow.dataLayer = analyticsWindow.dataLayer ?? [];
-    const gtag = (...args: unknown[]) => analyticsWindow.dataLayer?.push(args);
+    // Google expects each dataLayer entry to be the Arguments object, as in its
+    // standard gtag.js installation, rather than a plain array of parameters.
+    const gtag = function (..._args: unknown[]) {
+      analyticsWindow.dataLayer?.push(arguments);
+    };
     analyticsWindow.gtag = gtag;
 
     gtag("js", new Date());
