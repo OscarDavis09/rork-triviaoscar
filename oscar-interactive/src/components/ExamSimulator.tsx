@@ -356,7 +356,7 @@ export default function ExamSimulator() {
                       <strong>Verified question bank · {verifiedBank.specificationCode}</strong>
                       <p className="mt-1">These original questions are mapped to the selected specification and have passed the bank's completeness checks. The papers below are 50-question multiple-choice revision papers, not replicas of official examination papers or full-format mocks.</p>
                     </div>
-                    <div className="mt-4 grid gap-3 md:grid-cols-3">
+                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
                       {Array.from({ length: availableBankPapers }, (_, index) => index + 1).map((number) => (
                         <article key={number} className="rounded-xl border border-[#DCE3EA] p-5">
                           <div className="text-xs font-bold uppercase tracking-wider text-[#54738E]">Original practice · Paper {number}</div>
