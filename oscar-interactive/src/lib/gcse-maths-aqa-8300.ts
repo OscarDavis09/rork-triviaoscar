@@ -1,4 +1,4 @@
-import { selectHundredQuestionSample, type ExamRaceQuestion } from "./exam-race-question-bank";
+import { selectBalancedQuestionFamilySample, type ExamRaceQuestion } from "./exam-race-question-bank";
 
 /**
  * Original AQA GCSE Mathematics (8300) practice questions.
@@ -467,7 +467,7 @@ for (let i = 0; i < 10; i += 1) {
   });
 }
 
-export const AQA_GCSE_MATHS_QUESTIONS: ExamRaceQuestion[] = selectHundredQuestionSample(drafts.map((draft, index) => makeQuestion(index + 1, draft)));
+export const AQA_GCSE_MATHS_QUESTIONS: ExamRaceQuestion[] = selectBalancedQuestionFamilySample(drafts.map((draft, index) => makeQuestion(index + 1, draft)), 40, 10);
 
 export const AQA_GCSE_MATHS_QUESTION_COUNT =
   AQA_GCSE_MATHS_QUESTIONS.length;
