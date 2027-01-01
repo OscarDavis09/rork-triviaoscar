@@ -248,7 +248,7 @@ export default function ExamSimulator() {
 
   useEffect(() => {
     if (!paper || !submitted) return;
-    const { maximum: total, awarded: score, percentage } = markExamPaper(paper.questions, answers, manualMarks);
+    const { awarded: score, percentage } = markExamPaper(paper.questions, answers, manualMarks);
     const previous = readSaved();
     const existing = previous[paper.id];
     if (!existing?.submitted) return;
