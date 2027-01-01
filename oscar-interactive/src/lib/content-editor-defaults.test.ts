@@ -13,6 +13,7 @@ describe("editor content storage", () => {
   it("does not store unchanged large Exam Race banks", () => {
     const draft = mergeEditorContent(null);
     const stored = compactContentForStorage(draft);
+    expect(stored.examRaceQuestionBanksVersion).toBe(3);
     expect(stored.examRaceQuestionBanks).toBeUndefined();
     expect(stored.examRaceGeneralQuestions).toBeUndefined();
     expect(stored.triviaContent).toBeUndefined();
@@ -72,7 +73,7 @@ describe("editor content storage", () => {
     }
     const mathsOverrides = migrated.examRaceQuestionBanks!["gcse-maths-aqa-8300"] as Array<Record<string, unknown> | null>;
     expect(mathsOverrides[12]).toEqual({ question: "Already migrated maths edit" });
-  });;
+  });
 
   it("keeps the large question banks out of public-page content", () => {
     const publicContent = stripEditorOnlyContent(EDITOR_DEFAULT_CONTENT);
