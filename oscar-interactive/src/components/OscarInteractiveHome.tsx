@@ -175,9 +175,6 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
             <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-[#17181C] px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-[#2A2C33] active:translate-y-px">
               {homeText(content, "browseButton", "Browse the projects")}<ArrowDown className="h-4 w-4" />
             </a>
-            <a href="/about" className="inline-flex items-center gap-1.5 rounded-full border border-[#D8D3C6] bg-white px-5 py-3 font-medium text-[#17181C] transition hover:border-[#17181C]">
-              {homeText(content, "aboutButton", "About Interactive Education")}<ArrowRight className="h-4 w-4" />
-            </a>
           </div>
         </section>
 
