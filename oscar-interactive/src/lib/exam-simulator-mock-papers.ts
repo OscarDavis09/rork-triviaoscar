@@ -23,6 +23,7 @@ export type OriginalMockBlueprint = {
   durationMinutes: number;
   maximumMarks: number;
   calculatorAllowed?: boolean;
+  sourceMaterial?: { title: string; text: string }[];
   topics: string[];
   questionTypes: string[];
   questions: OriginalMockQuestion[];
