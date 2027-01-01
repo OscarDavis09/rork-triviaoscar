@@ -220,10 +220,6 @@ function estimateMark(q: Question, answer: string): number {
   if (!answer.trim()) return 0;
   if (q.type === "mcq") return Number(answer) === q.correctAnswerIndex ? 1 : 0;
   return 0;
-  const lower = answer.toLowerCase();
-  const hits = q.keywords.filter((word) => lower.includes(word.toLowerCase())).length;
-  if (q.type === "calculation") return Math.min(q.marks, hits >= 2 ? q.marks : hits);
-  return Math.min(q.marks, Math.round((hits / Math.max(q.keywords.length, 3)) * q.marks));
 }
 
 export default function ExamSimulator() {
