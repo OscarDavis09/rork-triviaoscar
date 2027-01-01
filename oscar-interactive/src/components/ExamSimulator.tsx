@@ -280,17 +280,13 @@ export default function ExamSimulator() {
   // the interval so the final tick uses the latest answers and self-assessments.
   useEffect(() => {
     if (!paper || submitted || remainingSeconds !== 0) return;
-    const snapshot = paper.questions.reduce((sum, question) =>
-      sum + markExamQuestion(question, answers[question.id] ?? "", manualMarks[question.id]), 0);
-    const assessed = paper.questions.reduce((sum, question) =>
-      sum + (question.type === "mcq" || !(answers[question.id] ?? "").trim() || manualMarks[question.id] !== undefined ? question.marks : 0), 0);
+    const score = markExamPaper(paper.questions, answers, manualMarks);
     const next = {
       ...readSaved(),
       [paper.id]: {
-        paper, answers, manualMarks, submitted: true, awarded: snapshot,
-        percent: assessed === paper.questions.reduce((sum, question) => sum + question.marks, 0)
-          ? Math.round(snapshot / assessed * 100) : undefined,
-        assessedMaximum: assessed, submittedAt: new Date().toISOString(),
+        paper, answers, manualMarks, submitted: true, awarded: score.awarded,
+        percent: score.percentage ?? undefined,
+        assessedMaximum: score.assessedMaximum, submittedAt: new Date().toISOString(),
         remainingSeconds: 0,
       },
     };
@@ -299,12 +295,15 @@ export default function ExamSimulator() {
     setSubmitted(true);
   }, [paper, submitted, remainingSeconds, answers, manualMarks]);
 
-  const totalMarks = paper?.questions.reduce((sum, q) => sum + q.marks, 0) ?? 0;
+  const score = useMemo(
+    () => paper ? markExamPaper(paper.questions, answers, manualMarks) : { awarded: 0, maximum: 0, assessedMaximum: 0, percentage: null },
+    [paper, answers, manualMarks],
+  );
+  const totalMarks = score.maximum;
   const answeredCount = paper?.questions.filter(q => (answers[q.id] ?? "").trim().length > 0).length ?? 0;
-  const result = useMemo(() => paper?.questions.map(q => ({ q, mark: markExamQuestion(q, answers[q.id] ?? "", manualMarks[q.id]) })) ?? [], [paper, answers, manualMarks]);
-  const awarded = result.reduce((sum, item) => sum + item.mark, 0);
-  const assessedMaximum = result.reduce((sum, item) => sum + (item.q.type === "mcq" || !(answers[item.q.id] ?? "").trim() || manualMarks[item.q.id] !== undefined ? item.q.marks : 0), 0);
-  const percent = totalMarks > 0 && assessedMaximum === totalMarks ? Math.round(awarded / totalMarks * 100) : null;
+  const awarded = score.awarded;
+  const assessedMaximum = score.assessedMaximum;
+  const percent = score.percentage;
   const verifiedBank = getVerifiedExamSimulatorBank(level, board, subject);
   const selectedTier = level === "GCSE" && usesGcseTier(subject) ? tier : "Not applicable";
   const eligibleBankQuestionCount = verifiedBank ? verifiedBank.questions.filter((q) => selectedTier === "Not applicable" || q.tier === "Not applicable" || q.tier === selectedTier).length : 0;
@@ -351,11 +350,10 @@ export default function ExamSimulator() {
 
   function submitPaper() {
     if (!paper) return;
-    const snapshot = result.reduce((sum, item) => sum + item.mark, 0);
-    const score = totalMarks ? Math.round(snapshot / totalMarks * 100) : 0;
+    const score = markExamPaper(paper.questions, answers, manualMarks);
     const next = {
       ...readSaved(),
-      [paper.id]: { paper, answers, manualMarks, submitted: true, awarded: snapshot, percent: assessedMaximum === totalMarks ? score : undefined, assessedMaximum, submittedAt: new Date().toISOString() },
+      [paper.id]: { paper, answers, manualMarks, submitted: true, awarded: score.awarded, percent: score.percentage ?? undefined, assessedMaximum: score.assessedMaximum, submittedAt: new Date().toISOString() },
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     setSavedPapers(next);
@@ -423,7 +421,7 @@ export default function ExamSimulator() {
                 <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-xl font-semibold">Available practice papers</h2><span className="text-xs text-[#718096]">No unlocks · choose freely</span></div>
                 {availableFullMockBlueprints.length > 0 && (
                   <div className="mb-5">
-                    <div className="mb-3 flex flex-wrap items-center gap-2"><span className="rounded-full bg-[#173B5E] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Full mock exams</span><span className="text-xs text-[#54738E]">Original · AQA GCSE {subject} · Specification-aligned · Mixed difficulty</span></div>
+                    <div className="mb-3 flex flex-wrap items-center gap-2"><span className="rounded-full bg-[#173B5E] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Full mock exams</span><span className="text-xs text-[#54738E]">Original · {board} GCSE {subject} · Specification-aligned · Mixed difficulty</span></div>
                     <div className="grid gap-4 sm:grid-cols-2">
                       {availableFullMockBlueprints.map(blueprint => (
                         <article key={blueprint.id} className="rounded-2xl border-2 border-[#315D80] bg-[#F5F9FC] p-5">
@@ -483,7 +481,7 @@ export default function ExamSimulator() {
                 ) : <label className="mt-4 block text-sm font-semibold text-[#526579]">Your answer<textarea disabled={submitted} value={answers[q.id]??""} onChange={e=>setAnswers(prev=>({...prev,[q.id]:e.target.value}))} rows={q.type==="long"?8:3} placeholder="Write your answer here…" aria-label={"Answer to "+q.title} className="mt-2 w-full resize-y rounded-xl border border-[#DCE3EA] bg-[#FCFDFE] p-4 text-[15px] font-normal leading-7 text-[#182230] outline-none transition focus:border-[#527DA0] focus:ring-2 focus:ring-[#D8E7F2]"/><div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs font-normal text-[#8190A0]"><span>{countWords(answers[q.id] ?? "")} words</span><span>{q.type==="long"?"Develop your explanation and support points with evidence or examples.":"Keep your response focused on the question."}</span></div> </label>}{submitted&&q.type !== "mcq" && <label className="mt-3 flex max-w-sm items-center gap-3 rounded-xl border border-[#DCE3EA] bg-[#F8FAFC] p-3 text-sm font-semibold text-[#526579]">Self-awarded mark <input type="number" min={0} max={q.marks} step={1} value={manualMarks[q.id] ?? ""} placeholder="—" onChange={e=>setManualMarks(prev=>{const next={...prev};if(e.target.value===""){delete next[q.id];}else{next[q.id]=Math.max(0,Math.min(q.marks,Math.floor(Number(e.target.value)||0)));}return next;})} className="w-20 rounded-lg border border-[#DCE3EA] bg-white px-2 py-1.5 text-center text-base text-[#182230]"/> <span className="font-normal text-[#8190A0]">/ {q.marks}</span></label>}{submitted&&<div className="mt-3 rounded-xl bg-[#F2F7FA] p-4"><div className="font-semibold text-[#315D80]">{q.type === "mcq" ? "Automatically marked" : (answers[q.id] ?? "").trim() && manualMarks[q.id] === undefined ? "Awaiting self-assessment" : "Self-assessed"} · {q.type !== "mcq" && (answers[q.id] ?? "").trim() && manualMarks[q.id] === undefined ? "—" : mark}/{q.marks} marks</div>{q.type === "mcq" ? <><p className="mt-2 text-sm leading-6 text-[#526579]"><strong>Correct answer:</strong> {q.options?.[q.correctAnswerIndex ?? 0]}</p><p className="mt-2 text-sm leading-6 text-[#526579]">{q.guidance}</p><p className="mt-2 text-xs text-[#718096]">This item is automatically marked against its stored answer and explanation.</p></> : <><p className="mt-2 text-sm leading-6 text-[#526579]">{q.guidance}</p><p className="mt-2 text-xs text-[#718096]">Compare your response with the guidance, then award yourself marks honestly. This is not examiner marking.</p></>}</div>}{(submitted || paper.format !== "full-mock") && <button onClick={()=>setShowGuidance(prev=>({...prev,[q.id]:!prev[q.id]}))} className="mt-3 text-sm font-semibold text-[#315D80] hover:underline">{showGuidance[q.id]?"Hide":"Show"} answer guidance</button>}{showGuidance[q.id]&&<p className="mt-2 rounded-lg bg-[#F7F9FB] p-3 text-sm leading-6 text-[#65758A]">{q.guidance}</p>}</article>})}</div>
               <div className="border-t border-[#E1E6ED] bg-[#F8FAFC] px-6 py-6 sm:px-9"><div className="flex flex-wrap items-center justify-between gap-3"><div><div className="font-semibold">Paper progress</div><p className="mt-1 text-sm text-[#65758A]">{answeredCount} of {paper.questions.length} questions attempted · {saved?"Saved":"Saving changes"}</p></div><button onClick={submitPaper} className="rounded-xl bg-[#173B5E] px-5 py-3 font-semibold text-white transition hover:bg-[#245477]">{paper.format === "full-mock" ? "Finish exam & submit" : "Submit for feedback"}</button></div>{submitted&&<div className="mt-5 rounded-xl border border-[#DCE3EA] bg-white p-5"><div className="text-xs font-bold uppercase tracking-wider text-[#718096]">{percent === null ? "Provisional practice result" : "Indicative practice result"}</div><div className="mt-2 flex flex-wrap items-end gap-2"><span className="text-4xl font-semibold text-[#173B5E]">{awarded}/{percent === null ? assessedMaximum : totalMarks}</span><span className="pb-1 text-[#65758A]">· {percent === null ? "marks assessed so far; " + (totalMarks - assessedMaximum) + " remain to be assessed" : percent + "% self-assessed score"}</span></div><p className="mt-3 text-sm leading-6 text-[#526579]">Use this as a prompt to review your responses, not as a predicted GCSE or A-level grade. Written responses are self-marked against the guidance shown for each question; this does not replace examiner or teacher marking. A percentage is shown only once every attempted written response has been self-assessed.</p><button onClick={()=>{setPaper(null);setSubmitted(false);setShowCatalogue(true);}} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#315D80]">Choose another paper <ArrowRight size={15}/></button></div>}</div>
             </div>
-            <p className="mt-4 text-center text-xs leading-5 text-[#8190A0]">{BOARD_NOTES[paper.board]}. This independently produced resource is not affiliated with or endorsed by {paper.board}. {paper.format === "full-mock" ? "Independent original mock exam aligned to the published assessment outline. Not affiliated with or endorsed by AQA; indicative written-answer guidance is not an official mark scheme." : paper.format === "board-bank-mcq" ? "The question bank is specification-mapped, but this is a multiple-choice revision format rather than an official paper structure." : "This sampler is not calibrated to the selected board."}</p>
+            <p className="mt-4 text-center text-xs leading-5 text-[#8190A0]">{BOARD_NOTES[paper.board]}. This independently produced resource is not affiliated with or endorsed by {paper.board}. {paper.format === "full-mock" ? "Independent original mock exam aligned to the published assessment outline. Not affiliated with or endorsed by " + paper.board + "; indicative written-answer guidance is not an official mark scheme." : paper.format === "board-bank-mcq" ? "The question bank is specification-mapped, but this is a multiple-choice revision format rather than an official paper structure." : "This sampler is not calibrated to the selected board."}</p>
           </div>
         )}
       </main>

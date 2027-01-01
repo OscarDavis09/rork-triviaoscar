@@ -37,6 +37,24 @@ describe("Exam Simulator written-response marking", () => {
       .toEqual({ awarded: 1, maximum: 10, assessedMaximum: 1, percentage: null });
   });
 
+
+  it("treats unanswered written questions as zero when a timed paper is submitted", () => {
+    const questions = [
+      { id: "a", marks: 2, type: "mcq", correctAnswerIndex: 0 },
+      { id: "b", marks: 8, type: "long" },
+    ];
+    expect(markExamPaper(questions, { a: "0", b: "" }))
+      .toEqual({ awarded: 2, maximum: 10, assessedMaximum: 10, percentage: 20 });
+  });
+
+  it("does not count invalid self-assessment values as assessed marks", () => {
+    const questions = [{ id: "essay", marks: 10, type: "long" }];
+    expect(markExamPaper(questions, { essay: "A response" }, { essay: Number.NaN }))
+      .toEqual({ awarded: 0, maximum: 10, assessedMaximum: 0, percentage: null });
+    expect(markExamPaper(questions, { essay: "A response" }, { essay: Number.POSITIVE_INFINITY }))
+      .toEqual({ awarded: 0, maximum: 10, assessedMaximum: 0, percentage: null });
+  });
+
   it("calculates saved paper totals and percentages consistently", () => {
     const questions = [
       { id: "a", marks: 1, type: "mcq", correctAnswerIndex: 1 },
