@@ -32,11 +32,36 @@ describe("editor content storage", () => {
     const firstQuestionIndex = newBank.findIndex((question) => question.id === "AQA-8300-001");
     const fifthQuestionIndex = newBank.findIndex((question) => question.id === "AQA-8300-005");
 
-    expect(migrated.examRaceQuestionBanksVersion).toBe(2);
+    expect(migrated.examRaceQuestionBanksVersion).toBe(3);
     expect(firstQuestionIndex).toBeGreaterThanOrEqual(0);
     expect(fifthQuestionIndex).toBeGreaterThanOrEqual(0);
     expect(newOverrides[firstQuestionIndex]).toEqual({ question: "Saved edit for the original first question" });
     expect(newOverrides[fifthQuestionIndex]).toEqual({ explanation: "Saved explanation for the original fifth question" });
+  });
+
+  it("migrates English bank edits from version 2 without re-migrating maths edits", () => {
+    const englishKey = "aqa-gcse-english-language-8700";
+    const oldEnglishOverrides = Array.from({ length: 100 }, () => null) as Array<Record<string, unknown> | null>;
+    oldEnglishOverrides[0] = { question: "Saved edit for the original AQA English question" };
+    const alreadyMigratedMathOverrides = Array.from({ length: 100 }, () => null) as Array<Record<string, unknown> | null>;
+    alreadyMigratedMathOverrides[12] = { question: "Already migrated maths edit" };
+
+    const migrated = getExamRaceOverrides({
+      examRaceQuestionBanksVersion: 2,
+      examRaceQuestionBanks: {
+        "gcse-maths-aqa-8300": alreadyMigratedMathOverrides,
+        [englishKey]: oldEnglishOverrides,
+      },
+    });
+    const englishBank = EXAM_RACE_QUESTION_BANKS[englishKey]!;
+    const englishOverrides = migrated.examRaceQuestionBanks![englishKey] as Array<Record<string, unknown> | null>;
+    const englishIndex = englishBank.findIndex((question) => question.id === "AQA-8700-001");
+    const mathsOverrides = migrated.examRaceQuestionBanks!["gcse-maths-aqa-8300"] as Array<Record<string, unknown> | null>;
+
+    expect(migrated.examRaceQuestionBanksVersion).toBe(3);
+    expect(englishIndex).toBeGreaterThanOrEqual(0);
+    expect(englishOverrides[englishIndex]).toEqual({ question: "Saved edit for the original AQA English question" });
+    expect(mathsOverrides[12]).toEqual({ question: "Already migrated maths edit" });
   });
 
   it("keeps the large question banks out of public-page content", () => {
