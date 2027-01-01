@@ -355,9 +355,9 @@ export default function ExamSimulator() {
           <>
             <section className="grid gap-8 rounded-[28px] bg-[#102A43] px-6 py-9 text-white sm:px-10 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#D9EAF7]"><Sparkles size={14}/> EXAM PRACTICE, REIMAGINED</div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#D9EAF7]"><Sparkles size={14}/> EXAM PRACTICE & MOCK EXAMS</div>
                 <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">Prepare with purpose.<br/><span className="text-[#9CC7E8]">Practise like it matters.</span></h1>
-                <p className="mt-5 max-w-xl text-base leading-7 text-[#D3DFEA]">Choose your qualification, exam board and subject. Practise with original questions; verified specification-mapped banks are clearly identified, and other combinations are labelled as general practice.</p>
+                <p className="mt-5 max-w-xl text-base leading-7 text-[#D3DFEA]">Choose your qualification, exam board and subject. Sit timed mock exams where a complete board-structure paper is available, or build your skills with clearly labelled exam practice and revision papers.</p>
                 <div className="mt-6 flex flex-wrap gap-4 text-sm text-[#D3DFEA]"><span className="flex items-center gap-2"><CheckCircle2 size={16}/> GCSE & A-level</span><span className="flex items-center gap-2"><CheckCircle2 size={16}/> Your choice of paper</span><span className="flex items-center gap-2"><CheckCircle2 size={16}/> Progress saved locally</span></div>
               </div>
               <div className="rounded-2xl border border-white/15 bg-white/[0.07] p-5 sm:p-6">
