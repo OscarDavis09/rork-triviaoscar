@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, FileText, GraduationCap, Info, Save, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
-import { EXAM_RACE_BANK_CATALOG } from "@/lib/exam-race-bank-catalog";
-import { getVerifiedBankStatus, type ExamRaceQuestion } from "@/lib/exam-race-question-bank";
-import { EXAM_RACE_QUESTION_BANKS } from "@/lib/exam-race-question-banks";
+import { buildExamSimulatorQuestionSet, getVerifiedExamSimulatorBank } from "@/lib/exam-simulator-bank";
 
 type Level = "GCSE" | "A-level";
 type Board = "AQA" | "Pearson Edexcel" | "OCR" | "WJEC" | "Eduqas" | "CCEA";
@@ -167,51 +165,19 @@ const QUESTION_SETS: Record<Subject, { gcse: Question[]; alevel: Question[] }> =
   },
 };
 
-type VerifiedBank = { key: string; questions: ExamRaceQuestion[]; specificationCode: string; bankSubject: string };
-function getVerifiedBank(level: Level, board: Board, subject: Subject): VerifiedBank | null {
-  const bankSubject = subject === "Mathematics" ? "Maths" : subject;
-  const catalog = EXAM_RACE_BANK_CATALOG.find((entry) =>
-    entry.qualification === level && entry.examBoard === board && entry.subject === bankSubject
-  );
-  if (!catalog || catalog.status !== "ready" || catalog.availability !== "confirmed") return null;
-  const match = Object.entries(EXAM_RACE_QUESTION_BANKS).find(([, questions]) =>
-    questions.length > 0 &&
-    questions[0].qualification === level &&
-    questions[0].examBoard === board &&
-    questions[0].subject === bankSubject
-  );
-  if (!match) return null;
-  const [key, questions] = match;
-  const status = getVerifiedBankStatus(questions, { qualification: level, subject: bankSubject, examBoard: board });
-  if (!status.ready) return null;
-  return { key, questions, specificationCode: questions[0].specificationCode, bankSubject };
-}
-function seededShuffle<T>(items: T[], seedText: string): T[] {
-  let seed = 2166136261;
-  for (let i = 0; i < seedText.length; i += 1) seed = Math.imul(seed ^ seedText.charCodeAt(i), 16777619);
-  const output = [...items];
-  let state = seed >>> 0;
-  for (let i = output.length - 1; i > 0; i -= 1) {
-    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-    const j = state % (i + 1);
-    [output[i], output[j]] = [output[j], output[i]];
-  }
-  return output;
-}
 function makeBankPaper(level: Level, board: Board, subject: Subject, tier: string, paperNumber: number): Paper | null {
-  const bank = getVerifiedBank(level, board, subject);
+  const bank = getVerifiedExamSimulatorBank(level, board, subject);
   if (!bank) return null;
-  const eligible = bank.questions.filter((q) => tier === "Not applicable" || q.tier === "Not applicable" || q.tier === tier);
-  if (eligible.length < paperNumber * 30) return null;
-  const ordered = seededShuffle(eligible, [bank.key, tier].join("|"));
-  const questions = ordered.slice((paperNumber - 1) * 30, paperNumber * 30).map((q) => ({
+  const selected = buildExamSimulatorQuestionSet(bank, tier, paperNumber, 30);
+  if (!selected) return null;
+  const questions: Question[] = selected.map((q) => ({
     id: q.id,
     title: q.topic,
     prompt: q.question,
     marks: 1,
     guidance: q.explanation,
     keywords: [],
-    type: "mcq" as const,
+    type: "mcq",
     options: q.answers,
     correctAnswerIndex: q.correctAnswerIndex,
     topic: q.topic,
@@ -291,7 +257,7 @@ export default function ExamSimulator() {
   const result = useMemo(() => paper?.questions.map(q => ({ q, mark: estimateMark(q, answers[q.id] ?? "") })) ?? [], [paper, answers]);
   const awarded = result.reduce((sum, item) => sum + item.mark, 0);
   const percent = totalMarks ? Math.round(awarded / totalMarks * 100) : 0;
-  const verifiedBank = getVerifiedBank(level, board, subject);
+  const verifiedBank = getVerifiedExamSimulatorBank(level, board, subject);
   const selectedTier = level === "GCSE" && usesGcseTier(subject) ? tier : "Not applicable";
   const eligibleBankQuestionCount = verifiedBank ? verifiedBank.questions.filter((q) => selectedTier === "Not applicable" || q.tier === "Not applicable" || q.tier === selectedTier).length : 0;
   const availableBankPapers = Math.min(3, Math.floor(eligibleBankQuestionCount / 30));
