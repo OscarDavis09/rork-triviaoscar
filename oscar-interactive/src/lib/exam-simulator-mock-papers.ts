@@ -17,6 +17,7 @@ export type OriginalMockBlueprint = {
   board: string;
   subject: string;
   specificationCode: string;
+  specificationReferenceUrl: string;
   paperNumber: number;
   tier: "Foundation" | "Higher" | "Not applicable";
   durationMinutes: number;
@@ -38,6 +39,7 @@ export const AQA_GCSE_BIOLOGY_PAPER_1: OriginalMockBlueprint = {
   board: "AQA",
   subject: "Biology",
   specificationCode: "8461",
+  specificationReferenceUrl: "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/specification-at-a-glance",
   paperNumber: 1,
   tier: "Not applicable",
   durationMinutes: 105,
@@ -80,6 +82,7 @@ export const AQA_GCSE_BIOLOGY_PAPER_2: OriginalMockBlueprint = {
   board: "AQA",
   subject: "Biology",
   specificationCode: "8461",
+  specificationReferenceUrl: "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification/specification-at-a-glance",
   paperNumber: 2,
   tier: "Not applicable",
   durationMinutes: 105,
