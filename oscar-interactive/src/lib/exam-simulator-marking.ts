@@ -30,7 +30,8 @@ export function markExamPaper(
   );
   const assessedMaximum = questions.reduce((total, question) => {
     const answer = answers[question.id] ?? "";
-    const assessed = question.type === "mcq" || !answer.trim() || selfAwardedMarks[question.id] !== undefined;
+    const selfMark = selfAwardedMarks[question.id];
+    const assessed = question.type === "mcq" || !answer.trim() || (selfMark !== undefined && Number.isFinite(selfMark));
     return total + (assessed ? question.marks : 0);
   }, 0);
   const percentage = maximum > 0 && assessedMaximum === maximum ? Math.round((awarded / maximum) * 100) : null;
