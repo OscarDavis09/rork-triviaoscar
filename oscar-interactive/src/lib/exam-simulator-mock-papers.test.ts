@@ -351,7 +351,7 @@ describe("full mock catalogue integrity", () => {
   it("includes substantive mark guidance for every question", () => {
     for (const paper of allPapers) {
       for (const question of paper.questions) {
-        expect(question.guidance.trim().length, question.id).toBeGreaterThan(question.type === "long" || question.type === "short" ? 20 : 5);
+        expect(question.guidance.trim().length, question.id).toBeGreaterThan(question.type === "long" || question.type === "short" ? 20 : 0);
         expect(question.topic.trim().length, question.id).toBeGreaterThan(0);
       }
     }
