@@ -5,7 +5,7 @@ import {
   getEditableExamRaceQuestionBank,
 } from "./exam-race-question-banks";
 import { EXAM_RACE_BANK_CATALOG } from "./exam-race-bank-catalog";
-import { getVerifiedBankStatus } from "./exam-race-question-bank";
+import { getVerifiedBankStatus, selectBalancedQuestionFamilySample, type ExamRaceQuestion } from "./exam-race-question-bank";
 
 describe("editable Exam Race question-bank registry", () => {
   it("registers all 55 board-specific banks with 100 questions each", () => {
@@ -20,6 +20,38 @@ describe("editable Exam Race question-bank registry", () => {
         expect(question.correctAnswerIndex).toBeLessThan(4);
         expect(question.explanation).toBeTruthy();
       });
+    });
+  });
+
+  it("preserves each correct answer when rotating the balanced family sample", () => {
+    const drafts = Array.from({ length: 400 }, (_, index) => {
+      const family = index % 40;
+      const variant = Math.floor(index / 40);
+      return {
+        id: `TEST-${family}-${variant}`,
+        qualification: "GCSE",
+        subject: "Mathematics",
+        examBoard: "AQA",
+        specificationCode: "8300",
+        specificationVersion: "test",
+        topic: `Topic ${family}`,
+        subtopic: `Family ${family}`,
+        tier: "Not applicable",
+        difficulty: "Standard",
+        questionType: "multiple-choice",
+        question: `Question family ${family}, variant ${variant}?`,
+        answers: ["correct answer", "wrong one", "wrong two", "wrong three"],
+        correctAnswerIndex: 0,
+        explanation: "The first option is the correct answer.",
+        learningObjective: `Objective ${family}`,
+        specificationReference: `Reference ${family}`,
+        originalityChecked: true,
+      } as ExamRaceQuestion;
+    });
+    const sample = selectBalancedQuestionFamilySample(drafts, 40, 10);
+    expect(sample).toHaveLength(100);
+    sample.forEach((question) => {
+      expect(question.answers[question.correctAnswerIndex]).toBe("correct answer");
     });
   });
 
