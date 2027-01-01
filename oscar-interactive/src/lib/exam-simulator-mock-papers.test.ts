@@ -315,3 +315,45 @@ describe("Pearson Edexcel GCSE English Language 1EN0 original mock papers", () =
     expect(GCSE_FULL_MOCKS_BY_BOARD["Pearson Edexcel"]["English Language"].every(paper => paper.board === "Pearson Edexcel")).toBe(true);
   });
 });
+
+describe("full mock catalogue integrity", () => {
+  const allPapers = Object.values(GCSE_FULL_MOCKS_BY_BOARD).flatMap(subjects =>
+    Object.values(subjects).flatMap(papers => papers)
+  );
+
+  it("has unique paper and question identifiers across every board and subject", () => {
+    const paperIds = allPapers.map(paper => paper.id);
+    const questionIds = allPapers.flatMap(paper => paper.questions.map(question => question.id));
+    expect(new Set(paperIds).size).toBe(paperIds.length);
+    expect(new Set(questionIds).size).toBe(questionIds.length);
+  });
+
+  it("keeps every paper's question tariffs equal to its published maximum mark total", () => {
+    for (const paper of allPapers) {
+      expect(paper.questions.length, paper.id).toBeGreaterThan(0);
+      expect(paper.questions.reduce((sum, question) => sum + question.marks, 0), paper.id).toBe(paper.maximumMarks);
+      expect(paper.durationMinutes, paper.id).toBeGreaterThan(0);
+      expect(paper.specificationCode.trim(), paper.id).not.toBe("");
+      expect(paper.specificationReferenceUrl.trim(), paper.id).toMatch(/^https:\/\//);
+    }
+  });
+
+  it("provides valid single-answer options and answer keys for every multiple-choice question", () => {
+    for (const paper of allPapers) {
+      for (const question of paper.questions.filter(item => item.type === "mcq")) {
+        expect(question.options, question.id).toHaveLength(4);
+        expect(question.correctAnswerIndex, question.id).toBeGreaterThanOrEqual(0);
+        expect(question.correctAnswerIndex, question.id).toBeLessThan(4);
+      }
+    }
+  });
+
+  it("includes substantive mark guidance for every question", () => {
+    for (const paper of allPapers) {
+      for (const question of paper.questions) {
+        expect(question.guidance.trim().length, question.id).toBeGreaterThan(20);
+        expect(question.topic.trim().length, question.id).toBeGreaterThan(0);
+      }
+    }
+  });
+});
