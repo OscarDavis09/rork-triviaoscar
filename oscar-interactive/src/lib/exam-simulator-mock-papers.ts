@@ -615,3 +615,15 @@ export const AQA_GCSE_PSYCHOLOGY_PAPER_2: OriginalMockBlueprint = {
  {id:"aqa-psy2-d3",title:"Section D · 3. Psychological support application",topic:"Psychological problems",type:"long",marks:8,prompt:"Using the school support stimulus, explain why an individualised assessment may be important before selecting an intervention.",guidance:"Discuss variation in symptoms, severity, history, context, preferences, co-occurring difficulties and suitability of different approaches. Apply to the scenario and explain how assessment supports ethical, appropriate care."},
  {id:"aqa-psy2-d4",title:"Section D · 4. Explanations and treatment evaluation",topic:"Psychological problems",type:"long",marks:12,prompt:"Evaluate the view that cognitive explanations and treatments provide the best account of psychological problems.",guidance:"Indicative rubric: explain cognitive explanations and interventions; compare biological and behavioural accounts; evaluate evidence, effectiveness, suitability, relapse, access and individual differences; make a balanced judgement. 10–12 detailed, balanced evaluation; 7–9 clear analysis; 4–6 relevant explanation; 1–3 limited points."}
  ]};
+
+export const AQA_GCSE_FULL_MOCKS: Record<string, OriginalMockBlueprint[]> = {
+  Biology: [AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2],
+  Chemistry: [AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2],
+  Physics: [AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2],
+  Mathematics: [AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3],
+  "English Language": [AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2],
+  Business: [AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2],
+  Economics: [AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2],
+  Sociology: [AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2],
+  Psychology: [AQA_GCSE_PSYCHOLOGY_PAPER_1, AQA_GCSE_PSYCHOLOGY_PAPER_2],
+};

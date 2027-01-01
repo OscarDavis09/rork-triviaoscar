@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2, AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2, AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2, AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2, AQA_GCSE_PSYCHOLOGY_PAPER_1, AQA_GCSE_PSYCHOLOGY_PAPER_2 } from "./exam-simulator-mock-papers";
+import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2, AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2, AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2, AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2, AQA_GCSE_PSYCHOLOGY_PAPER_1, AQA_GCSE_PSYCHOLOGY_PAPER_2, AQA_GCSE_FULL_MOCKS } from "./exam-simulator-mock-papers";
 
 describe("AQA GCSE Biology Paper 1 original mock blueprint", () => {
   it("matches the published paper duration and maximum marks", () => {
@@ -258,5 +258,22 @@ describe("AQA GCSE Psychology 8182 original mock papers", () => {
   it("covers the distinct cognition and social context topic groups", () => {
     expect(AQA_GCSE_PSYCHOLOGY_PAPER_1.topics).toEqual(["Memory","Perception","Development","Research methods"]);
     expect(AQA_GCSE_PSYCHOLOGY_PAPER_2.topics).toEqual(["Social influence","Language, thought and communication","Brain and neuropsychology","Psychological problems"]);
+  });
+});
+
+
+describe("AQA GCSE full mock catalogue", () => {
+  it("registers every original full mock exactly once", () => {
+    const papers = Object.values(AQA_GCSE_FULL_MOCKS).flat();
+    expect(papers).toHaveLength(19);
+    expect(new Set(papers.map(paper => paper.id)).size).toBe(papers.length);
+    expect(papers.every(paper => paper.board === "AQA" && paper.qualification === "GCSE")).toBe(true);
+    expect(papers.every(paper => paper.questions.reduce((sum, question) => sum + question.marks, 0) === paper.maximumMarks)).toBe(true);
+  });
+  it("exposes each subject's complete paper sequence", () => {
+    for (const [subject, papers] of Object.entries(AQA_GCSE_FULL_MOCKS)) {
+      expect(papers.map(paper => paper.paperNumber)).toEqual(papers.map((_, index) => index + 1));
+      expect(papers.every(paper => paper.subject === subject)).toBe(true);
+    }
   });
 });
