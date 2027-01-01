@@ -13,8 +13,10 @@ on:
       - ".github/workflows/exam-race-checks.yml"
 
 concurrency:
-  group: exam-race-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Keep each production commit's validation independent; a stuck earlier run
+  # must not prevent the latest release from being checked.
+  group: exam-race-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
