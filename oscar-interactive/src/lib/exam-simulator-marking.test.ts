@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countWords, getRemainingExamSeconds, markExamPaper, markExamQuestion } from "./exam-simulator-marking";
+import { countWords, getRemainingExamSeconds, getWrittenAssessmentStatus, markExamPaper, markExamQuestion } from "./exam-simulator-marking";
 
 describe("Exam Simulator written-response marking", () => {
   it("marks multiple-choice responses against the stored answer key", () => {
@@ -80,5 +80,14 @@ describe("Exam Simulator deadline timing", () => {
     expect(getRemainingExamSeconds(12_500, 10_000)).toBe(3);
     expect(getRemainingExamSeconds(10_999, 10_000)).toBe(1);
     expect(getRemainingExamSeconds(9_999, 10_000)).toBe(0);
+  });
+});
+
+describe("written-response assessment status", () => {
+  it("distinguishes unanswered, awaiting assessment and self-assessed responses", () => {
+    expect(getWrittenAssessmentStatus("")).toBe("unanswered");
+    expect(getWrittenAssessmentStatus("   ")).toBe("unanswered");
+    expect(getWrittenAssessmentStatus("A response")).toBe("awaiting-self-assessment");
+    expect(getWrittenAssessmentStatus("A response", 0)).toBe("self-assessed");
   });
 });
