@@ -79,11 +79,11 @@ const rates=[
  ["using smaller pieces of a solid reactant","increases surface area, allowing more frequent collisions","decreases the surface area available","changes the identity of the reactant","reduces the number of collisions to zero"],
  ["adding a catalyst","provides an alternative pathway with lower activation energy","increases the activation energy","is used up to make the products","changes the equilibrium constant at a fixed temperature"],
  ["a reversible reaction at dynamic equilibrium","forward and reverse reactions occur at equal rates in a closed system","both reactions stop completely","the amounts of reactants and products must be equal","the system must be open"],
- ["increasing pressure in a gaseous equilibrium","favours the side with fewer gas molecules","always favours the right-hand side","favours the side with more gas molecules","has no effect on gaseous equilibria"],
+ ["increasing pressure in a gaseous equilibrium where the two sides contain different numbers of gas molecules","favours the side with fewer gas molecules","always favours the right-hand side","favours the side with more gas molecules","has no effect on gaseous equilibria"],
  ["increasing reactant concentration","causes the equilibrium position to shift to use up some of the added reactant","causes the reaction to stop","always shifts equilibrium towards the reactants","destroys the catalyst"],
  ["a catalyst in a reversible reaction","speeds up the forward and reverse reactions equally and does not change the equilibrium position","changes the equilibrium position towards products","is used up as the reaction proceeds","stops the reverse reaction"],
  ["measuring rate by gas volume","can use the change in gas volume divided by time","uses only the final volume and ignores time","measures the mass of the catalyst","does not require repeated readings"],
- ["a reaction reaches completion","when one or more reactants have been used up","when forward and reverse reactions occur at equal rates","when the catalyst has dissolved","when all particles stop moving"],
+ ["the completion of an irreversible reaction","when one or more reactants have been used up","when forward and reverse reactions occur at equal rates","when the catalyst has dissolved","when all particles stop moving"],
 ] as const;
 for(let i=0;i<10;i++){const [term,correct,d1,d2,d3]=rates[i];add("Rate and extent of chemical change","collision-theory-and-equilibrium","AQA 8462 Topic 6: rate and extent of chemical change","Explain rates of reaction, catalysts and dynamic equilibrium.",
  `Which statement about ${term} is correct?`,correct,[d1,d2,d3],`${correct.charAt(0).toUpperCase()+correct.slice(1)}.`);}
