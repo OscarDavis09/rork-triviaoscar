@@ -1,0 +1,72 @@
+import { describe, expect, it } from "vitest";
+import type { OriginalMockBlueprint } from "./exam-simulator-mock-papers";
+import {
+  getMockBlueprintMaximumMarks,
+  getMockBlueprintQuestionCount,
+  selectMockBlueprintQuestions,
+} from "./exam-simulator-mock-selection";
+
+const blueprint: OriginalMockBlueprint = {
+  id: "optional-test-paper",
+  title: "Optional question test",
+  qualification: "GCSE",
+  board: "AQA",
+  subject: "Geography",
+  specificationCode: "8035",
+  specificationReferenceUrl: "https://www.aqa.org.uk/subjects/geography/gcse/geography-8035",
+  paperNumber: 1,
+  tier: "Not applicable",
+  durationMinutes: 90,
+  maximumMarks: 16,
+  topics: ["Physical geography"],
+  questionTypes: ["Short answer", "Extended response"],
+  questions: [
+    { id: "required-1", title: "Section A", prompt: "Required question one", marks: 4, guidance: "Guidance", type: "short", topic: "Hazards" },
+    { id: "option-a", title: "Question 3", prompt: "Coasts", marks: 3, guidance: "Guidance", type: "long", topic: "Coasts" },
+    { id: "required-2", title: "Section B", prompt: "Required question two", marks: 6, guidance: "Guidance", type: "long", topic: "Living world" },
+    { id: "option-b", title: "Question 4", prompt: "Rivers", marks: 3, guidance: "Guidance", type: "long", topic: "Rivers" },
+    { id: "option-c", title: "Question 5", prompt: "Glaciation", marks: 3, guidance: "Guidance", type: "long", topic: "Glaciation" },
+  ],
+  optionalQuestionGroups: [{
+    id: "section-c",
+    title: "Section C · Choose any two",
+    requiredCount: 2,
+    questionIds: ["option-a", "option-b", "option-c"],
+  }],
+};
+
+describe("optional question selection for board-format mock exams", () => {
+  it("calculates the selected route's maximum marks and question count", () => {
+    expect(getMockBlueprintMaximumMarks(blueprint)).toBe(16);
+    expect(getMockBlueprintQuestionCount(blueprint)).toBe(4);
+  });
+
+  it("selects exactly the required number of options and preserves paper order", () => {
+    const selected = selectMockBlueprintQuestions(blueprint, { "section-c": ["option-c", "option-a"] });
+    expect(selected?.map(question => question.id)).toEqual(["required-1", "option-a", "required-2", "option-c"]);
+    expect(selected?.reduce((total, question) => total + question.marks, 0)).toBe(16);
+  });
+
+  it("rejects missing, excessive, duplicate and out-of-group selections", () => {
+    expect(selectMockBlueprintQuestions(blueprint, {})).toBeNull();
+    expect(selectMockBlueprintQuestions(blueprint, { "section-c": ["option-a"] })).toBeNull();
+    expect(selectMockBlueprintQuestions(blueprint, { "section-c": ["option-a", "option-b", "option-c"] })).toBeNull();
+    expect(selectMockBlueprintQuestions(blueprint, { "section-c": ["option-a", "option-a"] })).toBeNull();
+    expect(selectMockBlueprintQuestions(blueprint, { "section-c": ["option-a", "required-1"] })).toBeNull();
+  });
+
+  it("returns the full compulsory paper unchanged when there are no optional groups", () => {
+    const compulsory = { ...blueprint, optionalQuestionGroups: undefined };
+    expect(getMockBlueprintMaximumMarks(compulsory)).toBe(19);
+    expect(getMockBlueprintQuestionCount(compulsory)).toBe(5);
+    expect(selectMockBlueprintQuestions(compulsory, {})?.map(question => question.id))
+      .toEqual(blueprint.questions.map(question => question.id));
+  });
+
+  it("rejects optional groups with missing questions or inconsistent mark tariffs", () => {
+    const missing = { ...blueprint, optionalQuestionGroups: [{ ...blueprint.optionalQuestionGroups![0], questionIds: ["missing", "option-a"] }] };
+    expect(getMockBlueprintMaximumMarks(missing)).toBeNaN();
+    const inconsistent = { ...blueprint, questions: blueprint.questions.map(question => question.id === "option-b" ? { ...question, marks: 4 } : question) };
+    expect(getMockBlueprintMaximumMarks(inconsistent)).toBeNaN();
+  });
+});
