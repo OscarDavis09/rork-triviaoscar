@@ -466,12 +466,17 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
   );
   const availableQuestionCount = selectedBankQuestions.length;
   const specificationCode = selectedBankQuestions[0]?.specificationCode ?? "";
+  const isLegacyWjecGcseEnglish = level === "GCSE" && examBoard === "WJEC" &&
+    (subject === "English Language" || subject === "English Literature") &&
+    (specificationCode === "3700QS" || specificationCode === "3720QS");
   const bankHeaderText = usesBoardSpecificBank
     ? copy("bankHeaderTemplate", "{qualification} · {subject} · {board} {specification}")
       .replace("{qualification}", displayLevel(level))
       .replace("{subject}", displaySubject(subject))
       .replace("{board}", displayBoard(examBoard))
-      .replace("{specification}", specificationCode) + (isGcseMathsSelection ? " · " + displayTier(tier) : "")
+      .replace("{specification}", specificationCode) +
+      (isGcseMathsSelection ? " · " + displayTier(tier) : "") +
+      (isLegacyWjecGcseEnglish ? " · LEGACY" : "")
     : copy("generalRevisionTemplate", "{qualification} · {subject} · {general}")
       .replace("{qualification}", displayLevel(level))
       .replace("{subject}", displaySubject(subject))
@@ -755,7 +760,10 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
                 </label>
               ) : null}
               <p className="text-xs leading-relaxed text-slate-400 sm:col-span-2">
-                {usesBoardSpecificBank ? copy("verifiedBankTemplate", "Verified board-specific bank · {board} {qualification} {subject}.").replace("{board}", displayBoard(examBoard)).replace("{qualification}", displayLevel(level)).replace("{subject}", displaySubject(subject)) : copy("generalBankNote", "General revision practice for now. This selection's board-specific question bank is still being built and will not be presented as exam-board-verified.")}
+                {usesBoardSpecificBank ? isLegacyWjecGcseEnglish
+                   ? copy("legacyWjecGcseEnglishNote", "Legacy WJEC course (3700QS/3720QS). Check your entry code before practising.")
+                   : copy("verifiedBankTemplate", "Board-specific practice questions · {board} {qualification} {subject}. Original revision material, not official exam-board questions.").replace("{board}", displayBoard(examBoard)).replace("{qualification}", displayLevel(level)).replace("{subject}", displaySubject(subject))
+                   : copy("generalBankNote", "General revision practice for now. This selection's board-specific question bank is still being built and will not be presented as exam-board-verified.")}
               </p>
             </div>
 
