@@ -146,7 +146,7 @@ const PEARSON_ALEVEL_MATHS_BANK_READY = getVerifiedBankStatus(PEARSON_ALEVEL_MAT
   qualification: "A-level", subject: "Maths", examBoard: "Pearson Edexcel",
 }).ready;
 
-const PEARSON_ALEVEL_BIOLOGY_BANK_READY = false; // Held until distinct specification routes have separate reviewed banks.;
+const PEARSON_ALEVEL_BIOLOGY_BANK_READY = false; // Held until distinct specification routes have separate reviewed banks.
 
 const PEARSON_ALEVEL_PHYSICS_BANK_READY = getVerifiedBankStatus(PEARSON_ALEVEL_PHYSICS_9PH0_QUESTIONS, {
   qualification: "A-level", subject: "Physics", examBoard: "Pearson Edexcel",
@@ -166,23 +166,23 @@ const OCR_ALEVEL_ENGLISH_LITERATURE_BANK_READY = getVerifiedBankStatus(OCR_ALEVE
   qualification: "A-level", subject: "English Literature", examBoard: "OCR",
 }).ready;
 
-const OCR_ALEVEL_MATHS_BANK_READY = false; // Held until distinct specification routes have separate reviewed banks.;
+const OCR_ALEVEL_MATHS_BANK_READY = false; // Held until distinct specification routes have separate reviewed banks.
 
-const OCR_ALEVEL_PHYSICS_BANK_READY = false; // Held until distinct specification routes have separate reviewed banks.;
+const OCR_ALEVEL_PHYSICS_BANK_READY = false; // Held until distinct specification routes have separate reviewed banks.
 
-const OCR_ALEVEL_CHEMISTRY_BANK_READY = false; // Held until distinct specification routes have separate reviewed banks.;
+const OCR_ALEVEL_CHEMISTRY_BANK_READY = false; // Held until distinct specification routes have separate reviewed banks.
 
-const OCR_ALEVEL_BIOLOGY_BANK_READY = false; // Held until distinct specification routes have separate reviewed banks.;
+const OCR_ALEVEL_BIOLOGY_BANK_READY = false; // Held until distinct specification routes have separate reviewed banks.
 
 const OCR_ALEVEL_ENGLISH_LANGUAGE_BANK_READY = getVerifiedBankStatus(OCR_ALEVEL_ENGLISH_LANGUAGE_H470_QUESTIONS, {
   qualification: "A-level", subject: "English Language", examBoard: "OCR",
 }).ready;
 
-const OCR_GCSE_PHYSICS_BANK_READY = false; // Held until distinct specification routes have separate reviewed banks.;
+const OCR_GCSE_PHYSICS_BANK_READY = false; // Held until distinct specification routes have separate reviewed banks.
 
-const OCR_GCSE_CHEMISTRY_BANK_READY = false; // Held until distinct specification routes have separate reviewed banks.;
+const OCR_GCSE_CHEMISTRY_BANK_READY = false; // Held until distinct specification routes have separate reviewed banks.
 
-const OCR_GCSE_BIOLOGY_BANK_READY = false; // Held until distinct specification routes have separate reviewed banks.;
+const OCR_GCSE_BIOLOGY_BANK_READY = false; // Held until distinct specification routes have separate reviewed banks.
 
 const OCR_GCSE_MATHS_BANK_READY = getVerifiedBankStatus(OCR_GCSE_MATHS_J560_QUESTIONS, {
   qualification: "GCSE",
@@ -202,7 +202,7 @@ const AQA_GCSE_CHEMISTRY_BANK_READY = getVerifiedBankStatus(AQA_GCSE_CHEMISTRY_8
   qualification: "GCSE", subject: "Chemistry", examBoard: "AQA",
 }).ready;
 
-const AQA_ALEVEL_ENGLISH_LITERATURE_BANK_READY = false; // Held until distinct specification routes have separate reviewed banks.;
+const AQA_ALEVEL_ENGLISH_LITERATURE_BANK_READY = false; // Held until distinct specification routes have separate reviewed banks.
 
 const AQA_ALEVEL_ENGLISH_LANGUAGE_BANK_READY = getVerifiedBankStatus(AQA_ALEVEL_ENGLISH_LANGUAGE_7702_QUESTIONS, {
   qualification: "A-level", subject: "English Language", examBoard: "AQA",
