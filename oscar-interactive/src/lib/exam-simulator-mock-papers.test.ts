@@ -1,0 +1,101 @@
+import { describe, expect, it } from "vitest";
+import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2 } from "./exam-simulator-mock-papers";
+
+describe("AQA GCSE Biology Paper 1 original mock blueprint", () => {
+  it("matches the published paper duration and maximum marks", () => {
+    expect(AQA_GCSE_BIOLOGY_PAPER_1.durationMinutes).toBe(105);
+    expect(AQA_GCSE_BIOLOGY_PAPER_1.maximumMarks).toBe(100);
+    expect(AQA_GCSE_BIOLOGY_PAPER_1.questions.reduce((sum, question) => sum + question.marks, 0)).toBe(100);
+  });
+
+  it("covers all four Paper 1 topic areas", () => {
+    expect(AQA_GCSE_BIOLOGY_PAPER_1.topics).toEqual([
+      "Cell biology", "Organisation", "Infection and response", "Bioenergetics",
+    ]);
+    for (const topic of AQA_GCSE_BIOLOGY_PAPER_1.topics) {
+      expect(AQA_GCSE_BIOLOGY_PAPER_1.questions.some(question => question.topic === topic)).toBe(true);
+    }
+  });
+
+  it("includes a varied exam-style question mix and extended responses", () => {
+    const types = new Set(AQA_GCSE_BIOLOGY_PAPER_1.questions.map(question => question.type));
+    expect(types).toEqual(new Set(["mcq", "short", "long", "calculation"]));
+    expect(AQA_GCSE_BIOLOGY_PAPER_1.questions.some(question => question.type === "long" && question.marks >= 6)).toBe(true);
+    expect(AQA_GCSE_BIOLOGY_PAPER_1.questions.every(question => question.guidance.trim().length > 20)).toBe(true);
+  });
+});
+
+describe("AQA GCSE Biology Paper 2 original mock blueprint", () => {
+  it("matches the published paper duration and maximum marks", () => {
+    expect(AQA_GCSE_BIOLOGY_PAPER_2.durationMinutes).toBe(105);
+    expect(AQA_GCSE_BIOLOGY_PAPER_2.maximumMarks).toBe(100);
+    expect(AQA_GCSE_BIOLOGY_PAPER_2.questions.reduce((sum, question) => sum + question.marks, 0)).toBe(100);
+  });
+
+  it("covers homeostasis, inheritance and ecology with a mixed question format", () => {
+    expect(AQA_GCSE_BIOLOGY_PAPER_2.topics).toEqual([
+      "Homeostasis and response", "Inheritance, variation and evolution", "Ecology",
+    ]);
+    const types = new Set(AQA_GCSE_BIOLOGY_PAPER_2.questions.map(question => question.type));
+    expect(types).toEqual(new Set(["mcq", "short", "long", "calculation"]));
+  });
+
+  it("has unique question identifiers across both original papers", () => {
+    const ids = [
+      ...AQA_GCSE_BIOLOGY_PAPER_1.questions.map(question => question.id),
+      ...AQA_GCSE_BIOLOGY_PAPER_2.questions.map(question => question.id),
+    ];
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe("AQA GCSE Chemistry original mock blueprints", () => {
+  it("provides two 105-minute, 100-mark papers", () => {
+    for (const paper of [AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2]) {
+      expect(paper.durationMinutes).toBe(105);
+      expect(paper.maximumMarks).toBe(100);
+      expect(paper.questions).toHaveLength(21);
+      expect(paper.questions.reduce((sum, question) => sum + question.marks, 0)).toBe(100);
+    }
+  });
+
+  it("separates the published Paper 1 and Paper 2 topic groups", () => {
+    expect(AQA_GCSE_CHEMISTRY_PAPER_1.topics).toHaveLength(5);
+    expect(AQA_GCSE_CHEMISTRY_PAPER_2.topics).toHaveLength(5);
+    expect(AQA_GCSE_CHEMISTRY_PAPER_1.topics).toContain("Quantitative chemistry");
+    expect(AQA_GCSE_CHEMISTRY_PAPER_2.topics).toContain("Organic chemistry");
+    expect(AQA_GCSE_CHEMISTRY_PAPER_2.topics).toContain("Using resources");
+  });
+
+  it("includes MCQ, written, calculation and extended-response items", () => {
+    for (const paper of [AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2]) {
+      const types = new Set(paper.questions.map(question => question.type));
+      expect(types).toEqual(new Set(["mcq", "short", "long", "calculation"]));
+      expect(paper.questions.some(question => question.type === "long" && question.marks >= 7)).toBe(true);
+    }
+  });
+});
+
+describe("AQA GCSE Physics original mock blueprints", () => {
+  it("provides two 105-minute, 100-mark papers", () => {
+    for (const paper of [AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2]) {
+      expect(paper.durationMinutes).toBe(105);
+      expect(paper.maximumMarks).toBe(100);
+      expect(paper.questions).toHaveLength(21);
+      expect(paper.questions.reduce((sum, question) => sum + question.marks, 0)).toBe(100);
+    }
+  });
+
+  it("separates the published Paper 1 and Paper 2 topic groups", () => {
+    expect(AQA_GCSE_PHYSICS_PAPER_1.topics).toEqual(["Energy", "Electricity", "Particle model of matter", "Atomic structure"]);
+    expect(AQA_GCSE_PHYSICS_PAPER_2.topics).toEqual(["Forces", "Waves", "Magnetism and electromagnetism", "Space physics"]);
+  });
+
+  it("includes calculations and extended-response questions in both papers", () => {
+    for (const paper of [AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2]) {
+      const types = new Set(paper.questions.map(question => question.type));
+      expect(types).toEqual(new Set(["mcq", "short", "long", "calculation"]));
+      expect(paper.questions.some(question => question.type === "long" && question.marks >= 7)).toBe(true);
+    }
+  });
+});
