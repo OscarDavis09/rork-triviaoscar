@@ -383,7 +383,7 @@ export default function ExamSimulator() {
           </section>
         )) : (
           <div className="mx-auto max-w-4xl">
-            <button onClick={()=>setPaper(null)} className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[#526579] hover:text-[#102A43]"><ArrowLeft size={16}/> Back to paper library</button>
+            <button onClick={()=>{setPaper(null);setShowCatalogue(true);}} className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[#526579] hover:text-[#102A43]"><ArrowLeft size={16}/> Back to paper library</button>
             <div className="rounded-2xl border border-[#DCE3EA] bg-white shadow-sm">
               <div className="border-b border-[#E1E6ED] px-6 py-6 sm:px-9">
                 <div className="flex flex-wrap items-center justify-between gap-3"><span className="text-xs font-bold uppercase tracking-[.16em] text-[#61758A]">Interactive Education · {paper.format === "board-bank-mcq" ? "Specification-mapped practice paper" : "General practice sampler"}</span><span className="flex items-center gap-1.5 text-xs font-semibold text-[#54738E]"><Save size={14}/>{saved ? "All changes saved" : "Saving…"}</span></div>
