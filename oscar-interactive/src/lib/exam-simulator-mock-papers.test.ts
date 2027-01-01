@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2 } from "./exam-simulator-mock-papers";
+import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2 } from "./exam-simulator-mock-papers";
 
 describe("AQA GCSE Biology Paper 1 original mock blueprint", () => {
   it("matches the published paper duration and maximum marks", () => {
@@ -46,5 +46,32 @@ describe("AQA GCSE Biology Paper 2 original mock blueprint", () => {
       ...AQA_GCSE_BIOLOGY_PAPER_2.questions.map(question => question.id),
     ];
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe("AQA GCSE Chemistry original mock blueprints", () => {
+  it("provides two 105-minute, 100-mark papers", () => {
+    for (const paper of [AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2]) {
+      expect(paper.durationMinutes).toBe(105);
+      expect(paper.maximumMarks).toBe(100);
+      expect(paper.questions).toHaveLength(21);
+      expect(paper.questions.reduce((sum, question) => sum + question.marks, 0)).toBe(100);
+    }
+  });
+
+  it("separates the published Paper 1 and Paper 2 topic groups", () => {
+    expect(AQA_GCSE_CHEMISTRY_PAPER_1.topics).toHaveLength(5);
+    expect(AQA_GCSE_CHEMISTRY_PAPER_2.topics).toHaveLength(5);
+    expect(AQA_GCSE_CHEMISTRY_PAPER_1.topics).toContain("Quantitative chemistry");
+    expect(AQA_GCSE_CHEMISTRY_PAPER_2.topics).toContain("Organic chemistry");
+    expect(AQA_GCSE_CHEMISTRY_PAPER_2.topics).toContain("Using resources");
+  });
+
+  it("includes MCQ, written, calculation and extended-response items", () => {
+    for (const paper of [AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2]) {
+      const types = new Set(paper.questions.map(question => question.type));
+      expect(types).toEqual(new Set(["mcq", "short", "long", "calculation"]));
+      expect(paper.questions.some(question => question.type === "long" && question.marks >= 7)).toBe(true);
+    }
   });
 });
