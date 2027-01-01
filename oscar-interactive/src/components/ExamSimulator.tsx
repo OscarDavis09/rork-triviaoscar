@@ -3,12 +3,12 @@ import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronDown, Clock3, Fil
 
 type Level = "GCSE" | "A-level";
 type Board = "AQA" | "Pearson Edexcel" | "OCR" | "WJEC" | "Eduqas" | "CCEA";
-type Subject = "Mathematics" | "English Language" | "English Literature" | "Biology" | "Chemistry" | "Physics";
+type Subject = "Mathematics" | "English Language" | "English Literature" | "Biology" | "Chemistry" | "Physics" | "Business" | "Economics" | "Geography" | "History" | "Computer Science" | "Psychology" | "Sociology" | "Religious Studies";
 type Question = { id: string; title: string; prompt: string; marks: number; guidance: string; keywords: string[]; type: "short" | "long" | "calculation" };
 type Paper = { id: string; level: Level; board: Board; subject: Subject; tier: string; title: string; duration: number; questions: Question[] };
 
 const BOARDS: Board[] = ["AQA", "Pearson Edexcel", "OCR", "WJEC", "Eduqas", "CCEA"];
-const SUBJECTS: Subject[] = ["Mathematics", "English Language", "English Literature", "Biology", "Chemistry", "Physics"];
+const SUBJECTS: Subject[] = ["Mathematics", "English Language", "English Literature", "Biology", "Chemistry", "Physics", "Business", "Economics", "Geography", "History", "Computer Science", "Psychology", "Sociology", "Religious Studies"];
 const QUESTION_SETS: Record<Subject, { gcse: Question[]; alevel: Question[] }> = {
   Mathematics: {
     gcse: [
@@ -57,6 +57,86 @@ const QUESTION_SETS: Record<Subject, { gcse: Question[]; alevel: Question[] }> =
       { id:"pa1", title:"Mechanics", prompt:"A particle starts from rest and accelerates uniformly at 2.5 m s⁻² for 8.0 s. Calculate its final speed and displacement.", marks:4, guidance:"Use v = u + at and s = ut + ½at² with consistent units.", keywords:["20","80","m/s","m"], type:"calculation" },
       { id:"pa2", title:"Electric fields", prompt:"Explain why the electric field strength between two oppositely charged parallel plates is approximately uniform away from the edges.", marks:3, guidance:"Discuss parallel, equally spaced field lines and constant force per unit positive charge.", keywords:["parallel","equally spaced","constant","force"], type:"long" },
       { id:"pa3", title:"Quantum physics", prompt:"Describe the photoelectric effect and explain why increasing light intensity does not increase the maximum kinetic energy of emitted electrons.", marks:5, guidance:"Explain photon energy hf, one-photon-one-electron interaction and the role of frequency rather than intensity.", keywords:["photon","frequency","work function","kinetic energy"], type:"long" },
+    ],
+  },
+  Business: {
+    gcse: [
+      { id:"bus1", title:"Business objectives", prompt:"A small independent bakery wants to increase its market share. Explain one way this objective could influence its pricing decisions.", marks:3, guidance:"Link the objective to a competitive pricing approach, supported by a relevant explanation.", keywords:["competitive","price","lower","customers","market share"], type:"long" },
+      { id:"bus2", title:"Cash flow", prompt:"Explain one reason why a profitable business might still experience cash-flow problems.", marks:3, guidance:"Distinguish profit from cash timing and explain delayed customer payments or high short-term outflows.", keywords:["cash","timing","late","payment","outflow"], type:"long" },
+    ],
+    alevel: [
+      { id:"busa1", title:"Strategic positioning", prompt:"Evaluate how a business could use differentiation to build a sustainable competitive advantage in a crowded market.", marks:8, guidance:"Develop a balanced evaluation of customer value, pricing power, costs, imitation and long-term positioning.", keywords:["differentiation","customer","value","cost","advantage","imitation"], type:"long" },
+      { id:"busa2", title:"Investment appraisal", prompt:"Explain why a business should consider both quantitative and qualitative factors before accepting a major investment project.", marks:6, guidance:"Consider financial returns and risk alongside people, reputation, capacity and strategic fit.", keywords:["financial","risk","reputation","strategy","stakeholder"], type:"long" },
+    ],
+  },
+  Economics: {
+    gcse: [
+      { id:"eco1", title:"Supply and demand", prompt:"Explain how an increase in consumer income could affect demand for a normal good.", marks:3, guidance:"Explain the demand curve shift to the right and the likely effect on equilibrium price and quantity, other things equal.", keywords:["demand","right","price","quantity","income"], type:"long" },
+      { id:"eco2", title:"Inflation", prompt:"Explain one way unexpected inflation can affect people whose incomes are fixed in cash terms.", marks:2, guidance:"Explain the fall in purchasing power and real income.", keywords:["purchasing power","real income","prices"], type:"short" },
+    ],
+    alevel: [
+      { id:"ecoa1", title:"Market failure", prompt:"Evaluate whether a tax is an effective way to reduce consumption of a product that creates negative externalities.", marks:10, guidance:"Explain external costs and the role of a tax, then evaluate information problems, elasticity, distributional effects and alternatives.", keywords:["external","cost","tax","elasticity","regressive","information"], type:"long" },
+      { id:"ecoa2", title:"Macroeconomic policy", prompt:"Assess the possible conflicts between low inflation and high economic growth when monetary policy is tightened.", marks:8, guidance:"Develop transmission channels through interest rates, consumption, investment, aggregate demand and time lags.", keywords:["interest","consumption","investment","aggregate demand","growth","inflation"], type:"long" },
+    ],
+  },
+  Geography: {
+    gcse: [
+      { id:"geo1", title:"Urban environments", prompt:"Explain two ways rapid urban growth can create challenges for people living in a city in a lower-income country.", marks:4, guidance:"Develop two distinct impacts such as pressure on housing, sanitation, transport, employment or services.", keywords:["housing","sanitation","transport","services","employment"], type:"long" },
+      { id:"geo2", title:"Physical landscapes", prompt:"Describe how a river transports its load by saltation and suspension.", marks:3, guidance:"Distinguish bouncing larger particles from fine material carried within the water.", keywords:["bounce","particles","fine","carried","water"], type:"long" },
+    ],
+    alevel: [
+      { id:"geoa1", title:"Coastal systems", prompt:"Evaluate how far hard engineering can provide a sustainable response to coastal erosion and flood risk.", marks:10, guidance:"Compare protection benefits with costs, sediment impacts, environmental effects and longer-term adaptation.", keywords:["erosion","flood","cost","sediment","environment","adaptation"], type:"long" },
+      { id:"geoa2", title:"Global systems", prompt:"Explain how globalisation can create uneven development between places.", marks:8, guidance:"Consider investment, trade, employment, value chains, power relationships and uneven distribution of gains.", keywords:["investment","trade","employment","value chain","uneven","development"], type:"long" },
+    ],
+  },
+  History: {
+    gcse: [
+      { id:"his1", title:"Causation", prompt:"Explain two reasons why a government might introduce a major programme of social or economic reform.", marks:6, guidance:"Identify two distinct causes and explain how each contributed to the decision to reform.", keywords:["reason","because","pressure","economy","society","reform"], type:"long" },
+      { id:"his2", title:"Historical interpretations", prompt:"What is one limitation of using a single contemporary source to reach a conclusion about a historical event?", marks:3, guidance:"Explain issues such as perspective, purpose, audience, representativeness or missing context.", keywords:["perspective","purpose","audience","context","representative"], type:"long" },
+    ],
+    alevel: [
+      { id:"hisa1", title:"Historical debate", prompt:"Assess the view that economic factors were the most important cause of a major political turning point you have studied.", marks:20, guidance:"Build a sustained argument, weigh economic factors against alternatives and support judgements with precise historical evidence.", keywords:["economic","political","evidence","cause","factor","judgement"], type:"long" },
+      { id:"hisa2", title:"Change and continuity", prompt:"To what extent did a period of reform produce lasting social change? Use specific evidence from your course.", marks:20, guidance:"Evaluate both change and continuity across relevant groups and over time, supported by precise evidence.", keywords:["change","continuity","social","evidence","extent","lasting"], type:"long" },
+    ],
+  },
+  "Computer Science": {
+    gcse: [
+      { id:"cs1", title:"Data representation", prompt:"Explain why a computer uses binary to represent data and describe the role of a bit.", marks:3, guidance:"Explain the two-state representation and identify a bit as one binary digit.", keywords:["binary","two","state","bit","digit"], type:"long" },
+      { id:"cs2", title:"Algorithms", prompt:"Describe how a linear search finds a target value in an unordered list.", marks:3, guidance:"Explain checking each item in sequence until the target is found or the list ends.", keywords:["each","item","sequence","target","end"], type:"long" },
+    ],
+    alevel: [
+      { id:"csa1", title:"Algorithmic complexity", prompt:"Explain how time complexity helps compare algorithms and why Big O notation is useful.", marks:6, guidance:"Discuss growth in operations relative to input size and focus on asymptotic behaviour rather than machine-specific timings.", keywords:["input","size","growth","operations","asymptotic"], type:"long" },
+      { id:"csa2", title:"Data structures", prompt:"Compare the suitability of a stack and a queue for managing tasks that must be processed in different orders.", marks:6, guidance:"Contrast last-in-first-out with first-in-first-out and apply each to an appropriate use case.", keywords:["last","first","LIFO","FIFO","order"], type:"long" },
+    ],
+  },
+  Psychology: {
+    gcse: [
+      { id:"psy1", title:"Research methods", prompt:"Explain one strength and one limitation of using a questionnaire to investigate attitudes.", marks:4, guidance:"Consider standardised responses or reach alongside response bias, social desirability or limited depth.", keywords:["standardised","bias","social desirability","depth","responses"], type:"long" },
+      { id:"psy2", title:"Memory", prompt:"Describe one way retrieval cues can help a person recall information.", marks:2, guidance:"Explain how a cue provides a prompt associated with the stored memory.", keywords:["cue","prompt","associated","memory"], type:"short" },
+    ],
+    alevel: [
+      { id:"psya1", title:"Research evaluation", prompt:"Evaluate the use of laboratory experiments in psychological research.", marks:12, guidance:"Consider control and replicability alongside artificiality, demand characteristics, ethics and generalisability.", keywords:["control","replicability","artificial","demand","ethics","generalisability"], type:"long" },
+      { id:"psya2", title:"Approaches", prompt:"Compare how two psychological approaches explain the development of behaviour, using relevant concepts.", marks:10, guidance:"Accurately explain each approach, compare assumptions and support the discussion with appropriate evidence.", keywords:["approach","assumption","behaviour","evidence","compare"], type:"long" },
+    ],
+  },
+  Sociology: {
+    gcse: [
+      { id:"soc1", title:"Socialisation", prompt:"Explain how the family can act as an agent of primary socialisation.", marks:4, guidance:"Explain how norms, values, roles and expected behaviour are learned in early life.", keywords:["norms","values","roles","behaviour","learned"], type:"long" },
+      { id:"soc2", title:"Research methods", prompt:"Identify one advantage and one disadvantage of using official statistics in sociological research.", marks:4, guidance:"Consider scale and comparability alongside recording practices, definitions and hidden experiences.", keywords:["scale","compare","recording","definition","hidden"], type:"long" },
+    ],
+    alevel: [
+      { id:"soca1", title:"Social inequality", prompt:"Evaluate the view that social class remains the most important influence on life chances in contemporary society.", marks:20, guidance:"Develop a balanced argument using relevant sociological perspectives, evidence and comparisons with other factors.", keywords:["class","life chances","perspective","evidence","gender","ethnicity"], type:"long" },
+      { id:"soca2", title:"Methods in context", prompt:"Assess the suitability of interviews for researching a sensitive social issue.", marks:10, guidance:"Evaluate rapport, depth and clarification against interviewer effects, disclosure, ethics and representativeness.", keywords:["rapport","depth","interviewer","ethics","representative"], type:"long" },
+    ],
+  },
+  "Religious Studies": {
+    gcse: [
+      { id:"rs1", title:"Beliefs and teachings", prompt:"Explain two ways religious beliefs might influence a believer's response to poverty.", marks:4, guidance:"Give two distinct beliefs or teachings and explain how each could shape action.", keywords:["belief","teaching","charity","compassion","action"], type:"long" },
+      { id:"rs2", title:"Ethical issues", prompt:"Give one argument for and one argument against the use of capital punishment, explaining each.", marks:4, guidance:"Present two reasoned and contrasting arguments without assuming all believers share one view.", keywords:["sanctity","life","justice","deterrence","wrong"], type:"long" },
+    ],
+    alevel: [
+      { id:"rsa1", title:"Ethical theory", prompt:"Evaluate whether utilitarianism provides a convincing basis for making moral decisions.", marks:20, guidance:"Explain the principle and assess strengths, demanding cases, measurement, justice and competing ethical theories.", keywords:["utility","happiness","consequence","justice","measure","theory"], type:"long" },
+      { id:"rsa2", title:"Philosophy of religion", prompt:"Assess the claim that the existence of suffering makes belief in an all-loving, all-powerful God unreasonable.", marks:20, guidance:"Develop and evaluate the problem of evil, possible theodicies and objections with a clear conclusion.", keywords:["suffering","evil","theodicy","free will","God","objection"], type:"long" },
     ],
   },
   "English Language": {
