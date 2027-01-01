@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2, AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2 } from "./exam-simulator-mock-papers";
+import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2, AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2, AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2 } from "./exam-simulator-mock-papers";
 
 describe("AQA GCSE Biology Paper 1 original mock blueprint", () => {
   it("matches the published paper duration and maximum marks", () => {
@@ -165,5 +165,38 @@ describe("AQA GCSE Business 8132 original mock papers", () => {
       expect(paper.questions.some(question => question.type === "calculation")).toBe(true);
       expect(paper.questions.some(question => question.type === "long" && question.marks === 12)).toBe(true);
     }
+  });
+});
+
+
+describe("AQA GCSE Economics 8136 original mock papers", () => {
+  it("matches the published 105-minute, 80-mark two-section structure", () => {
+    for (const paper of [AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2]) {
+      expect(paper.durationMinutes).toBe(105);
+      expect(paper.maximumMarks).toBe(80);
+      expect(paper.questions).toHaveLength(20);
+      expect(paper.questions.reduce((sum, question) => sum + question.marks, 0)).toBe(80);
+      expect(paper.questions.filter(question => question.title.startsWith("Section A")).reduce((sum, question) => sum + question.marks, 0)).toBe(48);
+      expect(paper.questions.filter(question => question.title.startsWith("Section B")).reduce((sum, question) => sum + question.marks, 0)).toBe(32);
+      expect(paper.sourceMaterial).toHaveLength(2);
+      expect(paper.questions.every(question => question.guidance.trim().length > 20)).toBe(true);
+    }
+  });
+  it("includes ten one-mark MCQs in Section A and five Section B questions", () => {
+    for (const paper of [AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2]) {
+      const sectionA = paper.questions.filter(question => question.title.startsWith("Section A"));
+      const sectionB = paper.questions.filter(question => question.title.startsWith("Section B"));
+      expect(sectionA.filter(question => question.type === "mcq")).toHaveLength(10);
+      expect(sectionA.filter(question => question.type === "mcq").every(question => question.marks === 1)).toBe(true);
+      expect(sectionB).toHaveLength(5);
+      expect(sectionB[4].marks).toBe(15);
+      expect(sectionB[4].type).toBe("long");
+    }
+  });
+  it("covers the separate microeconomic and macroeconomic content groups", () => {
+    expect(AQA_GCSE_ECONOMICS_PAPER_1.topics).toContain("Market failure");
+    expect(AQA_GCSE_ECONOMICS_PAPER_1.topics).toContain("How prices are determined");
+    expect(AQA_GCSE_ECONOMICS_PAPER_2.topics).toContain("Government objectives");
+    expect(AQA_GCSE_ECONOMICS_PAPER_2.topics).toContain("International trade and the global economy");
   });
 });

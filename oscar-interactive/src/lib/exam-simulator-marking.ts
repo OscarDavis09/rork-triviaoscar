@@ -12,7 +12,7 @@ export function markExamQuestion(
   selfAwardedMark?: number,
 ): number {
   if (question.type === "mcq") {
-    return answer.trim() !== "" && Number(answer) === question.correctAnswerIndex ? 1 : 0;
+    return answer.trim() !== "" && Number(answer) === question.correctAnswerIndex ? question.marks : 0;
   }
   if (!answer.trim() || selfAwardedMark === undefined || !Number.isFinite(selfAwardedMark)) return 0;
   return Math.max(0, Math.min(question.marks, Math.floor(selfAwardedMark)));

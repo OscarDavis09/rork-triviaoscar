@@ -3,10 +3,16 @@ import { markExamPaper, markExamQuestion } from "./exam-simulator-marking";
 
 describe("Exam Simulator written-response marking", () => {
   it("marks multiple-choice responses against the stored answer key", () => {
-    const question = { id: "mcq-1", marks: 1, type: "mcq", correctAnswerIndex: 2 };
-    expect(markExamQuestion(question, "2")).toBe(1);
+    const question = { id: "mcq-1", marks: 2, type: "mcq", correctAnswerIndex: 2 };
+    expect(markExamQuestion(question, "2")).toBe(2);
     expect(markExamQuestion(question, "1")).toBe(0);
     expect(markExamQuestion(question, "")).toBe(0);
+  });
+
+  it("awards the configured mark value for a correct multi-mark objective item", () => {
+    const question = { id: "mcq-2", marks: 3, type: "mcq", correctAnswerIndex: 0 };
+    expect(markExamQuestion(question, "0")).toBe(3);
+    expect(markExamQuestion(question, "1")).toBe(0);
   });
 
   it("never guesses written marks from keywords or answer length", () => {
