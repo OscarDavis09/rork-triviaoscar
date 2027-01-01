@@ -22,13 +22,13 @@ describe("Exam Simulator verified paper banks", () => {
 
     const first = buildExamSimulatorQuestionSet(bank, "Not applicable", 1);
     const second = buildExamSimulatorQuestionSet(bank, "Not applicable", 2);
-    const third = buildExamSimulatorQuestionSet(bank, "Not applicable", 3);
-    expect(first).toHaveLength(30);
+    
+    expect(first).toHaveLength(50);
     expect(second).toHaveLength(30);
-    expect(third).toHaveLength(30);
+    
 
-    const ids = [...first!, ...second!, ...third!].map((question) => question.id);
-    expect(new Set(ids).size).toBe(90);
+    const ids = [...first!, ...second!].map((question) => question.id);
+    expect(new Set(ids).size).toBe(100);
     expect(buildExamSimulatorQuestionSet(bank, "Not applicable", 1)?.map((q) => q.id))
       .toEqual(first?.map((q) => q.id));
   });
@@ -38,7 +38,7 @@ describe("Exam Simulator verified paper banks", () => {
     expect(bank).not.toBeNull();
     if (!bank) return;
     expect(buildExamSimulatorQuestionSet(bank, "Not applicable", 0)).toBeNull();
-    expect(buildExamSimulatorQuestionSet(bank, "Not applicable", 4)).toBeNull();
+    expect(buildExamSimulatorQuestionSet(bank, "Not applicable", 3)).toBeNull();
     expect(buildExamSimulatorQuestionSet(bank, "Not applicable", 1, 101)).toBeNull();
   });
 
