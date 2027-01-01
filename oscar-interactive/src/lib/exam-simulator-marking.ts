@@ -43,3 +43,8 @@ export function countWords(value: string): number {
   const trimmed = value.trim();
   return trimmed ? trimmed.split(/\s+/).length : 0;
 }
+
+/** Calculate time remaining from an absolute deadline so closed/background tabs cannot pause an exam. */
+export function getRemainingExamSeconds(deadlineAt: number, now: number): number {
+  return Math.max(0, Math.ceil((deadlineAt - now) / 1000));
+}
