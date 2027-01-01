@@ -293,7 +293,7 @@ export default function ExamSimulator() {
     if (!blueprint) return;
     const next: Paper = {
       id: [blueprint.id, Date.now()].join("-"),
-      level: "GCSE", board: "AQA", subject, tier: subject === "Mathematics" ? "Not applicable" : usesGcseTier(subject) ? tier : "Not applicable",
+      level: "GCSE", board, subject, tier: subject === "Mathematics" ? "Not applicable" : usesGcseTier(subject) ? tier : "Not applicable",
       title: blueprint.title + " · Full mock exam", duration: blueprint.durationMinutes,
       questions: blueprint.questions.map(q => ({ ...q, keywords: [], difficulty: "Mixed" })),
       format: "full-mock", paperNumber: blueprint.paperNumber, specificationCode: blueprint.specificationCode,
