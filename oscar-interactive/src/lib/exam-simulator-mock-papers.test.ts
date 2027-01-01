@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2 } from "./exam-simulator-mock-papers";
+import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2, AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2 } from "./exam-simulator-mock-papers";
 
 describe("AQA GCSE Biology Paper 1 original mock blueprint", () => {
   it("matches the published paper duration and maximum marks", () => {
@@ -138,4 +138,32 @@ describe("AQA GCSE English Language original mock papers", () => {
   expect(AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1.questions.map(q=>q.marks)).toEqual([4,8,8,20,40]);
   expect(AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2.questions.map(q=>q.marks)).toEqual([4,8,12,16,40]);
  });
+});
+
+
+describe("AQA GCSE Business 8132 original mock papers", () => {
+  it("matches the published two-paper duration, marks and section totals", () => {
+    for (const paper of [AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2]) {
+      expect(paper.durationMinutes).toBe(105);
+      expect(paper.maximumMarks).toBe(90);
+      expect(paper.questions).toHaveLength(20);
+      expect(paper.questions.reduce((sum, question) => sum + question.marks, 0)).toBe(90);
+      expect(paper.sourceMaterial).toHaveLength(2);
+      expect(paper.questions.every(question => question.guidance.trim().length > 20)).toBe(true);
+      for (const [section, expected] of [["Section A", 20], ["Section B", 34], ["Section C", 36]] as const) {
+        expect(paper.questions.filter(question => question.title.startsWith(section)).reduce((sum, question) => sum + question.marks, 0)).toBe(expected);
+      }
+    }
+  });
+  it("covers the correct topic groups for each paper", () => {
+    expect(AQA_GCSE_BUSINESS_PAPER_1.topics).toEqual(["Business in the real world","Influences on business","Business operations","Human resources"]);
+    expect(AQA_GCSE_BUSINESS_PAPER_2.topics).toEqual(["Business in the real world","Influences on business","Marketing","Finance"]);
+  });
+  it("includes objective questions, calculations and extended evaluation", () => {
+    for (const paper of [AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2]) {
+      expect(paper.questions.some(question => question.type === "mcq" && question.correctAnswerIndex !== undefined)).toBe(true);
+      expect(paper.questions.some(question => question.type === "calculation")).toBe(true);
+      expect(paper.questions.some(question => question.type === "long" && question.marks === 12)).toBe(true);
+    }
+  });
 });
