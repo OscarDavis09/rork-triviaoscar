@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AQA_GCSE_BIOLOGY_PAPER_1 } from "./exam-simulator-mock-papers";
+import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2 } from "./exam-simulator-mock-papers";
 
 describe("AQA GCSE Biology Paper 1 original mock blueprint", () => {
   it("matches the published paper duration and maximum marks", () => {
@@ -22,5 +22,29 @@ describe("AQA GCSE Biology Paper 1 original mock blueprint", () => {
     expect(types).toEqual(new Set(["mcq", "short", "long", "calculation"]));
     expect(AQA_GCSE_BIOLOGY_PAPER_1.questions.some(question => question.type === "long" && question.marks >= 6)).toBe(true);
     expect(AQA_GCSE_BIOLOGY_PAPER_1.questions.every(question => question.guidance.trim().length > 20)).toBe(true);
+  });
+});
+
+describe("AQA GCSE Biology Paper 2 original mock blueprint", () => {
+  it("matches the published paper duration and maximum marks", () => {
+    expect(AQA_GCSE_BIOLOGY_PAPER_2.durationMinutes).toBe(105);
+    expect(AQA_GCSE_BIOLOGY_PAPER_2.maximumMarks).toBe(100);
+    expect(AQA_GCSE_BIOLOGY_PAPER_2.questions.reduce((sum, question) => sum + question.marks, 0)).toBe(100);
+  });
+
+  it("covers homeostasis, inheritance and ecology with a mixed question format", () => {
+    expect(AQA_GCSE_BIOLOGY_PAPER_2.topics).toEqual([
+      "Homeostasis and response", "Inheritance, variation and evolution", "Ecology",
+    ]);
+    const types = new Set(AQA_GCSE_BIOLOGY_PAPER_2.questions.map(question => question.type));
+    expect(types).toEqual(new Set(["mcq", "short", "long", "calculation"]));
+  });
+
+  it("has unique question identifiers across both original papers", () => {
+    const ids = [
+      ...AQA_GCSE_BIOLOGY_PAPER_1.questions.map(question => question.id),
+      ...AQA_GCSE_BIOLOGY_PAPER_2.questions.map(question => question.id),
+    ];
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });
