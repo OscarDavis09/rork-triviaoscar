@@ -23,16 +23,20 @@ describe("editable Exam Race question-bank registry", () => {
     });
   });
 
-  it("samples all 40 question families in the three generated GCSE maths banks", () => {
+  it("samples all 40 question families in the generated GCSE maths and English Language banks", () => {
     const keys = [
       "gcse-maths-aqa-8300",
       "gcse-maths-pearson-1ma1",
       "ocr-gcse-maths-j560",
+      "aqa-gcse-english-language-8700",
+      "ocr-gcse-english-language-j351",
+      "pearson-gcse-english-language-1en0",
+      "pearson-gcse-english-language-1en2",
     ];
     for (const key of keys) {
       const bank = EXAM_RACE_QUESTION_BANKS[key]!;
       const familyKey = (question: typeof bank[number]) =>
-        [question.subtopic, question.learningObjective, question.specificationReference].join("|");
+        [question.topic, question.subtopic, question.learningObjective, question.specificationReference].join("|");
       const counts = new Map<string, number>();
       for (const question of bank) {
         const family = familyKey(question);
