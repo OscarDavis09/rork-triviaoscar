@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, FileText, GraduationCap, Info, Save, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
 import { buildExamSimulatorQuestionSet, getVerifiedExamSimulatorBank } from "@/lib/exam-simulator-bank";
+import { markExamPaper, markExamQuestion } from "@/lib/exam-simulator-marking";
 
 type Level = "GCSE" | "A-level";
 type Board = "AQA" | "Pearson Edexcel" | "OCR" | "WJEC" | "Eduqas" | "CCEA";
@@ -216,11 +217,6 @@ function makePaper(level: Level, board: Board, subject: Subject, tier: string): 
   const questions = source.map((q) => ({ ...q }));
   return { id: [level, board, subject, tier, Date.now()].join("-").toLowerCase().replaceAll(" ", "-"), level, board, subject, tier, title: subject + " · " + (level === "GCSE" ? tier + " tier" : "A-level") + " · Practice Set 1", duration: level === "GCSE" ? 25 : 35, questions };
 }
-function estimateMark(q: Question, answer: string): number {
-  if (!answer.trim()) return 0;
-  if (q.type === "mcq") return Number(answer) === q.correctAnswerIndex ? 1 : 0;
-  return 0;
-}
 
 export default function ExamSimulator() {
   const [level, setLevel] = useState<Level>("GCSE");
@@ -252,8 +248,7 @@ export default function ExamSimulator() {
 
   useEffect(() => {
     if (!paper || !submitted) return;
-    const total = paper.questions.reduce((sum, q) => sum + q.marks, 0);
-    const score = paper.questions.reduce((sum, q) => sum + (q.type === "mcq" ? estimateMark(q, answers[q.id] ?? "") : (manualMarks[q.id] ?? 0)), 0);
+    const { maximum: total, awarded: score, percentage } = markExamPaper(paper.questions, answers, manualMarks);
     const previous = readSaved();
     const existing = previous[paper.id];
     if (!existing?.submitted) return;
@@ -265,7 +260,7 @@ export default function ExamSimulator() {
 
   const totalMarks = paper?.questions.reduce((sum, q) => sum + q.marks, 0) ?? 0;
   const answeredCount = paper?.questions.filter(q => (answers[q.id] ?? "").trim().length > 0).length ?? 0;
-  const result = useMemo(() => paper?.questions.map(q => ({ q, mark: q.type === "mcq" ? estimateMark(q, answers[q.id] ?? "") : (manualMarks[q.id] ?? 0) })) ?? [], [paper, answers, manualMarks]);
+  const result = useMemo(() => paper?.questions.map(q => ({ q, mark: markExamQuestion(q, answers[q.id] ?? "", manualMarks[q.id]) })) ?? [], [paper, answers, manualMarks]);
   const awarded = result.reduce((sum, item) => sum + item.mark, 0);
   const percent = totalMarks ? Math.round(awarded / totalMarks * 100) : 0;
   const verifiedBank = getVerifiedExamSimulatorBank(level, board, subject);
