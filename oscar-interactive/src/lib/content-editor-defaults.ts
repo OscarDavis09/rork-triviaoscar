@@ -100,6 +100,7 @@ export function stripEditorOnlyContent(value: unknown): Record<string, unknown> 
 export function getExamRaceOverrides(value: unknown): {
   examRaceQuestionBanks?: { [key: string]: ContentJsonValue };
   examRaceGeneralQuestions?: ContentJsonValue[];
+  examRaceQuestionBanksVersion?: number;
 } {
   if (!isRecord(value)) return {};
   const migrated = migrateStoredQuestionBankOverrides(value);
