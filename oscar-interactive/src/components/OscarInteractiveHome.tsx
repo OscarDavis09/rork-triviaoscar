@@ -103,7 +103,7 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
             <text x="78" y="158" textAnchor="middle" fill="#3D4A5E" fontSize="12" fontWeight="600">{homeText(content, "chartStbLabel", "STB")}</text>
             <text x="170" y="158" textAnchor="middle" fill="#C3CFE0" fontSize="12" fontWeight="600">{homeText(content, "chartMetroLabel", "MTRO")}</text>
             <text x="262" y="158" textAnchor="middle" fill="#C3CFE0" fontSize="12" fontWeight="600">{homeText(content, "chartArbLabel", "ARBB")}</text>
-            <text x="78" y="24" textAnchor="middle" fill="#10243E" fontSize="13" fontWeight="700">{homeText(content, "chartStbValue", "45.2%")}</text>
+            
             <text x="170" y="56" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="700">{homeText(content, "chartMetroValue", "72.5%")}</text>
             <text x="262" y="38" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="700">{homeText(content, "chartArbValue", "86.9%")}</text>
           </svg>
