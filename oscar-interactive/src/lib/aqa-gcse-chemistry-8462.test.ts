@@ -37,6 +37,13 @@ describe("AQA GCSE Chemistry 8462",()=>{
    expect(question!.answers[question!.correctAnswerIndex]).toBe(answer);
   }
  });
+ it("states the conditions for equilibrium pressure shifts and reaction completion",()=>{
+  const pressure=AQA_GCSE_CHEMISTRY_8462_QUESTIONS.find(q=>q.question.includes("increasing pressure"));
+  expect(pressure?.question).toContain("different numbers of gas molecules");
+  expect(pressure?.answers[pressure.correctAnswerIndex]).toContain("fewer gas molecules");
+  const completion=AQA_GCSE_CHEMISTRY_8462_QUESTIONS.find(q=>q.question.includes("completion of an irreversible reaction"));
+  expect(completion?.answers[completion.correctAnswerIndex]).toContain("reactants have been used up");
+ });
  it("passes the common 100-question readiness gate",()=>{
   expect(getVerifiedBankStatus(AQA_GCSE_CHEMISTRY_8462_QUESTIONS,{qualification:"GCSE",subject:"Chemistry",examBoard:"AQA"})).toMatchObject({total:100,unique:100,uniqueQuestionText:100,verified:100,target:100,ready:true});
  });
