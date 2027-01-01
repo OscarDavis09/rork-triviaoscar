@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3 } from "./exam-simulator-mock-papers";
+import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2 } from "./exam-simulator-mock-papers";
 
 describe("AQA GCSE Biology Paper 1 original mock blueprint", () => {
   it("matches the published paper duration and maximum marks", () => {
@@ -121,4 +121,21 @@ describe("AQA GCSE Mathematics original mock blueprints", () => {
       expect(paper.questions.every(question => question.guidance.trim().length > 2)).toBe(true);
     }
   });
+});
+
+describe("AQA GCSE English Language original mock papers", () => {
+ it("matches the 8700 two-paper timing and mark totals", () => {
+  for (const paper of [AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2]) {
+   expect(paper.durationMinutes).toBe(105);
+   expect(paper.maximumMarks).toBe(80);
+   expect(paper.questions.reduce((sum,q)=>sum+q.marks,0)).toBe(80);
+   expect(paper.questions).toHaveLength(5);
+   expect(paper.sourceMaterial?.length).toBeGreaterThan(0);
+   expect(paper.questions.every(q=>q.guidance.trim().length>20)).toBe(true);
+  }
+ });
+ it("includes the required reading and writing assessment components", () => {
+  expect(AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1.questions.map(q=>q.marks)).toEqual([4,8,8,20,40]);
+  expect(AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2.questions.map(q=>q.marks)).toEqual([4,8,12,16,40]);
+ });
 });
