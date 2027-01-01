@@ -1,14 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronDown, Clock3, FileText, GraduationCap, Info, Save, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, FileText, GraduationCap, Info, Save, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
+import { buildExamSimulatorQuestionSet, getVerifiedExamSimulatorBank } from "@/lib/exam-simulator-bank";
 
 type Level = "GCSE" | "A-level";
 type Board = "AQA" | "Pearson Edexcel" | "OCR" | "WJEC" | "Eduqas" | "CCEA";
-type Subject = "Mathematics" | "English Language" | "English Literature" | "Biology" | "Chemistry" | "Physics";
-type Question = { id: string; title: string; prompt: string; marks: number; guidance: string; keywords: string[]; type: "short" | "long" | "calculation" };
-type Paper = { id: string; level: Level; board: Board; subject: Subject; tier: string; title: string; duration: number; questions: Question[] };
+type Subject = "Mathematics" | "English Language" | "English Literature" | "Biology" | "Chemistry" | "Physics" | "Business" | "Economics" | "Geography" | "History" | "Computer Science" | "Psychology" | "Sociology" | "Religious Studies";
+type Question = { id: string; title: string; prompt: string; marks: number; guidance: string; keywords: string[]; type: "short" | "long" | "calculation" | "mcq"; options?: [string, string, string, string]; correctAnswerIndex?: number; topic?: string; difficulty?: string; specificationCode?: string; specificationReference?: string; learningObjective?: string };
+type Paper = { id: string; level: Level; board: Board; subject: Subject; tier: string; title: string; duration: number; questions: Question[]; format?: "board-bank-mcq" | "general-sampler"; paperNumber?: number; specificationCode?: string };
 
 const BOARDS: Board[] = ["AQA", "Pearson Edexcel", "OCR", "WJEC", "Eduqas", "CCEA"];
-const SUBJECTS: Subject[] = ["Mathematics", "English Language", "English Literature", "Biology", "Chemistry", "Physics"];
+const SUBJECTS: Subject[] = ["Mathematics", "English Language", "English Literature", "Biology", "Chemistry", "Physics", "Business", "Economics", "Geography", "History", "Computer Science", "Psychology", "Sociology", "Religious Studies"];
+const GCSE_TIER_SUBJECTS: Subject[] = ["Mathematics"];
+function usesGcseTier(subject: Subject) { return GCSE_TIER_SUBJECTS.includes(subject); }
 const QUESTION_SETS: Record<Subject, { gcse: Question[]; alevel: Question[] }> = {
   Mathematics: {
     gcse: [
@@ -59,6 +62,86 @@ const QUESTION_SETS: Record<Subject, { gcse: Question[]; alevel: Question[] }> =
       { id:"pa3", title:"Quantum physics", prompt:"Describe the photoelectric effect and explain why increasing light intensity does not increase the maximum kinetic energy of emitted electrons.", marks:5, guidance:"Explain photon energy hf, one-photon-one-electron interaction and the role of frequency rather than intensity.", keywords:["photon","frequency","work function","kinetic energy"], type:"long" },
     ],
   },
+  Business: {
+    gcse: [
+      { id:"bus1", title:"Business objectives", prompt:"A small independent bakery wants to increase its market share. Explain one way this objective could influence its pricing decisions.", marks:3, guidance:"Link the objective to a competitive pricing approach, supported by a relevant explanation.", keywords:["competitive","price","lower","customers","market share"], type:"long" },
+      { id:"bus2", title:"Cash flow", prompt:"Explain one reason why a profitable business might still experience cash-flow problems.", marks:3, guidance:"Distinguish profit from cash timing and explain delayed customer payments or high short-term outflows.", keywords:["cash","timing","late","payment","outflow"], type:"long" },
+    ],
+    alevel: [
+      { id:"busa1", title:"Strategic positioning", prompt:"Evaluate how a business could use differentiation to build a sustainable competitive advantage in a crowded market.", marks:8, guidance:"Develop a balanced evaluation of customer value, pricing power, costs, imitation and long-term positioning.", keywords:["differentiation","customer","value","cost","advantage","imitation"], type:"long" },
+      { id:"busa2", title:"Investment appraisal", prompt:"Explain why a business should consider both quantitative and qualitative factors before accepting a major investment project.", marks:6, guidance:"Consider financial returns and risk alongside people, reputation, capacity and strategic fit.", keywords:["financial","risk","reputation","strategy","stakeholder"], type:"long" },
+    ],
+  },
+  Economics: {
+    gcse: [
+      { id:"eco1", title:"Supply and demand", prompt:"Explain how an increase in consumer income could affect demand for a normal good.", marks:3, guidance:"Explain the demand curve shift to the right and the likely effect on equilibrium price and quantity, other things equal.", keywords:["demand","right","price","quantity","income"], type:"long" },
+      { id:"eco2", title:"Inflation", prompt:"Explain one way unexpected inflation can affect people whose incomes are fixed in cash terms.", marks:2, guidance:"Explain the fall in purchasing power and real income.", keywords:["purchasing power","real income","prices"], type:"short" },
+    ],
+    alevel: [
+      { id:"ecoa1", title:"Market failure", prompt:"Evaluate whether a tax is an effective way to reduce consumption of a product that creates negative externalities.", marks:10, guidance:"Explain external costs and the role of a tax, then evaluate information problems, elasticity, distributional effects and alternatives.", keywords:["external","cost","tax","elasticity","regressive","information"], type:"long" },
+      { id:"ecoa2", title:"Macroeconomic policy", prompt:"Assess the possible conflicts between low inflation and high economic growth when monetary policy is tightened.", marks:8, guidance:"Develop transmission channels through interest rates, consumption, investment, aggregate demand and time lags.", keywords:["interest","consumption","investment","aggregate demand","growth","inflation"], type:"long" },
+    ],
+  },
+  Geography: {
+    gcse: [
+      { id:"geo1", title:"Urban environments", prompt:"Explain two ways rapid urban growth can create challenges for people living in a city in a lower-income country.", marks:4, guidance:"Develop two distinct impacts such as pressure on housing, sanitation, transport, employment or services.", keywords:["housing","sanitation","transport","services","employment"], type:"long" },
+      { id:"geo2", title:"Physical landscapes", prompt:"Describe how a river transports its load by saltation and suspension.", marks:3, guidance:"Distinguish bouncing larger particles from fine material carried within the water.", keywords:["bounce","particles","fine","carried","water"], type:"long" },
+    ],
+    alevel: [
+      { id:"geoa1", title:"Coastal systems", prompt:"Evaluate how far hard engineering can provide a sustainable response to coastal erosion and flood risk.", marks:10, guidance:"Compare protection benefits with costs, sediment impacts, environmental effects and longer-term adaptation.", keywords:["erosion","flood","cost","sediment","environment","adaptation"], type:"long" },
+      { id:"geoa2", title:"Global systems", prompt:"Explain how globalisation can create uneven development between places.", marks:8, guidance:"Consider investment, trade, employment, value chains, power relationships and uneven distribution of gains.", keywords:["investment","trade","employment","value chain","uneven","development"], type:"long" },
+    ],
+  },
+  History: {
+    gcse: [
+      { id:"his1", title:"Causation", prompt:"Explain two reasons why a government might introduce a major programme of social or economic reform.", marks:6, guidance:"Identify two distinct causes and explain how each contributed to the decision to reform.", keywords:["reason","because","pressure","economy","society","reform"], type:"long" },
+      { id:"his2", title:"Historical interpretations", prompt:"What is one limitation of using a single contemporary source to reach a conclusion about a historical event?", marks:3, guidance:"Explain issues such as perspective, purpose, audience, representativeness or missing context.", keywords:["perspective","purpose","audience","context","representative"], type:"long" },
+    ],
+    alevel: [
+      { id:"hisa1", title:"Historical debate", prompt:"Assess the view that economic factors were the most important cause of a major political turning point you have studied.", marks:20, guidance:"Build a sustained argument, weigh economic factors against alternatives and support judgements with precise historical evidence.", keywords:["economic","political","evidence","cause","factor","judgement"], type:"long" },
+      { id:"hisa2", title:"Change and continuity", prompt:"To what extent did a period of reform produce lasting social change? Use specific evidence from your course.", marks:20, guidance:"Evaluate both change and continuity across relevant groups and over time, supported by precise evidence.", keywords:["change","continuity","social","evidence","extent","lasting"], type:"long" },
+    ],
+  },
+  "Computer Science": {
+    gcse: [
+      { id:"cs1", title:"Data representation", prompt:"Explain why a computer uses binary to represent data and describe the role of a bit.", marks:3, guidance:"Explain the two-state representation and identify a bit as one binary digit.", keywords:["binary","two","state","bit","digit"], type:"long" },
+      { id:"cs2", title:"Algorithms", prompt:"Describe how a linear search finds a target value in an unordered list.", marks:3, guidance:"Explain checking each item in sequence until the target is found or the list ends.", keywords:["each","item","sequence","target","end"], type:"long" },
+    ],
+    alevel: [
+      { id:"csa1", title:"Algorithmic complexity", prompt:"Explain how time complexity helps compare algorithms and why Big O notation is useful.", marks:6, guidance:"Discuss growth in operations relative to input size and focus on asymptotic behaviour rather than machine-specific timings.", keywords:["input","size","growth","operations","asymptotic"], type:"long" },
+      { id:"csa2", title:"Data structures", prompt:"Compare the suitability of a stack and a queue for managing tasks that must be processed in different orders.", marks:6, guidance:"Contrast last-in-first-out with first-in-first-out and apply each to an appropriate use case.", keywords:["last","first","LIFO","FIFO","order"], type:"long" },
+    ],
+  },
+  Psychology: {
+    gcse: [
+      { id:"psy1", title:"Research methods", prompt:"Explain one strength and one limitation of using a questionnaire to investigate attitudes.", marks:4, guidance:"Consider standardised responses or reach alongside response bias, social desirability or limited depth.", keywords:["standardised","bias","social desirability","depth","responses"], type:"long" },
+      { id:"psy2", title:"Memory", prompt:"Describe one way retrieval cues can help a person recall information.", marks:2, guidance:"Explain how a cue provides a prompt associated with the stored memory.", keywords:["cue","prompt","associated","memory"], type:"short" },
+    ],
+    alevel: [
+      { id:"psya1", title:"Research evaluation", prompt:"Evaluate the use of laboratory experiments in psychological research.", marks:12, guidance:"Consider control and replicability alongside artificiality, demand characteristics, ethics and generalisability.", keywords:["control","replicability","artificial","demand","ethics","generalisability"], type:"long" },
+      { id:"psya2", title:"Approaches", prompt:"Compare how two psychological approaches explain the development of behaviour, using relevant concepts.", marks:10, guidance:"Accurately explain each approach, compare assumptions and support the discussion with appropriate evidence.", keywords:["approach","assumption","behaviour","evidence","compare"], type:"long" },
+    ],
+  },
+  Sociology: {
+    gcse: [
+      { id:"soc1", title:"Socialisation", prompt:"Explain how the family can act as an agent of primary socialisation.", marks:4, guidance:"Explain how norms, values, roles and expected behaviour are learned in early life.", keywords:["norms","values","roles","behaviour","learned"], type:"long" },
+      { id:"soc2", title:"Research methods", prompt:"Identify one advantage and one disadvantage of using official statistics in sociological research.", marks:4, guidance:"Consider scale and comparability alongside recording practices, definitions and hidden experiences.", keywords:["scale","compare","recording","definition","hidden"], type:"long" },
+    ],
+    alevel: [
+      { id:"soca1", title:"Social inequality", prompt:"Evaluate the view that social class remains the most important influence on life chances in contemporary society.", marks:20, guidance:"Develop a balanced argument using relevant sociological perspectives, evidence and comparisons with other factors.", keywords:["class","life chances","perspective","evidence","gender","ethnicity"], type:"long" },
+      { id:"soca2", title:"Methods in context", prompt:"Assess the suitability of interviews for researching a sensitive social issue.", marks:10, guidance:"Evaluate rapport, depth and clarification against interviewer effects, disclosure, ethics and representativeness.", keywords:["rapport","depth","interviewer","ethics","representative"], type:"long" },
+    ],
+  },
+  "Religious Studies": {
+    gcse: [
+      { id:"rs1", title:"Beliefs and teachings", prompt:"Explain two ways religious beliefs might influence a believer's response to poverty.", marks:4, guidance:"Give two distinct beliefs or teachings and explain how each could shape action.", keywords:["belief","teaching","charity","compassion","action"], type:"long" },
+      { id:"rs2", title:"Ethical issues", prompt:"Give one argument for and one argument against the use of capital punishment, explaining each.", marks:4, guidance:"Present two reasoned and contrasting arguments without assuming all believers share one view.", keywords:["sanctity","life","justice","deterrence","wrong"], type:"long" },
+    ],
+    alevel: [
+      { id:"rsa1", title:"Ethical theory", prompt:"Evaluate whether utilitarianism provides a convincing basis for making moral decisions.", marks:20, guidance:"Explain the principle and assess strengths, demanding cases, measurement, justice and competing ethical theories.", keywords:["utility","happiness","consequence","justice","measure","theory"], type:"long" },
+      { id:"rsa2", title:"Philosophy of religion", prompt:"Assess the claim that the existence of suffering makes belief in an all-loving, all-powerful God unreasonable.", marks:20, guidance:"Develop and evaluate the problem of evil, possible theodicies and objections with a clear conclusion.", keywords:["suffering","evil","theodicy","free will","God","objection"], type:"long" },
+    ],
+  },
   "English Language": {
     gcse: [
       { id:"e1", title:"Reading analysis", prompt:"A writer describes a storm as 'the sky clenched its dark fists'. Analyse how the writer uses language to create an impression of the storm.", marks:8, guidance:"Select precise evidence, analyse methods and effects, and develop an interpretation supported by the quotation.", keywords:["personification","metaphor","fists","threat","violent"], type:"long" },
@@ -82,13 +165,45 @@ const QUESTION_SETS: Record<Subject, { gcse: Question[]; alevel: Question[] }> =
   },
 };
 
+function makeBankPaper(level: Level, board: Board, subject: Subject, tier: string, paperNumber: number): Paper | null {
+  const bank = getVerifiedExamSimulatorBank(level, board, subject);
+  if (!bank) return null;
+  const selected = buildExamSimulatorQuestionSet(bank, tier, paperNumber, 30);
+  if (!selected) return null;
+  const questions: Question[] = selected.map((q) => ({
+    id: q.id,
+    title: q.topic,
+    prompt: q.question,
+    marks: 1,
+    guidance: q.explanation,
+    keywords: [],
+    type: "mcq",
+    options: q.answers,
+    correctAnswerIndex: q.correctAnswerIndex,
+    topic: q.topic,
+    difficulty: q.difficulty,
+    specificationCode: q.specificationCode,
+    specificationReference: q.specificationReference,
+    learningObjective: q.learningObjective,
+  }));
+  return {
+    id: [level, board, subject, tier, bank.key, paperNumber, Date.now()].join("-").toLowerCase().replaceAll(" ", "-"),
+    level, board, subject, tier,
+    title: subject + " · Practice Paper " + paperNumber,
+    duration: 45,
+    questions,
+    format: "board-bank-mcq",
+    paperNumber,
+    specificationCode: bank.specificationCode,
+  };
+}
 const BOARD_NOTES: Record<Board, string> = {
-  AQA: "Board selected: AQA. Board-specific calibration is still in development",
-  "Pearson Edexcel": "Board selected: Pearson Edexcel. Board-specific calibration is still in development",
-  OCR: "Board selected: OCR. Board-specific calibration is still in development",
-  WJEC: "Board selected: WJEC. Board-specific calibration is still in development",
-  Eduqas: "Board selected: Eduqas. Board-specific calibration is still in development",
-  CCEA: "Board selected: CCEA. Board-specific calibration is still in development",
+  AQA: "Independent practice resource · not an official examination paper",
+  "Pearson Edexcel": "Independent practice resource · not an official examination paper",
+  OCR: "Independent practice resource · not an official examination paper",
+  WJEC: "Independent practice resource · not an official examination paper",
+  Eduqas: "Independent practice resource · not an official examination paper",
+  CCEA: "Independent practice resource · not an official examination paper",
 };
 
 const STORAGE_KEY = "ie-exam-simulator-v2";
@@ -103,6 +218,7 @@ function makePaper(level: Level, board: Board, subject: Subject, tier: string): 
 }
 function estimateMark(q: Question, answer: string): number {
   if (!answer.trim()) return 0;
+  if (q.type === "mcq") return Number(answer) === q.correctAnswerIndex ? 1 : 0;
   const lower = answer.toLowerCase();
   const hits = q.keywords.filter((word) => lower.includes(word.toLowerCase())).length;
   if (q.type === "calculation") return Math.min(q.marks, hits >= 2 ? q.marks : hits);
@@ -141,12 +257,23 @@ export default function ExamSimulator() {
   const result = useMemo(() => paper?.questions.map(q => ({ q, mark: estimateMark(q, answers[q.id] ?? "") })) ?? [], [paper, answers]);
   const awarded = result.reduce((sum, item) => sum + item.mark, 0);
   const percent = totalMarks ? Math.round(awarded / totalMarks * 100) : 0;
+  const verifiedBank = getVerifiedExamSimulatorBank(level, board, subject);
+  const selectedTier = level === "GCSE" && usesGcseTier(subject) ? tier : "Not applicable";
+  const eligibleBankQuestionCount = verifiedBank ? verifiedBank.questions.filter((q) => selectedTier === "Not applicable" || q.tier === "Not applicable" || q.tier === selectedTier).length : 0;
+  const availableBankPapers = Math.min(3, Math.floor(eligibleBankQuestionCount / 30));
 
   function startPaper() {
-    const next = makePaper(level, board, subject, level === "GCSE" ? tier : "A-level");
+    const next = makePaper(level, board, subject, level === "GCSE" ? (usesGcseTier(subject) ? tier : "Not applicable") : "A-level");
     setPaper(next); setAnswers({}); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+  function startBoardPaper(paperNumber: number) {
+    const next = makeBankPaper(level, board, subject, selectedTier, paperNumber);
+    if (!next) return;
+    setPaper(next); setAnswers({}); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function resumePaper(id: string) {
     const stored = savedPapers[id];
     if (!stored?.paper) return;
@@ -185,7 +312,7 @@ export default function ExamSimulator() {
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#D9EAF7]"><Sparkles size={14}/> EXAM PRACTICE, REIMAGINED</div>
                 <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">Prepare with purpose.<br/><span className="text-[#9CC7E8]">Practise like it matters.</span></h1>
-                <p className="mt-5 max-w-xl text-base leading-7 text-[#D3DFEA]">Choose your qualification, exam board and subject. Build confidence with original, specification-informed practice papers, designed to help you prepare for the real thing.</p>
+                <p className="mt-5 max-w-xl text-base leading-7 text-[#D3DFEA]">Choose your qualification, exam board and subject. Practise with original questions; verified specification-mapped banks are clearly identified, and other combinations are labelled as general practice.</p>
                 <div className="mt-6 flex flex-wrap gap-4 text-sm text-[#D3DFEA]"><span className="flex items-center gap-2"><CheckCircle2 size={16}/> GCSE & A-level</span><span className="flex items-center gap-2"><CheckCircle2 size={16}/> Your choice of paper</span><span className="flex items-center gap-2"><CheckCircle2 size={16}/> Progress saved locally</span></div>
               </div>
               <div className="rounded-2xl border border-white/15 bg-white/[0.07] p-5 sm:p-6">
@@ -194,7 +321,7 @@ export default function ExamSimulator() {
                   <label className="grid gap-1.5 text-sm font-medium">Qualification<select value={level} onChange={e => {setLevel(e.target.value as Level); setTier("Higher");}} className="rounded-xl border border-white/20 bg-[#183B59] px-3 py-3 text-white outline-none focus:ring-2 focus:ring-[#9CC7E8]"><option>GCSE</option><option>A-level</option></select></label>
                   <label className="grid gap-1.5 text-sm font-medium">Exam board<select value={board} onChange={e => setBoard(e.target.value as Board)} className="rounded-xl border border-white/20 bg-[#183B59] px-3 py-3 text-white outline-none focus:ring-2 focus:ring-[#9CC7E8]">{BOARDS.map(x=><option key={x}>{x}</option>)}</select></label>
                   <label className="grid gap-1.5 text-sm font-medium">Subject<select value={subject} onChange={e => setSubject(e.target.value as Subject)} className="rounded-xl border border-white/20 bg-[#183B59] px-3 py-3 text-white outline-none focus:ring-2 focus:ring-[#9CC7E8]">{SUBJECTS.map(x=><option key={x}>{x}</option>)}</select></label>
-                  {level === "GCSE" && <label className="grid gap-1.5 text-sm font-medium">Tier<select value={tier} onChange={e => setTier(e.target.value)} className="rounded-xl border border-white/20 bg-[#183B59] px-3 py-3 text-white outline-none focus:ring-2 focus:ring-[#9CC7E8]"><option>Higher</option><option>Foundation</option></select></label>}
+                  {level === "GCSE" && usesGcseTier(subject) && <label className="grid gap-1.5 text-sm font-medium">Tier<select value={tier} onChange={e => setTier(e.target.value)} className="rounded-xl border border-white/20 bg-[#183B59] px-3 py-3 text-white outline-none focus:ring-2 focus:ring-[#9CC7E8]"><option>Higher</option><option>Foundation</option></select></label>}
                   <button onClick={() => setShowCatalogue(true)} className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 font-semibold text-[#102A43] transition hover:bg-[#EAF2F8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Show all papers <ArrowRight size={17}/></button>
                 </div>
               </div>
@@ -206,7 +333,7 @@ export default function ExamSimulator() {
                 <div className="mt-5 grid gap-4 sm:grid-cols-3">{[{icon:Target,title:"Targeted practice",copy:"Choose the qualification, board, subject and GCSE tier before you begin."},{icon:Clock3,title:"Work at your pace",copy:"Your answers are saved in this browser so you can return to an unfinished paper."},{icon:Trophy,title:"Learn from feedback",copy:"Review indicative feedback and the key ideas a strong answer should address."}].map(item=><div key={item.title} className="rounded-xl bg-[#F5F7FA] p-4"><item.icon className="text-[#315D80]" size={20}/><h3 className="mt-3 font-semibold">{item.title}</h3><p className="mt-1 text-sm leading-6 text-[#65758A]">{item.copy}</p></div>)}</div>
               </div>
               <aside className="rounded-2xl border border-[#E1E6ED] bg-white p-6">
-                <h2 className="font-semibold">Why use generated papers?</h2><p className="mt-2 text-sm leading-6 text-[#65758A]">Fresh questions help you practise applying knowledge in unfamiliar contexts, rather than memorising answers to a paper you have already seen.</p><div className="mt-4 flex gap-2 rounded-xl bg-[#EEF5FA] p-3 text-xs leading-5 text-[#315D80]"><Info size={16} className="mt-0.5 shrink-0"/> These are original, independently created practice questions. They are not official exam-board papers, endorsed materials or predictions of future examinations. In this first release, choosing a board labels your practice context; the sample questions are not yet separately calibrated to every board specification.</div>
+                <h2 className="font-semibold">Why use generated papers?</h2><p className="mt-2 text-sm leading-6 text-[#65758A]">Fresh questions help you practise applying knowledge in unfamiliar contexts, rather than memorising answers to a paper you have already seen.</p><div className="mt-4 flex gap-2 rounded-xl bg-[#EEF5FA] p-3 text-xs leading-5 text-[#315D80]"><Info size={16} className="mt-0.5 shrink-0"/> All questions are independently created and are not official exam-board papers, endorsed materials or predictions of future examinations. Where a verified specification-mapped bank exists, its specification code is shown. Other combinations are clearly labelled as general practice.</div>
               </aside>
             </section>
             {Object.keys(savedPapers).length > 0 && <section className="mt-8 rounded-2xl border border-[#E1E6ED] bg-white p-6"><h2 className="font-semibold">Continue an unfinished paper</h2><div className="mt-3 grid gap-2 sm:grid-cols-2">{Object.entries(savedPapers).filter(([,v])=>!v.submitted).map(([id,v])=><button key={id} onClick={()=>resumePaper(id)} className="flex items-center justify-between rounded-xl border border-[#E1E6ED] p-3 text-left text-sm hover:bg-[#F5F7FA]"><span className="truncate">{v.paper.title} · {v.paper.board}</span><ArrowRight size={16}/></button>)}</div></section>}
@@ -218,17 +345,38 @@ export default function ExamSimulator() {
             <div className="rounded-[26px] bg-[#102A43] p-7 text-white sm:p-9">
               <div className="text-xs font-bold uppercase tracking-[.16em] text-[#BBD4E8]">PAPER LIBRARY</div>
               <h1 className="mt-3 text-3xl font-semibold tracking-tight">{level} · {board}</h1>
-              <p className="mt-2 text-[#D3DFEA]">{subject}{level === "GCSE" ? " · " + tier + " tier" : ""} · Choose a practice resource below.</p>
+              <p className="mt-2 text-[#D3DFEA]">{subject}{level === "GCSE" && usesGcseTier(subject) ? " · " + tier + " tier" : ""} · Choose a practice resource below.</p>
             </div>
             <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_340px]">
               <div className="rounded-2xl border border-[#E1E6ED] bg-white p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-xl font-semibold">Available practice papers</h2><span className="text-xs text-[#718096]">No unlocks · choose freely</span></div>
-                <div className="mt-4 rounded-xl border border-[#DCE3EA] p-5">
-                  <div className="flex flex-wrap items-start justify-between gap-3"><div><div className="text-xs font-bold uppercase tracking-wider text-[#54738E]">Original practice · Set 01</div><h3 className="mt-2 text-lg font-semibold">{subject} · Core knowledge check</h3><p className="mt-1 text-sm text-[#65758A]">A short sampler drawn from the current question bank. Not a full-length mock examination.</p></div><span className="rounded-full bg-[#EEF5FA] px-3 py-1 text-xs font-semibold text-[#315D80]">Available now</span></div>
-                  <div className="mt-4 grid grid-cols-3 gap-3 border-y border-[#E7EBF0] py-3 text-sm"><div><div className="text-xs text-[#8190A0]">Questions</div><strong>{QUESTION_SETS[subject][level === "GCSE" ? "gcse" : "alevel"].length}</strong></div><div><div className="text-xs text-[#8190A0]">Marks</div><strong>{QUESTION_SETS[subject][level === "GCSE" ? "gcse" : "alevel"].reduce((n,q)=>n+q.marks,0)}</strong></div><div><div className="text-xs text-[#8190A0]">Format</div><strong>Short practice</strong></div></div>
-                  <button onClick={startPaper} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#173B5E] px-5 py-3 font-semibold text-white hover:bg-[#245477]">Start this paper <ArrowRight size={16}/></button>
-                </div>
-                <div className="mt-4 rounded-xl border border-dashed border-[#DCE3EA] p-5"><h3 className="font-semibold">More full-length papers are being developed</h3><p className="mt-1 text-sm leading-6 text-[#65758A]">We are not listing placeholder papers as if they were ready. Each additional paper needs its own question set, mark scheme and specification review before it is made available.</p></div>
+                {verifiedBank && availableBankPapers > 0 ? (
+                  <>
+                    <div className="mt-4 rounded-xl bg-[#EEF5FA] p-4 text-sm leading-6 text-[#315D80]">
+                      <strong>Verified question bank · {verifiedBank.specificationCode}</strong>
+                      <p className="mt-1">These original questions are mapped to the selected specification and have passed the bank's completeness checks. The papers below are multiple-choice revision papers, not replicas of official examination papers or full-format mocks.</p>
+                    </div>
+                    <div className="mt-4 grid gap-3 md:grid-cols-3">
+                      {Array.from({ length: availableBankPapers }, (_, index) => index + 1).map((number) => (
+                        <article key={number} className="rounded-xl border border-[#DCE3EA] p-5">
+                          <div className="text-xs font-bold uppercase tracking-wider text-[#54738E]">Original practice · Paper {number}</div>
+                          <h3 className="mt-2 font-semibold">{subject} · Paper {number}</h3>
+                          <p className="mt-1 text-sm text-[#65758A]">A fresh selection of questions from the verified {verifiedBank.specificationCode} bank.</p>
+                          <div className="mt-4 space-y-1 border-y border-[#E7EBF0] py-3 text-sm"><div className="flex justify-between"><span className="text-[#8190A0]">Questions</span><strong>30</strong></div><div className="flex justify-between"><span className="text-[#8190A0]">Marks</span><strong>30</strong></div><div className="flex justify-between"><span className="text-[#8190A0]">Suggested time</span><strong>45 min</strong></div></div>
+                          <button onClick={() => startBoardPaper(number)} className="mt-4 w-full rounded-xl bg-[#173B5E] px-4 py-3 text-sm font-semibold text-white hover:bg-[#245477]">Start paper {number}</button>
+                        </article>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <div className="mt-4 rounded-xl border border-[#DCE3EA] p-5">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#54738E]">General practice sampler</div>
+                    <h3 className="mt-2 text-lg font-semibold">{subject} · Topic sampler</h3>
+                    <p className="mt-1 text-sm leading-6 text-[#65758A]">There is not yet a validated question bank for this exact board, qualification and subject combination. This short sampler uses original general questions and must not be treated as board-specific or a full mock examination.</p>
+                    <div className="mt-4 grid grid-cols-3 gap-3 border-y border-[#E7EBF0] py-3 text-sm"><div><div className="text-xs text-[#8190A0]">Questions</div><strong>{QUESTION_SETS[subject][level === "GCSE" ? "gcse" : "alevel"].length}</strong></div><div><div className="text-xs text-[#8190A0]">Marks</div><strong>{QUESTION_SETS[subject][level === "GCSE" ? "gcse" : "alevel"].reduce((n,q)=>n+q.marks,0)}</strong></div><div><div className="text-xs text-[#8190A0]">Format</div><strong>Short practice</strong></div></div>
+                    <button onClick={startPaper} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#173B5E] px-5 py-3 font-semibold text-white hover:bg-[#245477]">Start general sampler <ArrowRight size={16}/></button>
+                  </div>
+                )}
               </div>
               <aside className="rounded-2xl border border-[#E1E6ED] bg-white p-6"><h2 className="font-semibold">Your paper history</h2><p className="mt-1 text-sm text-[#65758A]">Submitted scores are saved in this browser.</p><div className="mt-4 space-y-3">{Object.entries(savedPapers).filter(([,v])=>v.paper?.level===level&&v.paper?.board===board&&v.paper?.subject===subject&&v.submitted).length===0?<p className="rounded-lg bg-[#F5F7FA] p-3 text-sm text-[#718096]">No submitted results for this selection yet.</p>:Object.entries(savedPapers).filter(([,v])=>v.paper?.level===level&&v.paper?.board===board&&v.paper?.subject===subject&&v.submitted).map(([id,v])=><div key={id} className="rounded-xl border border-[#E7EBF0] p-3"><div className="flex items-center justify-between gap-2"><strong className="text-sm">{v.paper.title}</strong><span className="text-sm font-bold text-[#315D80]">{v.awarded ?? 0}/{v.paper.questions.reduce((n,q)=>n+q.marks,0)}</span></div><div className="mt-1 text-xs text-[#8190A0]">{v.percent ?? 0}% · {v.submittedAt ? new Date(v.submittedAt).toLocaleDateString() : "Submitted"}</div><button onClick={()=>resumePaper(id)} className="mt-2 text-xs font-semibold text-[#315D80] hover:underline">Review answers and feedback</button></div>)}</div></aside>
             </div>
@@ -238,15 +386,17 @@ export default function ExamSimulator() {
             <button onClick={()=>setPaper(null)} className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[#526579] hover:text-[#102A43]"><ArrowLeft size={16}/> Back to paper library</button>
             <div className="rounded-2xl border border-[#DCE3EA] bg-white shadow-sm">
               <div className="border-b border-[#E1E6ED] px-6 py-6 sm:px-9">
-                <div className="flex flex-wrap items-center justify-between gap-3"><span className="text-xs font-bold uppercase tracking-[.16em] text-[#61758A]">Interactive Education · Original practice set</span><span className="flex items-center gap-1.5 text-xs font-semibold text-[#54738E]"><Save size={14}/>{saved ? "All changes saved" : "Saving…"}</span></div>
-                <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[#182230]">{paper.subject}</h1><p className="mt-1 text-[#526579]">{paper.level} · {paper.board} · {paper.tier} · Practice Set 1</p>
-                <div className="mt-5 grid grid-cols-3 gap-3 border-y border-[#E7EBF0] py-4 text-sm"><div><span className="block text-xs text-[#8190A0]">Time allowed</span><strong>{paper.duration} minutes</strong></div><div><span className="block text-xs text-[#8190A0]">Maximum mark</span><strong>{totalMarks} marks</strong></div><div><span className="block text-xs text-[#8190A0]">Questions</span><strong>{paper.questions.length}</strong></div></div>
-                <p className="mt-4 text-sm leading-6 text-[#65758A]">Answer every question in the spaces provided. Show your working where appropriate. You may leave and return later; your answers are saved automatically in this browser.</p>
+                <div className="flex flex-wrap items-center justify-between gap-3"><span className="text-xs font-bold uppercase tracking-[.16em] text-[#61758A]">Interactive Education · {paper.format === "board-bank-mcq" ? "Specification-mapped practice paper" : "General practice sampler"}</span><span className="flex items-center gap-1.5 text-xs font-semibold text-[#54738E]"><Save size={14}/>{saved ? "All changes saved" : "Saving…"}</span></div>
+                <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[#182230]">{paper.subject}</h1><p className="mt-1 text-[#526579]">{paper.level} · {paper.board}{paper.level === "GCSE" && paper.tier !== "Not applicable" ? " · " + paper.tier + " tier" : ""} · {paper.title}</p>{paper.specificationCode && <p className="mt-1 text-xs text-[#8190A0]">Specification {paper.specificationCode} · Original, independently written practice questions</p>}
+                <div className="mt-5 grid grid-cols-3 gap-3 border-y border-[#E7EBF0] py-4 text-sm"><div><span className="block text-xs text-[#8190A0]">Suggested time</span><strong>{paper.duration} minutes</strong></div><div><span className="block text-xs text-[#8190A0]">Maximum mark</span><strong>{totalMarks} marks</strong></div><div><span className="block text-xs text-[#8190A0]">Questions</span><strong>{paper.questions.length}</strong></div></div>
+                <p className="mt-4 text-sm leading-6 text-[#65758A]">{paper.format === "board-bank-mcq" ? "Select one answer for each question. These original multiple-choice revision sets use questions mapped to the selected specification; they are not complete replicas of the exam board\u2019s written examination format." : "Answer every question in the spaces provided. Show your working where appropriate. You may leave and return later; your answers are saved automatically in this browser."}</p>
               </div>
-              <div className="space-y-7 px-6 py-7 sm:px-9">{paper.questions.map((q,index)=>{const mark = estimateMark(q,answers[q.id]??"");return <article key={q.id} className="border-b border-[#E7EBF0] pb-7 last:border-0"><div className="flex items-start justify-between gap-4"><div><div className="text-xs font-bold uppercase tracking-wider text-[#8190A0]">Question {index+1}</div><h2 className="mt-1 text-lg font-semibold">{q.title}</h2></div><span className="shrink-0 rounded-lg bg-[#F0F3F6] px-3 py-1.5 text-sm font-semibold text-[#526579]">{q.marks} marks</span></div><p className="mt-4 whitespace-pre-line leading-7 text-[#27384A]">{q.prompt}</p><label className="mt-4 block text-sm font-semibold text-[#526579]">Your answer<textarea value={answers[q.id]??""} onChange={e=>setAnswers(prev=>({...prev,[q.id]:e.target.value}))} rows={q.type==="long"?6:3} placeholder="Write your answer here…" className="mt-2 w-full resize-y rounded-xl border border-[#DCE3EA] bg-[#FCFDFE] p-4 text-[15px] font-normal leading-7 text-[#182230] outline-none transition focus:border-[#527DA0] focus:ring-2 focus:ring-[#D8E7F2]"/></label>{submitted&&<div className="mt-3 rounded-xl bg-[#F2F7FA] p-4"><div className="font-semibold text-[#315D80]">Indicative feedback · {mark}/{q.marks} marks</div><p className="mt-2 text-sm leading-6 text-[#526579]">{q.guidance}</p><p className="mt-2 text-xs text-[#718096]">Automated keyword-based estimate only. This is not examiner marking and may not reflect the full quality of your answer.</p></div>}<button onClick={()=>setShowGuidance(prev=>({...prev,[q.id]:!prev[q.id]}))} className="mt-3 text-sm font-semibold text-[#315D80] hover:underline">{showGuidance[q.id]?"Hide":"Show"} answer guidance</button>{showGuidance[q.id]&&<p className="mt-2 rounded-lg bg-[#F7F9FB] p-3 text-sm leading-6 text-[#65758A]">{q.guidance}</p>}</article>})}</div>
+              <div className="space-y-7 px-6 py-7 sm:px-9">{paper.questions.map((q,index)=>{const mark = estimateMark(q,answers[q.id]??"");return <article key={q.id} className="border-b border-[#E7EBF0] pb-7 last:border-0"><div className="flex items-start justify-between gap-4"><div><div className="text-xs font-bold uppercase tracking-wider text-[#8190A0]">Question {index+1}{q.difficulty ? " · " + q.difficulty : ""}</div><h2 className="mt-1 text-lg font-semibold">{q.title}</h2></div><span className="shrink-0 rounded-lg bg-[#F0F3F6] px-3 py-1.5 text-sm font-semibold text-[#526579]">{q.marks} marks</span></div><p className="mt-4 whitespace-pre-line leading-7 text-[#27384A]">{q.prompt}</p>{q.type === "mcq" ? (
+                  <fieldset className="mt-4 space-y-2"><legend className="mb-2 text-sm font-semibold text-[#526579]">Choose one answer</legend>{q.options?.map((option,optionIndex)=><label key={optionIndex} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm leading-6 transition ${answers[q.id]===String(optionIndex)?"border-[#527DA0] bg-[#EEF5FA]":"border-[#DCE3EA] bg-white hover:bg-[#F8FAFC]"}`}><input type="radio" name={q.id} value={optionIndex} checked={answers[q.id]===String(optionIndex)} onChange={()=>setAnswers(prev=>({...prev,[q.id]:String(optionIndex)}))} className="mt-1 accent-[#173B5E]"/><span>{String.fromCharCode(65+optionIndex)}. {option}</span></label>)}</fieldset>
+                ) : <label className="mt-4 block text-sm font-semibold text-[#526579]">Your answer<textarea value={answers[q.id]??""} onChange={e=>setAnswers(prev=>({...prev,[q.id]:e.target.value}))} rows={q.type==="long"?6:3} placeholder="Write your answer here…" className="mt-2 w-full resize-y rounded-xl border border-[#DCE3EA] bg-[#FCFDFE] p-4 text-[15px] font-normal leading-7 text-[#182230] outline-none transition focus:border-[#527DA0] focus:ring-2 focus:ring-[#D8E7F2]"/> </label>}{submitted&&<div className="mt-3 rounded-xl bg-[#F2F7FA] p-4"><div className="font-semibold text-[#315D80]">Indicative feedback · {mark}/{q.marks} marks</div>{q.type === "mcq" ? <><p className="mt-2 text-sm leading-6 text-[#526579]"><strong>Correct answer:</strong> {q.options?.[q.correctAnswerIndex ?? 0]}</p><p className="mt-2 text-sm leading-6 text-[#526579]">{q.guidance}</p><p className="mt-2 text-xs text-[#718096]">This item is automatically marked against its stored answer and explanation.</p></> : <><p className="mt-2 text-sm leading-6 text-[#526579]">{q.guidance}</p><p className="mt-2 text-xs text-[#718096]">Automated keyword-based estimate only. This is not examiner marking and may not reflect the full quality of your answer.</p></>}</div>}<button onClick={()=>setShowGuidance(prev=>({...prev,[q.id]:!prev[q.id]}))} className="mt-3 text-sm font-semibold text-[#315D80] hover:underline">{showGuidance[q.id]?"Hide":"Show"} answer guidance</button>{showGuidance[q.id]&&<p className="mt-2 rounded-lg bg-[#F7F9FB] p-3 text-sm leading-6 text-[#65758A]">{q.guidance}</p>}</article>})}</div>
               <div className="border-t border-[#E1E6ED] bg-[#F8FAFC] px-6 py-6 sm:px-9"><div className="flex flex-wrap items-center justify-between gap-3"><div><div className="font-semibold">Paper progress</div><p className="mt-1 text-sm text-[#65758A]">{answeredCount} of {paper.questions.length} questions attempted · {saved?"Saved":"Saving changes"}</p></div><button onClick={submitPaper} className="rounded-xl bg-[#173B5E] px-5 py-3 font-semibold text-white transition hover:bg-[#245477]">Submit for feedback</button></div>{submitted&&<div className="mt-5 rounded-xl border border-[#DCE3EA] bg-white p-5"><div className="text-xs font-bold uppercase tracking-wider text-[#718096]">Indicative practice result</div><div className="mt-2 flex flex-wrap items-end gap-2"><span className="text-4xl font-semibold text-[#173B5E]">{awarded}/{totalMarks}</span><span className="pb-1 text-[#65758A]">· {percent}% estimated score</span></div><p className="mt-3 text-sm leading-6 text-[#526579]">Use this as a prompt to review your responses, not as a predicted GCSE or A-level grade. Extended responses require human judgement and the estimate does not replace an examiner or teacher.</p><button onClick={()=>{setPaper(null);setSubmitted(false);setShowCatalogue(true);}} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#315D80]">Choose another paper <ArrowRight size={15}/></button></div>}</div>
             </div>
-            <p className="mt-4 text-center text-xs leading-5 text-[#8190A0]">{BOARD_NOTES[paper.board]}. This independently produced resource is not affiliated with or endorsed by {paper.board}.</p>
+            <p className="mt-4 text-center text-xs leading-5 text-[#8190A0]">{BOARD_NOTES[paper.board]}. This independently produced resource is not affiliated with or endorsed by {paper.board}. {paper.format === "board-bank-mcq" ? "The question bank is specification-mapped, but this is a multiple-choice revision format rather than an official paper structure." : "This sampler is not calibrated to the selected board."}</p>
           </div>
         )}
       </main>
