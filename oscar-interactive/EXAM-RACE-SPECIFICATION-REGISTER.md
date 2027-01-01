@@ -1,6 +1,6 @@
 # Exam Race specification register
 
-Last reviewed: 28 December 2026
+Last reviewed: 1 January 2027
 
 This register records qualification availability evidence for the Exam Race catalogue. A confirmed specification code does **not** mean its question bank is complete or ready to play. Every bank still needs its own specification-content map, 100 original questions, answer/explanation review and automated validation.
 
@@ -579,3 +579,31 @@ A combination remains unavailable for board-specific play until:
 - The bank is connected to the OCR A-level English Literature selector and gated by the common 100-question readiness check.
 - The bank is deliberately skills- and specification-focused rather than tied to a centre's chosen set texts. OCR announced revised Component 01 set texts for first teaching in September 2027; current texts remain assessed through June 2028. Text-specific questions should therefore be maintained as separate, cohort-aware sets.
 - Official sources: https://www.ocr.org.uk/qualifications/as-and-a-level/english-literature-h072-h472-from-2015/ and https://www.ocr.org.uk/administration/support-and-tools/subject-updates/asal-english-literature-set-texts-758817/
+
+
+## 1 January 2027 release audit
+
+The following nine board/subject/qualification combinations have been removed from board-specific play and marked **in progress**. Their current source files combine distinct awarding-body specifications into a single bank. A shared-core question set is not sufficient evidence of full route-specific coverage, so these combinations now fall back to clearly labelled general revision until separate route-specific banks are written and checked:
+
+- OCR GCSE Biology: J247 (Biology A / Gateway Science) and J257 (Biology B / Twenty First Century Science).
+- OCR GCSE Chemistry: J248 (Chemistry A / Gateway Science) and J258 (Chemistry B / Twenty First Century Science).
+- OCR GCSE Physics: J249 (Physics A / Gateway Science) and J259 (Physics B / Twenty First Century Science).
+- OCR A-level Mathematics: H240 (Mathematics A) and H640 (Mathematics B / MEI).
+- OCR A-level Biology: H420 (Biology A) and H422 (Biology B / Advancing Biology).
+- OCR A-level Chemistry: H432 (Chemistry A) and H433 (Chemistry B / Salters).
+- OCR A-level Physics: H556 (Physics A) and H557 (Physics B / Advancing Physics).
+- AQA A-level English Literature: 7712 (Literature A) and 7717 (Literature B).
+- Pearson Edexcel A-level Biology: 9BN0 (Biology A / Salters-Nuffield) and 9BI0 (Biology B).
+
+These are not being described as completed route-specific banks merely because they contain 100 questions. Re-release requires separate specification selection or separate course banks, route-specific coverage, and renewed answer/explanation checks. The catalogue and automated release tests now enforce this hold.
+
+Official route references:
+- OCR GCSE Biology A J247: https://www.ocr.org.uk/qualifications/gcse/gateway-science-suite-biology-a-j247-from-2016/
+- OCR GCSE Biology B J257: https://www.ocr.org.uk/qualifications/gcse/twenty-first-century-science-suite-biology-b-j257-from-2016/
+- OCR A-level Biology A H420: https://www.ocr.org.uk/qualifications/as-and-a-level/biology-a-h020-h420-from-2015/
+- OCR A-level Biology B H422: https://www.ocr.org.uk/qualifications/as-and-a-level/biology-b-h022-h422-from-2015/
+- AQA A-level English Literature A 7712: https://www.aqa.org.uk/subjects/english/a-level/english-7712/specification
+- AQA A-level English Literature B 7717: https://www.aqa.org.uk/subjects/english/a-level/english-7717/specification
+- Pearson Edexcel A-level Biology A 9BN0: https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/biology-a-2015.html
+- Pearson Edexcel A-level Biology B 9BI0: https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/biology-b-2015.html
+
