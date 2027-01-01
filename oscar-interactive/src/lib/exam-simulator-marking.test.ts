@@ -22,12 +22,21 @@ describe("Exam Simulator written-response marking", () => {
     expect(markExamQuestion(question, "working shown", 3.8)).toBe(3);
   });
 
+  it("does not publish a percentage while written responses remain unassessed", () => {
+    const questions = [
+      { id: "a", marks: 1, type: "mcq", correctAnswerIndex: 1 },
+      { id: "b", marks: 9, type: "long" },
+    ];
+    expect(markExamPaper(questions, { a: "1", b: "A written response" }))
+      .toEqual({ awarded: 1, maximum: 10, assessedMaximum: 1, percentage: null });
+  });
+
   it("calculates saved paper totals and percentages consistently", () => {
     const questions = [
       { id: "a", marks: 1, type: "mcq", correctAnswerIndex: 1 },
       { id: "b", marks: 9, type: "long" },
     ];
     expect(markExamPaper(questions, { a: "1", b: "A written response" }, { b: 6 }))
-      .toEqual({ awarded: 7, maximum: 10, percentage: 70 });
+      .toEqual({ awarded: 7, maximum: 10, assessedMaximum: 10, percentage: 70 });
   });
 });
