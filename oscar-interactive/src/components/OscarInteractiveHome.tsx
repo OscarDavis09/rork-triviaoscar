@@ -87,9 +87,11 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
       <span
         className="relative block overflow-hidden"
         style={{
-          background: project.race
-            ? "radial-gradient(120% 150% at 50% 0%, #164E63 0%, #101827 72%)"
-            : "radial-gradient(120% 150% at 50% 0%, #5A3A14 0%, #1C1217 68%)",
+          background: project.finance
+            ? "linear-gradient(135deg, #E8EEF4 0%, #FFFFFF 58%, #DCE8EC 100%)"
+            : project.race
+              ? "radial-gradient(120% 150% at 50% 0%, #164E63 0%, #101827 72%)"
+              : "radial-gradient(120% 150% at 50% 0%, #5A3A14 0%, #1C1217 68%)",
         }}
       >
         {project.finance ? (
@@ -97,11 +99,11 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
             <rect x="52" y="34" width="52" height="104" rx="4" fill="#0E7C7B" />
             <rect x="144" y="66" width="52" height="72" rx="4" fill="#C98A1B" />
             <rect x="236" y="48" width="52" height="90" rx="4" fill="#8C3A46" />
-            <line x1="40" y1="138" x2="300" y2="138" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1.5" />
-            <text x="78" y="158" textAnchor="middle" fill="#C3CFE0" fontSize="12" fontWeight="600">{homeText(content, "chartStbLabel", "STB")}</text>
+            <line x1="40" y1="138" x2="300" y2="138" stroke="#10243E" strokeOpacity="0.22" strokeWidth="1.5" />
+            <text x="78" y="158" textAnchor="middle" fill="#3D4A5E" fontSize="12" fontWeight="600">{homeText(content, "chartStbLabel", "STB")}</text>
             <text x="170" y="158" textAnchor="middle" fill="#C3CFE0" fontSize="12" fontWeight="600">{homeText(content, "chartMetroLabel", "MTRO")}</text>
             <text x="262" y="158" textAnchor="middle" fill="#C3CFE0" fontSize="12" fontWeight="600">{homeText(content, "chartArbLabel", "ARBB")}</text>
-            <text x="78" y="24" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="700">{homeText(content, "chartStbValue", "45.2%")}</text>
+            <text x="78" y="24" textAnchor="middle" fill="#10243E" fontSize="13" fontWeight="700">{homeText(content, "chartStbValue", "45.2%")}</text>
             <text x="170" y="56" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="700">{homeText(content, "chartMetroValue", "72.5%")}</text>
             <text x="262" y="38" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="700">{homeText(content, "chartArbValue", "86.9%")}</text>
           </svg>
@@ -121,7 +123,7 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
         ) : (
           <img src={project.image} alt={homeText(content, project.race ? "raceAlt" : project.finance ? "bankAlt" : "triviaAlt", project.imageAlt)} className="mx-auto h-44 w-auto object-contain py-4 transition duration-200 group-hover:scale-[1.02]" />
         )}
-        <span className="absolute left-4 top-4 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#F4C453]">
+        <span className={`absolute left-4 top-4 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-widest ${project.finance ? "bg-[#10243E]/90 text-[#7FC8C7]" : "bg-black/45 text-[#F4C453]"}`}>
           {homeText(content, project.race ? "raceKind" : project.finance ? "bankKind" : "triviaKind", project.kind)}
         </span>
       </span>
@@ -135,7 +137,7 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
             </span>
           ))}
         </span>
-        <span className="mt-6 inline-flex items-center gap-1.5 font-semibold text-[#8A5E0B]">
+        <span className={`mt-6 inline-flex items-center gap-1.5 font-semibold ${project.finance ? "text-[#0E7C7B]" : "text-[#8A5E0B]"}`}>
           {project.finance ? <TrendingUp className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
           {homeText(content, project.race ? "raceCta" : project.finance ? "bankCta" : "triviaCta", project.cta)}
           <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
