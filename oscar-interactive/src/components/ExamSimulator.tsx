@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, FileText, GraduationCap, Info, Save, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
 import { buildExamSimulatorQuestionSet, getVerifiedExamSimulatorBank } from "@/lib/exam-simulator-bank";
 import { markExamPaper, markExamQuestion } from "@/lib/exam-simulator-marking";
-import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2 } from "@/lib/exam-simulator-mock-papers";
+import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2 } from "@/lib/exam-simulator-mock-papers";
 
 type Level = "GCSE" | "A-level";
 type Board = "AQA" | "Pearson Edexcel" | "OCR" | "WJEC" | "Eduqas" | "CCEA";
@@ -285,10 +285,10 @@ export default function ExamSimulator() {
   const selectedTier = level === "GCSE" && usesGcseTier(subject) ? tier : "Not applicable";
   const eligibleBankQuestionCount = verifiedBank ? verifiedBank.questions.filter((q) => selectedTier === "Not applicable" || q.tier === "Not applicable" || q.tier === selectedTier).length : 0;
   const availableBankPapers = Math.min(2, Math.floor(eligibleBankQuestionCount / 50));
-  const availableFullMockBlueprints = level === "GCSE" && board === "AQA" ? subject === "Biology" ? [AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2] : subject === "Chemistry" ? [AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2] : [] : [];
+  const availableFullMockBlueprints = level === "GCSE" && board === "AQA" ? subject === "Biology" ? [AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2] : subject === "Chemistry" ? [AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2] : subject === "Physics" ? [AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2] : [] : [];
 
   function startBoardMockPaper(paperNumber: number) {
-    const blueprint = subject === "Biology" ? (paperNumber === 1 ? AQA_GCSE_BIOLOGY_PAPER_1 : AQA_GCSE_BIOLOGY_PAPER_2) : (paperNumber === 1 ? AQA_GCSE_CHEMISTRY_PAPER_1 : AQA_GCSE_CHEMISTRY_PAPER_2);
+    const blueprint = subject === "Biology" ? (paperNumber === 1 ? AQA_GCSE_BIOLOGY_PAPER_1 : AQA_GCSE_BIOLOGY_PAPER_2) : subject === "Chemistry" ? (paperNumber === 1 ? AQA_GCSE_CHEMISTRY_PAPER_1 : AQA_GCSE_CHEMISTRY_PAPER_2) : (paperNumber === 1 ? AQA_GCSE_PHYSICS_PAPER_1 : AQA_GCSE_PHYSICS_PAPER_2);
     const next: Paper = {
       id: [blueprint.id, Date.now()].join("-"),
       level: "GCSE", board: "AQA", subject, tier: usesGcseTier(subject) ? tier : "Not applicable",
