@@ -35,13 +35,13 @@ for(let i=0;i<10;i++){const [term,correct,d1,d2,d3]=bonding[i];add("Bonding, str
  `Which statement about ${term} is correct?`,correct,[d1,d2,d3],`${correct.charAt(0).toUpperCase()+correct.slice(1)}.`);}
 
 const masses=[
- ["H₂O",18,2,1],["CO₂",44,12,1],["MgO",40,24,1],["NaCl",58.5,23,1],["CaCO₃",100,40,1],
- ["CH₄",16,12,1],["NH₃",17,14,1],["CaO",56,40,1],["Al₂O₃",102,54,2],["H₂SO₄",98,2,2],
+ ["H₂O","hydrogen",18,2],["CO₂","carbon",44,12],["MgO","magnesium",40,24],["NaCl","sodium",58.5,23],["CaCO₃","calcium",100,40],
+ ["CH₄","carbon",16,12],["NH₃","nitrogen",17,14],["CaO","calcium",56,40],["Al₂O₃","aluminium",102,54],["H₂SO₄","hydrogen",98,2],
 ] as const;
-for(let i=0;i<10;i++){const [formula,mr,elementMass,atoms]=masses[i];const percent=elementMass/mr*100;const value=Number(percent.toFixed(1));add("Quantitative chemistry","relative-formula-mass-and-composition","AQA 8462 Topic 3: quantitative chemistry","Calculate percentage by mass using relative formula mass.",
- `A compound has formula ${formula} and relative formula mass ${mr}. What percentage of its mass is contributed by the named element?`,
+for(let i=0;i<10;i++){const [formula,element,mr,elementMass]=masses[i];const percent=elementMass/mr*100;const value=Number(percent.toFixed(1));add("Quantitative chemistry","relative-formula-mass-and-composition","AQA 8462 Topic 3: quantitative chemistry","Calculate percentage by mass using relative formula mass.",
+ `A compound has formula ${formula} and relative formula mass ${mr}. What percentage of its mass is contributed by ${element}?`,
  `${value}%`,[`${Number((value/2).toFixed(1))}%`,`${Number((100-value).toFixed(1))}%`,`${Number((value*2).toFixed(1))}%`],
- `Percentage by mass = mass of the element in one formula unit ÷ relative formula mass × 100 = ${elementMass} ÷ ${mr} × 100 = ${value}%.`);}
+ `Percentage by mass = mass of ${element} in one formula unit ÷ relative formula mass × 100 = ${elementMass} ÷ ${mr} × 100 = ${value}%.`);}
 
 const changes=[
  ["magnesium and dilute hydrochloric acid","magnesium chloride and hydrogen","magnesium oxide and oxygen","magnesium hydroxide and chlorine","no reaction because magnesium is below hydrogen"],
