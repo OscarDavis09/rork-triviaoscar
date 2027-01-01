@@ -207,7 +207,7 @@ const BOARD_NOTES: Record<Board, string> = {
 };
 
 const STORAGE_KEY = "ie-exam-simulator-v2";
-type SavedPaper = { paper: Paper; answers: Record<string, string>; submitted: boolean; awarded?: number; percent?: number; submittedAt?: string };
+type SavedPaper = { paper: Paper; answers: Record<string, string>; manualMarks?: Record<string, number>; submitted: boolean; awarded?: number; percent?: number; submittedAt?: string };
 function readSaved(): Record<string, SavedPaper> {
   try { const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); return value && typeof value === "object" ? value as Record<string, SavedPaper> : {}; } catch { return {}; }
 }
@@ -219,6 +219,7 @@ function makePaper(level: Level, board: Board, subject: Subject, tier: string): 
 function estimateMark(q: Question, answer: string): number {
   if (!answer.trim()) return 0;
   if (q.type === "mcq") return Number(answer) === q.correctAnswerIndex ? 1 : 0;
+  return 0;
   const lower = answer.toLowerCase();
   const hits = q.keywords.filter((word) => lower.includes(word.toLowerCase())).length;
   if (q.type === "calculation") return Math.min(q.marks, hits >= 2 ? q.marks : hits);
@@ -233,6 +234,7 @@ export default function ExamSimulator() {
   const [paper, setPaper] = useState<Paper | null>(null);
   const [showCatalogue, setShowCatalogue] = useState(false);
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [manualMarks, setManualMarks] = useState<Record<string, number>>({});
   const [saved, setSaved] = useState(true);
   const [submitted, setSubmitted] = useState(false);
   const [savedPapers, setSavedPapers] = useState<Record<string, SavedPaper>>({});
@@ -244,7 +246,7 @@ export default function ExamSimulator() {
     setSaved(false);
     const timer = window.setTimeout(() => {
       const previous = readSaved()[paper.id];
-      const next = { ...readSaved(), [paper.id]: { paper, answers, submitted: previous?.submitted ?? false, awarded: previous?.awarded, percent: previous?.percent, submittedAt: previous?.submittedAt } };
+      const next = { ...readSaved(), [paper.id]: { paper, answers, manualMarks, submitted: previous?.submitted ?? false, awarded: previous?.awarded, percent: previous?.percent, submittedAt: previous?.submittedAt } };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       setSavedPapers(next);
       setSaved(true);
@@ -254,7 +256,7 @@ export default function ExamSimulator() {
 
   const totalMarks = paper?.questions.reduce((sum, q) => sum + q.marks, 0) ?? 0;
   const answeredCount = paper?.questions.filter(q => (answers[q.id] ?? "").trim().length > 0).length ?? 0;
-  const result = useMemo(() => paper?.questions.map(q => ({ q, mark: estimateMark(q, answers[q.id] ?? "") })) ?? [], [paper, answers]);
+  const result = useMemo(() => paper?.questions.map(q => ({ q, mark: q.type === "mcq" ? estimateMark(q, answers[q.id] ?? "") : (manualMarks[q.id] ?? 0) })) ?? [], [paper, answers, manualMarks]);
   const awarded = result.reduce((sum, item) => sum + item.mark, 0);
   const percent = totalMarks ? Math.round(awarded / totalMarks * 100) : 0;
   const verifiedBank = getVerifiedExamSimulatorBank(level, board, subject);
@@ -264,13 +266,13 @@ export default function ExamSimulator() {
 
   function startPaper() {
     const next = makePaper(level, board, subject, level === "GCSE" ? (usesGcseTier(subject) ? tier : "Not applicable") : "A-level");
-    setPaper(next); setAnswers({}); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
+    setPaper(next); setAnswers({}); setManualMarks({}); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function startBoardPaper(paperNumber: number) {
     const next = makeBankPaper(level, board, subject, selectedTier, paperNumber);
     if (!next) return;
-    setPaper(next); setAnswers({}); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
+    setPaper(next); setAnswers({}); setManualMarks({}); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -279,6 +281,7 @@ export default function ExamSimulator() {
     if (!stored?.paper) return;
     setPaper(stored.paper);
     setAnswers(stored.answers ?? {});
+    setManualMarks(stored.manualMarks ?? {});
     setSubmitted(stored.submitted ?? false);
     setShowCatalogue(false);
   }
@@ -289,7 +292,7 @@ export default function ExamSimulator() {
     const score = totalMarks ? Math.round(snapshot / totalMarks * 100) : 0;
     const next = {
       ...readSaved(),
-      [paper.id]: { paper, answers, submitted: true, awarded: snapshot, percent: score, submittedAt: new Date().toISOString() },
+      [paper.id]: { paper, answers, manualMarks, submitted: true, awarded: snapshot, percent: score, submittedAt: new Date().toISOString() },
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     setSavedPapers(next);
