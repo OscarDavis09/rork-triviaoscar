@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, FileText, GraduationCap, Info, Save, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
 import { buildExamSimulatorQuestionSet, getVerifiedExamSimulatorBank } from "@/lib/exam-simulator-bank";
+import { markExamPaper, markExamQuestion } from "@/lib/exam-simulator-marking";
+import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2 } from "@/lib/exam-simulator-mock-papers";
 
 type Level = "GCSE" | "A-level";
 type Board = "AQA" | "Pearson Edexcel" | "OCR" | "WJEC" | "Eduqas" | "CCEA";
 type Subject = "Mathematics" | "English Language" | "English Literature" | "Biology" | "Chemistry" | "Physics" | "Business" | "Economics" | "Geography" | "History" | "Computer Science" | "Psychology" | "Sociology" | "Religious Studies";
 type Question = { id: string; title: string; prompt: string; marks: number; guidance: string; keywords: string[]; type: "short" | "long" | "calculation" | "mcq"; options?: [string, string, string, string]; correctAnswerIndex?: number; topic?: string; difficulty?: string; specificationCode?: string; specificationReference?: string; learningObjective?: string };
-type Paper = { id: string; level: Level; board: Board; subject: Subject; tier: string; title: string; duration: number; questions: Question[]; format?: "board-bank-mcq" | "general-sampler"; paperNumber?: number; specificationCode?: string };
+type Paper = { id: string; level: Level; board: Board; subject: Subject; tier: string; title: string; duration: number; questions: Question[]; format?: "board-bank-mcq" | "general-sampler" | "full-mock"; paperNumber?: number; specificationCode?: string; topics?: string[]; questionTypes?: string[] };
 
 const BOARDS: Board[] = ["AQA", "Pearson Edexcel", "OCR", "WJEC", "Eduqas", "CCEA"];
 const SUBJECTS: Subject[] = ["Mathematics", "English Language", "English Literature", "Biology", "Chemistry", "Physics", "Business", "Economics", "Geography", "History", "Computer Science", "Psychology", "Sociology", "Religious Studies"];
@@ -207,7 +209,7 @@ const BOARD_NOTES: Record<Board, string> = {
 };
 
 const STORAGE_KEY = "ie-exam-simulator-v2";
-type SavedPaper = { paper: Paper; answers: Record<string, string>; submitted: boolean; awarded?: number; percent?: number; submittedAt?: string };
+type SavedPaper = { paper: Paper; answers: Record<string, string>; manualMarks?: Record<string, number>; remainingSeconds?: number; submitted: boolean; awarded?: number; percent?: number; submittedAt?: string };
 function readSaved(): Record<string, SavedPaper> {
   try { const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); return value && typeof value === "object" ? value as Record<string, SavedPaper> : {}; } catch { return {}; }
 }
@@ -215,14 +217,6 @@ function makePaper(level: Level, board: Board, subject: Subject, tier: string): 
   const source = QUESTION_SETS[subject][level === "GCSE" ? "gcse" : "alevel"];
   const questions = source.map((q) => ({ ...q }));
   return { id: [level, board, subject, tier, Date.now()].join("-").toLowerCase().replaceAll(" ", "-"), level, board, subject, tier, title: subject + " · " + (level === "GCSE" ? tier + " tier" : "A-level") + " · Practice Set 1", duration: level === "GCSE" ? 25 : 35, questions };
-}
-function estimateMark(q: Question, answer: string): number {
-  if (!answer.trim()) return 0;
-  if (q.type === "mcq") return Number(answer) === q.correctAnswerIndex ? 1 : 0;
-  const lower = answer.toLowerCase();
-  const hits = q.keywords.filter((word) => lower.includes(word.toLowerCase())).length;
-  if (q.type === "calculation") return Math.min(q.marks, hits >= 2 ? q.marks : hits);
-  return Math.min(q.marks, Math.round((hits / Math.max(q.keywords.length, 3)) * q.marks));
 }
 
 export default function ExamSimulator() {
@@ -233,6 +227,8 @@ export default function ExamSimulator() {
   const [paper, setPaper] = useState<Paper | null>(null);
   const [showCatalogue, setShowCatalogue] = useState(false);
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [manualMarks, setManualMarks] = useState<Record<string, number>>({});
+  const [remainingSeconds, setRemainingSeconds] = useState(0);
   const [saved, setSaved] = useState(true);
   const [submitted, setSubmitted] = useState(false);
   const [savedPapers, setSavedPapers] = useState<Record<string, SavedPaper>>({});
@@ -244,33 +240,76 @@ export default function ExamSimulator() {
     setSaved(false);
     const timer = window.setTimeout(() => {
       const previous = readSaved()[paper.id];
-      const next = { ...readSaved(), [paper.id]: { paper, answers, submitted: previous?.submitted ?? false, awarded: previous?.awarded, percent: previous?.percent, submittedAt: previous?.submittedAt } };
+      const next = { ...readSaved(), [paper.id]: { paper, answers, manualMarks, remainingSeconds, submitted: previous?.submitted ?? false, awarded: previous?.awarded, percent: previous?.percent, submittedAt: previous?.submittedAt } };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       setSavedPapers(next);
       setSaved(true);
     }, 350);
     return () => window.clearTimeout(timer);
-  }, [answers, paper, submitted]);
+  }, [answers, manualMarks, paper, submitted]);
+
+  useEffect(() => {
+    if (!paper || submitted || remainingSeconds <= 0 || remainingSeconds % 15 !== 0) return;
+    const previous = readSaved();
+    const existing = previous[paper.id];
+    if (!existing) return;
+    const next = { ...previous, [paper.id]: { ...existing, remainingSeconds } };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    setSavedPapers(next);
+  }, [paper, submitted, remainingSeconds]);
+
+  useEffect(() => {
+    if (!paper || !submitted) return;
+    const { awarded: score, percentage } = markExamPaper(paper.questions, answers, manualMarks);
+    const previous = readSaved();
+    const existing = previous[paper.id];
+    if (!existing?.submitted) return;
+    const nextEntry = { ...existing, paper, answers, manualMarks, remainingSeconds, awarded: score, percent: percentage };
+    const next = { ...previous, [paper.id]: nextEntry };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    setSavedPapers(next);
+  }, [paper, submitted, answers, manualMarks]);
+
+  useEffect(() => {
+    if (!paper || submitted || remainingSeconds <= 0) return;
+    const timer = window.setInterval(() => setRemainingSeconds(value => Math.max(0, value - 1)), 1000);
+    return () => window.clearInterval(timer);
+  }, [paper, submitted]);
 
   const totalMarks = paper?.questions.reduce((sum, q) => sum + q.marks, 0) ?? 0;
   const answeredCount = paper?.questions.filter(q => (answers[q.id] ?? "").trim().length > 0).length ?? 0;
-  const result = useMemo(() => paper?.questions.map(q => ({ q, mark: estimateMark(q, answers[q.id] ?? "") })) ?? [], [paper, answers]);
+  const result = useMemo(() => paper?.questions.map(q => ({ q, mark: markExamQuestion(q, answers[q.id] ?? "", manualMarks[q.id]) })) ?? [], [paper, answers, manualMarks]);
   const awarded = result.reduce((sum, item) => sum + item.mark, 0);
   const percent = totalMarks ? Math.round(awarded / totalMarks * 100) : 0;
   const verifiedBank = getVerifiedExamSimulatorBank(level, board, subject);
   const selectedTier = level === "GCSE" && usesGcseTier(subject) ? tier : "Not applicable";
   const eligibleBankQuestionCount = verifiedBank ? verifiedBank.questions.filter((q) => selectedTier === "Not applicable" || q.tier === "Not applicable" || q.tier === selectedTier).length : 0;
   const availableBankPapers = Math.min(2, Math.floor(eligibleBankQuestionCount / 50));
+  const availableFullMockBlueprints = level === "GCSE" && board === "AQA" ? subject === "Biology" ? [AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2] : subject === "Chemistry" ? [AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2] : subject === "Physics" ? [AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2] : [] : [];
+
+  function startBoardMockPaper(paperNumber: number) {
+    const blueprint = subject === "Biology" ? (paperNumber === 1 ? AQA_GCSE_BIOLOGY_PAPER_1 : AQA_GCSE_BIOLOGY_PAPER_2) : subject === "Chemistry" ? (paperNumber === 1 ? AQA_GCSE_CHEMISTRY_PAPER_1 : AQA_GCSE_CHEMISTRY_PAPER_2) : (paperNumber === 1 ? AQA_GCSE_PHYSICS_PAPER_1 : AQA_GCSE_PHYSICS_PAPER_2);
+    const next: Paper = {
+      id: [blueprint.id, Date.now()].join("-"),
+      level: "GCSE", board: "AQA", subject, tier: usesGcseTier(subject) ? tier : "Not applicable",
+      title: blueprint.title + " · Full mock exam", duration: blueprint.durationMinutes,
+      questions: blueprint.questions.map(q => ({ ...q, keywords: [], difficulty: "Mixed" })),
+      format: "full-mock", paperNumber: blueprint.paperNumber, specificationCode: blueprint.specificationCode,
+      topics: blueprint.topics, questionTypes: blueprint.questionTypes,
+    };
+    setPaper(next); setAnswers({}); setManualMarks({}); setRemainingSeconds(next.duration * 60); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
   function startPaper() {
     const next = makePaper(level, board, subject, level === "GCSE" ? (usesGcseTier(subject) ? tier : "Not applicable") : "A-level");
-    setPaper(next); setAnswers({}); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
+    setPaper(next); setAnswers({}); setManualMarks({}); setRemainingSeconds(next.duration * 60); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function startBoardPaper(paperNumber: number) {
     const next = makeBankPaper(level, board, subject, selectedTier, paperNumber);
     if (!next) return;
-    setPaper(next); setAnswers({}); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
+    setPaper(next); setAnswers({}); setManualMarks({}); setRemainingSeconds(next.duration * 60); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -278,7 +317,9 @@ export default function ExamSimulator() {
     const stored = savedPapers[id];
     if (!stored?.paper) return;
     setPaper(stored.paper);
+    setRemainingSeconds(Math.max(0, stored.remainingSeconds ?? stored.paper.duration * 60));
     setAnswers(stored.answers ?? {});
+    setManualMarks(stored.manualMarks ?? {});
     setSubmitted(stored.submitted ?? false);
     setShowCatalogue(false);
   }
@@ -289,13 +330,18 @@ export default function ExamSimulator() {
     const score = totalMarks ? Math.round(snapshot / totalMarks * 100) : 0;
     const next = {
       ...readSaved(),
-      [paper.id]: { paper, answers, submitted: true, awarded: snapshot, percent: score, submittedAt: new Date().toISOString() },
+      [paper.id]: { paper, answers, manualMarks, submitted: true, awarded: snapshot, percent: score, submittedAt: new Date().toISOString() },
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     setSavedPapers(next);
     setSubmitted(true);
+    setRemainingSeconds(0);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+
+  useEffect(() => {
+    if (paper && !submitted && remainingSeconds === 0) submitPaper();
+  }, [paper, submitted, remainingSeconds]);
 
   return (
     <div className="min-h-screen bg-[#F5F6F8] text-[#182230]">
@@ -310,9 +356,9 @@ export default function ExamSimulator() {
           <>
             <section className="grid gap-8 rounded-[28px] bg-[#102A43] px-6 py-9 text-white sm:px-10 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#D9EAF7]"><Sparkles size={14}/> EXAM PRACTICE, REIMAGINED</div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#D9EAF7]"><Sparkles size={14}/> EXAM PRACTICE & MOCK EXAMS</div>
                 <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">Prepare with purpose.<br/><span className="text-[#9CC7E8]">Practise like it matters.</span></h1>
-                <p className="mt-5 max-w-xl text-base leading-7 text-[#D3DFEA]">Choose your qualification, exam board and subject. Practise with original questions; verified specification-mapped banks are clearly identified, and other combinations are labelled as general practice.</p>
+                <p className="mt-5 max-w-xl text-base leading-7 text-[#D3DFEA]">Choose your qualification, exam board and subject. Sit timed mock exams where a complete board-structure paper is available, or build your skills with clearly labelled exam practice and revision papers.</p>
                 <div className="mt-6 flex flex-wrap gap-4 text-sm text-[#D3DFEA]"><span className="flex items-center gap-2"><CheckCircle2 size={16}/> GCSE & A-level</span><span className="flex items-center gap-2"><CheckCircle2 size={16}/> Your choice of paper</span><span className="flex items-center gap-2"><CheckCircle2 size={16}/> Progress saved locally</span></div>
               </div>
               <div className="rounded-2xl border border-white/15 bg-white/[0.07] p-5 sm:p-6">
@@ -350,6 +396,22 @@ export default function ExamSimulator() {
             <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_340px]">
               <div className="rounded-2xl border border-[#E1E6ED] bg-white p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-xl font-semibold">Available practice papers</h2><span className="text-xs text-[#718096]">No unlocks · choose freely</span></div>
+                {availableFullMockBlueprints.length > 0 && (
+                  <div className="mb-5">
+                    <div className="mb-3 flex flex-wrap items-center gap-2"><span className="rounded-full bg-[#173B5E] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Full mock exams</span><span className="text-xs text-[#54738E]">Original · AQA GCSE {subject} · Original specification-aligned practice · Mixed difficulty</span></div>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      {availableFullMockBlueprints.map(blueprint => (
+                        <article key={blueprint.id} className="rounded-2xl border-2 border-[#315D80] bg-[#F5F9FC] p-5">
+                          <h3 className="text-lg font-semibold">{blueprint.title} · Full mock exam</h3>
+                          <p className="mt-2 text-sm leading-6 text-[#526579]">A complete timed paper covering {blueprint.topics.join(", ").toLowerCase()}. Includes multiple-choice, structured, calculation, practical-method and extended-response questions.</p>
+                          <div className="mt-4 grid grid-cols-3 gap-2 border-y border-[#DCE6EE] py-3 text-sm"><div><div className="text-xs text-[#8190A0]">Questions</div><strong>{blueprint.questions.length}</strong></div><div><div className="text-xs text-[#8190A0]">Marks</div><strong>{blueprint.maximumMarks}</strong></div><div><div className="text-xs text-[#8190A0]">Time</div><strong>{blueprint.durationMinutes} min</strong></div></div>
+                          <button onClick={() => startBoardMockPaper(blueprint.paperNumber)} className="mt-4 w-full rounded-xl bg-[#173B5E] px-4 py-3 font-semibold text-white hover:bg-[#245477]">Start Paper {blueprint.paperNumber} mock <ArrowRight size={16} className="ml-1 inline"/></button>
+                        </article>
+                      ))}
+                    </div>
+                    <p className="mt-3 text-xs leading-5 text-[#718096]">These original papers follow the published AQA assessment outline for duration, total marks, topic coverage and broad question mix. They are mixed-difficulty practice, not tier-specific replicas, official AQA papers or official AQA mark schemes.</p>
+                  </div>
+                )}
                 {verifiedBank && availableBankPapers > 0 ? (
                   <>
                     <div className="mt-4 rounded-xl bg-[#EEF5FA] p-4 text-sm leading-6 text-[#315D80]">
@@ -386,17 +448,17 @@ export default function ExamSimulator() {
             <button onClick={()=>{setPaper(null);setShowCatalogue(true);}} className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[#526579] hover:text-[#102A43]"><ArrowLeft size={16}/> Back to paper library</button>
             <div className="rounded-2xl border border-[#DCE3EA] bg-white shadow-sm">
               <div className="border-b border-[#E1E6ED] px-6 py-6 sm:px-9">
-                <div className="flex flex-wrap items-center justify-between gap-3"><span className="text-xs font-bold uppercase tracking-[.16em] text-[#61758A]">Interactive Education · {paper.format === "board-bank-mcq" ? "Specification-mapped practice paper" : "General practice sampler"}</span><span className="flex items-center gap-1.5 text-xs font-semibold text-[#54738E]"><Save size={14}/>{saved ? "All changes saved" : "Saving…"}</span></div>
-                <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[#182230]">{paper.subject}</h1><p className="mt-1 text-[#526579]">{paper.level} · {paper.board}{paper.level === "GCSE" && paper.tier !== "Not applicable" ? " · " + paper.tier + " tier" : ""} · {paper.title}</p>{paper.specificationCode && <p className="mt-1 text-xs text-[#8190A0]">Specification {paper.specificationCode} · Original, independently written practice questions</p>}
-                <div className="mt-5 grid grid-cols-3 gap-3 border-y border-[#E7EBF0] py-4 text-sm"><div><span className="block text-xs text-[#8190A0]">Suggested time</span><strong>{paper.duration} minutes</strong></div><div><span className="block text-xs text-[#8190A0]">Maximum mark</span><strong>{totalMarks} marks</strong></div><div><span className="block text-xs text-[#8190A0]">Questions</span><strong>{paper.questions.length}</strong></div></div>
-                <p className="mt-4 text-sm leading-6 text-[#65758A]">{paper.format === "board-bank-mcq" ? "Select one answer for each question. These original multiple-choice revision sets use questions mapped to the selected specification; they are not complete replicas of the exam board\u2019s written examination format." : "Answer every question in the spaces provided. Show your working where appropriate. You may leave and return later; your answers are saved automatically in this browser."}</p>
+                <div className="flex flex-wrap items-center justify-between gap-3"><span className="text-xs font-bold uppercase tracking-[.16em] text-[#61758A]">Interactive Education · {paper.format === "full-mock" ? "Independent board-format mock exam" : paper.format === "board-bank-mcq" ? "Specification-mapped practice paper" : "General practice sampler"}</span><span className="flex items-center gap-1.5 text-xs font-semibold text-[#54738E]"><Save size={14}/>{saved ? "All changes saved" : "Saving…"}</span></div>
+                <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[#182230]">{paper.subject}</h1><p className="mt-1 text-[#526579]">{paper.level} · {paper.board}{paper.level === "GCSE" && paper.tier !== "Not applicable" ? " · " + paper.tier + " tier" : ""} · {paper.title}</p>{paper.specificationCode && <p className="mt-1 text-xs text-[#8190A0]">Specification {paper.specificationCode} · Original, independently written practice questions</p>}{paper.format === "full-mock" && paper.topics && <p className="mt-2 text-xs leading-5 text-[#65758A]">Paper coverage: {paper.topics.join(" · ")}. Question mix: {paper.questionTypes?.join(" · ")}.</p>}
+                <div className="mt-5 grid grid-cols-2 gap-3 border-y border-[#E7EBF0] py-4 text-sm sm:grid-cols-4"><div><span className="block text-xs text-[#8190A0]">Suggested time</span><strong>{paper.duration} minutes</strong></div><div><span className="block text-xs text-[#8190A0]">Maximum mark</span><strong>{totalMarks} marks</strong></div><div><span className="block text-xs text-[#8190A0]">Questions</span><strong>{paper.questions.length}</strong></div><div><span className="block text-xs text-[#8190A0]">Time remaining</span><strong className={remainingSeconds < 300 ? "text-red-600 tabular-nums" : "tabular-nums"}>{String(Math.floor(remainingSeconds/3600)).padStart(2,"0")}:{String(Math.floor((remainingSeconds%3600)/60)).padStart(2,"0")}:{String(remainingSeconds%60).padStart(2,"0")}</strong></div></div>
+                <p className="mt-4 text-sm leading-6 text-[#65758A]">{paper.format === "board-bank-mcq" ? "Select one answer for each question. These original multiple-choice revision sets use questions mapped to the selected specification; they are not complete replicas of the exam board\u2019s written examination format." : paper.format === "full-mock" ? "Answer all questions. This independently written mock follows the published assessment outline for AQA GCSE Biology 8461 Paper 1: topics 1–4, 105 minutes, 100 marks and a mix of multiple-choice, structured, short-answer and open-response questions. It is not an official AQA paper." : "Answer every question in the spaces provided. Show your working where appropriate. You may leave and return later; your answers are saved automatically in this browser."}</p>
               </div>
-              <div className="space-y-7 px-6 py-7 sm:px-9">{paper.questions.map((q,index)=>{const mark = estimateMark(q,answers[q.id]??"");return <article key={q.id} className="border-b border-[#E7EBF0] pb-7 last:border-0"><div className="flex items-start justify-between gap-4"><div><div className="text-xs font-bold uppercase tracking-wider text-[#8190A0]">Question {index+1}{q.difficulty ? " · " + q.difficulty : ""}</div><h2 className="mt-1 text-lg font-semibold">{q.title}</h2></div><span className="shrink-0 rounded-lg bg-[#F0F3F6] px-3 py-1.5 text-sm font-semibold text-[#526579]">{q.marks} marks</span></div><p className="mt-4 whitespace-pre-line leading-7 text-[#27384A]">{q.prompt}</p>{q.type === "mcq" ? (
-                  <fieldset className="mt-4 space-y-2"><legend className="mb-2 text-sm font-semibold text-[#526579]">Choose one answer</legend>{q.options?.map((option,optionIndex)=><label key={optionIndex} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm leading-6 transition ${answers[q.id]===String(optionIndex)?"border-[#527DA0] bg-[#EEF5FA]":"border-[#DCE3EA] bg-white hover:bg-[#F8FAFC]"}`}><input type="radio" name={q.id} value={optionIndex} checked={answers[q.id]===String(optionIndex)} onChange={()=>setAnswers(prev=>({...prev,[q.id]:String(optionIndex)}))} className="mt-1 accent-[#173B5E]"/><span>{String.fromCharCode(65+optionIndex)}. {option}</span></label>)}</fieldset>
-                ) : <label className="mt-4 block text-sm font-semibold text-[#526579]">Your answer<textarea value={answers[q.id]??""} onChange={e=>setAnswers(prev=>({...prev,[q.id]:e.target.value}))} rows={q.type==="long"?6:3} placeholder="Write your answer here…" className="mt-2 w-full resize-y rounded-xl border border-[#DCE3EA] bg-[#FCFDFE] p-4 text-[15px] font-normal leading-7 text-[#182230] outline-none transition focus:border-[#527DA0] focus:ring-2 focus:ring-[#D8E7F2]"/> </label>}{submitted&&<div className="mt-3 rounded-xl bg-[#F2F7FA] p-4"><div className="font-semibold text-[#315D80]">Indicative feedback · {mark}/{q.marks} marks</div>{q.type === "mcq" ? <><p className="mt-2 text-sm leading-6 text-[#526579]"><strong>Correct answer:</strong> {q.options?.[q.correctAnswerIndex ?? 0]}</p><p className="mt-2 text-sm leading-6 text-[#526579]">{q.guidance}</p><p className="mt-2 text-xs text-[#718096]">This item is automatically marked against its stored answer and explanation.</p></> : <><p className="mt-2 text-sm leading-6 text-[#526579]">{q.guidance}</p><p className="mt-2 text-xs text-[#718096]">Automated keyword-based estimate only. This is not examiner marking and may not reflect the full quality of your answer.</p></>}</div>}<button onClick={()=>setShowGuidance(prev=>({...prev,[q.id]:!prev[q.id]}))} className="mt-3 text-sm font-semibold text-[#315D80] hover:underline">{showGuidance[q.id]?"Hide":"Show"} answer guidance</button>{showGuidance[q.id]&&<p className="mt-2 rounded-lg bg-[#F7F9FB] p-3 text-sm leading-6 text-[#65758A]">{q.guidance}</p>}</article>})}</div>
-              <div className="border-t border-[#E1E6ED] bg-[#F8FAFC] px-6 py-6 sm:px-9"><div className="flex flex-wrap items-center justify-between gap-3"><div><div className="font-semibold">Paper progress</div><p className="mt-1 text-sm text-[#65758A]">{answeredCount} of {paper.questions.length} questions attempted · {saved?"Saved":"Saving changes"}</p></div><button onClick={submitPaper} className="rounded-xl bg-[#173B5E] px-5 py-3 font-semibold text-white transition hover:bg-[#245477]">Submit for feedback</button></div>{submitted&&<div className="mt-5 rounded-xl border border-[#DCE3EA] bg-white p-5"><div className="text-xs font-bold uppercase tracking-wider text-[#718096]">Indicative practice result</div><div className="mt-2 flex flex-wrap items-end gap-2"><span className="text-4xl font-semibold text-[#173B5E]">{awarded}/{totalMarks}</span><span className="pb-1 text-[#65758A]">· {percent}% estimated score</span></div><p className="mt-3 text-sm leading-6 text-[#526579]">Use this as a prompt to review your responses, not as a predicted GCSE or A-level grade. Extended responses require human judgement and the estimate does not replace an examiner or teacher.</p><button onClick={()=>{setPaper(null);setSubmitted(false);setShowCatalogue(true);}} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#315D80]">Choose another paper <ArrowRight size={15}/></button></div>}</div>
+              <div className="border-b border-[#E7EBF0] bg-[#F8FAFC] px-6 py-3 sm:px-9"><div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#65758A]"><span>Exam practice · Work independently and keep an eye on the clock.</span><span>{answeredCount}/{paper.questions.length} answered</span></div><div className="mt-2 flex flex-wrap gap-1.5">{paper.questions.map((q,index)=><button key={q.id} type="button" onClick={()=>document.getElementById("exam-question-"+q.id)?.scrollIntoView({behavior:"smooth",block:"start"})} aria-label={"Go to question "+(index+1)} className={"grid h-8 w-8 place-items-center rounded-lg border text-xs font-semibold "+((answers[q.id]??"").trim()?"border-[#315D80] bg-[#315D80] text-white":"border-[#DCE3EA] bg-white text-[#526579]")}>{index+1}</button>)}</div></div><div className="space-y-7 px-6 py-7 sm:px-9">{paper.questions.map((q,index)=>{const mark = markExamQuestion(q, answers[q.id] ?? "", manualMarks[q.id]);return <article id={"exam-question-"+q.id} key={q.id} className="scroll-mt-6 border-b border-[#E7EBF0] pb-7 last:border-0"><div className="flex items-start justify-between gap-4"><div><div className="text-xs font-bold uppercase tracking-wider text-[#8190A0]">Question {index+1}{q.difficulty ? " · " + q.difficulty : ""}</div><h2 className="mt-1 text-lg font-semibold">{q.title}</h2></div><span className="shrink-0 rounded-lg bg-[#F0F3F6] px-3 py-1.5 text-sm font-semibold text-[#526579]">{q.marks} marks</span></div><p className="mt-4 whitespace-pre-line leading-7 text-[#27384A]">{q.prompt}</p>{q.type === "mcq" ? (
+                  <fieldset className="mt-4 space-y-2"><legend className="mb-2 text-sm font-semibold text-[#526579]">Choose one answer</legend>{q.options?.map((option,optionIndex)=><label key={optionIndex} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm leading-6 transition ${answers[q.id]===String(optionIndex)?"border-[#527DA0] bg-[#EEF5FA]":"border-[#DCE3EA] bg-white hover:bg-[#F8FAFC]"}`}><input type="radio" disabled={submitted} name={q.id} value={optionIndex} checked={answers[q.id]===String(optionIndex)} onChange={()=>setAnswers(prev=>({...prev,[q.id]:String(optionIndex)}))} className="mt-1 accent-[#173B5E]"/><span>{String.fromCharCode(65+optionIndex)}. {option}</span></label>)}</fieldset>
+                ) : <label className="mt-4 block text-sm font-semibold text-[#526579]">Your answer<textarea disabled={submitted} value={answers[q.id]??""} onChange={e=>setAnswers(prev=>({...prev,[q.id]:e.target.value}))} rows={q.type==="long"?6:3} placeholder="Write your answer here…" className="mt-2 w-full resize-y rounded-xl border border-[#DCE3EA] bg-[#FCFDFE] p-4 text-[15px] font-normal leading-7 text-[#182230] outline-none transition focus:border-[#527DA0] focus:ring-2 focus:ring-[#D8E7F2]"/> </label>}{submitted&&q.type !== "mcq" && <label className="mt-3 flex max-w-sm items-center gap-3 rounded-xl border border-[#DCE3EA] bg-[#F8FAFC] p-3 text-sm font-semibold text-[#526579]">Self-awarded mark <input type="number" min={0} max={q.marks} step={1} value={manualMarks[q.id] ?? 0} onChange={e=>setManualMarks(prev=>({...prev,[q.id]:Math.max(0,Math.min(q.marks,Math.floor(Number(e.target.value)||0)))}))} className="w-20 rounded-lg border border-[#DCE3EA] bg-white px-2 py-1.5 text-center text-base text-[#182230]"/> <span className="font-normal text-[#8190A0]">/ {q.marks}</span></label>}{submitted&&<div className="mt-3 rounded-xl bg-[#F2F7FA] p-4"><div className="font-semibold text-[#315D80]">{q.type === "mcq" ? "Automatically marked" : "Self-assessed"} · {mark}/{q.marks} marks</div>{q.type === "mcq" ? <><p className="mt-2 text-sm leading-6 text-[#526579]"><strong>Correct answer:</strong> {q.options?.[q.correctAnswerIndex ?? 0]}</p><p className="mt-2 text-sm leading-6 text-[#526579]">{q.guidance}</p><p className="mt-2 text-xs text-[#718096]">This item is automatically marked against its stored answer and explanation.</p></> : <><p className="mt-2 text-sm leading-6 text-[#526579]">{q.guidance}</p><p className="mt-2 text-xs text-[#718096]">Compare your response with the guidance, then award yourself marks honestly. This is not examiner marking.</p></>}</div>}{(submitted || paper.format !== "full-mock") && <button onClick={()=>setShowGuidance(prev=>({...prev,[q.id]:!prev[q.id]}))} className="mt-3 text-sm font-semibold text-[#315D80] hover:underline">{showGuidance[q.id]?"Hide":"Show"} answer guidance</button>}{showGuidance[q.id]&&<p className="mt-2 rounded-lg bg-[#F7F9FB] p-3 text-sm leading-6 text-[#65758A]">{q.guidance}</p>}</article>})}</div>
+              <div className="border-t border-[#E1E6ED] bg-[#F8FAFC] px-6 py-6 sm:px-9"><div className="flex flex-wrap items-center justify-between gap-3"><div><div className="font-semibold">Paper progress</div><p className="mt-1 text-sm text-[#65758A]">{answeredCount} of {paper.questions.length} questions attempted · {saved?"Saved":"Saving changes"}</p></div><button onClick={submitPaper} className="rounded-xl bg-[#173B5E] px-5 py-3 font-semibold text-white transition hover:bg-[#245477]">{paper.format === "full-mock" ? "Finish exam & submit" : "Submit for feedback"}</button></div>{submitted&&<div className="mt-5 rounded-xl border border-[#DCE3EA] bg-white p-5"><div className="text-xs font-bold uppercase tracking-wider text-[#718096]">Indicative practice result</div><div className="mt-2 flex flex-wrap items-end gap-2"><span className="text-4xl font-semibold text-[#173B5E]">{awarded}/{totalMarks}</span><span className="pb-1 text-[#65758A]">· {percent}% self-assessed score</span></div><p className="mt-3 text-sm leading-6 text-[#526579]">Use this as a prompt to review your responses, not as a predicted GCSE or A-level grade. Written responses are self-marked against the guidance shown for each question; this does not replace examiner or teacher marking.</p><button onClick={()=>{setPaper(null);setSubmitted(false);setShowCatalogue(true);}} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#315D80]">Choose another paper <ArrowRight size={15}/></button></div>}</div>
             </div>
-            <p className="mt-4 text-center text-xs leading-5 text-[#8190A0]">{BOARD_NOTES[paper.board]}. This independently produced resource is not affiliated with or endorsed by {paper.board}. {paper.format === "board-bank-mcq" ? "The question bank is specification-mapped, but this is a multiple-choice revision format rather than an official paper structure." : "This sampler is not calibrated to the selected board."}</p>
+            <p className="mt-4 text-center text-xs leading-5 text-[#8190A0]">{BOARD_NOTES[paper.board]}. This independently produced resource is not affiliated with or endorsed by {paper.board}. {paper.format === "full-mock" ? "Independent original mock exam aligned to the published assessment outline. Not affiliated with or endorsed by AQA; indicative written-answer guidance is not an official mark scheme." : paper.format === "board-bank-mcq" ? "The question bank is specification-mapped, but this is a multiple-choice revision format rather than an official paper structure." : "This sampler is not calibrated to the selected board."}</p>
           </div>
         )}
       </main>
