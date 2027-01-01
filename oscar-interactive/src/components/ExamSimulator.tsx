@@ -405,7 +405,7 @@ export default function ExamSimulator() {
                           <h3 className="text-lg font-semibold">{blueprint.title} · Full mock exam</h3>
                           <p className="mt-2 text-sm leading-6 text-[#526579]">A complete timed paper covering {blueprint.topics.join(", ").toLowerCase()}. Includes multiple-choice, structured, calculation, practical-method and extended-response questions.</p>
                           <div className="mt-4 grid grid-cols-3 gap-2 border-y border-[#DCE6EE] py-3 text-sm"><div><div className="text-xs text-[#8190A0]">Questions</div><strong>{blueprint.questions.length}</strong></div><div><div className="text-xs text-[#8190A0]">Marks</div><strong>{blueprint.maximumMarks}</strong></div><div><div className="text-xs text-[#8190A0]">Time</div><strong>{blueprint.durationMinutes} min</strong></div></div>
-                          <button onClick={() => startBoardMockPaper(blueprint.paperNumber)} className="mt-4 w-full rounded-xl bg-[#173B5E] px-4 py-3 font-semibold text-white hover:bg-[#245477]">Start Paper {blueprint.paperNumber} mock <ArrowRight size={16} className="ml-1 inline"/></button>
+                          <button aria-label={"Start AQA GCSE " + subject + " Paper " + blueprint.paperNumber + " mock exam"} onClick={() => startBoardMockPaper(blueprint.paperNumber)} className="mt-4 w-full rounded-xl bg-[#173B5E] px-4 py-3 font-semibold text-white hover:bg-[#245477]">Start Paper {blueprint.paperNumber} mock <ArrowRight size={16} className="ml-1 inline"/></button>
                         </article>
                       ))}
                     </div>
