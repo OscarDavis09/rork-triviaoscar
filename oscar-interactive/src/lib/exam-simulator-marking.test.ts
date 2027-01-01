@@ -9,7 +9,13 @@ describe("Exam Simulator written-response marking", () => {
     expect(markExamQuestion(question, "")).toBe(0);
   });
 
-  it("awards the configured mark value for a correct multi-mark objective item", () => {\n    const question = { id: "mcq-2", marks: 3, type: "mcq", correctAnswerIndex: 0 };\n    expect(markExamQuestion(question, "0")).toBe(3);\n    expect(markExamQuestion(question, "1")).toBe(0);\n  });\n\n  it("never guesses written marks from keywords or answer length", () => {
+  it("awards the configured mark value for a correct multi-mark objective item", () => {
+    const question = { id: "mcq-2", marks: 3, type: "mcq", correctAnswerIndex: 0 };
+    expect(markExamQuestion(question, "0")).toBe(3);
+    expect(markExamQuestion(question, "1")).toBe(0);
+  });
+
+  it("never guesses written marks from keywords or answer length", () => {
     const question = { id: "essay-1", marks: 12, type: "long" };
     expect(markExamQuestion(question, "A detailed answer containing many relevant words")).toBe(0);
     expect(markExamQuestion(question, "A short answer", 7)).toBe(7);
