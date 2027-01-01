@@ -280,17 +280,13 @@ export default function ExamSimulator() {
   // the interval so the final tick uses the latest answers and self-assessments.
   useEffect(() => {
     if (!paper || submitted || remainingSeconds !== 0) return;
-    const snapshot = paper.questions.reduce((sum, question) =>
-      sum + markExamQuestion(question, answers[question.id] ?? "", manualMarks[question.id]), 0);
-    const assessed = paper.questions.reduce((sum, question) =>
-      sum + (question.type === "mcq" || !(answers[question.id] ?? "").trim() || manualMarks[question.id] !== undefined ? question.marks : 0), 0);
+    const score = markExamPaper(paper.questions, answers, manualMarks);
     const next = {
       ...readSaved(),
       [paper.id]: {
-        paper, answers, manualMarks, submitted: true, awarded: snapshot,
-        percent: assessed === paper.questions.reduce((sum, question) => sum + question.marks, 0)
-          ? Math.round(snapshot / assessed * 100) : undefined,
-        assessedMaximum: assessed, submittedAt: new Date().toISOString(),
+        paper, answers, manualMarks, submitted: true, awarded: score.awarded,
+        percent: score.percentage ?? undefined,
+        assessedMaximum: score.assessedMaximum, submittedAt: new Date().toISOString(),
         remainingSeconds: 0,
       },
     };
@@ -299,12 +295,15 @@ export default function ExamSimulator() {
     setSubmitted(true);
   }, [paper, submitted, remainingSeconds, answers, manualMarks]);
 
-  const totalMarks = paper?.questions.reduce((sum, q) => sum + q.marks, 0) ?? 0;
+  const score = useMemo(
+    () => paper ? markExamPaper(paper.questions, answers, manualMarks) : { awarded: 0, maximum: 0, assessedMaximum: 0, percentage: null },
+    [paper, answers, manualMarks],
+  );
+  const totalMarks = score.maximum;
   const answeredCount = paper?.questions.filter(q => (answers[q.id] ?? "").trim().length > 0).length ?? 0;
-  const result = useMemo(() => paper?.questions.map(q => ({ q, mark: markExamQuestion(q, answers[q.id] ?? "", manualMarks[q.id]) })) ?? [], [paper, answers, manualMarks]);
-  const awarded = result.reduce((sum, item) => sum + item.mark, 0);
-  const assessedMaximum = result.reduce((sum, item) => sum + (item.q.type === "mcq" || !(answers[item.q.id] ?? "").trim() || manualMarks[item.q.id] !== undefined ? item.q.marks : 0), 0);
-  const percent = totalMarks > 0 && assessedMaximum === totalMarks ? Math.round(awarded / totalMarks * 100) : null;
+  const awarded = score.awarded;
+  const assessedMaximum = score.assessedMaximum;
+  const percent = score.percentage;
   const verifiedBank = getVerifiedExamSimulatorBank(level, board, subject);
   const selectedTier = level === "GCSE" && usesGcseTier(subject) ? tier : "Not applicable";
   const eligibleBankQuestionCount = verifiedBank ? verifiedBank.questions.filter((q) => selectedTier === "Not applicable" || q.tier === "Not applicable" || q.tier === selectedTier).length : 0;
@@ -351,11 +350,10 @@ export default function ExamSimulator() {
 
   function submitPaper() {
     if (!paper) return;
-    const snapshot = result.reduce((sum, item) => sum + item.mark, 0);
-    const score = totalMarks ? Math.round(snapshot / totalMarks * 100) : 0;
+    const score = markExamPaper(paper.questions, answers, manualMarks);
     const next = {
       ...readSaved(),
-      [paper.id]: { paper, answers, manualMarks, submitted: true, awarded: snapshot, percent: assessedMaximum === totalMarks ? score : undefined, assessedMaximum, submittedAt: new Date().toISOString() },
+      [paper.id]: { paper, answers, manualMarks, submitted: true, awarded: score.awarded, percent: score.percentage ?? undefined, assessedMaximum: score.assessedMaximum, submittedAt: new Date().toISOString() },
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     setSavedPapers(next);
