@@ -28,6 +28,6 @@ jobs:
           cache: npm
           cache-dependency-path: oscar-interactive/package-lock.json
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --legacy-peer-deps
       - name: Run tests, production build and TypeScript checks
         run: npm run build
