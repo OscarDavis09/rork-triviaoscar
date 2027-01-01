@@ -48,3 +48,12 @@ export function countWords(value: string): number {
 export function getRemainingExamSeconds(deadlineAt: number, now: number): number {
   return Math.max(0, Math.ceil((deadlineAt - now) / 1000));
 }
+
+export type WrittenAssessmentStatus = "unanswered" | "awaiting-self-assessment" | "self-assessed";
+
+/** Describe written-response assessment accurately, including unanswered questions. */
+export function getWrittenAssessmentStatus(answer: string, selfAwardedMark?: number): WrittenAssessmentStatus {
+  if (!answer.trim()) return "unanswered";
+  if (selfAwardedMark === undefined || !Number.isFinite(selfAwardedMark)) return "awaiting-self-assessment";
+  return "self-assessed";
+}
