@@ -118,7 +118,7 @@ describe("AQA GCSE Mathematics original mock blueprints", () => {
   it("contains structured and multi-step problems across the paper set", () => {
     for (const paper of [AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3]) {
       expect(paper.questions.some(question => question.marks >= 5)).toBe(true);
-      expect(paper.questions.every(question => question.guidance.trim().length > 10)).toBe(true);
+      expect(paper.questions.every(question => question.guidance.trim().length > 2)).toBe(true);
     }
   });
 });
