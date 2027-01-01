@@ -22,11 +22,17 @@ export function markExamPaper(
   questions: MarkableExamQuestion[],
   answers: Record<string, string>,
   selfAwardedMarks: Record<string, number> = {},
-): { awarded: number; maximum: number; percentage: number } {
+): { awarded: number; maximum: number; assessedMaximum: number; percentage: number | null } {
   const maximum = questions.reduce((total, question) => total + question.marks, 0);
   const awarded = questions.reduce(
     (total, question) => total + markExamQuestion(question, answers[question.id] ?? "", selfAwardedMarks[question.id]),
     0,
   );
-  return { awarded, maximum, percentage: maximum ? Math.round((awarded / maximum) * 100) : 0 };
+  const assessedMaximum = questions.reduce((total, question) => {
+    const answer = answers[question.id] ?? "";
+    const assessed = question.type === "mcq" || !answer.trim() || selfAwardedMarks[question.id] !== undefined;
+    return total + (assessed ? question.marks : 0);
+  }, 0);
+  const percentage = maximum > 0 && assessedMaximum === maximum ? Math.round((awarded / maximum) * 100) : null;
+  return { awarded, maximum, assessedMaximum, percentage };
 }
