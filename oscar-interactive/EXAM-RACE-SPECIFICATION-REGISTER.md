@@ -607,3 +607,14 @@ Official route references:
 - Pearson Edexcel A-level Biology A 9BN0: https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/biology-a-2015.html
 - Pearson Edexcel A-level Biology B 9BI0: https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/biology-b-2015.html
 
+
+## Follow-up content QA — 1 January 2027
+
+- The AQA GCSE Maths 8300, Pearson Edexcel GCSE Maths 1MA1 and OCR GCSE Maths J560 generators each create 40 question families with 10 variants per family. Their previous every-fourth-question sampler selected only 10 families because the draft data is variant-major. This has been replaced with a balanced sample of 100 questions covering all 40 families (20 families contribute three questions and 20 contribute two). Automated tests now assert all 40 families are present.
+- Existing sparse editor changes for those three maths banks are migrated by stable question ID before the new question order is used, so saved edits are not silently attached to a different question.
+- OCR GCSE English Language J351 now passes automated structural checks for 100 unique stems, four distinct options, valid answer indices, explanations and bank metadata. This does not replace extended writing or full unseen-source paper practice.
+- WJEC GCSE English Language 3700QS and English Literature 3720QS remain available only as legacy-course practice and are explicitly labelled **LEGACY** in the game. They must not be confused with the combined 3750/3755 qualifications for newer cohorts.
+- WJEC GCSE Biology 3400QS, Chemistry 3410QS and Physics 3420QS remain available as theory practice. The game labels them **THEORY ONLY** because the updated specifications add a Unit 3 scientific-enquiry/practical assessment for teaching from September 2026, which these question banks do not yet cover.
+- The common bank checks are structural and metadata checks. They do not, by themselves, prove every subject fact or calculation has been independently reviewed by a subject specialist. The interface now describes released content as original board-specific practice questions, not as official or expert-certified exam-board questions.
+
+The production-branch validation on 1 January 2027 completed successfully: 68 test files and 288 tests passed, the production build succeeded, and TypeScript completed without errors. This is a software/content-structure check, not a claim of independent subject-expert sign-off.
