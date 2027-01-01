@@ -289,7 +289,9 @@ export default function ExamSimulator() {
   const availableFullMockBlueprints = level === "GCSE" && board === "AQA" ? (AQA_GCSE_FULL_MOCKS[subject] ?? []) : [];
 
   function startBoardMockPaper(paperNumber: number) {
-    const blueprint = availableFullMockBlueprints.find(candidate => candidate.paperNumber === paperNumber);\n    if (!blueprint) return;\n    const next: Paper = {
+    const blueprint = availableFullMockBlueprints.find(candidate => candidate.paperNumber === paperNumber);
+    if (!blueprint) return;
+    const next: Paper = {
       id: [blueprint.id, Date.now()].join("-"),
       level: "GCSE", board: "AQA", subject, tier: subject === "Mathematics" ? "Not applicable" : usesGcseTier(subject) ? tier : "Not applicable",
       title: blueprint.title + " · Full mock exam", duration: blueprint.durationMinutes,
