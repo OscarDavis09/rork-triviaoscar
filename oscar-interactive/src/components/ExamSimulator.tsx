@@ -313,6 +313,10 @@ export default function ExamSimulator() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  useEffect(() => {
+    if (paper && !submitted && remainingSeconds === 0) submitPaper();
+  }, [paper, submitted, remainingSeconds]);
+
   return (
     <div className="min-h-screen bg-[#F5F6F8] text-[#182230]">
       <header className="border-b border-[#E1E6ED] bg-white">
