@@ -308,7 +308,7 @@ export default function ExamSimulator() {
   function startBoardPaper(paperNumber: number) {
     const next = makeBankPaper(level, board, subject, selectedTier, paperNumber);
     if (!next) return;
-    setPaper(next); setAnswers({}); setManualMarks({}); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
+    setPaper(next); setAnswers({}); setManualMarks({}); setRemainingSeconds(next.duration * 60); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
