@@ -246,6 +246,7 @@ function makePaper(level: Level, board: Board, subject: Subject, tier: string): 
 }
 function estimateMark(q: Question, answer: string): number {
   if (!answer.trim()) return 0;
+  if (q.type === "mcq") return Number(answer) === q.correctAnswerIndex ? 1 : 0;
   const lower = answer.toLowerCase();
   const hits = q.keywords.filter((word) => lower.includes(word.toLowerCase())).length;
   if (q.type === "calculation") return Math.min(q.marks, hits >= 2 ? q.marks : hits);
@@ -284,12 +285,21 @@ export default function ExamSimulator() {
   const result = useMemo(() => paper?.questions.map(q => ({ q, mark: estimateMark(q, answers[q.id] ?? "") })) ?? [], [paper, answers]);
   const awarded = result.reduce((sum, item) => sum + item.mark, 0);
   const percent = totalMarks ? Math.round(awarded / totalMarks * 100) : 0;
+  const verifiedBank = getVerifiedBank(level, board, subject);
+  const selectedTier = level === "GCSE" && usesGcseTier(subject) ? tier : "Not applicable";
 
   function startPaper() {
     const next = makePaper(level, board, subject, level === "GCSE" ? (usesGcseTier(subject) ? tier : "Not applicable") : "A-level");
     setPaper(next); setAnswers({}); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+  function startBoardPaper(paperNumber: number) {
+    const next = makeBankPaper(level, board, subject, selectedTier, paperNumber);
+    if (!next) return;
+    setPaper(next); setAnswers({}); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function resumePaper(id: string) {
     const stored = savedPapers[id];
     if (!stored?.paper) return;
@@ -366,12 +376,33 @@ export default function ExamSimulator() {
             <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_340px]">
               <div className="rounded-2xl border border-[#E1E6ED] bg-white p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-xl font-semibold">Available practice papers</h2><span className="text-xs text-[#718096]">No unlocks · choose freely</span></div>
-                <div className="mt-4 rounded-xl border border-[#DCE3EA] p-5">
-                  <div className="flex flex-wrap items-start justify-between gap-3"><div><div className="text-xs font-bold uppercase tracking-wider text-[#54738E]">Original practice · Set 01</div><h3 className="mt-2 text-lg font-semibold">{subject} · Core knowledge check</h3><p className="mt-1 text-sm text-[#65758A]">A short sampler drawn from the current question bank. Not a full-length mock examination.</p></div><span className="rounded-full bg-[#EEF5FA] px-3 py-1 text-xs font-semibold text-[#315D80]">Available now</span></div>
-                  <div className="mt-4 grid grid-cols-3 gap-3 border-y border-[#E7EBF0] py-3 text-sm"><div><div className="text-xs text-[#8190A0]">Questions</div><strong>{QUESTION_SETS[subject][level === "GCSE" ? "gcse" : "alevel"].length}</strong></div><div><div className="text-xs text-[#8190A0]">Marks</div><strong>{QUESTION_SETS[subject][level === "GCSE" ? "gcse" : "alevel"].reduce((n,q)=>n+q.marks,0)}</strong></div><div><div className="text-xs text-[#8190A0]">Format</div><strong>Short practice</strong></div></div>
-                  <button onClick={startPaper} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#173B5E] px-5 py-3 font-semibold text-white hover:bg-[#245477]">Start this paper <ArrowRight size={16}/></button>
-                </div>
-                <div className="mt-4 rounded-xl border border-dashed border-[#DCE3EA] p-5"><h3 className="font-semibold">More full-length papers are being developed</h3><p className="mt-1 text-sm leading-6 text-[#65758A]">We are not listing placeholder papers as if they were ready. Each additional paper needs its own question set, mark scheme and specification review before it is made available.</p></div>
+                {verifiedBank ? (
+                  <>
+                    <div className="mt-4 rounded-xl bg-[#EEF5FA] p-4 text-sm leading-6 text-[#315D80]">
+                      <strong>Verified question bank · {verifiedBank.specificationCode}</strong>
+                      <p className="mt-1">These original questions are mapped to the selected specification and have passed the bank's completeness checks. The papers below are multiple-choice revision papers, not replicas of official examination papers or full-format mocks.</p>
+                    </div>
+                    <div className="mt-4 grid gap-3 md:grid-cols-3">
+                      {[1,2,3].map((number) => (
+                        <article key={number} className="rounded-xl border border-[#DCE3EA] p-5">
+                          <div className="text-xs font-bold uppercase tracking-wider text-[#54738E]">Original practice · Paper {number}</div>
+                          <h3 className="mt-2 font-semibold">{subject} · Paper {number}</h3>
+                          <p className="mt-1 text-sm text-[#65758A]">A fresh selection of questions from the verified {verifiedBank.specificationCode} bank.</p>
+                          <div className="mt-4 space-y-1 border-y border-[#E7EBF0] py-3 text-sm"><div className="flex justify-between"><span className="text-[#8190A0]">Questions</span><strong>30</strong></div><div className="flex justify-between"><span className="text-[#8190A0]">Marks</span><strong>30</strong></div><div className="flex justify-between"><span className="text-[#8190A0]">Suggested time</span><strong>45 min</strong></div></div>
+                          <button onClick={() => startBoardPaper(number)} className="mt-4 w-full rounded-xl bg-[#173B5E] px-4 py-3 text-sm font-semibold text-white hover:bg-[#245477]">Start paper {number}</button>
+                        </article>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <div className="mt-4 rounded-xl border border-[#DCE3EA] p-5">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#54738E]">General practice sampler</div>
+                    <h3 className="mt-2 text-lg font-semibold">{subject} · Topic sampler</h3>
+                    <p className="mt-1 text-sm leading-6 text-[#65758A]">There is not yet a validated question bank for this exact board, qualification and subject combination. This short sampler uses original general questions and must not be treated as board-specific or a full mock examination.</p>
+                    <div className="mt-4 grid grid-cols-3 gap-3 border-y border-[#E7EBF0] py-3 text-sm"><div><div className="text-xs text-[#8190A0]">Questions</div><strong>{QUESTION_SETS[subject][level === "GCSE" ? "gcse" : "alevel"].length}</strong></div><div><div className="text-xs text-[#8190A0]">Marks</div><strong>{QUESTION_SETS[subject][level === "GCSE" ? "gcse" : "alevel"].reduce((n,q)=>n+q.marks,0)}</strong></div><div><div className="text-xs text-[#8190A0]">Format</div><strong>Short practice</strong></div></div>
+                    <button onClick={startPaper} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#173B5E] px-5 py-3 font-semibold text-white hover:bg-[#245477]">Start general sampler <ArrowRight size={16}/></button>
+                  </div>
+                )}
               </div>
               <aside className="rounded-2xl border border-[#E1E6ED] bg-white p-6"><h2 className="font-semibold">Your paper history</h2><p className="mt-1 text-sm text-[#65758A]">Submitted scores are saved in this browser.</p><div className="mt-4 space-y-3">{Object.entries(savedPapers).filter(([,v])=>v.paper?.level===level&&v.paper?.board===board&&v.paper?.subject===subject&&v.submitted).length===0?<p className="rounded-lg bg-[#F5F7FA] p-3 text-sm text-[#718096]">No submitted results for this selection yet.</p>:Object.entries(savedPapers).filter(([,v])=>v.paper?.level===level&&v.paper?.board===board&&v.paper?.subject===subject&&v.submitted).map(([id,v])=><div key={id} className="rounded-xl border border-[#E7EBF0] p-3"><div className="flex items-center justify-between gap-2"><strong className="text-sm">{v.paper.title}</strong><span className="text-sm font-bold text-[#315D80]">{v.awarded ?? 0}/{v.paper.questions.reduce((n,q)=>n+q.marks,0)}</span></div><div className="mt-1 text-xs text-[#8190A0]">{v.percent ?? 0}% · {v.submittedAt ? new Date(v.submittedAt).toLocaleDateString() : "Submitted"}</div><button onClick={()=>resumePaper(id)} className="mt-2 text-xs font-semibold text-[#315D80] hover:underline">Review answers and feedback</button></div>)}</div></aside>
             </div>
@@ -386,7 +417,9 @@ export default function ExamSimulator() {
                 <div className="mt-5 grid grid-cols-3 gap-3 border-y border-[#E7EBF0] py-4 text-sm"><div><span className="block text-xs text-[#8190A0]">Time allowed</span><strong>{paper.duration} minutes</strong></div><div><span className="block text-xs text-[#8190A0]">Maximum mark</span><strong>{totalMarks} marks</strong></div><div><span className="block text-xs text-[#8190A0]">Questions</span><strong>{paper.questions.length}</strong></div></div>
                 <p className="mt-4 text-sm leading-6 text-[#65758A]">Answer every question in the spaces provided. Show your working where appropriate. You may leave and return later; your answers are saved automatically in this browser.</p>
               </div>
-              <div className="space-y-7 px-6 py-7 sm:px-9">{paper.questions.map((q,index)=>{const mark = estimateMark(q,answers[q.id]??"");return <article key={q.id} className="border-b border-[#E7EBF0] pb-7 last:border-0"><div className="flex items-start justify-between gap-4"><div><div className="text-xs font-bold uppercase tracking-wider text-[#8190A0]">Question {index+1}</div><h2 className="mt-1 text-lg font-semibold">{q.title}</h2></div><span className="shrink-0 rounded-lg bg-[#F0F3F6] px-3 py-1.5 text-sm font-semibold text-[#526579]">{q.marks} marks</span></div><p className="mt-4 whitespace-pre-line leading-7 text-[#27384A]">{q.prompt}</p><label className="mt-4 block text-sm font-semibold text-[#526579]">Your answer<textarea value={answers[q.id]??""} onChange={e=>setAnswers(prev=>({...prev,[q.id]:e.target.value}))} rows={q.type==="long"?6:3} placeholder="Write your answer here…" className="mt-2 w-full resize-y rounded-xl border border-[#DCE3EA] bg-[#FCFDFE] p-4 text-[15px] font-normal leading-7 text-[#182230] outline-none transition focus:border-[#527DA0] focus:ring-2 focus:ring-[#D8E7F2]"/></label>{submitted&&<div className="mt-3 rounded-xl bg-[#F2F7FA] p-4"><div className="font-semibold text-[#315D80]">Indicative feedback · {mark}/{q.marks} marks</div><p className="mt-2 text-sm leading-6 text-[#526579]">{q.guidance}</p><p className="mt-2 text-xs text-[#718096]">Automated keyword-based estimate only. This is not examiner marking and may not reflect the full quality of your answer.</p></div>}<button onClick={()=>setShowGuidance(prev=>({...prev,[q.id]:!prev[q.id]}))} className="mt-3 text-sm font-semibold text-[#315D80] hover:underline">{showGuidance[q.id]?"Hide":"Show"} answer guidance</button>{showGuidance[q.id]&&<p className="mt-2 rounded-lg bg-[#F7F9FB] p-3 text-sm leading-6 text-[#65758A]">{q.guidance}</p>}</article>})}</div>
+              <div className="space-y-7 px-6 py-7 sm:px-9">{paper.questions.map((q,index)=>{const mark = estimateMark(q,answers[q.id]??"");return <article key={q.id} className="border-b border-[#E7EBF0] pb-7 last:border-0"><div className="flex items-start justify-between gap-4"><div><div className="text-xs font-bold uppercase tracking-wider text-[#8190A0]">Question {index+1}</div><h2 className="mt-1 text-lg font-semibold">{q.title}</h2></div><span className="shrink-0 rounded-lg bg-[#F0F3F6] px-3 py-1.5 text-sm font-semibold text-[#526579]">{q.marks} marks</span></div><p className="mt-4 whitespace-pre-line leading-7 text-[#27384A]">{q.prompt}</p>{q.type === "mcq" ? (
+                  <fieldset className="mt-4 space-y-2"><legend className="mb-2 text-sm font-semibold text-[#526579]">Choose one answer</legend>{q.options?.map((option,optionIndex)=><label key={optionIndex} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm leading-6 transition ${answers[q.id]===String(optionIndex)?"border-[#527DA0] bg-[#EEF5FA]":"border-[#DCE3EA] bg-white hover:bg-[#F8FAFC]"}`}><input type="radio" name={q.id} value={optionIndex} checked={answers[q.id]===String(optionIndex)} onChange={()=>setAnswers(prev=>({...prev,[q.id]:String(optionIndex)}))} className="mt-1 accent-[#173B5E]"/><span>{String.fromCharCode(65+optionIndex)}. {option}</span></label>)}</fieldset>
+                ) : <label className="mt-4 block text-sm font-semibold text-[#526579]">Your answer<textarea value={answers[q.id]??""} onChange={e=>setAnswers(prev=>({...prev,[q.id]:e.target.value}))} rows={q.type==="long"?6:3} placeholder="Write your answer here…" className="mt-2 w-full resize-y rounded-xl border border-[#DCE3EA] bg-[#FCFDFE] p-4 text-[15px] font-normal leading-7 text-[#182230] outline-none transition focus:border-[#527DA0] focus:ring-2 focus:ring-[#D8E7F2]"/> </label>}{submitted&&<div className="mt-3 rounded-xl bg-[#F2F7FA] p-4"><div className="font-semibold text-[#315D80]">Indicative feedback · {mark}/{q.marks} marks</div>{q.type === "mcq" ? <><p className="mt-2 text-sm leading-6 text-[#526579]"><strong>Correct answer:</strong> {q.options?.[q.correctAnswerIndex ?? 0]}</p><p className="mt-2 text-sm leading-6 text-[#526579]">{q.guidance}</p><p className="mt-2 text-xs text-[#718096]">This item is automatically marked against its stored answer and explanation.</p></> : <><p className="mt-2 text-sm leading-6 text-[#526579]">{q.guidance}</p><p className="mt-2 text-xs text-[#718096]">Automated keyword-based estimate only. This is not examiner marking and may not reflect the full quality of your answer.</p></>}</div>}<button onClick={()=>setShowGuidance(prev=>({...prev,[q.id]:!prev[q.id]}))} className="mt-3 text-sm font-semibold text-[#315D80] hover:underline">{showGuidance[q.id]?"Hide":"Show"} answer guidance</button>{showGuidance[q.id]&&<p className="mt-2 rounded-lg bg-[#F7F9FB] p-3 text-sm leading-6 text-[#65758A]">{q.guidance}</p>}</article>})}</div>
               <div className="border-t border-[#E1E6ED] bg-[#F8FAFC] px-6 py-6 sm:px-9"><div className="flex flex-wrap items-center justify-between gap-3"><div><div className="font-semibold">Paper progress</div><p className="mt-1 text-sm text-[#65758A]">{answeredCount} of {paper.questions.length} questions attempted · {saved?"Saved":"Saving changes"}</p></div><button onClick={submitPaper} className="rounded-xl bg-[#173B5E] px-5 py-3 font-semibold text-white transition hover:bg-[#245477]">Submit for feedback</button></div>{submitted&&<div className="mt-5 rounded-xl border border-[#DCE3EA] bg-white p-5"><div className="text-xs font-bold uppercase tracking-wider text-[#718096]">Indicative practice result</div><div className="mt-2 flex flex-wrap items-end gap-2"><span className="text-4xl font-semibold text-[#173B5E]">{awarded}/{totalMarks}</span><span className="pb-1 text-[#65758A]">· {percent}% estimated score</span></div><p className="mt-3 text-sm leading-6 text-[#526579]">Use this as a prompt to review your responses, not as a predicted GCSE or A-level grade. Extended responses require human judgement and the estimate does not replace an examiner or teacher.</p><button onClick={()=>{setPaper(null);setSubmitted(false);setShowCatalogue(true);}} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#315D80]">Choose another paper <ArrowRight size={15}/></button></div>}</div>
             </div>
             <p className="mt-4 text-center text-xs leading-5 text-[#8190A0]">{BOARD_NOTES[paper.board]}. This independently produced resource is not affiliated with or endorsed by {paper.board}.</p>
