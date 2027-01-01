@@ -356,4 +356,28 @@ describe("full mock catalogue integrity", () => {
       }
     }
   });
+
+  it("rejects malformed marks, unsupported question types and empty question content", () => {
+    const supportedTypes = ["mcq", "short", "long", "calculation"];
+    for (const paper of allPapers) {
+      expect(Number.isSafeInteger(paper.maximumMarks), paper.id).toBe(true);
+      expect(paper.maximumMarks, paper.id).toBeGreaterThan(0);
+      for (const question of paper.questions) {
+        expect(Number.isSafeInteger(question.marks), question.id).toBe(true);
+        expect(question.marks, question.id).toBeGreaterThan(0);
+        expect(question.title.trim().length, question.id).toBeGreaterThan(0);
+        expect(question.prompt.trim().length, question.id).toBeGreaterThan(0);
+        expect(supportedTypes, question.id).toContain(question.type);
+      }
+    }
+  });
+
+  it("requires four distinct, non-empty answer options for every MCQ", () => {
+    for (const paper of allPapers) {
+      for (const question of paper.questions.filter(item => item.type === "mcq")) {
+        expect(question.options?.every(option => option.trim().length > 0), question.id).toBe(true);
+        expect(new Set(question.options).size, question.id).toBe(4);
+      }
+    }
+  });
 });
