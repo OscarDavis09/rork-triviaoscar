@@ -83,12 +83,12 @@ const QUESTION_SETS: Record<Subject, { gcse: Question[]; alevel: Question[] }> =
 };
 
 const BOARD_NOTES: Record<Board, string> = {
-  AQA: "AQA-inspired practice structure and assessment emphasis",
-  "Pearson Edexcel": "Pearson Edexcel-inspired practice structure and assessment emphasis",
-  OCR: "OCR-inspired practice structure and assessment emphasis",
-  WJEC: "WJEC-inspired practice structure and assessment emphasis",
-  Eduqas: "Eduqas-inspired practice structure and assessment emphasis",
-  CCEA: "CCEA-inspired practice structure and assessment emphasis",
+  AQA: "Board selected: AQA. Board-specific calibration is still in development",
+  "Pearson Edexcel": "Board selected: Pearson Edexcel. Board-specific calibration is still in development",
+  OCR: "Board selected: OCR. Board-specific calibration is still in development",
+  WJEC: "Board selected: WJEC. Board-specific calibration is still in development",
+  Eduqas: "Board selected: Eduqas. Board-specific calibration is still in development",
+  CCEA: "Board selected: CCEA. Board-specific calibration is still in development",
 };
 
 const STORAGE_KEY = "ie-exam-simulator-v1";
@@ -99,7 +99,7 @@ function readSaved(): Record<string, SavedPaper> {
 function makePaper(level: Level, board: Board, subject: Subject, tier: string): Paper {
   const source = QUESTION_SETS[subject][level === "GCSE" ? "gcse" : "alevel"];
   const questions = source.map((q) => ({ ...q }));
-  return { id: [level, board, subject, tier, Date.now()].join("-").toLowerCase().replaceAll(" ", "-"), level, board, subject, tier, title: subject + " · " + (level === "GCSE" ? tier + " tier" : "A-level") + " · Practice Paper 1", duration: level === "GCSE" ? 25 : 35, questions };
+  return { id: [level, board, subject, tier, Date.now()].join("-").toLowerCase().replaceAll(" ", "-"), level, board, subject, tier, title: subject + " · " + (level === "GCSE" ? tier + " tier" : "A-level") + " · Practice Set 1", duration: level === "GCSE" ? 25 : 35, questions };
 }
 function estimateMark(q: Question, answer: string): number {
   if (!answer.trim()) return 0;
@@ -191,7 +191,7 @@ export default function ExamSimulator() {
                 <div className="mt-5 grid gap-4 sm:grid-cols-3">{[{icon:Target,title:"Targeted practice",copy:"Choose the qualification, board, subject and GCSE tier before you begin."},{icon:Clock3,title:"Work at your pace",copy:"Your answers are saved in this browser so you can return to an unfinished paper."},{icon:Trophy,title:"Learn from feedback",copy:"Review indicative feedback and the key ideas a strong answer should address."}].map(item=><div key={item.title} className="rounded-xl bg-[#F5F7FA] p-4"><item.icon className="text-[#315D80]" size={20}/><h3 className="mt-3 font-semibold">{item.title}</h3><p className="mt-1 text-sm leading-6 text-[#65758A]">{item.copy}</p></div>)}</div>
               </div>
               <aside className="rounded-2xl border border-[#E1E6ED] bg-white p-6">
-                <h2 className="font-semibold">Why use generated papers?</h2><p className="mt-2 text-sm leading-6 text-[#65758A]">Fresh questions help you practise applying knowledge in unfamiliar contexts, rather than memorising answers to a paper you have already seen.</p><div className="mt-4 flex gap-2 rounded-xl bg-[#EEF5FA] p-3 text-xs leading-5 text-[#315D80]"><Info size={16} className="mt-0.5 shrink-0"/> These are original, independently created practice papers. They are not official exam-board papers, endorsed materials or predictions of future examinations.</div>
+                <h2 className="font-semibold">Why use generated papers?</h2><p className="mt-2 text-sm leading-6 text-[#65758A]">Fresh questions help you practise applying knowledge in unfamiliar contexts, rather than memorising answers to a paper you have already seen.</p><div className="mt-4 flex gap-2 rounded-xl bg-[#EEF5FA] p-3 text-xs leading-5 text-[#315D80]"><Info size={16} className="mt-0.5 shrink-0"/> These are original, independently created practice questions. They are not official exam-board papers, endorsed materials or predictions of future examinations. In this first release, choosing a board labels your practice context; the sample questions are not yet separately calibrated to every board specification.</div>
               </aside>
             </section>
             {Object.keys(savedPapers).length > 0 && <section className="mt-8 rounded-2xl border border-[#E1E6ED] bg-white p-6"><h2 className="font-semibold">Continue a saved paper</h2><div className="mt-3 grid gap-2 sm:grid-cols-2">{Object.keys(savedPapers).map(id=><button key={id} onClick={()=>resumePaper(id)} className="flex items-center justify-between rounded-xl border border-[#E1E6ED] p-3 text-left text-sm hover:bg-[#F5F7FA]"><span className="truncate">{id.replaceAll("-"," ")}</span><ArrowRight size={16}/></button>)}</div></section>}
@@ -202,8 +202,8 @@ export default function ExamSimulator() {
             <button onClick={()=>setPaper(null)} className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[#526579] hover:text-[#102A43]"><ArrowLeft size={16}/> Back to paper selection</button>
             <div className="rounded-2xl border border-[#DCE3EA] bg-white shadow-sm">
               <div className="border-b border-[#E1E6ED] px-6 py-6 sm:px-9">
-                <div className="flex flex-wrap items-center justify-between gap-3"><span className="text-xs font-bold uppercase tracking-[.16em] text-[#61758A]">Interactive Education · Original practice paper</span><span className="flex items-center gap-1.5 text-xs font-semibold text-[#54738E]"><Save size={14}/>{saved ? "All changes saved" : "Saving…"}</span></div>
-                <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[#182230]">{paper.subject}</h1><p className="mt-1 text-[#526579]">{paper.level} · {paper.board} · {paper.tier} · Practice Paper 1</p>
+                <div className="flex flex-wrap items-center justify-between gap-3"><span className="text-xs font-bold uppercase tracking-[.16em] text-[#61758A]">Interactive Education · Original practice set</span><span className="flex items-center gap-1.5 text-xs font-semibold text-[#54738E]"><Save size={14}/>{saved ? "All changes saved" : "Saving…"}</span></div>
+                <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[#182230]">{paper.subject}</h1><p className="mt-1 text-[#526579]">{paper.level} · {paper.board} · {paper.tier} · Practice Set 1</p>
                 <div className="mt-5 grid grid-cols-3 gap-3 border-y border-[#E7EBF0] py-4 text-sm"><div><span className="block text-xs text-[#8190A0]">Time allowed</span><strong>{paper.duration} minutes</strong></div><div><span className="block text-xs text-[#8190A0]">Maximum mark</span><strong>{totalMarks} marks</strong></div><div><span className="block text-xs text-[#8190A0]">Questions</span><strong>{paper.questions.length}</strong></div></div>
                 <p className="mt-4 text-sm leading-6 text-[#65758A]">Answer every question in the spaces provided. Show your working where appropriate. You may leave and return later; your answers are saved automatically in this browser.</p>
               </div>
