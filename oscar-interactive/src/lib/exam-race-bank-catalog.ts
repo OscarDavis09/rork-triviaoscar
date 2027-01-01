@@ -129,6 +129,22 @@ const NOT_OFFERED: readonly CombinationKey[] = [
   "A-level|Maths|Eduqas",
 ];
 
+/**
+ * These banks currently combine separate awarding-body specifications.
+ * Keep them out of board-specific play until each route has its own reviewed bank.
+ */
+const ROUTE_SPECIFIC_REVIEW_REQUIRED: readonly CombinationKey[] = [
+  "GCSE|Biology|OCR",
+  "GCSE|Chemistry|OCR",
+  "GCSE|Physics|OCR",
+  "A-level|Maths|OCR",
+  "A-level|Biology|OCR",
+  "A-level|Chemistry|OCR",
+  "A-level|Physics|OCR",
+  "A-level|English Literature|AQA",
+  "A-level|Biology|Pearson Edexcel",
+];
+
 export const EXAM_RACE_BANK_CATALOG: readonly ExamRaceCatalogEntry[] =
   EXAM_RACE_QUALIFICATIONS.flatMap((qualification) =>
     EXAM_RACE_SUBJECTS.flatMap((subject) =>
@@ -136,6 +152,7 @@ export const EXAM_RACE_BANK_CATALOG: readonly ExamRaceCatalogEntry[] =
         const key = `${qualification}|${subject}|${examBoard}` as CombinationKey;
         const specificationCodes = CONFIRMED_SPECIFICATIONS[key] ?? [];
         const isNotOffered = NOT_OFFERED.includes(key);
+        const needsRouteSplit = ROUTE_SPECIFIC_REVIEW_REQUIRED.includes(key);
         const isExistingBank =
           (qualification === "GCSE" && subject === "Biology" && examBoard === "AQA") ||
           (qualification === "GCSE" && subject === "Chemistry" && examBoard === "AQA") ||
@@ -197,7 +214,9 @@ export const EXAM_RACE_BANK_CATALOG: readonly ExamRaceCatalogEntry[] =
           examBoard,
           targetQuestions: 100 as const,
           status: isExistingBank
-            ? ("ready" as const)
+            ? needsRouteSplit
+              ? ("in-progress" as const)
+              : ("ready" as const)
             : ("awaiting-specification-review" as const),
           specificationCodes,
           availability: specificationCodes.length > 0
