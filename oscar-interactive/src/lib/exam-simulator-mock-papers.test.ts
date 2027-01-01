@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2, AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2, AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2, AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2 } from "./exam-simulator-mock-papers";
+import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2, AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2, AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2, AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2, AQA_GCSE_PSYCHOLOGY_PAPER_1, AQA_GCSE_PSYCHOLOGY_PAPER_2 } from "./exam-simulator-mock-papers";
 
 describe("AQA GCSE Biology Paper 1 original mock blueprint", () => {
   it("matches the published paper duration and maximum marks", () => {
@@ -228,5 +228,35 @@ describe("AQA GCSE Sociology 8192 original mock papers", () => {
     expect(AQA_GCSE_SOCIOLOGY_PAPER_2.topics).toContain("Crime and deviance");
     expect(AQA_GCSE_SOCIOLOGY_PAPER_2.topics).toContain("Social stratification");
     expect([...AQA_GCSE_SOCIOLOGY_PAPER_1.questions, ...AQA_GCSE_SOCIOLOGY_PAPER_2.questions].some(question => question.prompt.toLowerCase().includes("research"))).toBe(true);
+  });
+});
+
+describe("AQA GCSE Psychology 8182 original mock papers", () => {
+  it("matches the two 105-minute, 100-mark papers", () => {
+    for (const paper of [AQA_GCSE_PSYCHOLOGY_PAPER_1, AQA_GCSE_PSYCHOLOGY_PAPER_2]) {
+      expect(paper.durationMinutes).toBe(105);
+      expect(paper.maximumMarks).toBe(100);
+      expect(paper.questions).toHaveLength(16);
+      expect(paper.questions.reduce((sum, question) => sum + question.marks, 0)).toBe(100);
+      expect(paper.sourceMaterial).toHaveLength(4);
+      expect(paper.questions.every(question => question.guidance.trim().length > 20)).toBe(true);
+    }
+  });
+  it("has four 25-mark sections, each mixing MCQ, short and extended responses", () => {
+    for (const paper of [AQA_GCSE_PSYCHOLOGY_PAPER_1, AQA_GCSE_PSYCHOLOGY_PAPER_2]) {
+      for (const section of ["Section A", "Section B", "Section C", "Section D"]) {
+        const questions = paper.questions.filter(question => question.title.startsWith(section));
+        expect(questions).toHaveLength(4);
+        expect(questions.reduce((sum, question) => sum + question.marks, 0)).toBe(25);
+        expect(questions[0].type).toBe("mcq");
+        expect(questions[1].type).toBe("short");
+        expect(questions[2].type).toBe("long");
+        expect(questions[3].marks).toBe(12);
+      }
+    }
+  });
+  it("covers the distinct cognition and social context topic groups", () => {
+    expect(AQA_GCSE_PSYCHOLOGY_PAPER_1.topics).toEqual(["Memory","Perception","Development","Research methods"]);
+    expect(AQA_GCSE_PSYCHOLOGY_PAPER_2.topics).toEqual(["Social influence","Language, thought and communication","Brain and neuropsychology","Psychological problems"]);
   });
 });
