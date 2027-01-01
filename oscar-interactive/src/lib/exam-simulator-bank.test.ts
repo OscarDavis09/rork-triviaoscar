@@ -15,20 +15,20 @@ describe("Exam Simulator verified paper banks", () => {
     expect(getVerifiedExamSimulatorBank("A-level", "AQA", "Business")).toBeNull();
   });
 
-  it("builds three deterministic, non-overlapping 30-question sets", () => {
+  it("builds two deterministic, non-overlapping 50-question sets", () => {
     const bank = getVerifiedExamSimulatorBank("GCSE", "AQA", "Biology");
     expect(bank).not.toBeNull();
     if (!bank) return;
 
     const first = buildExamSimulatorQuestionSet(bank, "Not applicable", 1);
     const second = buildExamSimulatorQuestionSet(bank, "Not applicable", 2);
-    const third = buildExamSimulatorQuestionSet(bank, "Not applicable", 3);
-    expect(first).toHaveLength(30);
-    expect(second).toHaveLength(30);
-    expect(third).toHaveLength(30);
+    
+    expect(first).toHaveLength(50);
+    expect(second).toHaveLength(50);
+    
 
-    const ids = [...first!, ...second!, ...third!].map((question) => question.id);
-    expect(new Set(ids).size).toBe(90);
+    const ids = [...first!, ...second!].map((question) => question.id);
+    expect(new Set(ids).size).toBe(100);
     expect(buildExamSimulatorQuestionSet(bank, "Not applicable", 1)?.map((q) => q.id))
       .toEqual(first?.map((q) => q.id));
   });
@@ -38,7 +38,7 @@ describe("Exam Simulator verified paper banks", () => {
     expect(bank).not.toBeNull();
     if (!bank) return;
     expect(buildExamSimulatorQuestionSet(bank, "Not applicable", 0)).toBeNull();
-    expect(buildExamSimulatorQuestionSet(bank, "Not applicable", 4)).toBeNull();
+    expect(buildExamSimulatorQuestionSet(bank, "Not applicable", 3)).toBeNull();
     expect(buildExamSimulatorQuestionSet(bank, "Not applicable", 1, 101)).toBeNull();
   });
 
@@ -47,7 +47,7 @@ describe("Exam Simulator verified paper banks", () => {
     expect(bank).not.toBeNull();
     if (!bank) return;
     const paper = buildExamSimulatorQuestionSet(bank, "Not applicable", 1);
-    expect(paper).toHaveLength(30);
+    expect(paper).toHaveLength(50);
     for (const question of paper!) {
       expect(question.answers).toHaveLength(4);
       expect(new Set(question.answers).size).toBe(4);
