@@ -276,6 +276,29 @@ export default function ExamSimulator() {
     return () => window.clearInterval(timer);
   }, [paper, submitted]);
 
+  // An examination must close when its clock expires. Keep this separate from
+  // the interval so the final tick uses the latest answers and self-assessments.
+  useEffect(() => {
+    if (!paper || submitted || remainingSeconds !== 0) return;
+    const snapshot = paper.questions.reduce((sum, question) =>
+      sum + markExamQuestion(question, answers[question.id] ?? "", manualMarks[question.id]), 0);
+    const assessed = paper.questions.reduce((sum, question) =>
+      sum + (question.type === "mcq" || !(answers[question.id] ?? "").trim() || manualMarks[question.id] !== undefined ? question.marks : 0), 0);
+    const next = {
+      ...readSaved(),
+      [paper.id]: {
+        paper, answers, manualMarks, submitted: true, awarded: snapshot,
+        percent: assessed === paper.questions.reduce((sum, question) => sum + question.marks, 0)
+          ? Math.round(snapshot / assessed * 100) : undefined,
+        assessedMaximum: assessed, submittedAt: new Date().toISOString(),
+        remainingSeconds: 0,
+      },
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    setSavedPapers(next);
+    setSubmitted(true);
+  }, [paper, submitted, remainingSeconds, answers, manualMarks]);
+
   const totalMarks = paper?.questions.reduce((sum, q) => sum + q.marks, 0) ?? 0;
   const answeredCount = paper?.questions.filter(q => (answers[q.id] ?? "").trim().length > 0).length ?? 0;
   const result = useMemo(() => paper?.questions.map(q => ({ q, mark: markExamQuestion(q, answers[q.id] ?? "", manualMarks[q.id]) })) ?? [], [paper, answers, manualMarks]);
