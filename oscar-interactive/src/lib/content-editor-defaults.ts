@@ -6,11 +6,49 @@ import { GENERAL_EXAM_RACE_QUESTIONS } from "./exam-race-general-questions";
 export const EDITOR_DEFAULT_CONTENT: SiteContentData = {
   ...DEFAULT_CONTENT,
   examRaceQuestionBanks: EXAM_RACE_QUESTION_BANKS as unknown as { [key: string]: ContentJsonValue },
+  examRaceQuestionBanksVersion: 2,
   examRaceGeneralQuestions: GENERAL_EXAM_RACE_QUESTIONS as unknown as ContentJsonValue[],
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+const REORDERED_MATHS_BANK_PREFIXES: Record<string, string> = {
+  "gcse-maths-aqa-8300": "AQA-8300-",
+  "gcse-maths-pearson-1ma1": "PEARSON-1MA1-",
+  "ocr-gcse-maths-j560": "OCR-J560-",
+};
+
+/**
+ * Older editor saves stored sparse question edits by array index. These three
+ * generated maths banks have been re-sampled, so migrate their old indices to
+ * stable question IDs before merging or saving any editor content.
+ */
+function migrateStoredQuestionBankOverrides(value: unknown): Record<string, unknown> {
+  const source = isRecord(value) ? { ...value } : {};
+  if (source.examRaceQuestionBanksVersion === 2) return source;
+  const storedBanks = isRecord(source.examRaceQuestionBanks)
+    ? { ...source.examRaceQuestionBanks }
+    : {};
+
+  for (const [key, prefix] of Object.entries(REORDERED_MATHS_BANK_PREFIXES)) {
+    const oldOverrides = storedBanks[key];
+    const newBank = EXAM_RACE_QUESTION_BANKS[key];
+    if (!Array.isArray(oldOverrides) || !newBank) continue;
+    const editsById = new Map<string, unknown>();
+    oldOverrides.forEach((item, index) => {
+      if (isRecord(item)) {
+        const oldId = `${prefix}${String(index * 4 + 1).padStart(3, "0")}`;
+        editsById.set(oldId, item);
+      }
+    });
+    storedBanks[key] = newBank.map((question) => editsById.get(question.id) ?? null);
+  }
+
+  source.examRaceQuestionBanks = storedBanks;
+  source.examRaceQuestionBanksVersion = 2;
+  return source;
 }
 
 function diffValue(base: unknown, current: unknown): unknown | undefined {
@@ -34,7 +72,7 @@ function diffValue(base: unknown, current: unknown): unknown | undefined {
 
 /** Store only changed question fields, so public routes do not download all bank data. */
 export function compactContentForStorage(content: SiteContentData): Record<string, unknown> {
-  const output: Record<string, unknown> = { ...content };
+  const output: Record<string, unknown> = { ...content, examRaceQuestionBanksVersion: 2 };
   delete output.triviaContent;
 
   const bankDiff = diffValue(EDITOR_DEFAULT_CONTENT.examRaceQuestionBanks, content.examRaceQuestionBanks);
@@ -54,6 +92,7 @@ export function stripEditorOnlyContent(value: unknown): Record<string, unknown> 
   delete output.triviaContent;
   delete output.examRaceQuestionBanks;
   delete output.examRaceGeneralQuestions;
+  delete output.examRaceQuestionBanksVersion;
   return output;
 }
 
@@ -63,14 +102,16 @@ export function getExamRaceOverrides(value: unknown): {
   examRaceGeneralQuestions?: ContentJsonValue[];
 } {
   if (!isRecord(value)) return {};
+  const migrated = migrateStoredQuestionBankOverrides(value);
   return {
-    ...(isRecord(value.examRaceQuestionBanks) ? { examRaceQuestionBanks: value.examRaceQuestionBanks as { [key: string]: ContentJsonValue } } : {}),
-    ...(Array.isArray(value.examRaceGeneralQuestions) ? { examRaceGeneralQuestions: value.examRaceGeneralQuestions as ContentJsonValue[] } : {}),
+    ...(isRecord(migrated.examRaceQuestionBanks) ? { examRaceQuestionBanks: migrated.examRaceQuestionBanks as { [key: string]: ContentJsonValue } } : {}),
+    ...(Array.isArray(migrated.examRaceGeneralQuestions) ? { examRaceGeneralQuestions: migrated.examRaceGeneralQuestions as ContentJsonValue[] } : {}),
+    examRaceQuestionBanksVersion: 2,
   };
 }
 
 export function mergeEditorContent(overrides: unknown): SiteContentData {
   const source = isRecord(overrides) ? { ...overrides } : {};
   delete source.triviaContent;
-  return mergeContent(source, EDITOR_DEFAULT_CONTENT);
+  return mergeContent(migrateStoredQuestionBankOverrides(source), EDITOR_DEFAULT_CONTENT);
 }
