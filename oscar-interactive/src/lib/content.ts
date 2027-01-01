@@ -54,7 +54,7 @@ export const DEFAULT_CONTENT: SiteContentData = {
     correct: "CORRECT", incorrect: "INCORRECT", skipped: "SKIPPED", timedOut: "TIME UP", yourAnswer: "Your answer:", correctAnswer: "Correct answer:", accuracy: "Accuracy", bestStreak: "Best streak", averageTime: "Average answer time", backToSetup: "Back to setup",
     catalogCompletedSuffix: "eligible combinations completed", catalogRemaining: "eligible combinations still need specification review and question writing.", catalogNotOffered: "tracked combinations are currently marked as not offered by their board.",
     catalogProgressAria: "Tracked Exam Race combinations with completed question banks", qualificationConfirmed: "Qualification codes confirmed so far:", qualificationSuffix: "combinations. This is separate from completed question banks.",
-    verifiedBankTemplate: "Verified board-specific bank · {board} {qualification} {subject}.", onlyCompletedBanks: "Only completed, checked banks will unlock as board-specific practice.", generalRevisionLabel: "General revision", noAnswerSubmitted: "No answer submitted", skippedAnswer: "Skipped",
+    verifiedBankTemplate: "Board-specific practice questions · {board} {qualification} {subject}. Original revision material, not official exam-board questions.", onlyCompletedBanks: "Only completed, checked banks will unlock as board-specific practice.", generalRevisionLabel: "General revision", noAnswerSubmitted: "No answer submitted", skippedAnswer: "Skipped",
     englishLanguage1EN0: "English Language (1EN0)", englishLanguage1EN2: "English Language 2.0 (1EN2)",
     gcseLabel: "GCSE", aLevelLabel: "A-level",
     subjectMaths: "Maths", subjectEnglishLanguage: "English Language", subjectEnglishLiterature: "English Literature",
