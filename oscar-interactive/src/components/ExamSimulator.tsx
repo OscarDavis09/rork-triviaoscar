@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, FileText, GraduationCap, Info, Save, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
 import { buildExamSimulatorQuestionSet, getVerifiedExamSimulatorBank } from "@/lib/exam-simulator-bank";
 import { countWords, getRemainingExamSeconds, getWrittenAssessmentStatus, markExamPaper, markExamQuestion } from "@/lib/exam-simulator-marking";
-import { GCSE_FULL_MOCKS_BY_BOARD } from "@/lib/exam-simulator-mock-papers";
+import { GCSE_FULL_MOCKS_BY_BOARD, type OriginalMockBlueprint } from "@/lib/exam-simulator-mock-papers";
+import { getMockBlueprintMaximumMarks, getMockBlueprintQuestionCount, selectMockBlueprintQuestions } from "@/lib/exam-simulator-mock-selection";
 import { readJsonSafely, writeJsonSafely } from "@/lib/exam-simulator-storage";
 
 type Level = "GCSE" | "A-level";
@@ -239,6 +240,8 @@ export default function ExamSimulator() {
   const [tier, setTier] = useState("Higher");
   const [paper, setPaper] = useState<Paper | null>(null);
   const [showCatalogue, setShowCatalogue] = useState(false);
+  const [pendingMock, setPendingMock] = useState<OriginalMockBlueprint | null>(null);
+  const [optionalSelections, setOptionalSelections] = useState<Record<string, string[]>>({});
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [manualMarks, setManualMarks] = useState<Record<string, number>>({});
   const [remainingSeconds, setRemainingSeconds] = useState(0);
@@ -315,19 +318,36 @@ export default function ExamSimulator() {
   const availableBankPapers = Math.min(2, Math.floor(eligibleBankQuestionCount / 50));
   const availableFullMockBlueprints = level === "GCSE" ? (GCSE_FULL_MOCKS_BY_BOARD[board]?.[subject] ?? []) : [];
 
-  function startBoardMockPaper(paperNumber: number) {
+  function startBoardMockPaper(paperNumber: number, selections: Record<string, string[]> = {}) {
     const blueprint = availableFullMockBlueprints.find(candidate => candidate.paperNumber === paperNumber);
     if (!blueprint) return;
+    const selectedQuestions = selectMockBlueprintQuestions(blueprint, selections);
+    if (!selectedQuestions) return;
+    const optionalSummary = (blueprint.optionalQuestionGroups ?? [])
+      .flatMap(group => selections[group.id] ?? [])
+      .map(id => selectedQuestions.find(question => question.id === id)?.title)
+      .filter((title): title is string => Boolean(title));
     const next: Paper = {
       id: [blueprint.id, Date.now()].join("-"),
       level: "GCSE", board, subject, tier: subject === "Mathematics" ? "Not applicable" : usesGcseTier(subject) ? tier : "Not applicable",
-      title: blueprint.title + " · Full mock exam", duration: blueprint.durationMinutes,
-      questions: blueprint.questions.map(q => ({ ...q, keywords: [], difficulty: "Mixed" })),
+      title: blueprint.title + " · Full mock exam" + (optionalSummary.length ? " · " + optionalSummary.join(" / ") : ""), duration: blueprint.durationMinutes,
+      questions: selectedQuestions.map(q => ({ ...q, keywords: [], difficulty: "Mixed" })),
       format: "full-mock", paperNumber: blueprint.paperNumber, specificationCode: blueprint.specificationCode,
       topics: blueprint.topics, questionTypes: blueprint.questionTypes, calculatorAllowed: blueprint.calculatorAllowed, sourceMaterial: blueprint.sourceMaterial,
     };
     setPaper(next); setAnswers({}); setManualMarks({}); setDeadlineAt(Date.now() + next.duration * 60 * 1000); setRemainingSeconds(next.duration * 60); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function requestBoardMockPaper(paperNumber: number) {
+    const blueprint = availableFullMockBlueprints.find(candidate => candidate.paperNumber === paperNumber);
+    if (!blueprint) return;
+    if (blueprint.optionalQuestionGroups?.length) {
+      setPendingMock(blueprint);
+      setOptionalSelections({});
+      return;
+    }
+    startBoardMockPaper(paperNumber);
   }
 
   function startPaper() {
@@ -383,6 +403,42 @@ export default function ExamSimulator() {
         </div>
       </header>
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
+        {pendingMock && <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#102A43]/70 p-4" role="presentation">
+          <section role="dialog" aria-modal="true" aria-labelledby="optional-paper-title" className="my-8 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#54738E]">Choose your exam route</div>
+            <h2 id="optional-paper-title" className="mt-2 text-2xl font-semibold text-[#182230]">{pendingMock.title}</h2>
+            <p className="mt-2 text-sm leading-6 text-[#526579]">This exam contains optional questions, just like the selected exam-board paper. Choose the required number in each section. Only your selected questions will appear in the exam and count towards the total marks.</p>
+            <div className="mt-6 space-y-6">
+              {pendingMock.optionalQuestionGroups?.map(group => {
+                const selected = optionalSelections[group.id] ?? [];
+                return <section key={group.id} className="rounded-xl border border-[#DCE3EA] p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-semibold text-[#182230]">{group.title}</h3>
+                    <span className="text-xs font-semibold text-[#315D80]">Choose {group.requiredCount} of {group.questionIds.length}</span>
+                  </div>
+                  <div className="mt-3 space-y-2">
+                    {group.questionIds.map(id => {
+                      const question = pendingMock.questions.find(item => item.id === id);
+                      if (!question) return null;
+                      const checked = selected.includes(id);
+                      return <label key={id} className={"flex cursor-pointer items-start gap-3 rounded-lg border p-3 " + (checked ? "border-[#527DA0] bg-[#EEF5FA]" : "border-[#E1E6ED] bg-white")}>
+                        <input type="checkbox" className="mt-1" checked={checked} disabled={!checked && selected.length >= group.requiredCount} onChange={event => setOptionalSelections(previous => ({ ...previous, [group.id]: event.target.checked ? [...selected, id] : selected.filter(value => value !== id) }))}/>
+                        <span className="min-w-0">
+                          <span className="block text-sm font-semibold text-[#182230]">{question.title} · {question.marks} marks</span>
+                          <span className="mt-1 block text-sm leading-6 text-[#526579]">{question.prompt}</span>
+                        </span>
+                      </label>;
+                    })}
+                  </div>
+                </section>;
+              })}
+            </div>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onClick={() => setPendingMock(null)} className="rounded-xl border border-[#C9D5DF] px-4 py-2.5 text-sm font-semibold text-[#526579]">Cancel</button>
+              <button type="button" disabled={!pendingMock.optionalQuestionGroups?.every(group => (optionalSelections[group.id] ?? []).length === group.requiredCount)} onClick={() => { startBoardMockPaper(pendingMock.paperNumber, optionalSelections); setPendingMock(null); }} className="rounded-xl bg-[#173B5E] px-5 py-3 text-sm font-semibold text-white hover:bg-[#245477] disabled:cursor-not-allowed disabled:opacity-50">Start selected mock exam</button>
+            </div>
+          </section>
+        </div>}
         {!paper ? (!showCatalogue ? (
           <>
             <section className="grid gap-8 rounded-[28px] bg-[#102A43] px-6 py-9 text-white sm:px-10 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
@@ -435,8 +491,8 @@ export default function ExamSimulator() {
                         <article key={blueprint.id} className="rounded-2xl border-2 border-[#315D80] bg-[#F5F9FC] p-5">
                           <h3 className="text-lg font-semibold">{blueprint.title} · Full mock exam</h3>
                           <p className="mt-2 text-sm leading-6 text-[#526579]">A complete timed paper covering {blueprint.topics.join(", ").toLowerCase()}. {subject === "Mathematics" ? (blueprint.calculatorAllowed ? "Calculator permitted." : "Non-calculator paper.") : subject === "English Language" ? "Includes original unseen reading sources, retrieval, language and structure analysis, evaluation and extended writing." : subject === "Business" ? "Three sections: multiple-choice and short answers, then two original case-study/data-response sections with calculations and extended evaluation." : subject === "Economics" ? "Two sections: ten multiple-choice questions, calculations, short responses and extended data-response evaluation." : subject === "Sociology" ? "Two sections, each with two multiple-choice questions, short answers and extended 12-mark sociological evaluation." : subject === "Psychology" ? "Four 25-mark sections per paper, mixing multiple-choice, short answers, research scenarios and extended evaluation." : subject === "Computer Science" ? "Python programming and computational thinking in Paper 1; computing concepts, SQL, security and impacts in Paper 2." : "Includes multiple-choice, structured, calculation, practical-method and extended-response questions."}</p>
-                          <div className="mt-4 grid grid-cols-3 gap-2 border-y border-[#DCE6EE] py-3 text-sm"><div><div className="text-xs text-[#8190A0]">Questions</div><strong>{blueprint.questions.length}</strong></div><div><div className="text-xs text-[#8190A0]">Marks</div><strong>{blueprint.maximumMarks}</strong></div><div><div className="text-xs text-[#8190A0]">Time</div><strong>{blueprint.durationMinutes} min</strong></div></div>
-                          <button aria-label={"Start " + board + " GCSE " + subject + " Paper " + blueprint.paperNumber + " mock exam"} onClick={() => startBoardMockPaper(blueprint.paperNumber)} className="mt-4 w-full rounded-xl bg-[#173B5E] px-4 py-3 font-semibold text-white hover:bg-[#245477]">Start Paper {blueprint.paperNumber} mock <ArrowRight size={16} className="ml-1 inline"/></button>
+                          <div className="mt-4 grid grid-cols-3 gap-2 border-y border-[#DCE6EE] py-3 text-sm"><div><div className="text-xs text-[#8190A0]">Questions</div><strong>{getMockBlueprintQuestionCount(blueprint)}</strong></div><div><div className="text-xs text-[#8190A0]">Marks</div><strong>{getMockBlueprintMaximumMarks(blueprint)}</strong></div><div><div className="text-xs text-[#8190A0]">Time</div><strong>{blueprint.durationMinutes} min</strong></div></div>
+                          <button aria-label={"Start " + board + " GCSE " + subject + " Paper " + blueprint.paperNumber + " mock exam"} onClick={() => requestBoardMockPaper(blueprint.paperNumber)} className="mt-4 w-full rounded-xl bg-[#173B5E] px-4 py-3 font-semibold text-white hover:bg-[#245477]">Start Paper {blueprint.paperNumber} mock <ArrowRight size={16} className="ml-1 inline"/></button>
                         </article>
                       ))}
                     </div>
