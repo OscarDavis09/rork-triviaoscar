@@ -47,7 +47,7 @@ describe("Exam Simulator verified paper banks", () => {
     expect(bank).not.toBeNull();
     if (!bank) return;
     const paper = buildExamSimulatorQuestionSet(bank, "Not applicable", 1);
-    expect(paper).toHaveLength(30);
+    expect(paper).toHaveLength(50);
     for (const question of paper!) {
       expect(question.answers).toHaveLength(4);
       expect(new Set(question.answers).size).toBe(4);
