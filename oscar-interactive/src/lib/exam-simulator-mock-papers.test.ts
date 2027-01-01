@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2 } from "./exam-simulator-mock-papers";
+import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3 } from "./exam-simulator-mock-papers";
 
 describe("AQA GCSE Biology Paper 1 original mock blueprint", () => {
   it("matches the published paper duration and maximum marks", () => {
@@ -96,6 +96,29 @@ describe("AQA GCSE Physics original mock blueprints", () => {
       const types = new Set(paper.questions.map(question => question.type));
       expect(types).toEqual(new Set(["mcq", "short", "long", "calculation"]));
       expect(paper.questions.some(question => question.type === "long" && question.marks >= 7)).toBe(true);
+    }
+  });
+});
+
+describe("AQA GCSE Mathematics original mock blueprints", () => {
+  it("matches the 8300 three-paper assessment format", () => {
+    const papers = [AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3];
+    for (const paper of papers) {
+      expect(paper.durationMinutes).toBe(90);
+      expect(paper.maximumMarks).toBe(80);
+      expect(paper.questions).toHaveLength(24);
+      expect(paper.questions.reduce((sum, question) => sum + question.marks, 0)).toBe(80);
+      expect(paper.topics).toEqual(["Number", "Algebra", "Ratio, proportion and rates of change", "Geometry and measures", "Probability", "Statistics"]);
+    }
+    expect(AQA_GCSE_MATHEMATICS_PAPER_1.calculatorAllowed).toBe(false);
+    expect(AQA_GCSE_MATHEMATICS_PAPER_2.calculatorAllowed).toBe(true);
+    expect(AQA_GCSE_MATHEMATICS_PAPER_3.calculatorAllowed).toBe(true);
+  });
+
+  it("contains structured and multi-step problems across the paper set", () => {
+    for (const paper of [AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3]) {
+      expect(paper.questions.some(question => question.marks >= 5)).toBe(true);
+      expect(paper.questions.every(question => question.guidance.trim().length > 2)).toBe(true);
     }
   });
 });
