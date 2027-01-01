@@ -92,13 +92,14 @@ const BOARD_NOTES: Record<Board, string> = {
 };
 
 const STORAGE_KEY = "ie-exam-simulator-v1";
-function readSaved(): Record<string, Record<string, string>> {
-  try { const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); return value && typeof value === "object" ? value : {}; } catch { return {}; }
+type SavedPaper = { answers: Record<string, string>; level: Level; board: Board; subject: Subject; tier: string };
+function readSaved(): Record<string, SavedPaper> {
+  try { const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); return value && typeof value === "object" ? value as Record<string, SavedPaper> : {}; } catch { return {}; }
 }
 function makePaper(level: Level, board: Board, subject: Subject, tier: string): Paper {
   const source = QUESTION_SETS[subject][level === "GCSE" ? "gcse" : "alevel"];
   const questions = source.map((q) => ({ ...q }));
-  return { id: [level, board, subject, tier, Date.now()].join("-").toLowerCase().replaceAll(" ", "-"), level, board, subject, tier, title: subject + " · " + (level === "GCSE" ? tier + " tier" : "A-level") + " · Practice Paper 1", duration: level === "GCSE" ? 75 : 90, questions };
+  return { id: [level, board, subject, tier, Date.now()].join("-").toLowerCase().replaceAll(" ", "-"), level, board, subject, tier, title: subject + " · " + (level === "GCSE" ? tier + " tier" : "A-level") + " · Practice Paper 1", duration: level === "GCSE" ? 25 : 35, questions };
 }
 function estimateMark(q: Question, answer: string): number {
   if (!answer.trim()) return 0;
@@ -117,7 +118,7 @@ export default function ExamSimulator() {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [saved, setSaved] = useState(true);
   const [submitted, setSubmitted] = useState(false);
-  const [savedPapers, setSavedPapers] = useState<Record<string, Record<string, string>>>({});
+  const [savedPapers, setSavedPapers] = useState<Record<string, SavedPaper>>({});
   const [showGuidance, setShowGuidance] = useState<Record<string, boolean>>({});
 
   useEffect(() => { setSavedPapers(readSaved()); }, []);
@@ -125,7 +126,7 @@ export default function ExamSimulator() {
     if (!paper || submitted) return;
     setSaved(false);
     const timer = window.setTimeout(() => {
-      const next = { ...readSaved(), [paper.id]: answers };
+      const next = { ...readSaved(), [paper.id]: { answers, level: paper.level, board: paper.board, subject: paper.subject, tier: paper.tier } };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       setSavedPapers(next);
       setSaved(true);
@@ -145,13 +146,13 @@ export default function ExamSimulator() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function resumePaper(id: string) {
-    const stored = savedPapers[id] ?? {};
-    const [savedLevel, savedBoard, ...rest] = id.split("-");
-    const matchedLevel = savedLevel === "a-level" ? "A-level" : "GCSE";
-    const matchedBoard = BOARDS.find(b => b.toLowerCase().replaceAll(" ", "-") === savedBoard) ?? board;
-    const savedSubject = SUBJECTS.find(s => rest.join("-").includes(s.toLowerCase().replaceAll(" ", "-"))) ?? subject;
-    const next = makePaper(matchedLevel, matchedBoard, savedSubject, tier);
-    next.id = id; setPaper(next); setAnswers(stored); setSubmitted(false);
+    const stored = savedPapers[id];
+    if (!stored) return;
+    const next = makePaper(stored.level, stored.board, stored.subject, stored.tier);
+    next.id = id;
+    setPaper(next);
+    setAnswers(stored.answers ?? {});
+    setSubmitted(false);
   }
 
   return (
