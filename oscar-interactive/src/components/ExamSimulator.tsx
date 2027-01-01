@@ -168,7 +168,7 @@ const QUESTION_SETS: Record<Subject, { gcse: Question[]; alevel: Question[] }> =
 function makeBankPaper(level: Level, board: Board, subject: Subject, tier: string, paperNumber: number): Paper | null {
   const bank = getVerifiedExamSimulatorBank(level, board, subject);
   if (!bank) return null;
-  const selected = buildExamSimulatorQuestionSet(bank, tier, paperNumber, 30);
+  const selected = buildExamSimulatorQuestionSet(bank, tier, paperNumber, 50);
   if (!selected) return null;
   const questions: Question[] = selected.map((q) => ({
     id: q.id,
@@ -190,7 +190,7 @@ function makeBankPaper(level: Level, board: Board, subject: Subject, tier: strin
     id: [level, board, subject, tier, bank.key, paperNumber, Date.now()].join("-").toLowerCase().replaceAll(" ", "-"),
     level, board, subject, tier,
     title: subject + " · Practice Paper " + paperNumber,
-    duration: 45,
+    duration: 75,
     questions,
     format: "board-bank-mcq",
     paperNumber,
@@ -260,7 +260,7 @@ export default function ExamSimulator() {
   const verifiedBank = getVerifiedExamSimulatorBank(level, board, subject);
   const selectedTier = level === "GCSE" && usesGcseTier(subject) ? tier : "Not applicable";
   const eligibleBankQuestionCount = verifiedBank ? verifiedBank.questions.filter((q) => selectedTier === "Not applicable" || q.tier === "Not applicable" || q.tier === selectedTier).length : 0;
-  const availableBankPapers = Math.min(3, Math.floor(eligibleBankQuestionCount / 30));
+  const availableBankPapers = Math.min(2, Math.floor(eligibleBankQuestionCount / 50));
 
   function startPaper() {
     const next = makePaper(level, board, subject, level === "GCSE" ? (usesGcseTier(subject) ? tier : "Not applicable") : "A-level");
@@ -354,7 +354,7 @@ export default function ExamSimulator() {
                   <>
                     <div className="mt-4 rounded-xl bg-[#EEF5FA] p-4 text-sm leading-6 text-[#315D80]">
                       <strong>Verified question bank · {verifiedBank.specificationCode}</strong>
-                      <p className="mt-1">These original questions are mapped to the selected specification and have passed the bank's completeness checks. The papers below are multiple-choice revision papers, not replicas of official examination papers or full-format mocks.</p>
+                      <p className="mt-1">These original questions are mapped to the selected specification and have passed the bank's completeness checks. The papers below are 50-question multiple-choice revision papers, not replicas of official examination papers or full-format mocks.</p>
                     </div>
                     <div className="mt-4 grid gap-3 md:grid-cols-3">
                       {Array.from({ length: availableBankPapers }, (_, index) => index + 1).map((number) => (
@@ -362,7 +362,7 @@ export default function ExamSimulator() {
                           <div className="text-xs font-bold uppercase tracking-wider text-[#54738E]">Original practice · Paper {number}</div>
                           <h3 className="mt-2 font-semibold">{subject} · Paper {number}</h3>
                           <p className="mt-1 text-sm text-[#65758A]">A fresh selection of questions from the verified {verifiedBank.specificationCode} bank.</p>
-                          <div className="mt-4 space-y-1 border-y border-[#E7EBF0] py-3 text-sm"><div className="flex justify-between"><span className="text-[#8190A0]">Questions</span><strong>30</strong></div><div className="flex justify-between"><span className="text-[#8190A0]">Marks</span><strong>30</strong></div><div className="flex justify-between"><span className="text-[#8190A0]">Suggested time</span><strong>45 min</strong></div></div>
+                          <div className="mt-4 space-y-1 border-y border-[#E7EBF0] py-3 text-sm"><div className="flex justify-between"><span className="text-[#8190A0]">Questions</span><strong>50</strong></div><div className="flex justify-between"><span className="text-[#8190A0]">Marks</span><strong>50</strong></div><div className="flex justify-between"><span className="text-[#8190A0]">Suggested time</span><strong>75 min</strong></div></div>
                           <button onClick={() => startBoardPaper(number)} className="mt-4 w-full rounded-xl bg-[#173B5E] px-4 py-3 text-sm font-semibold text-white hover:bg-[#245477]">Start paper {number}</button>
                         </article>
                       ))}
