@@ -120,15 +120,9 @@ export function selectUnseenQuestions<T extends { id: string }>(
   return pool;
 }
 
-/**
- * Select a deterministic, evenly spaced 100-question sample from a larger
- * generated bank and rebalance answer positions after sampling.
- */
-export function selectHundredQuestionSample(
-  questions: ExamRaceQuestion[],
-): ExamRaceQuestion[] {
-  const sampled = questions.filter((_, index) => index % 4 === 0).slice(0, 100);
-  return sampled.map((question, index) => {
+/** Rotate options while preserving the correct answer after a sample is selected. */
+function rebalanceSampleAnswerPositions(questions: ExamRaceQuestion[]): ExamRaceQuestion[] {
+  return questions.map((question, index) => {
     const shift = index % 4;
     const answers = [
       ...question.answers.slice(shift),
@@ -140,4 +134,59 @@ export function selectHundredQuestionSample(
       correctAnswerIndex: ((question.correctAnswerIndex - shift + 4) % 4) as 0 | 1 | 2 | 3,
     };
   });
+}
+
+/**
+ * Select one balanced sample across interleaved question families.
+ * Input order must be variant-major: all families for variant 1, then all
+ * families for variant 2, and so on. This is used by the 40-family GCSE maths
+ * generators, which produce 10 variants per family in that order.
+ */
+export function selectBalancedQuestionFamilySample(
+  questions: ExamRaceQuestion[],
+  familyCount: number,
+  variantsPerFamily: number,
+  target = EXAM_RACE_TARGET_PER_BANK,
+): ExamRaceQuestion[] {
+  if (
+    !Number.isInteger(familyCount) || familyCount < 1 ||
+    !Number.isInteger(variantsPerFamily) || variantsPerFamily < 1 ||
+    !Number.isInteger(target) || target < 1 ||
+    questions.length !== familyCount * variantsPerFamily ||
+    target > questions.length
+  ) {
+    throw new Error("Question-family sample dimensions do not match the generated bank.");
+  }
+
+  const basePerFamily = Math.floor(target / familyCount);
+  const extraFamilies = target % familyCount;
+  const sampled: ExamRaceQuestion[] = [];
+
+  for (let familyIndex = 0; familyIndex < familyCount; familyIndex += 1) {
+    const familySampleCount = basePerFamily + (familyIndex < extraFamilies ? 1 : 0);
+    for (let sampleIndex = 0; sampleIndex < familySampleCount; sampleIndex += 1) {
+      const variantIndex = Math.floor(sampleIndex * variantsPerFamily / familySampleCount);
+      const question = questions[variantIndex * familyCount + familyIndex];
+      if (!question) {
+        throw new Error("Question-family sample referenced a missing generated question.");
+      }
+      sampled.push(question);
+    }
+  }
+
+  if (sampled.length !== target) {
+    throw new Error("Question-family sample did not produce the requested number of questions.");
+  }
+  return rebalanceSampleAnswerPositions(sampled);
+}
+
+/**
+ * Select a deterministic, evenly spaced 100-question sample from a larger
+ * generated bank and rebalance answer positions after sampling.
+ */
+export function selectHundredQuestionSample(
+  questions: ExamRaceQuestion[],
+): ExamRaceQuestion[] {
+  const sampled = questions.filter((_, index) => index % 4 === 0).slice(0, 100);
+  return rebalanceSampleAnswerPositions(sampled);
 }
