@@ -43,6 +43,17 @@ const PROJECTS: Project[] = [
     finance: true,
   },
   {
+    title: "Exam Simulator",
+    kind: "Education · Exam practice",
+    summary: "Create original GCSE and A-level practice papers by qualification, exam board and subject. Complete papers online, save your progress and review indicative feedback.",
+    chips: ["GCSE & A-level", "Six exam boards", "Original practice papers", "Autosave"],
+    image: "",
+    imageAlt: "Exam Simulator — original GCSE and A-level practice papers",
+    url: "/exam-simulator",
+    cta: "Build a practice paper",
+    race: true,
+  },
+  {
     title: "Exam Race",
     kind: "Education · Revision game",
     summary:
@@ -81,7 +92,7 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
   return (
     <a
       href={project.url}
-      aria-label={`${homeText(content, project.race ? "raceCta" : project.finance ? "bankCta" : "triviaCta", project.cta)} — open ${homeText(content, project.race ? "raceTitle" : project.finance ? "bankTitle" : "triviaTitle", project.title)}`}
+      aria-label={`${homeText(content, project.race ? (project.title === "Exam Simulator" ? "simulatorCta" : "raceCta") : project.finance ? "bankCta" : "triviaCta", project.cta)} — open ${homeText(content, project.race ? (project.title === "Exam Simulator" ? "simulatorTitle" : "raceTitle") : project.finance ? "bankTitle" : "triviaTitle", project.title)}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-[#E4E1D8] bg-white shadow-[0_1px_3px_rgba(23,24,28,0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-[#D8D3C6] hover:shadow-[0_12px_32px_rgba(23,24,28,0.10)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17181C]"
     >
       <span
@@ -95,7 +106,7 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
         }}
       >
         {project.finance ? (
-          <svg viewBox="0 0 340 176" role="img" aria-label={homeText(content, project.race ? "raceAlt" : project.finance ? "bankAlt" : "triviaAlt", project.imageAlt)} className="mx-auto h-44 w-auto py-4">
+          <svg viewBox="0 0 340 176" role="img" aria-label={homeText(content, project.race ? (project.title === "Exam Simulator" ? "simulatorAlt" : "raceAlt") : project.finance ? "bankAlt" : "triviaAlt", project.imageAlt)} className="mx-auto h-44 w-auto py-4">
             <rect x="52" y="34" width="52" height="104" rx="4" fill="#0E7C7B" />
             <rect x="144" y="66" width="52" height="72" rx="4" fill="#C98A1B" />
             <rect x="236" y="48" width="52" height="90" rx="4" fill="#8C3A46" />
@@ -124,14 +135,14 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
           <img src={project.image} alt={homeText(content, project.race ? "raceAlt" : project.finance ? "bankAlt" : "triviaAlt", project.imageAlt)} className="mx-auto h-44 w-auto object-contain py-4 transition duration-200 group-hover:scale-[1.02]" />
         )}
         <span className={`absolute left-4 top-4 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-widest ${project.finance ? "bg-black/45 text-[#F4C453]" : "bg-black/45 text-[#F4C453]"}`}>
-          {homeText(content, project.race ? "raceKind" : project.finance ? "bankKind" : "triviaKind", project.kind)}
+          {homeText(content, project.race ? (project.title === "Exam Simulator" ? "simulatorKind" : "raceKind") : project.finance ? "bankKind" : "triviaKind", project.kind)}
         </span>
       </span>
       <span className="flex flex-1 flex-col p-6">
         <span className="block text-xl font-bold tracking-tight text-[#17181C]">{homeText(content, project.race ? "raceTitle" : project.finance ? "bankTitle" : "triviaTitle", project.title)}</span>
-        <span className="mt-2 block flex-1 leading-relaxed text-[#4B4E57]">{homeText(content, project.race ? "raceSummary" : project.finance ? "bankSummary" : "triviaSummary", project.summary)}</span>
+        <span className="mt-2 block flex-1 leading-relaxed text-[#4B4E57]">{homeText(content, project.race ? (project.title === "Exam Simulator" ? "simulatorSummary" : "raceSummary") : project.finance ? "bankSummary" : "triviaSummary", project.summary)}</span>
         <span className="mt-4 flex flex-wrap gap-1.5" aria-label={`${homeText(content, project.race ? "raceTitle" : project.finance ? "bankTitle" : "triviaTitle", project.title)} highlights`}>
-          {homeList(content, project.race ? "raceChips" : project.finance ? "bankChips" : "triviaChips", project.chips).map((chip) => (
+          {homeList(content, project.race ? (project.title === "Exam Simulator" ? "simulatorChips" : "raceChips") : project.finance ? "bankChips" : "triviaChips", project.chips).map((chip) => (
             <span key={chip} className="rounded-full bg-[#F1EFE8] px-2.5 py-1 text-xs font-medium text-[#5C5F66]">
               {chip}
             </span>
