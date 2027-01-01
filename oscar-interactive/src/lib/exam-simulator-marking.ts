@@ -36,3 +36,9 @@ export function markExamPaper(
   const percentage = maximum > 0 && assessedMaximum === maximum ? Math.round((awarded / maximum) * 100) : null;
   return { awarded, maximum, assessedMaximum, percentage };
 }
+
+/** Count whitespace-separated words without treating empty input as one word. */
+export function countWords(value: string): number {
+  const trimmed = value.trim();
+  return trimmed ? trimmed.split(/\s+/).length : 0;
+}
