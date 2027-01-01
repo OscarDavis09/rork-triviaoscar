@@ -2,13 +2,13 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, FileText, GraduationCap, Info, Save, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
 import { buildExamSimulatorQuestionSet, getVerifiedExamSimulatorBank } from "@/lib/exam-simulator-bank";
 import { markExamPaper, markExamQuestion } from "@/lib/exam-simulator-marking";
-import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2 } from "@/lib/exam-simulator-mock-papers";
+import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3 } from "@/lib/exam-simulator-mock-papers";
 
 type Level = "GCSE" | "A-level";
 type Board = "AQA" | "Pearson Edexcel" | "OCR" | "WJEC" | "Eduqas" | "CCEA";
 type Subject = "Mathematics" | "English Language" | "English Literature" | "Biology" | "Chemistry" | "Physics" | "Business" | "Economics" | "Geography" | "History" | "Computer Science" | "Psychology" | "Sociology" | "Religious Studies";
 type Question = { id: string; title: string; prompt: string; marks: number; guidance: string; keywords: string[]; type: "short" | "long" | "calculation" | "mcq"; options?: [string, string, string, string]; correctAnswerIndex?: number; topic?: string; difficulty?: string; specificationCode?: string; specificationReference?: string; learningObjective?: string };
-type Paper = { id: string; level: Level; board: Board; subject: Subject; tier: string; title: string; duration: number; questions: Question[]; format?: "board-bank-mcq" | "general-sampler" | "full-mock"; paperNumber?: number; specificationCode?: string; topics?: string[]; questionTypes?: string[] };
+type Paper = { id: string; level: Level; board: Board; subject: Subject; tier: string; title: string; duration: number; questions: Question[]; format?: "board-bank-mcq" | "general-sampler" | "full-mock"; paperNumber?: number; specificationCode?: string; topics?: string[]; questionTypes?: string[]; calculatorAllowed?: boolean };
 
 const BOARDS: Board[] = ["AQA", "Pearson Edexcel", "OCR", "WJEC", "Eduqas", "CCEA"];
 const SUBJECTS: Subject[] = ["Mathematics", "English Language", "English Literature", "Biology", "Chemistry", "Physics", "Business", "Economics", "Geography", "History", "Computer Science", "Psychology", "Sociology", "Religious Studies"];
@@ -285,17 +285,17 @@ export default function ExamSimulator() {
   const selectedTier = level === "GCSE" && usesGcseTier(subject) ? tier : "Not applicable";
   const eligibleBankQuestionCount = verifiedBank ? verifiedBank.questions.filter((q) => selectedTier === "Not applicable" || q.tier === "Not applicable" || q.tier === selectedTier).length : 0;
   const availableBankPapers = Math.min(2, Math.floor(eligibleBankQuestionCount / 50));
-  const availableFullMockBlueprints = level === "GCSE" && board === "AQA" ? subject === "Biology" ? [AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2] : subject === "Chemistry" ? [AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2] : subject === "Physics" ? [AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2] : [] : [];
+  const availableFullMockBlueprints = level === "GCSE" && board === "AQA" ? subject === "Biology" ? [AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2] : subject === "Chemistry" ? [AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2] : subject === "Physics" ? [AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2] : subject === "Mathematics" ? [AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3] : [] : [];
 
   function startBoardMockPaper(paperNumber: number) {
-    const blueprint = subject === "Biology" ? (paperNumber === 1 ? AQA_GCSE_BIOLOGY_PAPER_1 : AQA_GCSE_BIOLOGY_PAPER_2) : subject === "Chemistry" ? (paperNumber === 1 ? AQA_GCSE_CHEMISTRY_PAPER_1 : AQA_GCSE_CHEMISTRY_PAPER_2) : (paperNumber === 1 ? AQA_GCSE_PHYSICS_PAPER_1 : AQA_GCSE_PHYSICS_PAPER_2);
+    const blueprint = subject === "Biology" ? (paperNumber === 1 ? AQA_GCSE_BIOLOGY_PAPER_1 : AQA_GCSE_BIOLOGY_PAPER_2) : subject === "Chemistry" ? (paperNumber === 1 ? AQA_GCSE_CHEMISTRY_PAPER_1 : AQA_GCSE_CHEMISTRY_PAPER_2) : subject === "Physics" ? (paperNumber === 1 ? AQA_GCSE_PHYSICS_PAPER_1 : AQA_GCSE_PHYSICS_PAPER_2) : paperNumber === 1 ? AQA_GCSE_MATHEMATICS_PAPER_1 : paperNumber === 2 ? AQA_GCSE_MATHEMATICS_PAPER_2 : AQA_GCSE_MATHEMATICS_PAPER_3;
     const next: Paper = {
       id: [blueprint.id, Date.now()].join("-"),
-      level: "GCSE", board: "AQA", subject, tier: usesGcseTier(subject) ? tier : "Not applicable",
+      level: "GCSE", board: "AQA", subject, tier: subject === "Mathematics" ? "Not applicable" : usesGcseTier(subject) ? tier : "Not applicable",
       title: blueprint.title + " · Full mock exam", duration: blueprint.durationMinutes,
       questions: blueprint.questions.map(q => ({ ...q, keywords: [], difficulty: "Mixed" })),
       format: "full-mock", paperNumber: blueprint.paperNumber, specificationCode: blueprint.specificationCode,
-      topics: blueprint.topics, questionTypes: blueprint.questionTypes,
+      topics: blueprint.topics, questionTypes: blueprint.questionTypes, calculatorAllowed: blueprint.calculatorAllowed,
     };
     setPaper(next); setAnswers({}); setManualMarks({}); setRemainingSeconds(next.duration * 60); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -403,7 +403,7 @@ export default function ExamSimulator() {
                       {availableFullMockBlueprints.map(blueprint => (
                         <article key={blueprint.id} className="rounded-2xl border-2 border-[#315D80] bg-[#F5F9FC] p-5">
                           <h3 className="text-lg font-semibold">{blueprint.title} · Full mock exam</h3>
-                          <p className="mt-2 text-sm leading-6 text-[#526579]">A complete timed paper covering {blueprint.topics.join(", ").toLowerCase()}. Includes multiple-choice, structured, calculation, practical-method and extended-response questions.</p>
+                          <p className="mt-2 text-sm leading-6 text-[#526579]">A complete timed paper covering {blueprint.topics.join(", ").toLowerCase()}. {subject === "Mathematics" ? (blueprint.calculatorAllowed ? "Calculator permitted." : "Non-calculator paper.") : "Includes multiple-choice, structured, calculation, practical-method and extended-response questions."}</p>
                           <div className="mt-4 grid grid-cols-3 gap-2 border-y border-[#DCE6EE] py-3 text-sm"><div><div className="text-xs text-[#8190A0]">Questions</div><strong>{blueprint.questions.length}</strong></div><div><div className="text-xs text-[#8190A0]">Marks</div><strong>{blueprint.maximumMarks}</strong></div><div><div className="text-xs text-[#8190A0]">Time</div><strong>{blueprint.durationMinutes} min</strong></div></div>
                           <button aria-label={"Start AQA GCSE " + subject + " Paper " + blueprint.paperNumber + " mock exam"} onClick={() => startBoardMockPaper(blueprint.paperNumber)} className="mt-4 w-full rounded-xl bg-[#173B5E] px-4 py-3 font-semibold text-white hover:bg-[#245477]">Start Paper {blueprint.paperNumber} mock <ArrowRight size={16} className="ml-1 inline"/></button>
                         </article>
