@@ -139,8 +139,8 @@ function rebalanceSampleAnswerPositions(questions: ExamRaceQuestion[]): ExamRace
 /**
  * Select one balanced sample across interleaved question families.
  * Input order must be variant-major: all families for variant 1, then all
- * families for variant 2, and so on. This is used by the 40-family GCSE maths
- * generators, which produce 10 variants per family in that order.
+ * families for variant 2, and so on. This is used by the generated GCSE maths and English Language
+ * banks, which produce 10 variants per family in that order.
  */
 export function selectBalancedQuestionFamilySample(
   questions: ExamRaceQuestion[],
