@@ -15,7 +15,7 @@ describe("Exam Simulator verified paper banks", () => {
     expect(getVerifiedExamSimulatorBank("A-level", "AQA", "Business")).toBeNull();
   });
 
-  it("builds three deterministic, non-overlapping 30-question sets", () => {
+  it("builds two deterministic, non-overlapping 50-question sets", () => {
     const bank = getVerifiedExamSimulatorBank("GCSE", "AQA", "Biology");
     expect(bank).not.toBeNull();
     if (!bank) return;
@@ -24,7 +24,7 @@ describe("Exam Simulator verified paper banks", () => {
     const second = buildExamSimulatorQuestionSet(bank, "Not applicable", 2);
     
     expect(first).toHaveLength(50);
-    expect(second).toHaveLength(30);
+    expect(second).toHaveLength(50);
     
 
     const ids = [...first!, ...second!].map((question) => question.id);
