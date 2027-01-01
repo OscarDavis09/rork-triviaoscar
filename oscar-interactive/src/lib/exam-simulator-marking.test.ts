@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countWords, markExamPaper, markExamQuestion } from "./exam-simulator-marking";
+import { countWords, getRemainingExamSeconds, markExamPaper, markExamQuestion } from "./exam-simulator-marking";
 
 describe("Exam Simulator written-response marking", () => {
   it("marks multiple-choice responses against the stored answer key", () => {
@@ -72,5 +72,13 @@ describe("Exam Simulator response word count", () => {
     expect(countWords("one two three")).toBe(3);
     expect(countWords("  one\n two   three ")).toBe(3);
     expect(countWords("one, two!")).toBe(2);
+  });
+});
+
+describe("Exam Simulator deadline timing", () => {
+  it("rounds up partial seconds and never returns negative time", () => {
+    expect(getRemainingExamSeconds(12_500, 10_000)).toBe(3);
+    expect(getRemainingExamSeconds(10_999, 10_000)).toBe(1);
+    expect(getRemainingExamSeconds(9_999, 10_000)).toBe(0);
   });
 });
