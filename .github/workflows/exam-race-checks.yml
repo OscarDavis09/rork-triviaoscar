@@ -7,7 +7,7 @@ on:
       - "oscar-interactive/**"
       - ".github/workflows/exam-race-checks.yml"
   push:
-    branches: [exam-race-redesign]
+    branches: [main, exam-race-redesign]
     paths:
       - "oscar-interactive/**"
       - ".github/workflows/exam-race-checks.yml"
