@@ -13,6 +13,7 @@ export type SiteContentData = {
   examRaceCopy: Record<string, string>;
   examRaceQuestionBanks?: { [key: string]: ContentJsonValue };
   examRaceGeneralQuestions?: ContentJsonValue[];
+  examRaceQuestionBanksVersion?: number;
   hubBankSummary: string;
   homeHeroIntro: string;
   homeProjectsIntro: string;
