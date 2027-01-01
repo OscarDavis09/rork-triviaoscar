@@ -23,6 +23,20 @@ describe("WJEC GCSE Chemistry 3410QS",()=>{
    expect(q.specificationReference).toContain("WJEC 3410QS");
   }
  });
+ it("names the element in every percentage-by-mass question and verifies the calculation",()=>{
+  const cases:[string,string,string][]=[
+   ["H₂O","hydrogen","11.1%"],["CO₂","carbon","27.3%"],["MgO","magnesium","60%"],
+   ["NaCl","sodium","39.3%"],["CaCO₃","calcium","40%"],["CH₄","carbon","75%"],
+   ["NH₃","nitrogen","82.4%"],["CaO","calcium","71.4%"],["Al₂O₃","aluminium","52.9%"],
+   ["H₂SO₄","hydrogen","2%"],
+  ];
+  for(const [formula,element,answer] of cases){
+   const question=WJEC_GCSE_CHEMISTRY_3410QS_QUESTIONS.find(q=>q.question.includes(formula));
+   expect(question).toBeDefined();
+   expect(question!.question).toContain(`contributed by ${element}?`);
+   expect(question!.answers[question!.correctAnswerIndex]).toBe(answer);
+  }
+ });
  it("passes the common 100-question readiness gate",()=>{
   expect(getVerifiedBankStatus(WJEC_GCSE_CHEMISTRY_3410QS_QUESTIONS,{qualification:"GCSE",subject:"Chemistry",examBoard:"WJEC"})).toMatchObject({total:100,unique:100,uniqueQuestionText:100,verified:100,target:100,ready:true});
  });
