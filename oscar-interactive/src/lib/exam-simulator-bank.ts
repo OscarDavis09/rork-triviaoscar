@@ -68,7 +68,7 @@ export function buildExamSimulatorQuestionSet(
   paperNumber: number,
   questionCount = 30,
 ): ExamRaceQuestion[] | null {
-  if (!Number.isInteger(paperNumber) || paperNumber < 1 || paperNumber > 3) return null;
+  if (!Number.isInteger(paperNumber) || paperNumber < 1 || paperNumber > 2) return null;
   if (!Number.isInteger(questionCount) || questionCount < 1) return null;
   const eligible = bank.questions.filter((question) =>
     tier === "Not applicable" ||
