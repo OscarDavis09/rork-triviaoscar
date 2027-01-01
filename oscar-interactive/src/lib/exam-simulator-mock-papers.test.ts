@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2, AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2, AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2, AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2, AQA_GCSE_PSYCHOLOGY_PAPER_1, AQA_GCSE_PSYCHOLOGY_PAPER_2, AQA_GCSE_FULL_MOCKS } from "./exam-simulator-mock-papers";
+import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2, AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2, AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2, AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2, AQA_GCSE_PSYCHOLOGY_PAPER_1, AQA_GCSE_PSYCHOLOGY_PAPER_2, AQA_GCSE_COMPUTER_SCIENCE_PAPER_1, AQA_GCSE_COMPUTER_SCIENCE_PAPER_2, AQA_GCSE_FULL_MOCKS } from "./exam-simulator-mock-papers";
 
 describe("AQA GCSE Biology Paper 1 original mock blueprint", () => {
   it("matches the published paper duration and maximum marks", () => {
@@ -265,7 +265,7 @@ describe("AQA GCSE Psychology 8182 original mock papers", () => {
 describe("AQA GCSE full mock catalogue", () => {
   it("registers every original full mock exactly once", () => {
     const papers = Object.values(AQA_GCSE_FULL_MOCKS).flat();
-    expect(papers).toHaveLength(19);
+    expect(papers).toHaveLength(21);
     expect(new Set(papers.map(paper => paper.id)).size).toBe(papers.length);
     expect(papers.every(paper => paper.board === "AQA" && paper.qualification === "GCSE")).toBe(true);
     expect(papers.every(paper => paper.questions.reduce((sum, question) => sum + question.marks, 0) === paper.maximumMarks)).toBe(true);
@@ -274,6 +274,20 @@ describe("AQA GCSE full mock catalogue", () => {
     for (const [subject, papers] of Object.entries(AQA_GCSE_FULL_MOCKS)) {
       expect(papers.map(paper => paper.paperNumber)).toEqual(papers.map((_, index) => index + 1));
       expect(papers.every(paper => paper.subject === subject)).toBe(true);
+    }
+  });
+});
+
+describe("AQA GCSE Computer Science 8525 original mock papers", () => {
+  it("matches the 90-mark papers and their different durations", () => {
+    expect(AQA_GCSE_COMPUTER_SCIENCE_PAPER_1.durationMinutes).toBe(120);
+    expect(AQA_GCSE_COMPUTER_SCIENCE_PAPER_2.durationMinutes).toBe(105);
+    for (const paper of [AQA_GCSE_COMPUTER_SCIENCE_PAPER_1, AQA_GCSE_COMPUTER_SCIENCE_PAPER_2]) {
+      expect(paper.maximumMarks).toBe(90);
+      expect(paper.questions).toHaveLength(17);
+      expect(paper.questions.reduce((sum, question) => sum + question.marks, 0)).toBe(90);
+      expect(paper.sourceMaterial).toHaveLength(2);
+      expect(paper.questions.every(question => question.guidance.trim().length > 20)).toBe(true);
     }
   });
 });
