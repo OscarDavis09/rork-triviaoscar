@@ -38,7 +38,7 @@ describe("editable Exam Race question-bank registry", () => {
         expect(codes.size).toBe(1);
         const code = [...codes][0]!;
         expect(entry.specificationCodes).toContain(code);
-        expect(code).not.toMatch(/[\\/,;]/);
+        expect(code.includes("/") || code.includes(",") || code.includes(";")).toBe(false);
         expect(getVerifiedBankStatus(bank, entry)).toMatchObject({
           total: 100, unique: 100, uniqueQuestionText: 100, verified: 100, ready: true,
         });
@@ -57,7 +57,7 @@ describe("editable Exam Race question-bank registry", () => {
       );
       expect(matchingBanks.length).toBeGreaterThan(0);
       expect(matchingBanks.every((bank) =>
-        bank.every((question) => /[\\/,;]/.test(question.specificationCode)),
+        bank.every((question) => question.specificationCode.includes("/")),
       )).toBe(true);
     }
   });
