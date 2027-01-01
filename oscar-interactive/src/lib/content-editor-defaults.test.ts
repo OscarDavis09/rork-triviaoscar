@@ -5,7 +5,9 @@ import {
   EDITOR_DEFAULT_CONTENT,
   mergeEditorContent,
   stripEditorOnlyContent,
+  getExamRaceOverrides,
 } from "./content-editor-defaults";
+import { EXAM_RACE_QUESTION_BANKS } from "./exam-race-question-banks";
 
 describe("editor content storage", () => {
   it("does not store unchanged large Exam Race banks", () => {
@@ -14,6 +16,27 @@ describe("editor content storage", () => {
     expect(stored.examRaceQuestionBanks).toBeUndefined();
     expect(stored.examRaceGeneralQuestions).toBeUndefined();
     expect(stored.triviaContent).toBeUndefined();
+  });
+
+  it("migrates old sparse maths-bank edits by stable question ID after re-sampling", () => {
+    const key = "gcse-maths-aqa-8300";
+    const oldOverrides = Array.from({ length: 100 }, () => null) as Array<Record<string, unknown> | null>;
+    oldOverrides[0] = { question: "Saved edit for the original first question" };
+    oldOverrides[1] = { explanation: "Saved explanation for the original fifth question" };
+
+    const migrated = getExamRaceOverrides({
+      examRaceQuestionBanks: { [key]: oldOverrides },
+    });
+    const newBank = EXAM_RACE_QUESTION_BANKS[key]!;
+    const newOverrides = migrated.examRaceQuestionBanks![key] as Array<Record<string, unknown> | null>;
+    const firstQuestionIndex = newBank.findIndex((question) => question.id === "AQA-8300-001");
+    const fifthQuestionIndex = newBank.findIndex((question) => question.id === "AQA-8300-005");
+
+    expect(migrated.examRaceQuestionBanksVersion).toBe(2);
+    expect(firstQuestionIndex).toBeGreaterThanOrEqual(0);
+    expect(fifthQuestionIndex).toBeGreaterThanOrEqual(0);
+    expect(newOverrides[firstQuestionIndex]).toEqual({ question: "Saved edit for the original first question" });
+    expect(newOverrides[fifthQuestionIndex]).toEqual({ explanation: "Saved explanation for the original fifth question" });
   });
 
   it("keeps the large question banks out of public-page content", () => {
