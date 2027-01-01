@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import { markExamPaper, markExamQuestion } from "./exam-simulator-marking";
+
+describe("Exam Simulator written-response marking", () => {
+  it("marks multiple-choice responses against the stored answer key", () => {
+    const question = { id: "mcq-1", marks: 1, type: "mcq", correctAnswerIndex: 2 };
+    expect(markExamQuestion(question, "2")).toBe(1);
+    expect(markExamQuestion(question, "1")).toBe(0);
+    expect(markExamQuestion(question, "")).toBe(0);
+  });
+
+  it("never guesses written marks from keywords or answer length", () => {
+    const question = { id: "essay-1", marks: 12, type: "long" };
+    expect(markExamQuestion(question, "A detailed answer containing many relevant words")).toBe(0);
+    expect(markExamQuestion(question, "A short answer", 7)).toBe(7);
+  });
+
+  it("clamps self-awarded marks to the question maximum", () => {
+    const question = { id: "written-1", marks: 6, type: "calculation" };
+    expect(markExamQuestion(question, "working shown", 99)).toBe(6);
+    expect(markExamQuestion(question, "working shown", -2)).toBe(0);
+    expect(markExamQuestion(question, "working shown", 3.8)).toBe(3);
+  });
+
+  it("calculates saved paper totals and percentages consistently", () => {
+    const questions = [
+      { id: "a", marks: 1, type: "mcq", correctAnswerIndex: 1 },
+      { id: "b", marks: 9, type: "long" },
+    ];
+    expect(markExamPaper(questions, { a: "1", b: "A written response" }, { b: 6 }))
+      .toEqual({ awarded: 7, maximum: 10, percentage: 70 });
+  });
+});
