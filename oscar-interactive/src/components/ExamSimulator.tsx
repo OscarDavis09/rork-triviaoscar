@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, FileText, GraduationCap, Info, Save, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
 import { buildExamSimulatorQuestionSet, getVerifiedExamSimulatorBank } from "@/lib/exam-simulator-bank";
 import { markExamPaper, markExamQuestion } from "@/lib/exam-simulator-marking";
-import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2 } from "@/lib/exam-simulator-mock-papers";
+import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2 } from "@/lib/exam-simulator-mock-papers";
 
 type Level = "GCSE" | "A-level";
 type Board = "AQA" | "Pearson Edexcel" | "OCR" | "WJEC" | "Eduqas" | "CCEA";
@@ -285,12 +285,13 @@ export default function ExamSimulator() {
   const selectedTier = level === "GCSE" && usesGcseTier(subject) ? tier : "Not applicable";
   const eligibleBankQuestionCount = verifiedBank ? verifiedBank.questions.filter((q) => selectedTier === "Not applicable" || q.tier === "Not applicable" || q.tier === selectedTier).length : 0;
   const availableBankPapers = Math.min(2, Math.floor(eligibleBankQuestionCount / 50));
+  const availableFullMockBlueprints = level === "GCSE" && board === "AQA" ? subject === "Biology" ? [AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2] : subject === "Chemistry" ? [AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2] : [] : [];
 
   function startBoardMockPaper(paperNumber: number) {
-    const blueprint = paperNumber === 1 ? AQA_GCSE_BIOLOGY_PAPER_1 : AQA_GCSE_BIOLOGY_PAPER_2;
+    const blueprint = subject === "Biology" ? (paperNumber === 1 ? AQA_GCSE_BIOLOGY_PAPER_1 : AQA_GCSE_BIOLOGY_PAPER_2) : (paperNumber === 1 ? AQA_GCSE_CHEMISTRY_PAPER_1 : AQA_GCSE_CHEMISTRY_PAPER_2);
     const next: Paper = {
       id: [blueprint.id, Date.now()].join("-"),
-      level: "GCSE", board: "AQA", subject: "Biology", tier: usesGcseTier(subject) ? tier : "Not applicable",
+      level: "GCSE", board: "AQA", subject, tier: usesGcseTier(subject) ? tier : "Not applicable",
       title: blueprint.title + " · Full mock exam", duration: blueprint.durationMinutes,
       questions: blueprint.questions.map(q => ({ ...q, keywords: [], difficulty: "Mixed" })),
       format: "full-mock", paperNumber: blueprint.paperNumber, specificationCode: blueprint.specificationCode,
@@ -395,11 +396,11 @@ export default function ExamSimulator() {
             <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_340px]">
               <div className="rounded-2xl border border-[#E1E6ED] bg-white p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-xl font-semibold">Available practice papers</h2><span className="text-xs text-[#718096]">No unlocks · choose freely</span></div>
-                {level === "GCSE" && board === "AQA" && subject === "Biology" && (
+                {availableFullMockBlueprints.length > 0 && (
                   <div className="mb-5">
-                    <div className="mb-3 flex flex-wrap items-center gap-2"><span className="rounded-full bg-[#173B5E] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Full mock exams</span><span className="text-xs text-[#54738E]">Original · AQA GCSE Biology 8461 · Mixed difficulty</span></div>
+                    <div className="mb-3 flex flex-wrap items-center gap-2"><span className="rounded-full bg-[#173B5E] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Full mock exams</span><span className="text-xs text-[#54738E]">Original · AQA GCSE {subject} · Original specification-aligned practice · Mixed difficulty</span></div>
                     <div className="grid gap-4 sm:grid-cols-2">
-                      {[AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2].map(blueprint => (
+                      {availableFullMockBlueprints.map(blueprint => (
                         <article key={blueprint.id} className="rounded-2xl border-2 border-[#315D80] bg-[#F5F9FC] p-5">
                           <h3 className="text-lg font-semibold">{blueprint.title} · Full mock exam</h3>
                           <p className="mt-2 text-sm leading-6 text-[#526579]">A complete timed paper covering {blueprint.topics.join(", ").toLowerCase()}. Includes multiple-choice, structured, calculation, practical-method and extended-response questions.</p>
@@ -408,7 +409,7 @@ export default function ExamSimulator() {
                         </article>
                       ))}
                     </div>
-                    <p className="mt-3 text-xs leading-5 text-[#718096]">These original papers follow the published AQA 8461 assessment outline for duration, total marks, topic coverage and broad question mix. They are mixed-difficulty practice, not tier-specific replicas, official AQA papers or official AQA mark schemes.</p>
+                    <p className="mt-3 text-xs leading-5 text-[#718096]">These original papers follow the published AQA assessment outline for duration, total marks, topic coverage and broad question mix. They are mixed-difficulty practice, not tier-specific replicas, official AQA papers or official AQA mark schemes.</p>
                   </div>
                 )}
                 {verifiedBank && availableBankPapers > 0 ? (
