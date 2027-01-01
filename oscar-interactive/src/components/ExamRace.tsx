@@ -469,6 +469,9 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
   const isLegacyWjecGcseEnglish = level === "GCSE" && examBoard === "WJEC" &&
     (subject === "English Language" || subject === "English Literature") &&
     (specificationCode === "3700QS" || specificationCode === "3720QS");
+  const isWjecGcseScienceTheoryOnly = level === "GCSE" && examBoard === "WJEC" &&
+    ["Biology", "Chemistry", "Physics"].includes(subject) &&
+    ["3400QS", "3410QS", "3420QS"].includes(specificationCode);
   const bankHeaderText = usesBoardSpecificBank
     ? copy("bankHeaderTemplate", "{qualification} · {subject} · {board} {specification}")
       .replace("{qualification}", displayLevel(level))
@@ -476,7 +479,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
       .replace("{board}", displayBoard(examBoard))
       .replace("{specification}", specificationCode) +
       (isGcseMathsSelection ? " · " + displayTier(tier) : "") +
-      (isLegacyWjecGcseEnglish ? " · LEGACY" : "")
+      (isLegacyWjecGcseEnglish ? " · LEGACY" : isWjecGcseScienceTheoryOnly ? " · THEORY ONLY" : "")
     : copy("generalRevisionTemplate", "{qualification} · {subject} · {general}")
       .replace("{qualification}", displayLevel(level))
       .replace("{subject}", displaySubject(subject))
@@ -762,7 +765,9 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
               <p className="text-xs leading-relaxed text-slate-400 sm:col-span-2">
                 {usesBoardSpecificBank ? isLegacyWjecGcseEnglish
                    ? copy("legacyWjecGcseEnglishNote", "Legacy WJEC course (3700QS/3720QS). Check your entry code before practising.")
-                   : copy("verifiedBankTemplate", "Board-specific practice questions · {board} {qualification} {subject}. Original revision material, not official exam-board questions.").replace("{board}", displayBoard(examBoard)).replace("{qualification}", displayLevel(level)).replace("{subject}", displaySubject(subject))
+                   : isWjecGcseScienceTheoryOnly
+                     ? copy("wjecGcseScienceUnit3Note", "WJEC's updated separate-science GCSE specifications introduce a new Unit 3 practical assessment for teaching from September 2026. This bank is theory revision and does not yet cover that Unit 3.")
+                     : copy("verifiedBankTemplate", "Board-specific practice questions · {board} {qualification} {subject}. Original revision material, not official exam-board questions.").replace("{board}", displayBoard(examBoard)).replace("{qualification}", displayLevel(level)).replace("{subject}", displaySubject(subject))
                    : copy("generalBankNote", "General revision practice for now. This selection's board-specific question bank is still being built and will not be presented as exam-board-verified.")}
               </p>
             </div>
