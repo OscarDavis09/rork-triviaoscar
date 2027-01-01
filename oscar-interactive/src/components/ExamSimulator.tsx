@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, FileText, GraduationCap, Info, Save, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
 import { buildExamSimulatorQuestionSet, getVerifiedExamSimulatorBank } from "@/lib/exam-simulator-bank";
 import { markExamPaper, markExamQuestion } from "@/lib/exam-simulator-marking";
-import { AQA_GCSE_BIOLOGY_PAPER_1 } from "@/lib/exam-simulator-mock-papers";
+import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2 } from "@/lib/exam-simulator-mock-papers";
 
 type Level = "GCSE" | "A-level";
 type Board = "AQA" | "Pearson Edexcel" | "OCR" | "WJEC" | "Eduqas" | "CCEA";
@@ -276,7 +276,7 @@ export default function ExamSimulator() {
   const eligibleBankQuestionCount = verifiedBank ? verifiedBank.questions.filter((q) => selectedTier === "Not applicable" || q.tier === "Not applicable" || q.tier === selectedTier).length : 0;
   const availableBankPapers = Math.min(2, Math.floor(eligibleBankQuestionCount / 50));
 
-  function startBoardMockPaper() {\n    const blueprint = AQA_GCSE_BIOLOGY_PAPER_1;\n    const next: Paper = {\n      id: [blueprint.id, Date.now()].join("-"),\n      level: "GCSE", board: "AQA", subject: "Biology", tier: usesGcseTier(subject) ? tier : "Not applicable",\n      title: blueprint.title + " · Full mock exam", duration: blueprint.durationMinutes,\n      questions: blueprint.questions.map(q => ({ ...q, keywords: [], difficulty: "Mixed" })),\n      format: "full-mock", paperNumber: blueprint.paperNumber, specificationCode: blueprint.specificationCode,\n      topics: blueprint.topics, questionTypes: blueprint.questionTypes,\n    };\n    setPaper(next); setAnswers({}); setManualMarks({}); setRemainingSeconds(next.duration * 60); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);\n    window.scrollTo({ top: 0, behavior: "smooth" });\n  }\n\n  function startPaper() {
+  function startBoardMockPaper(paperNumber: number) {\n    const blueprint = paperNumber === 1 ? AQA_GCSE_BIOLOGY_PAPER_1 : AQA_GCSE_BIOLOGY_PAPER_2;\n    const next: Paper = {\n      id: [blueprint.id, Date.now()].join("-"),\n      level: "GCSE", board: "AQA", subject: "Biology", tier: usesGcseTier(subject) ? tier : "Not applicable",\n      title: blueprint.title + " · Full mock exam", duration: blueprint.durationMinutes,\n      questions: blueprint.questions.map(q => ({ ...q, keywords: [], difficulty: "Mixed" })),\n      format: "full-mock", paperNumber: blueprint.paperNumber, specificationCode: blueprint.specificationCode,\n      topics: blueprint.topics, questionTypes: blueprint.questionTypes,\n    };\n    setPaper(next); setAnswers({}); setManualMarks({}); setRemainingSeconds(next.duration * 60); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);\n    window.scrollTo({ top: 0, behavior: "smooth" });\n  }\n\n  function startPaper() {
     const next = makePaper(level, board, subject, level === "GCSE" ? (usesGcseTier(subject) ? tier : "Not applicable") : "A-level");
     setPaper(next); setAnswers({}); setManualMarks({}); setRemainingSeconds(next.duration * 60); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -371,7 +371,23 @@ export default function ExamSimulator() {
             <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_340px]">
               <div className="rounded-2xl border border-[#E1E6ED] bg-white p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-xl font-semibold">Available practice papers</h2><span className="text-xs text-[#718096]">No unlocks · choose freely</span></div>
-                {level === "GCSE" && board === "AQA" && subject === "Biology" && (\n                  <article className="mb-5 rounded-2xl border-2 border-[#315D80] bg-[#F5F9FC] p-5 sm:p-6">\n                    <div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-[#173B5E] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Full mock exam</span><span className="text-xs font-semibold text-[#54738E]">Original · AQA GCSE Biology 8461</span></div>\n                    <h3 className="mt-3 text-xl font-semibold">Paper 1 · Full examination practice</h3>\n                    <p className="mt-2 text-sm leading-6 text-[#526579]">A complete 100-mark, 1 hour 45 minute paper covering cell biology, organisation, infection and response, and bioenergetics. Includes multiple-choice, structured, calculation, practical-method and extended-response questions.</p>\n                    <div className="mt-4 grid grid-cols-3 gap-3 border-y border-[#DCE6EE] py-3 text-sm"><div><div className="text-xs text-[#8190A0]">Questions</div><strong>21</strong></div><div><div className="text-xs text-[#8190A0]">Maximum marks</div><strong>100</strong></div><div><div className="text-xs text-[#8190A0]">Time allowed</div><strong>105 min</strong></div></div>\n                    <button onClick={startBoardMockPaper} className="mt-4 w-full rounded-xl bg-[#173B5E] px-4 py-3 font-semibold text-white hover:bg-[#245477]">Start full mock exam <ArrowRight size={16} className="ml-1 inline"/></button>\n                  </article>\n                )}\n                {verifiedBank && availableBankPapers > 0 ? (
+                {level === "GCSE" && board === "AQA" && subject === "Biology" && (
+                  <div className="mb-5">
+                    <div className="mb-3 flex flex-wrap items-center gap-2"><span className="rounded-full bg-[#173B5E] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Full mock exams</span><span className="text-xs text-[#54738E]">Original · AQA GCSE Biology 8461 · Mixed difficulty</span></div>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      {[AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2].map(blueprint => (
+                        <article key={blueprint.id} className="rounded-2xl border-2 border-[#315D80] bg-[#F5F9FC] p-5">
+                          <h3 className="text-lg font-semibold">{blueprint.title} · Full mock exam</h3>
+                          <p className="mt-2 text-sm leading-6 text-[#526579]">A complete timed paper covering {blueprint.topics.join(", ").toLowerCase()}. Includes multiple-choice, structured, calculation, practical-method and extended-response questions.</p>
+                          <div className="mt-4 grid grid-cols-3 gap-2 border-y border-[#DCE6EE] py-3 text-sm"><div><div className="text-xs text-[#8190A0]">Questions</div><strong>{blueprint.questions.length}</strong></div><div><div className="text-xs text-[#8190A0]">Marks</div><strong>{blueprint.maximumMarks}</strong></div><div><div className="text-xs text-[#8190A0]">Time</div><strong>{blueprint.durationMinutes} min</strong></div></div>
+                          <button onClick={() => startBoardMockPaper(blueprint.paperNumber)} className="mt-4 w-full rounded-xl bg-[#173B5E] px-4 py-3 font-semibold text-white hover:bg-[#245477]">Start Paper {blueprint.paperNumber} mock <ArrowRight size={16} className="ml-1 inline"/></button>
+                        </article>
+                      ))}
+                    </div>
+                    <p className="mt-3 text-xs leading-5 text-[#718096]">These original papers follow the published AQA 8461 assessment outline for duration, total marks, topic coverage and broad question mix. They are mixed-difficulty practice, not tier-specific replicas, official AQA papers or official AQA mark schemes.</p>
+                  </div>
+                )}
+                {verifiedBank && availableBankPapers > 0 ? (
                   <>
                     <div className="mt-4 rounded-xl bg-[#EEF5FA] p-4 text-sm leading-6 text-[#315D80]">
                       <strong>Verified question bank · {verifiedBank.specificationCode}</strong>
