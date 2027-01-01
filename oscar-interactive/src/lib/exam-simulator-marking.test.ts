@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { markExamPaper, markExamQuestion } from "./exam-simulator-marking";
+import { countWords, markExamPaper, markExamQuestion } from "./exam-simulator-marking";
 
 describe("Exam Simulator written-response marking", () => {
   it("marks multiple-choice responses against the stored answer key", () => {
@@ -44,5 +44,15 @@ describe("Exam Simulator written-response marking", () => {
     ];
     expect(markExamPaper(questions, { a: "1", b: "A written response" }, { b: 6 }))
       .toEqual({ awarded: 7, maximum: 10, assessedMaximum: 10, percentage: 70 });
+  });
+});
+
+describe("Exam Simulator response word count", () => {
+  it("counts words in written responses and handles empty input", () => {
+    expect(countWords("")).toBe(0);
+    expect(countWords("   \\n  ")).toBe(0);
+    expect(countWords("one two three")).toBe(3);
+    expect(countWords("  one\\n two   three ")).toBe(3);
+    expect(countWords("one, two!")).toBe(2);
   });
 });
