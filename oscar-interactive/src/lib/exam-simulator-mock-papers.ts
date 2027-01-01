@@ -27,6 +27,12 @@ export type OriginalMockBlueprint = {
   topics: string[];
   questionTypes: string[];
   questions: OriginalMockQuestion[];
+  optionalQuestionGroups?: {
+    id: string;
+    title: string;
+    requiredCount: number;
+    questionIds: string[];
+  }[];
 };
 
 /**
