@@ -1,0 +1,33 @@
+name: Exam Simulator validation
+
+on:
+  pull_request:
+    paths:
+      - "oscar-interactive/**"
+      - ".github/workflows/exam-simulator-validation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "oscar-interactive/**"
+      - ".github/workflows/exam-simulator-validation.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: oscar-interactive
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: oscar-interactive/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Run tests, production build and TypeScript checks
+        run: npm run build
