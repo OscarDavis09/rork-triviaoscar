@@ -87,7 +87,7 @@ function diffValue(base: unknown, current: unknown): unknown | undefined {
 
 /** Store only changed question fields, so public routes do not download all bank data. */
 export function compactContentForStorage(content: SiteContentData): Record<string, unknown> {
-  const output: Record<string, unknown> = { ...content, examRaceQuestionBanksVersion: 2 };
+  const output: Record<string, unknown> = { ...content, examRaceQuestionBanksVersion: 3 };
   delete output.triviaContent;
 
   const bankDiff = diffValue(EDITOR_DEFAULT_CONTENT.examRaceQuestionBanks, content.examRaceQuestionBanks);
