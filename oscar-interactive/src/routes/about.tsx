@@ -66,6 +66,9 @@ function AboutContent({ content }: { content?: SiteContentData }) {
   const aboutPara2After = content?.aboutPara2After ?? ", a timed trivia game hosted by Oscar the owl, and new projects will join it here as they are ready. Bookmark interactiveeducation.org and you’ll always know where to find what’s new.";
   const aboutBankBefore = content?.aboutBankBefore ?? "Interactive Education is not only games. It also publishes independent research — most recently";
   const aboutBankAfter = content?.aboutBankAfter ?? ", a close look at three small listed UK banks — Secure Trust, Metro and Arbuthnot — compared on margin, costs, capital and returns, with a source linked for every figure. It is analysis of published information, not financial advice, and it sits in its own box above like everything else here.";
+  const raceTitle = (content?.homeCopy?.raceTitle as string) || "Exam Race";
+  const raceDescription = content?.aboutRaceProject ?? "";
+  const raceStartsWithTitle = raceDescription.toLowerCase().startsWith(raceTitle.toLowerCase());
 
   return (
     <div className="min-h-[100dvh] bg-[#F7F6F3] font-sans text-[#17181C] antialiased">
@@ -110,7 +113,7 @@ function AboutContent({ content }: { content?: SiteContentData }) {
             {content?.aboutRaceProject?.trim() && (
               <div id="race-project" className="scroll-mt-8">
                 <h2 className="mb-2 text-xl font-bold tracking-tight text-[#17181C]">{content?.homeCopy?.raceTitle as string || "Exam Race"}</h2>
-                <p className="whitespace-pre-line">{content.aboutRaceProject}</p>
+                <p className="whitespace-pre-line">{raceStartsWithTitle ? <><Link to="/exam-race" className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">{raceTitle}</Link>{raceDescription.slice(raceTitle.length)}</> : content.aboutRaceProject}</p>
               </div>
             )}
           </div>
