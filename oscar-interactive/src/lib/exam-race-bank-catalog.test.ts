@@ -60,9 +60,26 @@ describe("Exam Race bank catalogue", () => {
       .toBe("awaiting-confirmation");
   });
 
+  it("holds combined specification routes back until their banks are separated", () => {
+    const heldBack: Array<["GCSE" | "A-level", string, "AQA" | "Pearson Edexcel" | "OCR"]> = [
+      ["GCSE", "Biology", "OCR"],
+      ["GCSE", "Chemistry", "OCR"],
+      ["GCSE", "Physics", "OCR"],
+      ["A-level", "Maths", "OCR"],
+      ["A-level", "Biology", "OCR"],
+      ["A-level", "Chemistry", "OCR"],
+      ["A-level", "Physics", "OCR"],
+      ["A-level", "English Literature", "AQA"],
+      ["A-level", "Biology", "Pearson Edexcel"],
+    ];
+    for (const [qualification, subject, board] of heldBack) {
+      expect(getExamRaceCatalogEntry(qualification, subject, board)?.status).toBe("in-progress");
+    }
+  });
+
   it("separates confirmed qualification availability from bank readiness", () => {
-    expect(EXAM_RACE_CATALOG_READY).toBe(54);
-    expect(EXAM_RACE_CATALOG_REMAINING).toBe(0);
+    expect(EXAM_RACE_CATALOG_READY).toBe(45);
+    expect(EXAM_RACE_CATALOG_REMAINING).toBe(9);
     expect(EXAM_RACE_CATALOG_NOT_OFFERED).toBe(4);
     expect(EXAM_RACE_CATALOG_ELIGIBLE).toBe(54);
     expect(EXAM_RACE_CATALOG_AVAILABILITY_CONFIRMED).toBe(54);
