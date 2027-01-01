@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, FileText, GraduationCap, Info, Save, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
 import { buildExamSimulatorQuestionSet, getVerifiedExamSimulatorBank } from "@/lib/exam-simulator-bank";
-import { countWords, markExamPaper, markExamQuestion } from "@/lib/exam-simulator-marking";
+import { countWords, getRemainingExamSeconds, markExamPaper, markExamQuestion } from "@/lib/exam-simulator-marking";
 import { GCSE_FULL_MOCKS_BY_BOARD } from "@/lib/exam-simulator-mock-papers";
 
 type Level = "GCSE" | "A-level";
@@ -209,7 +209,7 @@ const BOARD_NOTES: Record<Board, string> = {
 };
 
 const STORAGE_KEY = "ie-exam-simulator-v2";
-type SavedPaper = { paper: Paper; answers: Record<string, string>; manualMarks?: Record<string, number>; remainingSeconds?: number; submitted: boolean; awarded?: number; percent?: number; assessedMaximum?: number; submittedAt?: string };
+type SavedPaper = { paper: Paper; answers: Record<string, string>; manualMarks?: Record<string, number>; remainingSeconds?: number; deadlineAt?: number; submitted: boolean; awarded?: number; percent?: number; assessedMaximum?: number; submittedAt?: string };
 function readSaved(): Record<string, SavedPaper> {
   try { const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); return value && typeof value === "object" ? value as Record<string, SavedPaper> : {}; } catch { return {}; }
 }
@@ -229,6 +229,7 @@ export default function ExamSimulator() {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [manualMarks, setManualMarks] = useState<Record<string, number>>({});
   const [remainingSeconds, setRemainingSeconds] = useState(0);
+  const [deadlineAt, setDeadlineAt] = useState<number | null>(null);
   const [saved, setSaved] = useState(true);
   const [submitted, setSubmitted] = useState(false);
   const [savedPapers, setSavedPapers] = useState<Record<string, SavedPaper>>({});
@@ -240,13 +241,13 @@ export default function ExamSimulator() {
     setSaved(false);
     const timer = window.setTimeout(() => {
       const previous = readSaved()[paper.id];
-      const next = { ...readSaved(), [paper.id]: { paper, answers, manualMarks, remainingSeconds, submitted: previous?.submitted ?? false, awarded: previous?.awarded, percent: previous?.percent, submittedAt: previous?.submittedAt } };
+      const next = { ...readSaved(), [paper.id]: { paper, answers, manualMarks, remainingSeconds, deadlineAt: deadlineAt ?? undefined, submitted: previous?.submitted ?? false, awarded: previous?.awarded, percent: previous?.percent, submittedAt: previous?.submittedAt } };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       setSavedPapers(next);
       setSaved(true);
     }, 350);
     return () => window.clearTimeout(timer);
-  }, [answers, manualMarks, paper, submitted]);
+  }, [answers, manualMarks, paper, submitted, deadlineAt]);
 
   useEffect(() => {
     if (!paper || submitted || remainingSeconds <= 0 || remainingSeconds % 15 !== 0) return;
@@ -271,10 +272,18 @@ export default function ExamSimulator() {
   }, [paper, submitted, answers, manualMarks]);
 
   useEffect(() => {
-    if (!paper || submitted || remainingSeconds <= 0) return;
-    const timer = window.setInterval(() => setRemainingSeconds(value => Math.max(0, value - 1)), 1000);
-    return () => window.clearInterval(timer);
-  }, [paper, submitted]);
+    if (!paper || submitted || deadlineAt === null) return;
+    const syncClock = () => setRemainingSeconds(getRemainingExamSeconds(deadlineAt, Date.now()));
+    syncClock();
+    const timer = window.setInterval(syncClock, 1000);
+    document.addEventListener("visibilitychange", syncClock);
+    window.addEventListener("focus", syncClock);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", syncClock);
+      window.removeEventListener("focus", syncClock);
+    };
+  }, [paper, submitted, deadlineAt]);
 
   // An examination must close when its clock expires. Keep this separate from
   // the interval so the final tick uses the latest answers and self-assessments.
@@ -321,7 +330,7 @@ export default function ExamSimulator() {
       format: "full-mock", paperNumber: blueprint.paperNumber, specificationCode: blueprint.specificationCode,
       topics: blueprint.topics, questionTypes: blueprint.questionTypes, calculatorAllowed: blueprint.calculatorAllowed, sourceMaterial: blueprint.sourceMaterial,
     };
-    setPaper(next); setAnswers({}); setManualMarks({}); setRemainingSeconds(next.duration * 60); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
+    setPaper(next); setAnswers({}); setManualMarks({}); setDeadlineAt(Date.now() + next.duration * 60 * 1000); setRemainingSeconds(next.duration * 60); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -341,7 +350,9 @@ export default function ExamSimulator() {
     const stored = savedPapers[id];
     if (!stored?.paper) return;
     setPaper(stored.paper);
-    setRemainingSeconds(Math.max(0, stored.remainingSeconds ?? stored.paper.duration * 60));
+    const restoredDeadline = stored.deadlineAt ?? Date.now() + Math.max(0, stored.remainingSeconds ?? stored.paper.duration * 60) * 1000;
+    setDeadlineAt(restoredDeadline);
+    setRemainingSeconds(getRemainingExamSeconds(restoredDeadline, Date.now()));
     setAnswers(stored.answers ?? {});
     setManualMarks(stored.manualMarks ?? {});
     setSubmitted(stored.submitted ?? false);
