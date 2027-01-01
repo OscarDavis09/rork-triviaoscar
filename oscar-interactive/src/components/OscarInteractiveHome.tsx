@@ -123,7 +123,7 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
         ) : (
           <img src={project.image} alt={homeText(content, project.race ? "raceAlt" : project.finance ? "bankAlt" : "triviaAlt", project.imageAlt)} className="mx-auto h-44 w-auto object-contain py-4 transition duration-200 group-hover:scale-[1.02]" />
         )}
-        <span className={`absolute left-4 top-4 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-widest ${project.finance ? "bg-[#10243E]/90 text-[#7FC8C7]" : "bg-black/45 text-[#F4C453]"}`}>
+        <span className={`absolute left-4 top-4 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-widest ${project.finance ? "bg-black/45 text-[#F4C453]" : "bg-black/45 text-[#F4C453]"}`}>
           {homeText(content, project.race ? "raceKind" : project.finance ? "bankKind" : "triviaKind", project.kind)}
         </span>
       </span>
@@ -137,7 +137,7 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
             </span>
           ))}
         </span>
-        <span className={`mt-6 inline-flex items-center gap-1.5 font-semibold ${project.finance ? "text-[#0E7C7B]" : "text-[#8A5E0B]"}`}>
+        <span className={`mt-6 inline-flex items-center gap-1.5 font-semibold ${project.finance ? "text-[#8A5E0B]" : "text-[#8A5E0B]"}`}>
           {project.finance ? <TrendingUp className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
           {homeText(content, project.race ? "raceCta" : project.finance ? "bankCta" : "triviaCta", project.cta)}
           <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
