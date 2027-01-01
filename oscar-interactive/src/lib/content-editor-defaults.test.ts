@@ -39,10 +39,19 @@ describe("editor content storage", () => {
     expect(newOverrides[fifthQuestionIndex]).toEqual({ explanation: "Saved explanation for the original fifth question" });
   });
 
-  it("migrates English bank edits from version 2 without re-migrating maths edits", () => {
-    const englishKey = "aqa-gcse-english-language-8700";
-    const oldEnglishOverrides = Array.from({ length: 100 }, () => null) as Array<Record<string, unknown> | null>;
-    oldEnglishOverrides[0] = { question: "Saved edit for the original AQA English question" };
+  it("migrates all English bank edits from version 2 without re-migrating maths edits", () => {
+    const englishCases = [
+      ["aqa-gcse-english-language-8700", "AQA-8700-001"],
+      ["ocr-gcse-english-language-j351", "OCR-J351-001"],
+      ["pearson-gcse-english-language-1en0", "PEARSON-1EN0-001"],
+      ["pearson-gcse-english-language-1en2", "PEARSON-1EN2-001"],
+    ] as const;
+    const englishOverrides: Record<string, Array<Record<string, unknown> | null>> = {};
+    for (const [key] of englishCases) {
+      const edits = Array.from({ length: 100 }, () => null) as Array<Record<string, unknown> | null>;
+      edits[0] = { question: `Saved edit for ${key}` };
+      englishOverrides[key] = edits;
+    }
     const alreadyMigratedMathOverrides = Array.from({ length: 100 }, () => null) as Array<Record<string, unknown> | null>;
     alreadyMigratedMathOverrides[12] = { question: "Already migrated maths edit" };
 
@@ -50,19 +59,20 @@ describe("editor content storage", () => {
       examRaceQuestionBanksVersion: 2,
       examRaceQuestionBanks: {
         "gcse-maths-aqa-8300": alreadyMigratedMathOverrides,
-        [englishKey]: oldEnglishOverrides,
+        ...englishOverrides,
       },
     });
-    const englishBank = EXAM_RACE_QUESTION_BANKS[englishKey]!;
-    const englishOverrides = migrated.examRaceQuestionBanks![englishKey] as Array<Record<string, unknown> | null>;
-    const englishIndex = englishBank.findIndex((question) => question.id === "AQA-8700-001");
-    const mathsOverrides = migrated.examRaceQuestionBanks!["gcse-maths-aqa-8300"] as Array<Record<string, unknown> | null>;
-
     expect(migrated.examRaceQuestionBanksVersion).toBe(3);
-    expect(englishIndex).toBeGreaterThanOrEqual(0);
-    expect(englishOverrides[englishIndex]).toEqual({ question: "Saved edit for the original AQA English question" });
+    for (const [key, originalId] of englishCases) {
+      const bank = EXAM_RACE_QUESTION_BANKS[key]!;
+      const overrides = migrated.examRaceQuestionBanks![key] as Array<Record<string, unknown> | null>;
+      const index = bank.findIndex((question) => question.id === originalId);
+      expect(index, key).toBeGreaterThanOrEqual(0);
+      expect(overrides[index]).toEqual({ question: `Saved edit for ${key}` });
+    }
+    const mathsOverrides = migrated.examRaceQuestionBanks!["gcse-maths-aqa-8300"] as Array<Record<string, unknown> | null>;
     expect(mathsOverrides[12]).toEqual({ question: "Already migrated maths edit" });
-  });
+  });;
 
   it("keeps the large question banks out of public-page content", () => {
     const publicContent = stripEditorOnlyContent(EDITOR_DEFAULT_CONTENT);
