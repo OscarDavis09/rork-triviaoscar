@@ -284,7 +284,7 @@ describe("AQA GCSE Computer Science 8525 original mock papers", () => {
     expect(AQA_GCSE_COMPUTER_SCIENCE_PAPER_2.durationMinutes).toBe(105);
     for (const paper of [AQA_GCSE_COMPUTER_SCIENCE_PAPER_1, AQA_GCSE_COMPUTER_SCIENCE_PAPER_2]) {
       expect(paper.maximumMarks).toBe(90);
-      expect(paper.questions).toHaveLength(17);
+      expect(paper.questions).toHaveLength(paper.paperNumber === 1 ? 17 : 18);
       expect(paper.questions.reduce((sum, question) => sum + question.marks, 0)).toBe(90);
       expect(paper.sourceMaterial).toHaveLength(2);
       expect(paper.questions.every(question => question.guidance.trim().length > 20)).toBe(true);
