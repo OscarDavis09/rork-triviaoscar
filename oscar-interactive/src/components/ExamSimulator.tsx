@@ -7,8 +7,8 @@ import { EXAM_RACE_QUESTION_BANKS } from "@/lib/exam-race-question-banks";
 type Level = "GCSE" | "A-level";
 type Board = "AQA" | "Pearson Edexcel" | "OCR" | "WJEC" | "Eduqas" | "CCEA";
 type Subject = "Mathematics" | "English Language" | "English Literature" | "Biology" | "Chemistry" | "Physics" | "Business" | "Economics" | "Geography" | "History" | "Computer Science" | "Psychology" | "Sociology" | "Religious Studies";
-type Question = { id: string; title: string; prompt: string; marks: number; guidance: string; keywords: string[]; type: "short" | "long" | "calculation" };
-type Paper = { id: string; level: Level; board: Board; subject: Subject; tier: string; title: string; duration: number; questions: Question[] };
+type Question = { id: string; title: string; prompt: string; marks: number; guidance: string; keywords: string[]; type: "short" | "long" | "calculation" | "mcq"; options?: [string, string, string, string]; correctAnswerIndex?: number; topic?: string; difficulty?: string; specificationCode?: string; specificationReference?: string; learningObjective?: string };
+type Paper = { id: string; level: Level; board: Board; subject: Subject; tier: string; title: string; duration: number; questions: Question[]; format?: "board-bank-mcq" | "general-sampler"; paperNumber?: number; specificationCode?: string };
 
 const BOARDS: Board[] = ["AQA", "Pearson Edexcel", "OCR", "WJEC", "Eduqas", "CCEA"];
 const SUBJECTS: Subject[] = ["Mathematics", "English Language", "English Literature", "Biology", "Chemistry", "Physics", "Business", "Economics", "Geography", "History", "Computer Science", "Psychology", "Sociology", "Religious Studies"];
