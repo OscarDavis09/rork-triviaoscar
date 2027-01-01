@@ -616,18 +616,7 @@ export const AQA_GCSE_PSYCHOLOGY_PAPER_2: OriginalMockBlueprint = {
  {id:"aqa-psy2-d4",title:"Section D · 4. Explanations and treatment evaluation",topic:"Psychological problems",type:"long",marks:12,prompt:"Evaluate the view that cognitive explanations and treatments provide the best account of psychological problems.",guidance:"Indicative rubric: explain cognitive explanations and interventions; compare biological and behavioural accounts; evaluate evidence, effectiveness, suitability, relapse, access and individual differences; make a balanced judgement. 10–12 detailed, balanced evaluation; 7–9 clear analysis; 4–6 relevant explanation; 1–3 limited points."}
  ]};
 
-export const AQA_GCSE_FULL_MOCKS: Record<string, OriginalMockBlueprint[]> = {
-  Biology: [AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2],
-  Chemistry: [AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2],
-  Physics: [AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2],
-  Mathematics: [AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3],
-  "English Language": [AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2],
-  Business: [AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2],
-  Economics: [AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2],
-  Sociology: [AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2],
-  Psychology: [AQA_GCSE_PSYCHOLOGY_PAPER_1, AQA_GCSE_PSYCHOLOGY_PAPER_2],
-  "Computer Science": [AQA_GCSE_COMPUTER_SCIENCE_PAPER_1, AQA_GCSE_COMPUTER_SCIENCE_PAPER_2],
-};
+
 
 export const AQA_GCSE_COMPUTER_SCIENCE_PAPER_1: OriginalMockBlueprint = {
  id:"aqa-gcse-computer-science-8525-paper-1-python",title:"Computer Science · Paper 1: Computational thinking and programming (Python)",qualification:"GCSE",board:"AQA",subject:"Computer Science",specificationCode:"8525",specificationReferenceUrl:"https://www.aqa.org.uk/subjects/computer-science/gcse/computer-science-8525/specification/specification-at-a-glance",paperNumber:1,tier:"Not applicable",durationMinutes:120,maximumMarks:90,
@@ -646,11 +635,11 @@ export const AQA_GCSE_COMPUTER_SCIENCE_PAPER_1: OriginalMockBlueprint = {
  {id:"aqa-cs1-q10",title:"10. Validation",topic:"Programming",type:"short",marks:3,prompt:"Explain the difference between presence checking and range checking.",guidance:"Presence checking ensures data has been entered; range checking ensures a value lies within specified limits."},
  {id:"aqa-cs1-q11",title:"11. Algorithm design",topic:"Fundamentals of algorithms",type:"long",marks:10,prompt:"Write pseudocode for an algorithm that rejects negative daysOverdue and calculates a charge of 20 pence per day for the first seven days.",guidance:"Indicative logic: if daysOverdue < 0 output error; otherwise charge = minimum(daysOverdue, 7) × 0.20. Award validation, limit and calculation."},
  {id:"aqa-cs1-q12",title:"12. Python programming",topic:"Programming",type:"long",marks:10,prompt:"Write a Python 3 function that accepts a membership type and a Boolean indicating whether the member has paid for six consecutive months. Return £24 for standard or £16 for student membership, with a 10% discount for eligible members. Validate the membership type.",guidance:"Indicative solution: def monthly_fee(member_type, loyal): if member_type == 'standard': fee=24; elif member_type == 'student': fee=16; else: return None; if loyal: fee*=0.9; return round(fee,2). Award function, selection, fees, discount, validation and return."},
- {id:"aqa-cs1-q13",title:"13. Library algorithm",topic:"Fundamentals of algorithms",type:"long",marks:12,prompt:"Design an algorithm for the library loan system using both daily rates and the £12 maximum. Write pseudocode or Python 3.",guidance:"Reject negative days; first = minimum(days,7) × 0.20; extra = maximum(days-7,0) × 0.35; charge = minimum(first+extra,12). Award validation, bands, cap and output."},
- {id:"aqa-cs1-q14",title:"14. Debugging",topic:"Programming",type:"long",marks:12,prompt:"A Python program uses if score = 10. Identify the error, correct it and give two test values with expected outcomes.",guidance:"Python uses = for assignment and == for equality. Correct condition is if score == 10. Test 10 should satisfy the condition; 9 should not."},
- {id:"aqa-cs1-q15",title:"15. Algorithm efficiency",topic:"Fundamentals of algorithms",type:"long",marks:12,prompt:"A sports centre searches 5,000 member records by membership number. Evaluate whether linear search or binary search is more suitable.",guidance:"Explain both algorithms; binary search halves a sorted search space and is faster for large lists but requires sorted data. Consider update/sort costs and justify a recommendation."},
- {id:"aqa-cs1-q16",title:"16. Program refinement",topic:"Programming",type:"long",marks:14,prompt:"A first version of the membership program repeats validation code and gives unclear error messages. Explain how modular design and testing could improve it.",guidance:"Discuss reusable validation functions, clear interfaces, meaningful messages, modular tests, normal/boundary/erroneous test data, debugging and refinement."},
- {id:"aqa-cs1-q17",title:"17. Test strategy",topic:"Programming",type:"long",marks:14,prompt:"Create a test plan for the membership payment function. Include normal, boundary and erroneous test data and state expected outcomes.",guidance:"Include valid standard/student memberships, eligible and ineligible loyalty status, invalid membership type, missing values and boundary around six months; state expected results."}
+ {id:"aqa-cs1-q13",title:"13. Library algorithm",topic:"Fundamentals of algorithms",type:"long",marks:10,prompt:"Design an algorithm for the library loan system using both daily rates and the £12 maximum. Write pseudocode or Python 3.",guidance:"Reject negative days; first = minimum(days,7) × 0.20; extra = maximum(days-7,0) × 0.35; charge = minimum(first+extra,12). Award validation, bands, cap and output."},
+ {id:"aqa-cs1-q14",title:"14. Debugging",topic:"Programming",type:"long",marks:10,prompt:"A Python program uses if score = 10. Identify the error, correct it and give two test values with expected outcomes.",guidance:"Python uses = for assignment and == for equality. Correct condition is if score == 10. Test 10 should satisfy the condition; 9 should not."},
+ {id:"aqa-cs1-q15",title:"15. Algorithm efficiency",topic:"Fundamentals of algorithms",type:"long",marks:10,prompt:"A sports centre searches 5,000 member records by membership number. Evaluate whether linear search or binary search is more suitable.",guidance:"Explain both algorithms; binary search halves a sorted search space and is faster for large lists but requires sorted data. Consider update/sort costs and justify a recommendation."},
+ {id:"aqa-cs1-q16",title:"16. Program refinement",topic:"Programming",type:"long",marks:10,prompt:"A first version of the membership program repeats validation code and gives unclear error messages. Explain how modular design and testing could improve it.",guidance:"Discuss reusable validation functions, clear interfaces, meaningful messages, modular tests, normal/boundary/erroneous test data, debugging and refinement."},
+ {id:"aqa-cs1-q17",title:"17. Test strategy",topic:"Programming",type:"long",marks:10,prompt:"Create a test plan for the membership payment function. Include normal, boundary and erroneous test data and state expected outcomes.",guidance:"Include valid standard/student memberships, eligible and ineligible loyalty status, invalid membership type, missing values and boundary around six months; state expected results."}
  ]};
 
 export const AQA_GCSE_COMPUTER_SCIENCE_PAPER_2: OriginalMockBlueprint = {
@@ -677,3 +666,16 @@ export const AQA_GCSE_COMPUTER_SCIENCE_PAPER_2: OriginalMockBlueprint = {
  {id:"aqa-cs2-q17",title:"17. Ethical and legal issues",topic:"Ethical, legal and environmental impacts",type:"long",marks:10,prompt:"Discuss ethical and legal responsibilities when a school stores personal information about pupils.",guidance:"Consider data protection principles, lawful purpose, minimisation, accuracy, retention, security, access rights, privacy, transparency and consequences of misuse."},
  {id:"aqa-cs2-q18",title:"18. Computer systems",topic:"Computer systems",type:"long",marks:12,prompt:"Explain how the CPU, RAM and secondary storage work together when a program is executed.",guidance:"Explain program/data loading from secondary storage into RAM, CPU fetch-decode-execute cycle, registers/cache where relevant and saving persistent results."}
  ]};
+
+export const AQA_GCSE_FULL_MOCKS: Record<string, OriginalMockBlueprint[]> = {
+  Biology: [AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2],
+  Chemistry: [AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2],
+  Physics: [AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2],
+  Mathematics: [AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3],
+  "English Language": [AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2],
+  Business: [AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2],
+  Economics: [AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2],
+  Sociology: [AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2],
+  Psychology: [AQA_GCSE_PSYCHOLOGY_PAPER_1, AQA_GCSE_PSYCHOLOGY_PAPER_2],
+  "Computer Science": [AQA_GCSE_COMPUTER_SCIENCE_PAPER_1, AQA_GCSE_COMPUTER_SCIENCE_PAPER_2],
+};
