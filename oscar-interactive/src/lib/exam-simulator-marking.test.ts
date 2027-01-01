@@ -50,9 +50,9 @@ describe("Exam Simulator written-response marking", () => {
 describe("Exam Simulator response word count", () => {
   it("counts words in written responses and handles empty input", () => {
     expect(countWords("")).toBe(0);
-    expect(countWords("   \\n  ")).toBe(0);
+    expect(countWords("   \n  ")).toBe(0);
     expect(countWords("one two three")).toBe(3);
-    expect(countWords("  one\\n two   three ")).toBe(3);
+    expect(countWords("  one\n two   three ")).toBe(3);
     expect(countWords("one, two!")).toBe(2);
   });
 });
