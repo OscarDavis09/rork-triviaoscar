@@ -6,7 +6,7 @@ import { GENERAL_EXAM_RACE_QUESTIONS } from "./exam-race-general-questions";
 export const EDITOR_DEFAULT_CONTENT: SiteContentData = {
   ...DEFAULT_CONTENT,
   examRaceQuestionBanks: EXAM_RACE_QUESTION_BANKS as unknown as { [key: string]: ContentJsonValue },
-  examRaceQuestionBanksVersion: 2,
+  examRaceQuestionBanksVersion: 3,
   examRaceGeneralQuestions: GENERAL_EXAM_RACE_QUESTIONS as unknown as ContentJsonValue[],
 };
 
@@ -19,6 +19,12 @@ const REORDERED_MATHS_BANK_PREFIXES: Record<string, string> = {
   "gcse-maths-pearson-1ma1": "PEARSON-1MA1-",
   "ocr-gcse-maths-j560": "OCR-J560-",
 };
+const REORDERED_ENGLISH_BANK_PREFIXES: Record<string, string> = {
+  "aqa-gcse-english-language-8700": "AQA-8700-",
+  "ocr-gcse-english-language-j351": "OCR-J351-",
+  "pearson-gcse-english-language-1en0": "PEARSON-1EN0-",
+  "pearson-gcse-english-language-1en2": "PEARSON-1EN2-",
+};
 
 /**
  * Older editor saves stored sparse question edits by array index. These three
@@ -27,30 +33,39 @@ const REORDERED_MATHS_BANK_PREFIXES: Record<string, string> = {
  */
 function migrateStoredQuestionBankOverrides(value: unknown): Record<string, unknown> {
   const source = isRecord(value) ? { ...value } : {};
-  if (source.examRaceQuestionBanksVersion === 2) return source;
+  const version = typeof source.examRaceQuestionBanksVersion === "number"
+    ? source.examRaceQuestionBanksVersion
+    : 0;
+  if (version >= 3) return source;
   const storedBanks = isRecord(source.examRaceQuestionBanks)
     ? { ...source.examRaceQuestionBanks }
     : {};
 
-  for (const [key, prefix] of Object.entries(REORDERED_MATHS_BANK_PREFIXES)) {
-    const oldOverrides = storedBanks[key];
-    const newBank = EXAM_RACE_QUESTION_BANKS[key];
-    if (!Array.isArray(oldOverrides) || !newBank) continue;
-    const editsById = new Map<string, unknown>();
-    oldOverrides.forEach((item, index) => {
-      if (isRecord(item)) {
-        const oldId = `${prefix}${String(index * 4 + 1).padStart(3, "0")}`;
-        editsById.set(oldId, item);
-      }
-    });
-    storedBanks[key] = newBank.map((question) => editsById.get(question.id) ?? null);
-  }
+  const migrateMap = (prefixes: Record<string, string>) => {
+    for (const [key, prefix] of Object.entries(prefixes)) {
+      const oldOverrides = storedBanks[key];
+      const newBank = EXAM_RACE_QUESTION_BANKS[key];
+      if (!Array.isArray(oldOverrides) || !newBank) continue;
+      const editsById = new Map<string, unknown>();
+      oldOverrides.forEach((item, index) => {
+        if (isRecord(item)) {
+          const oldId = `${prefix}${String(index * 4 + 1).padStart(3, "0")}`;
+          editsById.set(oldId, item);
+        }
+      });
+      storedBanks[key] = newBank.map((question) => editsById.get(question.id) ?? null);
+    }
+  };
+
+  // Version 2 already migrated the three maths banks; only older saves need that pass.
+  if (version < 2) migrateMap(REORDERED_MATHS_BANK_PREFIXES);
+  // Version 3 adds the four generated English Language banks to the stable-ID migration.
+  if (version < 3) migrateMap(REORDERED_ENGLISH_BANK_PREFIXES);
 
   source.examRaceQuestionBanks = storedBanks;
-  source.examRaceQuestionBanksVersion = 2;
+  source.examRaceQuestionBanksVersion = 3;
   return source;
 }
-
 function diffValue(base: unknown, current: unknown): unknown | undefined {
   if (Array.isArray(base) && Array.isArray(current)) {
     if (base.length !== current.length) return current;
@@ -107,7 +122,7 @@ export function getExamRaceOverrides(value: unknown): {
   return {
     ...(isRecord(migrated.examRaceQuestionBanks) ? { examRaceQuestionBanks: migrated.examRaceQuestionBanks as { [key: string]: ContentJsonValue } } : {}),
     ...(Array.isArray(migrated.examRaceGeneralQuestions) ? { examRaceGeneralQuestions: migrated.examRaceGeneralQuestions as ContentJsonValue[] } : {}),
-    examRaceQuestionBanksVersion: 2,
+    examRaceQuestionBanksVersion: 3,
   };
 }
 
