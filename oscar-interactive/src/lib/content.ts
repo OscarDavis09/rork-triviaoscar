@@ -58,6 +58,7 @@ export const DEFAULT_CONTENT: SiteContentData = {
     verifiedBankTemplate: "Board-specific practice questions · {board} {qualification} {subject}. Original revision material, not official exam-board questions.", onlyCompletedBanks: "Only completed, checked banks will unlock as board-specific practice.", generalRevisionLabel: "General revision", noAnswerSubmitted: "No answer submitted", skippedAnswer: "Skipped",
     englishLanguage1EN0: "English Language (1EN0)", englishLanguage1EN2: "English Language 2.0 (1EN2)",
     legacyWjecGcseEnglishNote: "Legacy WJEC course (3700QS/3720QS). New Year 10 cohorts from September 2025 use the combined English Language and Literature qualification 3750QS/3750QD; cohorts from September 2026 use 3755QD/3755QS. Check your entry code before practising.",
+    wjecGcseScienceUnit3Note: "WJEC updated its separate-science GCSE specifications with a new Unit 3 scientific-enquiry/practical assessment for teaching from September 2026. This bank is theory revision and does not yet cover that Unit 3; check your course version.",
     gcseLabel: "GCSE", aLevelLabel: "A-level",
     subjectMaths: "Maths", subjectEnglishLanguage: "English Language", subjectEnglishLiterature: "English Literature",
     subjectBiology: "Biology", subjectChemistry: "Chemistry", subjectPhysics: "Physics",
