@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronDown, Clock3, FileText, GraduationCap, Info, Save, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, FileText, GraduationCap, Info, Save, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";\nimport { EXAM_RACE_BANK_CATALOG } from "@/lib/exam-race-bank-catalog";\nimport { getVerifiedBankStatus, type ExamRaceQuestion } from "@/lib/exam-race-question-bank";\nimport { EXAM_RACE_QUESTION_BANKS } from "@/lib/exam-race-question-banks";
 
 type Level = "GCSE" | "A-level";
 type Board = "AQA" | "Pearson Edexcel" | "OCR" | "WJEC" | "Eduqas" | "CCEA";
@@ -162,6 +162,69 @@ const QUESTION_SETS: Record<Subject, { gcse: Question[]; alevel: Question[] }> =
   },
 };
 
+type VerifiedBank = { key: string; questions: ExamRaceQuestion[]; specificationCode: string; bankSubject: string };
+function getVerifiedBank(level: Level, board: Board, subject: Subject): VerifiedBank | null {
+  const bankSubject = subject === "Mathematics" ? "Maths" : subject;
+  const catalog = EXAM_RACE_BANK_CATALOG.find((entry) =>
+    entry.qualification === level && entry.examBoard === board && entry.subject === bankSubject
+  );
+  if (!catalog || catalog.status !== "ready" || catalog.availability !== "confirmed") return null;
+  const match = Object.entries(EXAM_RACE_QUESTION_BANKS).find(([, questions]) =>
+    questions.length > 0 &&
+    questions[0].qualification === level &&
+    questions[0].examBoard === board &&
+    questions[0].subject === bankSubject
+  );
+  if (!match) return null;
+  const [key, questions] = match;
+  const status = getVerifiedBankStatus(questions, { qualification: level, subject: bankSubject, examBoard: board });
+  if (!status.ready) return null;
+  return { key, questions, specificationCode: questions[0].specificationCode, bankSubject };
+}
+function seededShuffle<T>(items: T[], seedText: string): T[] {
+  let seed = 2166136261;
+  for (let i = 0; i < seedText.length; i += 1) seed = Math.imul(seed ^ seedText.charCodeAt(i), 16777619);
+  const output = [...items];
+  let state = seed >>> 0;
+  for (let i = output.length - 1; i > 0; i -= 1) {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    const j = state % (i + 1);
+    [output[i], output[j]] = [output[j], output[i]];
+  }
+  return output;
+}
+function makeBankPaper(level: Level, board: Board, subject: Subject, tier: string, paperNumber: number): Paper | null {
+  const bank = getVerifiedBank(level, board, subject);
+  if (!bank) return null;
+  const eligible = bank.questions.filter((q) => tier === "Not applicable" || q.tier === "Not applicable" || q.tier === tier);
+  if (eligible.length < 30) return null;
+  const questions = seededShuffle(eligible, [bank.key, tier, paperNumber].join("|")).slice(0, 30).map((q) => ({
+    id: q.id,
+    title: q.topic,
+    prompt: q.question,
+    marks: 1,
+    guidance: q.explanation,
+    keywords: [],
+    type: "mcq" as const,
+    options: q.answers,
+    correctAnswerIndex: q.correctAnswerIndex,
+    topic: q.topic,
+    difficulty: q.difficulty,
+    specificationCode: q.specificationCode,
+    specificationReference: q.specificationReference,
+    learningObjective: q.learningObjective,
+  }));
+  return {
+    id: [level, board, subject, tier, bank.key, paperNumber, Date.now()].join("-").toLowerCase().replaceAll(" ", "-"),
+    level, board, subject, tier,
+    title: subject + " · Practice Paper " + paperNumber,
+    duration: 45,
+    questions,
+    format: "board-bank-mcq",
+    paperNumber,
+    specificationCode: bank.specificationCode,
+  };
+}
 const BOARD_NOTES: Record<Board, string> = {
   AQA: "Board selected: AQA. Board-specific calibration is still in development",
   "Pearson Edexcel": "Board selected: Pearson Edexcel. Board-specific calibration is still in development",
