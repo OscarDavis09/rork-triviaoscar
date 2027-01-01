@@ -39,7 +39,7 @@ describe("Exam Simulator verified paper banks", () => {
     if (!bank) return;
     expect(buildExamSimulatorQuestionSet(bank, "Not applicable", 0)).toBeNull();
     expect(buildExamSimulatorQuestionSet(bank, "Not applicable", 4)).toBeNull();
-    expect(buildExamSimulatorQuestionSet(bank, "Higher", 1)).toBeNull();
+    expect(buildExamSimulatorQuestionSet(bank, "Not applicable", 1, 101)).toBeNull();
   });
 
   it("keeps each generated item answerable and traceable to a specification", () => {
