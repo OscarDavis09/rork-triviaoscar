@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2, AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2, AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2 } from "./exam-simulator-mock-papers";
+import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2, AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2, AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2, AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2 } from "./exam-simulator-mock-papers";
 
 describe("AQA GCSE Biology Paper 1 original mock blueprint", () => {
   it("matches the published paper duration and maximum marks", () => {
@@ -198,5 +198,35 @@ describe("AQA GCSE Economics 8136 original mock papers", () => {
     expect(AQA_GCSE_ECONOMICS_PAPER_1.topics).toContain("How prices are determined");
     expect(AQA_GCSE_ECONOMICS_PAPER_2.topics).toContain("Government objectives");
     expect(AQA_GCSE_ECONOMICS_PAPER_2.topics).toContain("International trade and the global economy");
+  });
+});
+
+describe("AQA GCSE Sociology 8192 original mock papers", () => {
+  it("matches the two 105-minute, 100-mark papers", () => {
+    for (const paper of [AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2]) {
+      expect(paper.durationMinutes).toBe(105);
+      expect(paper.maximumMarks).toBe(100);
+      expect(paper.questions).toHaveLength(18);
+      expect(paper.questions.reduce((sum, question) => sum + question.marks, 0)).toBe(100);
+      expect(paper.sourceMaterial).toHaveLength(2);
+      expect(paper.questions.every(question => question.guidance.trim().length > 20)).toBe(true);
+    }
+  });
+  it("includes two MCQs at the start of each section and extended evaluation", () => {
+    for (const paper of [AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2]) {
+      for (const section of ["Section A", "Section B"]) {
+        const questions = paper.questions.filter(question => question.title.startsWith(section));
+        expect(questions.slice(0, 2).every(question => question.type === "mcq" && question.marks === 1)).toBe(true);
+        expect(questions.filter(question => question.marks === 12 && question.type === "long")).toHaveLength(2);
+        expect(questions.reduce((sum, question) => sum + question.marks, 0)).toBe(50);
+      }
+    }
+  });
+  it("covers both topic areas and research methods", () => {
+    expect(AQA_GCSE_SOCIOLOGY_PAPER_1.topics).toContain("Families");
+    expect(AQA_GCSE_SOCIOLOGY_PAPER_1.topics).toContain("Education");
+    expect(AQA_GCSE_SOCIOLOGY_PAPER_2.topics).toContain("Crime and deviance");
+    expect(AQA_GCSE_SOCIOLOGY_PAPER_2.topics).toContain("Social stratification");
+    expect([...AQA_GCSE_SOCIOLOGY_PAPER_1.questions, ...AQA_GCSE_SOCIOLOGY_PAPER_2.questions].some(question => question.prompt.toLowerCase().includes("research"))).toBe(true);
   });
 });
