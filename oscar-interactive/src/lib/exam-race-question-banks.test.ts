@@ -4,6 +4,8 @@ import {
   EXAM_RACE_QUESTION_BANKS,
   getEditableExamRaceQuestionBank,
 } from "./exam-race-question-banks";
+import { EXAM_RACE_BANK_CATALOG } from "./exam-race-bank-catalog";
+import { getVerifiedBankStatus } from "./exam-race-question-bank";
 
 describe("editable Exam Race question-bank registry", () => {
   it("registers all 55 board-specific banks with 100 questions each", () => {
@@ -19,6 +21,45 @@ describe("editable Exam Race question-bank registry", () => {
         expect(question.explanation).toBeTruthy();
       });
     });
+  });
+
+  it("releases only banks mapped to one confirmed specification route", () => {
+    const released = EXAM_RACE_BANK_CATALOG.filter((entry) => entry.status === "ready");
+    for (const entry of released) {
+      const matchingBanks = Object.values(EXAM_RACE_QUESTION_BANKS).filter((bank) =>
+        bank[0]?.qualification === entry.qualification &&
+        bank[0]?.subject === entry.subject &&
+        bank[0]?.examBoard === entry.examBoard,
+      );
+      expect(matchingBanks.length, `${entry.qualification} ${entry.subject} ${entry.examBoard}`).toBeGreaterThan(0);
+      for (const bank of matchingBanks) {
+        expect(bank).toHaveLength(100);
+        const codes = new Set(bank.map((question) => question.specificationCode));
+        expect(codes.size).toBe(1);
+        const code = [...codes][0]!;
+        expect(entry.specificationCodes).toContain(code);
+        expect(code).not.toMatch(/[\\/,;]/);
+        expect(getVerifiedBankStatus(bank, entry)).toMatchObject({
+          total: 100, unique: 100, uniqueQuestionText: 100, verified: 100, ready: true,
+        });
+      }
+    }
+  });
+
+  it("does not release the nine banks that currently combine separate specification routes", () => {
+    const heldBack = EXAM_RACE_BANK_CATALOG.filter((entry) => entry.status === "in-progress");
+    expect(heldBack).toHaveLength(9);
+    for (const entry of heldBack) {
+      const matchingBanks = Object.values(EXAM_RACE_QUESTION_BANKS).filter((bank) =>
+        bank[0]?.qualification === entry.qualification &&
+        bank[0]?.subject === entry.subject &&
+        bank[0]?.examBoard === entry.examBoard,
+      );
+      expect(matchingBanks.length).toBeGreaterThan(0);
+      expect(matchingBanks.every((bank) =>
+        bank.every((question) => /[\\/,;]/.test(question.specificationCode)),
+      )).toBe(true);
+    }
   });
 
   it("uses valid edited wording and answer data", () => {
