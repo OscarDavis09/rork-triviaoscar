@@ -336,13 +336,13 @@ export default function ExamSimulator() {
 
   function startPaper() {
     const next = makePaper(level, board, subject, level === "GCSE" ? (usesGcseTier(subject) ? tier : "Not applicable") : "A-level");
-    setPaper(next); setAnswers({}); setManualMarks({}); setRemainingSeconds(next.duration * 60); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
+    setPaper(next); setAnswers({}); setManualMarks({}); setDeadlineAt(Date.now() + next.duration * 60 * 1000); setRemainingSeconds(next.duration * 60); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function startBoardPaper(paperNumber: number) {
     const next = makeBankPaper(level, board, subject, selectedTier, paperNumber);
     if (!next) return;
-    setPaper(next); setAnswers({}); setManualMarks({}); setRemainingSeconds(next.duration * 60); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
+    setPaper(next); setAnswers({}); setManualMarks({}); setDeadlineAt(Date.now() + next.duration * 60 * 1000); setRemainingSeconds(next.duration * 60); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
