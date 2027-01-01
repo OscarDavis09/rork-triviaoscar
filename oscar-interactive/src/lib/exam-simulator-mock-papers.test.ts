@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2, AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2, AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2, AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2, AQA_GCSE_PSYCHOLOGY_PAPER_1, AQA_GCSE_PSYCHOLOGY_PAPER_2, AQA_GCSE_COMPUTER_SCIENCE_PAPER_1, AQA_GCSE_COMPUTER_SCIENCE_PAPER_2, AQA_GCSE_FULL_MOCKS } from "./exam-simulator-mock-papers";
+import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2, AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2, AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2, AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2, AQA_GCSE_PSYCHOLOGY_PAPER_1, AQA_GCSE_PSYCHOLOGY_PAPER_2, AQA_GCSE_COMPUTER_SCIENCE_PAPER_1, AQA_GCSE_COMPUTER_SCIENCE_PAPER_2, AQA_GCSE_FULL_MOCKS, PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_1, PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_2, GCSE_FULL_MOCKS_BY_BOARD } from "./exam-simulator-mock-papers";
 
 describe("AQA GCSE Biology Paper 1 original mock blueprint", () => {
   it("matches the published paper duration and maximum marks", () => {
@@ -289,5 +289,29 @@ describe("AQA GCSE Computer Science 8525 original mock papers", () => {
       expect(paper.sourceMaterial).toHaveLength(2);
       expect(paper.questions.every(question => question.guidance.trim().length > 20)).toBe(true);
     }
+  });
+});
+
+describe("Pearson Edexcel GCSE English Language 1EN0 original mock papers", () => {
+  it("matches the two externally examined component durations and mark totals", () => {
+    expect(PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_1.durationMinutes).toBe(105);
+    expect(PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_1.maximumMarks).toBe(64);
+    expect(PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_1.questions.reduce((sum, question) => sum + question.marks, 0)).toBe(64);
+    expect(PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_2.durationMinutes).toBe(125);
+    expect(PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_2.maximumMarks).toBe(96);
+    expect(PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_2.questions.reduce((sum, question) => sum + question.marks, 0)).toBe(96);
+  });
+  it("matches the reading question tariffs and original source structure", () => {
+    expect(PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_1.questions.slice(0,4).map(question => question.marks)).toEqual([1,2,6,15]);
+    expect(PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_1.questions[4].marks).toBe(40);
+    expect(PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_2.questions.slice(0,8).map(question => question.marks)).toEqual([2,2,15,1,1,15,6,14]);
+    expect(PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_2.questions[8].marks).toBe(40);
+    expect(PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_1.sourceMaterial).toHaveLength(1);
+    expect(PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_2.sourceMaterial).toHaveLength(2);
+  });
+  it("registers Pearson mocks under the correct board and keeps AQA separate", () => {
+    expect(GCSE_FULL_MOCKS_BY_BOARD["Pearson Edexcel"]["English Language"]).toHaveLength(2);
+    expect(GCSE_FULL_MOCKS_BY_BOARD.AQA["English Language"]).toHaveLength(2);
+    expect(GCSE_FULL_MOCKS_BY_BOARD["Pearson Edexcel"]["English Language"].every(paper => paper.board === "Pearson Edexcel")).toBe(true);
   });
 });
