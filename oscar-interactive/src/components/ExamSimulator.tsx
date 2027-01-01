@@ -1,0 +1,219 @@
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronDown, Clock3, FileText, GraduationCap, Info, Save, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
+
+type Level = "GCSE" | "A-level";
+type Board = "AQA" | "Pearson Edexcel" | "OCR" | "WJEC" | "Eduqas" | "CCEA";
+type Subject = "Mathematics" | "English Language" | "English Literature" | "Biology" | "Chemistry" | "Physics";
+type Question = { id: string; title: string; prompt: string; marks: number; guidance: string; keywords: string[]; type: "short" | "long" | "calculation" };
+type Paper = { id: string; level: Level; board: Board; subject: Subject; tier: string; title: string; duration: number; questions: Question[] };
+
+const BOARDS: Board[] = ["AQA", "Pearson Edexcel", "OCR", "WJEC", "Eduqas", "CCEA"];
+const SUBJECTS: Subject[] = ["Mathematics", "English Language", "English Literature", "Biology", "Chemistry", "Physics"];
+const QUESTION_SETS: Record<Subject, { gcse: Question[]; alevel: Question[] }> = {
+  Mathematics: {
+    gcse: [
+      { id:"m1", title:"Algebraic reasoning", prompt:"Solve the equation 3(2x − 5) = 4x + 7. Show each stage of your working.", marks:4, guidance:"Expand the brackets, collect the x terms, isolate x and show a valid sequence of steps.", keywords:["expand","collect","x = 11"], type:"calculation" },
+      { id:"m2", title:"Ratio and proportion", prompt:"A recipe uses flour and sugar in the ratio 5:2. It uses 350 g of flour. Calculate the mass of sugar required. Show your method.", marks:3, guidance:"Find the value of one ratio part, then multiply by two.", keywords:["70","140"], type:"calculation" },
+      { id:"m3", title:"Geometry", prompt:"The angles in a triangle are x, 2x and 3x. Calculate the size of each angle. Give reasons for your working.", marks:3, guidance:"Use the angle sum of a triangle and solve 6x = 180.", keywords:["180","30","60","90"], type:"calculation" },
+      { id:"m4", title:"Statistics", prompt:"Explain why the median may be a more suitable average than the mean for a data set containing one extremely large value.", marks:2, guidance:"Explain that the median is resistant to extreme values, whereas the mean is affected by them.", keywords:["outlier","extreme","affected","middle"], type:"short" },
+    ],
+    alevel: [
+      { id:"ma1", title:"Differentiation", prompt:"Given f(x) = 3x³ − 5x² + 4x − 7, find f′(x) and the gradient of the curve at x = 2. Show your working.", marks:5, guidance:"Differentiate term by term, then substitute x = 2 into the derivative.", keywords:["9x","10x","4","20"], type:"calculation" },
+      { id:"ma2", title:"Proof", prompt:"Prove that the sum of two consecutive odd integers is divisible by 4 when the integers differ by 2.", marks:4, guidance:"Represent the integers as 2n+1 and 2n+3 and simplify their sum. Check the claim carefully: the sum is 4n+4.", keywords:["2n+1","2n+3","4n+4"], type:"long" },
+      { id:"ma3", title:"Trigonometry", prompt:"Solve 2sin(x) = 1 for 0° ≤ x < 360°. Give all solutions.", marks:3, guidance:"Find the reference angle and use the positive sine quadrants.", keywords:["30","150"], type:"calculation" },
+    ],
+  },
+  Biology: {
+    gcse: [
+      { id:"b1", title:"Cell biology", prompt:"Describe how mitosis produces two genetically identical daughter cells.", marks:4, guidance:"Include DNA replication, chromosome separation, nuclear division and cell division.", keywords:["DNA","chromosome","nucleus","identical"], type:"long" },
+      { id:"b2", title:"Organisation", prompt:"Explain how the structure of the small intestine is adapted for the absorption of digested food molecules.", marks:4, guidance:"Consider surface area, villi, microvilli, blood supply and diffusion distance.", keywords:["villi","surface area","blood","thin"], type:"long" },
+      { id:"b3", title:"Bioenergetics", prompt:"Write the word equation for aerobic respiration and explain why cells need the energy released.", marks:3, guidance:"State glucose + oxygen → carbon dioxide + water, and link energy to cellular processes.", keywords:["glucose","oxygen","carbon dioxide","water","energy"], type:"short" },
+    ],
+    alevel: [
+      { id:"ba1", title:"Membranes and transport", prompt:"Explain how the fluid mosaic model accounts for the structure and selective permeability of cell-surface membranes.", marks:6, guidance:"Discuss phospholipid bilayer, hydrophilic heads, hydrophobic tails, proteins and transport pathways.", keywords:["phospholipid","bilayer","hydrophilic","hydrophobic","protein"], type:"long" },
+      { id:"ba2", title:"Gene expression", prompt:"Explain how a change in the base sequence of DNA can alter the primary structure of a polypeptide and potentially affect phenotype.", marks:5, guidance:"Link mutation to codons, amino acid sequence, folding and protein function.", keywords:["mutation","codon","amino acid","sequence","protein"], type:"long" },
+      { id:"ba3", title:"Populations", prompt:"Describe how natural selection can lead to a change in allele frequency in a population over generations.", marks:5, guidance:"Explain variation, selection pressure, differential reproductive success and inheritance.", keywords:["variation","selection","reproduce","allele","inherit"], type:"long" },
+    ],
+  },
+  Chemistry: {
+    gcse: [
+      { id:"c1", title:"Atomic structure", prompt:"An atom has 17 protons, 18 neutrons and 17 electrons. State its atomic number, mass number and explain why the atom has no overall charge.", marks:3, guidance:"Atomic number is proton number; mass number is protons plus neutrons; equal positive and negative charges cancel.", keywords:["17","35","equal","charge"], type:"short" },
+      { id:"c2", title:"Bonding", prompt:"Explain why sodium chloride has a high melting point.", marks:3, guidance:"Refer to a giant ionic lattice, oppositely charged ions and strong electrostatic attractions requiring substantial energy to overcome.", keywords:["ionic","lattice","electrostatic","attraction","energy"], type:"long" },
+      { id:"c3", title:"Rates of reaction", prompt:"Explain, using collision theory, why increasing temperature usually increases the rate of a chemical reaction.", marks:3, guidance:"Particles have more kinetic energy, collide more frequently and a greater proportion exceed activation energy.", keywords:["kinetic","collision","activation energy","frequency"], type:"long" },
+    ],
+    alevel: [
+      { id:"ca1", title:"Equilibria", prompt:"For a reversible exothermic reaction at equilibrium, explain the effect of increasing temperature on the equilibrium position.", marks:4, guidance:"Apply Le Chatelier's principle: the equilibrium shifts in the endothermic direction to oppose the temperature increase.", keywords:["endothermic","shift","oppose","equilibrium"], type:"long" },
+      { id:"ca2", title:"Kinetics", prompt:"Explain how a Maxwell–Boltzmann distribution changes when temperature increases, and relate this to reaction rate.", marks:5, guidance:"Describe a lower, broader curve shifted towards higher energies and a larger fraction of molecules above activation energy.", keywords:["broader","lower","activation energy","fraction","rate"], type:"long" },
+      { id:"ca3", title:"Organic chemistry", prompt:"Explain why an aldehyde can be oxidised to a carboxylic acid and identify a suitable oxidising agent.", marks:3, guidance:"Describe oxidation of the aldehyde functional group and name acidified potassium dichromate(VI) or another valid reagent.", keywords:["carboxylic","acidified","dichromate","oxidation"], type:"short" },
+    ],
+  },
+  Physics: {
+    gcse: [
+      { id:"p1", title:"Energy", prompt:"A 2 kg object is lifted vertically through 3 m. Calculate the increase in gravitational potential energy. Take g = 10 N/kg.", marks:2, guidance:"Use ΔGPE = mgh and include the unit joules.", keywords:["2","10","3","60","joule"], type:"calculation" },
+      { id:"p2", title:"Electricity", prompt:"Explain why connecting two identical lamps in series to a fixed-voltage supply makes each lamp less bright than connecting one lamp alone.", marks:3, guidance:"Explain that total resistance increases, current decreases, and power transferred by each lamp is reduced.", keywords:["resistance","current","power","decrease"], type:"long" },
+      { id:"p3", title:"Waves", prompt:"Describe how to determine the frequency of a wave if its speed and wavelength are known.", marks:2, guidance:"Use wave speed = frequency × wavelength and rearrange correctly.", keywords:["speed","frequency","wavelength","divide"], type:"short" },
+    ],
+    alevel: [
+      { id:"pa1", title:"Mechanics", prompt:"A particle starts from rest and accelerates uniformly at 2.5 m s⁻² for 8.0 s. Calculate its final speed and displacement.", marks:4, guidance:"Use v = u + at and s = ut + ½at² with consistent units.", keywords:["20","80","m/s","m"], type:"calculation" },
+      { id:"pa2", title:"Electric fields", prompt:"Explain why the electric field strength between two oppositely charged parallel plates is approximately uniform away from the edges.", marks:3, guidance:"Discuss parallel, equally spaced field lines and constant force per unit positive charge.", keywords:["parallel","equally spaced","constant","force"], type:"long" },
+      { id:"pa3", title:"Quantum physics", prompt:"Describe the photoelectric effect and explain why increasing light intensity does not increase the maximum kinetic energy of emitted electrons.", marks:5, guidance:"Explain photon energy hf, one-photon-one-electron interaction and the role of frequency rather than intensity.", keywords:["photon","frequency","work function","kinetic energy"], type:"long" },
+    ],
+  },
+  "English Language": {
+    gcse: [
+      { id:"e1", title:"Reading analysis", prompt:"A writer describes a storm as 'the sky clenched its dark fists'. Analyse how the writer uses language to create an impression of the storm.", marks:8, guidance:"Select precise evidence, analyse methods and effects, and develop an interpretation supported by the quotation.", keywords:["personification","metaphor","fists","threat","violent"], type:"long" },
+      { id:"e2", title:"Structure", prompt:"Explain how a writer might use a shift from a wide view of a setting to a close focus on one character to engage the reader.", marks:6, guidance:"Discuss focus, sequence, contrast and how the reader's attention or expectations are shaped.", keywords:["focus","contrast","reader","shift"], type:"long" },
+      { id:"e3", title:"Writing", prompt:"Write the opening of a description of a place just before a significant event. Use deliberate language and structural choices.", marks:16, guidance:"Reward purposeful structure, vocabulary, sentence control, imagery, accuracy and an engaging voice.", keywords:["structure","vocabulary","sentence","imagery"], type:"long" },
+    ],
+    alevel: [
+      { id:"ea1", title:"Language frameworks", prompt:"Analyse how lexical choices and grammatical structures construct identity in a short spoken interaction of your own choosing.", marks:12, guidance:"Use accurate linguistic terminology, precise examples and a developed interpretation of context and identity.", keywords:["lexical","grammar","context","identity","audience"], type:"long" },
+      { id:"ea2", title:"Language change", prompt:"Evaluate the view that digital communication is changing the English language more rapidly than earlier technologies did.", marks:20, guidance:"Develop a balanced argument using relevant linguistic concepts, examples and evaluation of change.", keywords:["change","technology","evidence","evaluate","variation"], type:"long" },
+    ],
+  },
+  "English Literature": {
+    gcse: [
+      { id:"el1", title:"Character and theme", prompt:"How might a writer present the conflict between individual conscience and social expectations in a studied literary text? Refer closely to the text.", marks:30, guidance:"Develop a clear argument, use relevant textual references and analyse language, form, structure and context.", keywords:["argument","evidence","language","context","structure"], type:"long" },
+      { id:"el2", title:"Poetry comparison", prompt:"Compare how two poets present feelings of isolation in poems you have studied.", marks:30, guidance:"Compare methods and meanings, use well-selected references and maintain a coherent comparative argument.", keywords:["compare","poet","language","structure","reference"], type:"long" },
+    ],
+    alevel: [
+      { id:"ela1", title:"Critical interpretation", prompt:"Explore how the presentation of power is shaped by narrative voice and form in a literary text you have studied.", marks:25, guidance:"Sustain a critical argument, analyse form and narrative perspective, and engage with alternative interpretations.", keywords:["narrative","form","power","interpretation","evidence"], type:"long" },
+      { id:"ela2", title:"Comparative essay", prompt:"Compare how two literary works use setting to reflect or challenge the values of their societies.", marks:25, guidance:"Develop a conceptual comparison supported by close textual analysis and relevant contextual understanding.", keywords:["setting","compare","context","values","analysis"], type:"long" },
+    ],
+  },
+};
+
+const BOARD_NOTES: Record<Board, string> = {
+  AQA: "AQA-inspired practice structure and assessment emphasis",
+  "Pearson Edexcel": "Pearson Edexcel-inspired practice structure and assessment emphasis",
+  OCR: "OCR-inspired practice structure and assessment emphasis",
+  WJEC: "WJEC-inspired practice structure and assessment emphasis",
+  Eduqas: "Eduqas-inspired practice structure and assessment emphasis",
+  CCEA: "CCEA-inspired practice structure and assessment emphasis",
+};
+
+const STORAGE_KEY = "ie-exam-simulator-v1";
+function readSaved(): Record<string, Record<string, string>> {
+  try { const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); return value && typeof value === "object" ? value : {}; } catch { return {}; }
+}
+function makePaper(level: Level, board: Board, subject: Subject, tier: string): Paper {
+  const source = QUESTION_SETS[subject][level === "GCSE" ? "gcse" : "alevel"];
+  const questions = source.map((q) => ({ ...q }));
+  return { id: [level, board, subject, tier, Date.now()].join("-").toLowerCase().replaceAll(" ", "-"), level, board, subject, tier, title: subject + " · " + (level === "GCSE" ? tier + " tier" : "A-level") + " · Practice Paper 1", duration: level === "GCSE" ? 75 : 90, questions };
+}
+function estimateMark(q: Question, answer: string): number {
+  if (!answer.trim()) return 0;
+  const lower = answer.toLowerCase();
+  const hits = q.keywords.filter((word) => lower.includes(word.toLowerCase())).length;
+  if (q.type === "calculation") return Math.min(q.marks, hits >= 2 ? q.marks : hits);
+  return Math.min(q.marks, Math.round((hits / Math.max(q.keywords.length, 3)) * q.marks));
+}
+
+export default function ExamSimulator() {
+  const [level, setLevel] = useState<Level>("GCSE");
+  const [board, setBoard] = useState<Board>("AQA");
+  const [subject, setSubject] = useState<Subject>("Mathematics");
+  const [tier, setTier] = useState("Higher");
+  const [paper, setPaper] = useState<Paper | null>(null);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [saved, setSaved] = useState(true);
+  const [submitted, setSubmitted] = useState(false);
+  const [savedPapers, setSavedPapers] = useState<Record<string, Record<string, string>>>({});
+  const [showGuidance, setShowGuidance] = useState<Record<string, boolean>>({});
+
+  useEffect(() => { setSavedPapers(readSaved()); }, []);
+  useEffect(() => {
+    if (!paper || submitted) return;
+    setSaved(false);
+    const timer = window.setTimeout(() => {
+      const next = { ...readSaved(), [paper.id]: answers };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      setSavedPapers(next);
+      setSaved(true);
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [answers, paper, submitted]);
+
+  const totalMarks = paper?.questions.reduce((sum, q) => sum + q.marks, 0) ?? 0;
+  const answeredCount = paper?.questions.filter(q => (answers[q.id] ?? "").trim().length > 0).length ?? 0;
+  const result = useMemo(() => paper?.questions.map(q => ({ q, mark: estimateMark(q, answers[q.id] ?? "") })) ?? [], [paper, answers]);
+  const awarded = result.reduce((sum, item) => sum + item.mark, 0);
+  const percent = totalMarks ? Math.round(awarded / totalMarks * 100) : 0;
+
+  function startPaper() {
+    const next = makePaper(level, board, subject, level === "GCSE" ? tier : "A-level");
+    setPaper(next); setAnswers({}); setSubmitted(false); setShowGuidance({});
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function resumePaper(id: string) {
+    const stored = savedPapers[id] ?? {};
+    const [savedLevel, savedBoard, ...rest] = id.split("-");
+    const matchedLevel = savedLevel === "a-level" ? "A-level" : "GCSE";
+    const matchedBoard = BOARDS.find(b => b.toLowerCase().replaceAll(" ", "-") === savedBoard) ?? board;
+    const savedSubject = SUBJECTS.find(s => rest.join("-").includes(s.toLowerCase().replaceAll(" ", "-"))) ?? subject;
+    const next = makePaper(matchedLevel, matchedBoard, savedSubject, tier);
+    next.id = id; setPaper(next); setAnswers(stored); setSubmitted(false);
+  }
+
+  return (
+    <div className="min-h-screen bg-[#F5F6F8] text-[#182230]">
+      <header className="border-b border-[#E1E6ED] bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+          <a href="/" className="flex items-center gap-3 font-semibold tracking-tight"><span className="grid h-9 w-9 place-items-center rounded-xl bg-[#173B5E] text-white"><GraduationCap size={20}/></span><span>INTERACTIVE EDUCATION <span className="ml-1 text-[#718096]">/ EXAM SIMULATOR</span></span></a>
+          <span className="hidden items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#64748B] sm:flex"><ShieldCheck size={15}/> Independent practice resource</span>
+        </div>
+      </header>
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
+        {!paper ? (
+          <>
+            <section className="grid gap-8 rounded-[28px] bg-[#102A43] px-6 py-9 text-white sm:px-10 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#D9EAF7]"><Sparkles size={14}/> EXAM PRACTICE, REIMAGINED</div>
+                <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">Prepare with purpose.<br/><span className="text-[#9CC7E8]">Practise like it matters.</span></h1>
+                <p className="mt-5 max-w-xl text-base leading-7 text-[#D3DFEA]">Choose your qualification, exam board and subject. Build confidence with original, specification-informed practice papers, designed to help you prepare for the real thing.</p>
+                <div className="mt-6 flex flex-wrap gap-4 text-sm text-[#D3DFEA]"><span className="flex items-center gap-2"><CheckCircle2 size={16}/> GCSE & A-level</span><span className="flex items-center gap-2"><CheckCircle2 size={16}/> Your choice of paper</span><span className="flex items-center gap-2"><CheckCircle2 size={16}/> Progress saved locally</span></div>
+              </div>
+              <div className="rounded-2xl border border-white/15 bg-white/[0.07] p-5 sm:p-6">
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#C7D9E8]"><FileText size={17}/> BUILD YOUR PRACTICE PAPER</div>
+                <div className="mt-5 grid gap-4">
+                  <label className="grid gap-1.5 text-sm font-medium">Qualification<select value={level} onChange={e => {setLevel(e.target.value as Level); setTier("Higher");}} className="rounded-xl border border-white/20 bg-[#183B59] px-3 py-3 text-white outline-none focus:ring-2 focus:ring-[#9CC7E8]"><option>GCSE</option><option>A-level</option></select></label>
+                  <label className="grid gap-1.5 text-sm font-medium">Exam board<select value={board} onChange={e => setBoard(e.target.value as Board)} className="rounded-xl border border-white/20 bg-[#183B59] px-3 py-3 text-white outline-none focus:ring-2 focus:ring-[#9CC7E8]">{BOARDS.map(x=><option key={x}>{x}</option>)}</select></label>
+                  <label className="grid gap-1.5 text-sm font-medium">Subject<select value={subject} onChange={e => setSubject(e.target.value as Subject)} className="rounded-xl border border-white/20 bg-[#183B59] px-3 py-3 text-white outline-none focus:ring-2 focus:ring-[#9CC7E8]">{SUBJECTS.map(x=><option key={x}>{x}</option>)}</select></label>
+                  {level === "GCSE" && <label className="grid gap-1.5 text-sm font-medium">Tier<select value={tier} onChange={e => setTier(e.target.value)} className="rounded-xl border border-white/20 bg-[#183B59] px-3 py-3 text-white outline-none focus:ring-2 focus:ring-[#9CC7E8]"><option>Higher</option><option>Foundation</option></select></label>}
+                  <button onClick={startPaper} className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 font-semibold text-[#102A43] transition hover:bg-[#EAF2F8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Create my paper <ArrowRight size={17}/></button>
+                </div>
+              </div>
+            </section>
+            <section className="mt-9 grid gap-5 lg:grid-cols-[1fr_340px]">
+              <div className="rounded-2xl border border-[#E1E6ED] bg-white p-6 sm:p-7">
+                <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-[#526579]"><BookOpen size={17}/> Your examination, your choice</div>
+                <h2 className="mt-2 text-2xl font-semibold tracking-tight">A focused way to prepare</h2>
+                <div className="mt-5 grid gap-4 sm:grid-cols-3">{[{icon:Target,title:"Targeted practice",copy:"Choose the qualification, board, subject and GCSE tier before you begin."},{icon:Clock3,title:"Work at your pace",copy:"Your answers are saved in this browser so you can return to an unfinished paper."},{icon:Trophy,title:"Learn from feedback",copy:"Review indicative feedback and the key ideas a strong answer should address."}].map(item=><div key={item.title} className="rounded-xl bg-[#F5F7FA] p-4"><item.icon className="text-[#315D80]" size={20}/><h3 className="mt-3 font-semibold">{item.title}</h3><p className="mt-1 text-sm leading-6 text-[#65758A]">{item.copy}</p></div>)}</div>
+              </div>
+              <aside className="rounded-2xl border border-[#E1E6ED] bg-white p-6">
+                <h2 className="font-semibold">Why use generated papers?</h2><p className="mt-2 text-sm leading-6 text-[#65758A]">Fresh questions help you practise applying knowledge in unfamiliar contexts, rather than memorising answers to a paper you have already seen.</p><div className="mt-4 flex gap-2 rounded-xl bg-[#EEF5FA] p-3 text-xs leading-5 text-[#315D80]"><Info size={16} className="mt-0.5 shrink-0"/> These are original, independently created practice papers. They are not official exam-board papers, endorsed materials or predictions of future examinations.</div>
+              </aside>
+            </section>
+            {Object.keys(savedPapers).length > 0 && <section className="mt-8 rounded-2xl border border-[#E1E6ED] bg-white p-6"><h2 className="font-semibold">Continue a saved paper</h2><div className="mt-3 grid gap-2 sm:grid-cols-2">{Object.keys(savedPapers).map(id=><button key={id} onClick={()=>resumePaper(id)} className="flex items-center justify-between rounded-xl border border-[#E1E6ED] p-3 text-left text-sm hover:bg-[#F5F7FA]"><span className="truncate">{id.replaceAll("-"," ")}</span><ArrowRight size={16}/></button>)}</div></section>}
+            <section className="mt-8 rounded-2xl border border-[#E1E6ED] bg-white p-6"><h2 className="font-semibold">Currently included subjects</h2><p className="mt-1 text-sm text-[#65758A]">The first practice library covers core GCSE and A-level subjects. Coverage and specification alignment will expand as each board and subject bank is reviewed.</p><div className="mt-4 flex flex-wrap gap-2">{SUBJECTS.map(s=><span key={s} className="rounded-full bg-[#F0F3F6] px-3 py-1.5 text-xs font-medium text-[#526579]">{s}</span>)}</div><div className="mt-3 text-xs text-[#7B8794]">Exam-board selector: {BOARDS.join(" · ")}</div></section>
+          </>
+        ) : (
+          <div className="mx-auto max-w-4xl">
+            <button onClick={()=>setPaper(null)} className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[#526579] hover:text-[#102A43]"><ArrowLeft size={16}/> Back to paper selection</button>
+            <div className="rounded-2xl border border-[#DCE3EA] bg-white shadow-sm">
+              <div className="border-b border-[#E1E6ED] px-6 py-6 sm:px-9">
+                <div className="flex flex-wrap items-center justify-between gap-3"><span className="text-xs font-bold uppercase tracking-[.16em] text-[#61758A]">Interactive Education · Original practice paper</span><span className="flex items-center gap-1.5 text-xs font-semibold text-[#54738E]"><Save size={14}/>{saved ? "All changes saved" : "Saving…"}</span></div>
+                <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[#182230]">{paper.subject}</h1><p className="mt-1 text-[#526579]">{paper.level} · {paper.board} · {paper.tier} · Practice Paper 1</p>
+                <div className="mt-5 grid grid-cols-3 gap-3 border-y border-[#E7EBF0] py-4 text-sm"><div><span className="block text-xs text-[#8190A0]">Time allowed</span><strong>{paper.duration} minutes</strong></div><div><span className="block text-xs text-[#8190A0]">Maximum mark</span><strong>{totalMarks} marks</strong></div><div><span className="block text-xs text-[#8190A0]">Questions</span><strong>{paper.questions.length}</strong></div></div>
+                <p className="mt-4 text-sm leading-6 text-[#65758A]">Answer every question in the spaces provided. Show your working where appropriate. You may leave and return later; your answers are saved automatically in this browser.</p>
+              </div>
+              <div className="space-y-7 px-6 py-7 sm:px-9">{paper.questions.map((q,index)=>{const mark = estimateMark(q,answers[q.id]??"");return <article key={q.id} className="border-b border-[#E7EBF0] pb-7 last:border-0"><div className="flex items-start justify-between gap-4"><div><div className="text-xs font-bold uppercase tracking-wider text-[#8190A0]">Question {index+1}</div><h2 className="mt-1 text-lg font-semibold">{q.title}</h2></div><span className="shrink-0 rounded-lg bg-[#F0F3F6] px-3 py-1.5 text-sm font-semibold text-[#526579">{q.marks} marks</span></div><p className="mt-4 whitespace-pre-line leading-7 text-[#27384A]">{q.prompt}</p><label className="mt-4 block text-sm font-semibold text-[#526579]">Your answer<textarea value={answers[q.id]??""} onChange={e=>setAnswers(prev=>({...prev,[q.id]:e.target.value}))} rows={q.type==="long"?6:3} placeholder="Write your answer here…" className="mt-2 w-full resize-y rounded-xl border border-[#DCE3EA] bg-[#FCFDFE] p-4 text-[15px] font-normal leading-7 text-[#182230] outline-none transition focus:border-[#527DA0] focus:ring-2 focus:ring-[#D8E7F2]"/></label>{submitted&&<div className="mt-3 rounded-xl bg-[#F2F7FA] p-4"><div className="font-semibold text-[#315D80]">Indicative feedback · {mark}/{q.marks} marks</div><p className="mt-2 text-sm leading-6 text-[#526579]">{q.guidance}</p><p className="mt-2 text-xs text-[#718096]">Automated keyword-based estimate only. This is not examiner marking and may not reflect the full quality of your answer.</p></div>}<button onClick={()=>setShowGuidance(prev=>({...prev,[q.id]:!prev[q.id]}))} className="mt-3 text-sm font-semibold text-[#315D80] hover:underline">{showGuidance[q.id]?"Hide":"Show"} answer guidance</button>{showGuidance[q.id]&&<p className="mt-2 rounded-lg bg-[#F7F9FB] p-3 text-sm leading-6 text-[#65758A]">{q.guidance}</p>}</article>})}</div>
+              <div className="border-t border-[#E1E6ED] bg-[#F8FAFC] px-6 py-6 sm:px-9"><div className="flex flex-wrap items-center justify-between gap-3"><div><div className="font-semibold">Paper progress</div><p className="mt-1 text-sm text-[#65758A]">{answeredCount} of {paper.questions.length} questions attempted · {saved?"Saved":"Saving changes"}</p></div><button onClick={()=>{setSubmitted(true);window.scrollTo({top:0,behavior:"smooth"});}} className="rounded-xl bg-[#173B5E] px-5 py-3 font-semibold text-white transition hover:bg-[#245477]">Submit for feedback</button></div>{submitted&&<div className="mt-5 rounded-xl border border-[#DCE3EA] bg-white p-5"><div className="text-xs font-bold uppercase tracking-wider text-[#718096]">Indicative practice result</div><div className="mt-2 flex flex-wrap items-end gap-2"><span className="text-4xl font-semibold text-[#173B5E]">{awarded}/{totalMarks}</span><span className="pb-1 text-[#65758A]">· {percent}% estimated score</span></div><p className="mt-3 text-sm leading-6 text-[#526579]">Use this as a prompt to review your responses, not as a predicted GCSE or A-level grade. Extended responses require human judgement and the estimate does not replace an examiner or teacher.</p><button onClick={()=>{setPaper(null);setSubmitted(false);}} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#315D80]">Choose another paper <ArrowRight size={15}/></button></div>}</div>
+            </div>
+            <p className="mt-4 text-center text-xs leading-5 text-[#8190A0]">{BOARD_NOTES[paper.board]}. This independently produced resource is not affiliated with or endorsed by {paper.board}.</p>
+          </div>
+        )}
+      </main>
+      <footer className="mt-12 border-t border-[#E1E6ED] bg-white"><div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3 px-5 py-6 text-xs text-[#8190A0]"><span>© {new Date().getFullYear()} Interactive Education</span><a href="/about" className="hover:text-[#315D80]">About · Privacy · Contact</a></div></footer>
+    </div>
+  );
+}
