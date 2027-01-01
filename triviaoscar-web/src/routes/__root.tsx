@@ -1,6 +1,6 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { createRootRouteWithContext, HeadContent, Link, Outlet, Scripts, useRouter } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
@@ -44,7 +44,62 @@ function RootComponent() {
     <RootDocument>
       <Outlet />
       <Toaster />
+      <CookieConsent />
     </RootDocument>
+  );
+}
+
+const GA_MEASUREMENT_ID = "G-9D8F2QVH7C";
+const CONSENT_STORAGE_KEY = "ie-analytics-consent";
+
+function CookieConsent() {
+  const router = useRouter();
+  const [choice, setChoice] = useState<"accepted" | "rejected" | null>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const savedChoice = window.localStorage.getItem(CONSENT_STORAGE_KEY);
+    if (savedChoice === "accepted" || savedChoice === "rejected") setChoice(savedChoice);
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (choice !== "accepted") return;
+    const analyticsWindow = window as Window & { dataLayer?: IArguments[]; gtag?: (...args: unknown[]) => void };
+    analyticsWindow.dataLayer = analyticsWindow.dataLayer ?? [];
+    const gtag = function (..._args: unknown[]) { analyticsWindow.dataLayer?.push(arguments); };
+    analyticsWindow.gtag = gtag;
+    gtag("js", new Date());
+    gtag("config", GA_MEASUREMENT_ID, { send_page_view: false });
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_MEASUREMENT_ID;
+    document.head.appendChild(script);
+    const trackPageView = () => gtag("event", "page_view", { page_location: window.location.href, page_title: document.title });
+    trackPageView();
+    const unsubscribe = router.subscribe("onResolved", trackPageView);
+    return () => { unsubscribe(); script.remove(); };
+  }, [choice, router]);
+
+  function saveChoice(nextChoice: "accepted" | "rejected") {
+    window.localStorage.setItem(CONSENT_STORAGE_KEY, nextChoice);
+    setChoice(nextChoice);
+  }
+
+  if (!ready || choice !== null) return null;
+  return (
+    <aside aria-label="Cookie preferences" className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-3xl rounded-2xl border border-[#E4E1D8] bg-white p-4 text-[#17181C] shadow-[0_8px_35px_rgba(0,0,0,0.18)] sm:bottom-5 sm:p-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <p className="text-sm font-bold">Your privacy matters</p>
+          <p className="mt-1 text-sm leading-relaxed text-[#5C5F66]">We use Google Analytics to understand how people use Oscar’s Trivia and improve the experience. Analytics is optional and only starts if you accept.</p>
+        </div>
+        <div className="flex shrink-0 flex-wrap gap-2">
+          <button type="button" onClick={() => saveChoice("rejected")} className="rounded-full border border-[#D8D3C6] px-4 py-2 text-sm font-semibold text-[#272930] transition hover:bg-[#F7F6F3]">Reject</button>
+          <button type="button" onClick={() => saveChoice("accepted")} className="rounded-full bg-[#17181C] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#34363D]">Accept analytics</button>
+        </div>
+      </div>
+    </aside>
   );
 }
 
