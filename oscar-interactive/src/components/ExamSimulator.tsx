@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, FileText, GraduationCap, Info, Save, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";\nimport { EXAM_RACE_BANK_CATALOG } from "@/lib/exam-race-bank-catalog";\nimport { getVerifiedBankStatus, type ExamRaceQuestion } from "@/lib/exam-race-question-bank";\nimport { EXAM_RACE_QUESTION_BANKS } from "@/lib/exam-race-question-banks";
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, FileText, GraduationCap, Info, Save, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
+import { EXAM_RACE_BANK_CATALOG } from "@/lib/exam-race-bank-catalog";
+import { getVerifiedBankStatus, type ExamRaceQuestion } from "@/lib/exam-race-question-bank";
+import { EXAM_RACE_QUESTION_BANKS } from "@/lib/exam-race-question-banks";
 
 type Level = "GCSE" | "A-level";
 type Board = "AQA" | "Pearson Edexcel" | "OCR" | "WJEC" | "Eduqas" | "CCEA";
@@ -8,7 +11,9 @@ type Question = { id: string; title: string; prompt: string; marks: number; guid
 type Paper = { id: string; level: Level; board: Board; subject: Subject; tier: string; title: string; duration: number; questions: Question[] };
 
 const BOARDS: Board[] = ["AQA", "Pearson Edexcel", "OCR", "WJEC", "Eduqas", "CCEA"];
-const SUBJECTS: Subject[] = ["Mathematics", "English Language", "English Literature", "Biology", "Chemistry", "Physics", "Business", "Economics", "Geography", "History", "Computer Science", "Psychology", "Sociology", "Religious Studies"];\nconst GCSE_TIER_SUBJECTS: Subject[] = ["Mathematics"];\nfunction usesGcseTier(subject: Subject) { return GCSE_TIER_SUBJECTS.includes(subject); }
+const SUBJECTS: Subject[] = ["Mathematics", "English Language", "English Literature", "Biology", "Chemistry", "Physics", "Business", "Economics", "Geography", "History", "Computer Science", "Psychology", "Sociology", "Religious Studies"];
+const GCSE_TIER_SUBJECTS: Subject[] = ["Mathematics"];
+function usesGcseTier(subject: Subject) { return GCSE_TIER_SUBJECTS.includes(subject); }
 const QUESTION_SETS: Record<Subject, { gcse: Question[]; alevel: Question[] }> = {
   Mathematics: {
     gcse: [
@@ -198,7 +203,8 @@ function makeBankPaper(level: Level, board: Board, subject: Subject, tier: strin
   if (!bank) return null;
   const eligible = bank.questions.filter((q) => tier === "Not applicable" || q.tier === "Not applicable" || q.tier === tier);
   if (eligible.length < paperNumber * 30) return null;
-  const ordered = seededShuffle(eligible, [bank.key, tier].join("|"));\n  const questions = ordered.slice((paperNumber - 1) * 30, paperNumber * 30).map((q) => ({
+  const ordered = seededShuffle(eligible, [bank.key, tier].join("|"));
+  const questions = ordered.slice((paperNumber - 1) * 30, paperNumber * 30).map((q) => ({
     id: q.id,
     title: q.topic,
     prompt: q.question,
@@ -286,7 +292,9 @@ export default function ExamSimulator() {
   const awarded = result.reduce((sum, item) => sum + item.mark, 0);
   const percent = totalMarks ? Math.round(awarded / totalMarks * 100) : 0;
   const verifiedBank = getVerifiedBank(level, board, subject);
-  const selectedTier = level === "GCSE" && usesGcseTier(subject) ? tier : "Not applicable";\n  const eligibleBankQuestionCount = verifiedBank ? verifiedBank.questions.filter((q) => selectedTier === "Not applicable" || q.tier === "Not applicable" || q.tier === selectedTier).length : 0;\n  const availableBankPapers = Math.min(3, Math.floor(eligibleBankQuestionCount / 30));
+  const selectedTier = level === "GCSE" && usesGcseTier(subject) ? tier : "Not applicable";
+  const eligibleBankQuestionCount = verifiedBank ? verifiedBank.questions.filter((q) => selectedTier === "Not applicable" || q.tier === "Not applicable" || q.tier === selectedTier).length : 0;
+  const availableBankPapers = Math.min(3, Math.floor(eligibleBankQuestionCount / 30));
 
   function startPaper() {
     const next = makePaper(level, board, subject, level === "GCSE" ? (usesGcseTier(subject) ? tier : "Not applicable") : "A-level");
