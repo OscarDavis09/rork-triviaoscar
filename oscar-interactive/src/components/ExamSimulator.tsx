@@ -8,7 +8,7 @@ type Question = { id: string; title: string; prompt: string; marks: number; guid
 type Paper = { id: string; level: Level; board: Board; subject: Subject; tier: string; title: string; duration: number; questions: Question[] };
 
 const BOARDS: Board[] = ["AQA", "Pearson Edexcel", "OCR", "WJEC", "Eduqas", "CCEA"];
-const SUBJECTS: Subject[] = ["Mathematics", "English Language", "English Literature", "Biology", "Chemistry", "Physics", "Business", "Economics", "Geography", "History", "Computer Science", "Psychology", "Sociology", "Religious Studies"];
+const SUBJECTS: Subject[] = ["Mathematics", "English Language", "English Literature", "Biology", "Chemistry", "Physics", "Business", "Economics", "Geography", "History", "Computer Science", "Psychology", "Sociology", "Religious Studies"];\nconst GCSE_TIER_SUBJECTS: Subject[] = ["Mathematics", "Biology", "Chemistry", "Physics"];\nfunction usesGcseTier(subject: Subject) { return GCSE_TIER_SUBJECTS.includes(subject); }
 const QUESTION_SETS: Record<Subject, { gcse: Question[]; alevel: Question[] }> = {
   Mathematics: {
     gcse: [
@@ -223,7 +223,7 @@ export default function ExamSimulator() {
   const percent = totalMarks ? Math.round(awarded / totalMarks * 100) : 0;
 
   function startPaper() {
-    const next = makePaper(level, board, subject, level === "GCSE" ? tier : "A-level");
+    const next = makePaper(level, board, subject, level === "GCSE" ? (usesGcseTier(subject) ? tier : "Not applicable") : "A-level");
     setPaper(next); setAnswers({}); setSubmitted(false); setShowGuidance({}); setShowCatalogue(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -274,7 +274,7 @@ export default function ExamSimulator() {
                   <label className="grid gap-1.5 text-sm font-medium">Qualification<select value={level} onChange={e => {setLevel(e.target.value as Level); setTier("Higher");}} className="rounded-xl border border-white/20 bg-[#183B59] px-3 py-3 text-white outline-none focus:ring-2 focus:ring-[#9CC7E8]"><option>GCSE</option><option>A-level</option></select></label>
                   <label className="grid gap-1.5 text-sm font-medium">Exam board<select value={board} onChange={e => setBoard(e.target.value as Board)} className="rounded-xl border border-white/20 bg-[#183B59] px-3 py-3 text-white outline-none focus:ring-2 focus:ring-[#9CC7E8]">{BOARDS.map(x=><option key={x}>{x}</option>)}</select></label>
                   <label className="grid gap-1.5 text-sm font-medium">Subject<select value={subject} onChange={e => setSubject(e.target.value as Subject)} className="rounded-xl border border-white/20 bg-[#183B59] px-3 py-3 text-white outline-none focus:ring-2 focus:ring-[#9CC7E8]">{SUBJECTS.map(x=><option key={x}>{x}</option>)}</select></label>
-                  {level === "GCSE" && <label className="grid gap-1.5 text-sm font-medium">Tier<select value={tier} onChange={e => setTier(e.target.value)} className="rounded-xl border border-white/20 bg-[#183B59] px-3 py-3 text-white outline-none focus:ring-2 focus:ring-[#9CC7E8]"><option>Higher</option><option>Foundation</option></select></label>}
+                  {level === "GCSE" && usesGcseTier(subject) && <label className="grid gap-1.5 text-sm font-medium">Tier<select value={tier} onChange={e => setTier(e.target.value)} className="rounded-xl border border-white/20 bg-[#183B59] px-3 py-3 text-white outline-none focus:ring-2 focus:ring-[#9CC7E8]"><option>Higher</option><option>Foundation</option></select></label>}
                   <button onClick={() => setShowCatalogue(true)} className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 font-semibold text-[#102A43] transition hover:bg-[#EAF2F8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Show all papers <ArrowRight size={17}/></button>
                 </div>
               </div>
@@ -298,7 +298,7 @@ export default function ExamSimulator() {
             <div className="rounded-[26px] bg-[#102A43] p-7 text-white sm:p-9">
               <div className="text-xs font-bold uppercase tracking-[.16em] text-[#BBD4E8]">PAPER LIBRARY</div>
               <h1 className="mt-3 text-3xl font-semibold tracking-tight">{level} · {board}</h1>
-              <p className="mt-2 text-[#D3DFEA]">{subject}{level === "GCSE" ? " · " + tier + " tier" : ""} · Choose a practice resource below.</p>
+              <p className="mt-2 text-[#D3DFEA]">{subject}{level === "GCSE" && usesGcseTier(subject) ? " · " + tier + " tier" : ""} · Choose a practice resource below.</p>
             </div>
             <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_340px]">
               <div className="rounded-2xl border border-[#E1E6ED] bg-white p-6">
@@ -319,7 +319,7 @@ export default function ExamSimulator() {
             <div className="rounded-2xl border border-[#DCE3EA] bg-white shadow-sm">
               <div className="border-b border-[#E1E6ED] px-6 py-6 sm:px-9">
                 <div className="flex flex-wrap items-center justify-between gap-3"><span className="text-xs font-bold uppercase tracking-[.16em] text-[#61758A]">Interactive Education · Original practice set</span><span className="flex items-center gap-1.5 text-xs font-semibold text-[#54738E]"><Save size={14}/>{saved ? "All changes saved" : "Saving…"}</span></div>
-                <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[#182230]">{paper.subject}</h1><p className="mt-1 text-[#526579]">{paper.level} · {paper.board} · {paper.tier} · Practice Set 1</p>
+                <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[#182230]">{paper.subject}</h1><p className="mt-1 text-[#526579]">{paper.level} · {paper.board}{paper.level === "GCSE" && paper.tier !== "Not applicable" ? " · " + paper.tier + " tier" : ""} · Practice Set 1</p>
                 <div className="mt-5 grid grid-cols-3 gap-3 border-y border-[#E7EBF0] py-4 text-sm"><div><span className="block text-xs text-[#8190A0]">Time allowed</span><strong>{paper.duration} minutes</strong></div><div><span className="block text-xs text-[#8190A0]">Maximum mark</span><strong>{totalMarks} marks</strong></div><div><span className="block text-xs text-[#8190A0]">Questions</span><strong>{paper.questions.length}</strong></div></div>
                 <p className="mt-4 text-sm leading-6 text-[#65758A]">Answer every question in the spaces provided. Show your working where appropriate. You may leave and return later; your answers are saved automatically in this browser.</p>
               </div>
