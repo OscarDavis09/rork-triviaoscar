@@ -253,6 +253,15 @@ export default function ExamSimulator() {
 
   useEffect(() => { setSavedPapers(readSaved()); }, []);
   useEffect(() => {
+    if (!paper || submitted || saved) return;
+    const warnBeforeLeaving = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warnBeforeLeaving);
+    return () => window.removeEventListener("beforeunload", warnBeforeLeaving);
+  }, [paper, submitted, saved]);
+  useEffect(() => {
     if (!paper || submitted) return;
     setSaved(false);
     const timer = window.setTimeout(() => {
