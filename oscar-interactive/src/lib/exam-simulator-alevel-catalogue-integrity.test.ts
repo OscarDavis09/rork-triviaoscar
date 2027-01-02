@@ -67,6 +67,14 @@ describe("A-level full mock catalogue integrity and availability", () => {
     expect(sociology.map(paper => paper.durationMinutes)).toEqual([75, 120, 120, 135]);
   });
 
+  it("exposes all three Eduqas A-level Sociology A200QS components", () => {
+    const sociology = ALEVEL_FULL_MOCKS_BY_BOARD.Eduqas?.Sociology ?? [];
+    expect(sociology).toHaveLength(3);
+    expect(sociology.map(paper => paper.specificationCode)).toEqual(["A200QS", "A200QS", "A200QS"]);
+    expect(sociology.map(paper => paper.maximumMarks)).toEqual([120, 60, 120]);
+    expect(sociology.map(paper => paper.durationMinutes)).toEqual([150, 105, 150]);
+  });
+
   it("exposes all three OCR A-level Sociology H580 papers", () => {
     const sociology = ALEVEL_FULL_MOCKS_BY_BOARD.OCR?.Sociology ?? [];
     expect(sociology).toHaveLength(3);
