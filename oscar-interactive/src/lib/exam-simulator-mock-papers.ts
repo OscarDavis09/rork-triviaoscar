@@ -3,6 +3,7 @@ import { PEARSON_EDX_GCSE_MATHS_FULL_MOCKS } from "./pearson-edexcel-gcse-maths"
 import { PEARSON_EDX_GCSE_BUSINESS_FULL_MOCKS } from "./pearson-edexcel-gcse-business";
 import { PEARSON_EDX_GCSE_BIOLOGY_FULL_MOCKS } from "./pearson-edexcel-gcse-biology";
 import { PEARSON_EDX_GCSE_CHEMISTRY_FULL_MOCKS } from "./pearson-edexcel-gcse-chemistry";
+import { PEARSON_EDX_GCSE_PHYSICS_FULL_MOCKS } from "./pearson-edexcel-gcse-physics";
 import { OCR_GCSE_BUSINESS_FULL_MOCKS } from "./ocr-gcse-business";
 import { OCR_GCSE_MATHS_FULL_MOCKS } from "./ocr-gcse-maths";
 import { OCR_GCSE_COMPUTER_SCIENCE_FULL_MOCKS } from "./ocr-gcse-computer-science";
@@ -737,6 +738,7 @@ export const PEARSON_EDX_GCSE_FULL_MOCKS: Record<string, OriginalMockBlueprint[]
   Business: PEARSON_EDX_GCSE_BUSINESS_FULL_MOCKS,
   Biology: PEARSON_EDX_GCSE_BIOLOGY_FULL_MOCKS,
   Chemistry: PEARSON_EDX_GCSE_CHEMISTRY_FULL_MOCKS,
+  Physics: PEARSON_EDX_GCSE_PHYSICS_FULL_MOCKS,
 };
 
 export const GCSE_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalMockBlueprint[]>> = {
