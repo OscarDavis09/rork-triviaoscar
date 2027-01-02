@@ -21,6 +21,7 @@ import { PEARSON_ALEVEL_CHEMISTRY_PHYSICS_FULL_MOCKS } from "./pearson-alevel-ch
 import { PEARSON_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS } from "./pearson-alevel-english-language-9en0-mocks";
 import { PEARSON_ALEVEL_ENGLISH_LITERATURE_FULL_MOCKS } from "./pearson-alevel-english-literature-9et0-mocks";
 import { PEARSON_ALEVEL_BUSINESS_FULL_MOCKS } from "./pearson-alevel-business-9bs0-mocks";
+import { PEARSON_ALEVEL_GEOGRAPHY_FULL_MOCKS } from "./pearson-alevel-geography-9ge0-mocks";
 import { OCR_ALEVEL_MATHEMATICS_H240_FULL_MOCKS } from "./ocr-alevel-maths-h240-mocks";
 import { OCR_ALEVEL_SOCIOLOGY_FULL_MOCKS } from "./ocr-alevel-sociology-h580-mocks";
 import { OCR_B_ALEVEL_MATHEMATICS_H640_FULL_MOCKS } from "./ocr-alevel-maths-h640-mocks";
@@ -67,6 +68,7 @@ export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalM
     "English Language": PEARSON_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS,
     "English Literature": PEARSON_ALEVEL_ENGLISH_LITERATURE_FULL_MOCKS,
     Business: PEARSON_ALEVEL_BUSINESS_FULL_MOCKS,
+    Geography: PEARSON_ALEVEL_GEOGRAPHY_FULL_MOCKS,
   },
   OCR: {
     Economics: OCR_ALEVEL_ECONOMICS_FULL_MOCKS,
