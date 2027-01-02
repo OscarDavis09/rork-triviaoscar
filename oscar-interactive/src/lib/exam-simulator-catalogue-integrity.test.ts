@@ -94,7 +94,7 @@ describe("full mock catalogue integrity", () => {
         expect(question.topic.trim(), questionContext).not.toBe("");
 
         if (question.type === "mcq") {
-          const expectedOptionCount = question.id.startsWith("wjec-econ-u1-") ? 5 : 4;
+          const expectedOptionCount = (question.id.startsWith("wjec-econ-u1-") || question.id.startsWith("eduqas-econ-c1-")) ? 5 : 4;
           expect(question.options?.length, questionContext).toBe(expectedOptionCount);
           expect(Number.isInteger(question.correctAnswerIndex), questionContext).toBe(true);
           expect(question.correctAnswerIndex, questionContext).toBeGreaterThanOrEqual(0);
