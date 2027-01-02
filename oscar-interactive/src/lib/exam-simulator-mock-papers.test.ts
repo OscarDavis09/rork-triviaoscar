@@ -293,7 +293,7 @@ describe("AQA GCSE Psychology 8182 original mock papers", () => {
 describe("AQA GCSE full mock catalogue", () => {
   it("registers every original full mock exactly once", () => {
     const papers = Object.values(AQA_GCSE_FULL_MOCKS).flat();
-    expect(papers).toHaveLength(43);
+    expect(papers).toHaveLength(45);
     expect(new Set(papers.map(paper => paper.id)).size).toBe(papers.length);
     expect(papers.every(paper => paper.board === "AQA" && paper.qualification === "GCSE")).toBe(true);
     expect(papers.every(paper => getMockBlueprintMaximumMarks(paper) === paper.maximumMarks)).toBe(true);
@@ -309,6 +309,12 @@ describe("AQA GCSE full mock catalogue", () => {
           "aqa-gcse-rs-8062-paper-1",
           "aqa-gcse-rs-8062-paper-2a",
           "aqa-gcse-rs-8062-paper-2b",
+        ]);
+      } else if (subject === "Religious Studies B") {
+        expect(papers.map(paper => paper.paperNumber)).toEqual([1, 2]);
+        expect(papers.map(paper => paper.id)).toEqual([
+          "aqa-gcse-rs-8063-paper-1",
+          "aqa-gcse-rs-8063-paper-2",
         ]);
       } else {
         expect(papers.map(paper => paper.paperNumber)).toEqual(papers.map((_, index) => index + 1));
