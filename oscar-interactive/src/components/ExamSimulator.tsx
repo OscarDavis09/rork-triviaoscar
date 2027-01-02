@@ -88,6 +88,16 @@ const QUESTION_SETS: Record<Subject, { gcse: Question[]; alevel: Question[] }> =
       { id:"pa3", title:"Quantum physics", prompt:"Describe the photoelectric effect and explain why increasing light intensity does not increase the maximum kinetic energy of emitted electrons.", marks:5, guidance:"Explain photon energy hf, one-photon-one-electron interaction and the role of frequency rather than intensity.", keywords:["photon","frequency","work function","kinetic energy"], type:"long" },
     ],
   },
+  "Combined Science": {
+    gcse: [
+      { id:"combined-gcse-cells", title:"Cell biology", prompt:"Explain how a specialised cell is adapted to carry out its function, using a red blood cell or root hair cell as an example.", marks:4, guidance:"Award for relevant structural adaptations linked to function, such as biconcave shape, no nucleus and haemoglobin, or long extension and large surface area.", keywords:["adapted","function","surface area","haemoglobin","biconcave"], type:"long" },
+      { id:"combined-gcse-energy", title:"Energy transfers", prompt:"A device transfers 600 J of useful energy from 800 J supplied. Calculate its efficiency as a percentage and state where some wasted energy may be transferred.", marks:4, guidance:"Efficiency = 600/800 × 100 = 75%; wasted energy may be dissipated to surroundings by heating or sound.", keywords:["75","efficiency","heating","sound"], type:"calculation" },
+    ],
+    alevel: [
+      { id:"combined-alevel-homeostasis", title:"Homeostasis", prompt:"Explain how negative feedback helps maintain a stable internal environment, using blood glucose regulation as an example.", marks:6, guidance:"Explain deviation from set point, receptors/control centre, insulin or glucagon response, effector action and restoration towards normal level.", keywords:["negative feedback","insulin","glucagon","receptors","set point"], type:"long" },
+      { id:"combined-alevel-equilibrium", title:"Chemical equilibrium", prompt:"For a reversible exothermic reaction, explain how increasing temperature affects the equilibrium position and the relative amounts of reactants and products.", marks:5, guidance:"Equilibrium shifts in the endothermic direction to oppose the increase in temperature, reducing product yield for the forward exothermic reaction.", keywords:["endothermic","shift","temperature","yield"], type:"long" },
+    ],
+  },
   Business: {
     gcse: [
       { id:"bus1", title:"Business objectives", prompt:"A small independent bakery wants to increase its market share. Explain one way this objective could influence its pricing decisions.", marks:3, guidance:"Link the objective to a competitive pricing approach, supported by a relevant explanation.", keywords:["competitive","price","lower","customers","market share"], type:"long" },
