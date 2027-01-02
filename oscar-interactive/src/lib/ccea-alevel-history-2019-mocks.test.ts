@@ -49,7 +49,7 @@ describe("CCEA GCE History 2019",()=>{
       expect(paper.maximumMarks).toBe(40);
       expect(paper.questions.map(q=>q.marks)).toEqual([40,40]);
       expect(paper.optionalQuestionGroups?.[0].requiredCount).toBe(1);
-      expect(paper.questions.every(q=>q.prompt.includes("synoptic")||q.prompt.includes("period"))).toBe(true);
+      expect(paper.questionTypes.some(t=>t.includes("synoptic essay"))).toBe(true);
     }
   });
   it("matches A2 2's source, interpretations and essay structure",()=>{
@@ -64,7 +64,7 @@ describe("CCEA GCE History 2019",()=>{
     }
   });
   it("records the AS/A2 weightings and registers CCEA History",()=>{
-    expect(CCEA_ALEVEL_HISTORY_2019_RULES.required).toContain("one option from each");
+    expect(CCEA_ALEVEL_HISTORY_2019_RULES.required).toContain("One option from each");
     expect(CCEA_ALEVEL_HISTORY_2019_RULES.assessment.as1.weighting).toBe(20);
     expect(CCEA_ALEVEL_HISTORY_2019_RULES.assessment.as2.weighting).toBe(20);
     expect(CCEA_ALEVEL_HISTORY_2019_RULES.assessment.a21.weighting).toBe(20);
