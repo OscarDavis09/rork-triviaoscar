@@ -1,0 +1,70 @@
+import { describe, expect, it } from "vitest";
+import { GCSE_FULL_MOCKS_BY_BOARD } from "./exam-simulator-mock-papers";
+import { getMockBlueprintMaximumMarks, getMockBlueprintQuestionCount } from "./exam-simulator-mock-selection";
+
+const catalogue = Object.entries(GCSE_FULL_MOCKS_BY_BOARD).flatMap(([board, subjects]) =>
+  Object.entries(subjects).flatMap(([subject, papers]) =>
+    papers.map(paper => ({ board, subject, paper })),
+  ),
+);
+
+describe("GCSE full mock catalogue integrity", () => {
+  it("registers every paper under its own board and subject", () => {
+    expect(catalogue.length).toBeGreaterThan(0);
+    for (const { board, subject, paper } of catalogue) {
+      expect(paper.board, paper.id).toBe(board);
+      expect(paper.subject, paper.id).toBe(subject);
+      expect(paper.qualification, paper.id).toBe("GCSE");
+      expect(paper.id.trim().length, paper.id).toBeGreaterThan(0);
+      expect(paper.specificationCode.trim().length, paper.id).toBeGreaterThan(0);
+      expect(paper.specificationReferenceUrl, paper.id).toMatch(/^https:\/\//);
+      expect(Number.isInteger(paper.durationMinutes) && paper.durationMinutes > 0, paper.id).toBe(true);
+      expect(Number.isInteger(paper.maximumMarks) && paper.maximumMarks > 0, paper.id).toBe(true);
+    }
+  });
+
+  it("has unique paper and question identifiers across the entire GCSE catalogue", () => {
+    const paperIds = catalogue.map(({ paper }) => paper.id);
+    expect(new Set(paperIds).size).toBe(paperIds.length);
+    const questionIds = catalogue.flatMap(({ paper }) => paper.questions.map(question => question.id));
+    expect(new Set(questionIds).size).toBe(questionIds.length);
+  });
+
+  it("keeps question marks, prompts and indicative guidance valid", () => {
+    for (const { paper } of catalogue) {
+      expect(paper.questions.length, paper.id).toBeGreaterThan(0);
+      for (const question of paper.questions) {
+        expect(question.id.trim().length, question.id).toBeGreaterThan(0);
+        expect(Number.isInteger(question.marks) && question.marks > 0, question.id).toBe(true);
+        expect(question.prompt.trim().length, question.id).toBeGreaterThan(0);
+        expect(question.guidance.trim().length, question.id).toBeGreaterThan(0);
+        expect(question.topic.trim().length, question.id).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("gives every multiple-choice question four usable options and a valid answer key", () => {
+    for (const { paper } of catalogue) {
+      for (const question of paper.questions) {
+        if (question.type !== "mcq") continue;
+        expect(question.options?.length, question.id).toBe(4);
+        expect(question.options?.every(option => option.trim().length > 0), question.id).toBe(true);
+        expect(Number.isInteger(question.correctAnswerIndex), question.id).toBe(true);
+        expect(question.correctAnswerIndex, question.id).toBeGreaterThanOrEqual(0);
+        expect(question.correctAnswerIndex, question.id).toBeLessThan(4);
+      }
+    }
+  });
+
+  it("matches each declared paper tariff after accounting for optional choices", () => {
+    for (const { paper } of catalogue) {
+      expect(getMockBlueprintMaximumMarks(paper), paper.id).toBe(paper.maximumMarks);
+      expect(getMockBlueprintQuestionCount(paper), paper.id).toBeGreaterThan(0);
+      for (const group of paper.optionalQuestionGroups ?? []) {
+        expect(new Set(group.questionIds).size, group.id).toBe(group.questionIds.length);
+        expect(group.questionIds.every(id => paper.questions.some(question => question.id === id)), group.id).toBe(true);
+        expect(Number.isInteger(group.requiredCount) && group.requiredCount > 0 && group.requiredCount <= group.questionIds.length, group.id).toBe(true);
+      }
+    }
+  });
+});
