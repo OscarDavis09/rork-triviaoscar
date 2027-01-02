@@ -2,6 +2,7 @@ import type { OriginalMockBlueprint } from "./exam-simulator-mock-papers";
 import { AQA_ALEVEL_ECONOMICS_FULL_MOCKS } from "./aqa-alevel-economics-7136-mocks";
 import { AQA_ALEVEL_MATHEMATICS_FULL_MOCKS } from "./aqa-alevel-maths-7357-mocks";
 import { AQA_ALEVEL_PSYCHOLOGY_FULL_MOCKS } from "./aqa-alevel-psychology-7182-mocks";
+import { AQA_ALEVEL_SOCIOLOGY_FULL_MOCKS } from "./aqa-alevel-sociology-7192-mocks";
 import { AQA_ALEVEL_SCIENCE_FULL_MOCKS } from "./aqa-alevel-science-mocks";
 import { AQA_ALEVEL_ENGLISH_FULL_MOCKS } from "./aqa-alevel-english-mocks";
 import { AQA_ALEVEL_BUSINESS_FULL_MOCKS } from "./aqa-alevel-business-7132-mocks";
@@ -39,6 +40,7 @@ export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalM
   AQA: {
     Mathematics: AQA_ALEVEL_MATHEMATICS_FULL_MOCKS,
     Psychology: AQA_ALEVEL_PSYCHOLOGY_FULL_MOCKS,
+    Sociology: AQA_ALEVEL_SOCIOLOGY_FULL_MOCKS,
     Biology: AQA_ALEVEL_SCIENCE_FULL_MOCKS.filter(paper => paper.subject === "Biology"),
     Chemistry: AQA_ALEVEL_SCIENCE_FULL_MOCKS.filter(paper => paper.subject === "Chemistry"),
     Physics: AQA_ALEVEL_SCIENCE_FULL_MOCKS.filter(paper => paper.subject === "Physics"),
