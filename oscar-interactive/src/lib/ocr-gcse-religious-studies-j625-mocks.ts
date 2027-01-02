@@ -82,26 +82,24 @@ const shortCourseThemes=[
  {code:"C",name:"Dialogue between religious and non-religious beliefs and attitudes",focus:"dialogue between religious and non-religious beliefs"}
 ];
 function shortCourseReligionQuestions(religion:Religion,route:string):OriginalMockQuestion[]{
- const id=`ocr-gcse-rs-j125-${route}-${religion.code}`;
- const focus=[religion.beliefs[0],religion.practices[0]];
- const tariffs=[[3,3,6,6,15],[3,3,6,6,15]];
- return focus.flatMap((topic,index)=>tariffs[index].map((marks,part)=>{
-  const prompts=[
-   `State one key teaching about ${topic} in ${religion.name}. (3 marks)`,
-   `Describe one way in which ${topic} influences ${religion.name} believers. (3 marks)`,
-   `Explain two ways in which ${topic} is understood in ${religion.name}. (6 marks)`,
-   `Explain why ${topic} is important for ${religion.name} individuals and communities. (6 marks)`,
-   `“${topic} is the most important aspect of ${religion.name} belief and practice.” Discuss. (15 marks)`
-  ];
-  const guidance=[
-   "Award accurate religious knowledge.",
-   "Describe one clear influence with relevant detail.",
-   "Explain two distinct teachings or interpretations and support them with sources of wisdom and authority.",
-   "Develop a clear explanation of significance for belief, identity, worship or daily life.",
-   "Develop a balanced argument, use relevant sources of wisdom and authority, consider alternatives and reach a justified conclusion. This is one of the two extended responses carrying the short course's 6 SPaG marks."
-  ];
-  return question(`${id}-q${index+1}-${String.fromCharCode(97+part)}`,`Section A · ${religion.name} · Question ${index+1}(${String.fromCharCode(97+part)})`,topic,marks,prompts[part],guidance[part],part===4?3:undefined);
- }));
+ const id=\`ocr-gcse-rs-j125-\${route}-\${religion.code}\`;
+ const topic=religion.beliefs[0];
+ const marks=[3,3,6,6,15];
+ const prompts=[
+  \`State one key teaching about \${topic} in \${religion.name}. (3 marks)\`,
+  \`Describe one way in which \${topic} influences \${religion.name} believers. (3 marks)\`,
+  \`Explain two ways in which \${topic} is understood in \${religion.name}. (6 marks)\`,
+  \`Explain why \${topic} is important for \${religion.name} individuals and communities. (6 marks)\`,
+  \`“\${topic} is the most important aspect of \${religion.name} belief.” Discuss. (15 marks)\`
+ ];
+ const guidance=[
+  "Award accurate religious knowledge.",
+  "Describe one clear influence with relevant detail.",
+  "Explain two distinct teachings or interpretations and support them with sources of wisdom and authority.",
+  "Develop a clear explanation of significance for belief, identity, worship or daily life.",
+  "Develop a balanced argument, use relevant sources of wisdom and authority, consider alternatives and reach a justified conclusion. This is one of the two extended responses carrying the short course's 6 SPaG marks."
+ ];
+ return marks.map((mark,part)=>question(\`\${id}-\${String.fromCharCode(97+part)}\`,\`Section A · \${religion.name} · Part \${String.fromCharCode(97+part)}\`,topic,mark,prompts[part],guidance[part],part===4?3:undefined));
 }
 const shortCourseRoutes:[string,string,OriginalMockQuestion[]][]=[];
 for(let a=0;a<shortCourseReligions.length;a++)for(let b=a+1;b<shortCourseReligions.length;b++){
@@ -129,7 +127,7 @@ shortCourseThemes.forEach((theme,index)=>{
 });
 export const OCR_GCSE_RELIGIOUS_STUDIES_J125_SHORT_MOCKS:OriginalMockBlueprint[]=[{
  id:"ocr-gcse-rs-j125-short-course",
- title:"Religious Studies · Short Course: Religion, philosophy and ethics in the modern world",
+ title:"Religious Studies · Short Course: Beliefs, relationships and dialogue",
  qualification:"GCSE",board:"OCR",subject:"Religious Studies",specificationCode:"J125/01",specificationReferenceUrl:REF,paperNumber:1,tier:"Not applicable",durationMinutes:120,maximumMarks:126,calculatorAllowed:false,
  topics:["Beliefs and teachings","Relationships and families","Dialogue between religious and non-religious beliefs and attitudes"],
  questionTypes:["OCR GCSE Short Course J125 · 2 hours · 126 marks · 100% of the Short Course","Section A: answer the beliefs and teachings questions for two religions selected from Christianity, Islam and Judaism (60 content marks plus 6 SPaG marks)","Section B: compulsory Relationships and families theme (30 marks)","Section C: compulsory Dialogue between religious and non-religious beliefs and attitudes theme (30 marks)","The Section A extended responses carry the 6 SPaG marks; use one of the two Section A religions as the perspective in Sections B and C"],
