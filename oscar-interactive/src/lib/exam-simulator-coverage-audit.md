@@ -23,7 +23,7 @@ This is an implementation inventory, not a claim that every specification in the
 | AQA | Mathematics, Psychology, Sociology, Biology, Chemistry, Physics, English Language, English Literature, Business, Economics, Geography, History 7042 (11 breadth and 19 depth options; Component 3 is NEA), Religious Studies 7062 (both components; five faith options), Politics 7152 (all three papers) |
 | Pearson Edexcel | Economics, Psychology, Mathematics, Biology, Chemistry, Physics, English Language, English Literature, Business, Geography, Politics 9PL0 |
 | OCR | History A H505 (13 British, 24 non-British and 21 thematic options), Computer Science H446, Economics, Sociology, Mathematics A H240 and Mathematics B H640, Biology, Chemistry, Physics, English Language, English Literature, Business, Geography |
-| WJEC | Mathematics, Biology, Chemistry, Physics, English Language, English Literature, Business, Sociology |
+| WJEC | History 1100QS (8 Unit 1, 8 Unit 2/4 and 10 Unit 3 options; Unit 5 NEA), Mathematics, Biology, Chemistry, Physics, English Language, English Literature, Business, Sociology |
 | Eduqas | Biology, Chemistry, Physics, English Language, Business, Sociology |
 | CCEA | Mathematics, Physics, Biology, Chemistry, Business, Economics |
 
@@ -41,7 +41,7 @@ These are priorities for additional full-paper coverage, not an exhaustive list 
 ## Highest-priority A-level gaps
 
 1. **Computer Science** — AQA 7517, OCR H446 and Eduqas A500QS are now registered with both written papers; outstanding gaps include other board specifications where offered.
-2. **History, Politics and Religious Studies** — AQA A-level History 7042 written Components 1 and 2 are registered across all 11 breadth and 19 depth options. OCR A-level History A H505 is registered across all 13 British, 24 non-British and 21 thematic options; its mandatory Y100 3,000–4,000-word NEA is not a timed mock. AQA Politics 7152 and Pearson Edexcel Politics 9PL0 are registered. WJEC/Eduqas and CCEA A-level History still need coverage; Religious Studies still needs wider A-level board coverage.
+2. **History, Politics and Religious Studies** — AQA A-level History 7042 written Components 1 and 2 are registered across all 11 breadth and 19 depth options. OCR A-level History A H505 is registered across all 13 British, 24 non-British and 21 thematic options; its mandatory Y100 3,000–4,000-word NEA is not a timed mock. AQA Politics 7152 and Pearson Edexcel Politics 9PL0 are registered. Eduqas and CCEA A-level History still need coverage; Religious Studies still needs wider A-level board coverage.
 3. **Further Mathematics** — especially Pearson Edexcel and AQA specifications; do not treat ordinary Mathematics as equivalent.
 4. **WJEC Economics and Psychology** — currently absent from the WJEC A-level catalogue.
 5. **Eduqas Geography, Economics and Mathematics** — Eduqas A-level Geography and Economics are important outstanding specifications.
