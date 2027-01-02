@@ -90,7 +90,7 @@ function paper1(o:Paper1Option):OriginalMockBlueprint{
 function paper2(o:Paper2Option):OriginalMockBlueprint{
  const id="pearson-9hi0-paper2-"+o.code.toLowerCase().replace(".","-");
  const questions=[
- q(id+"-source","Section A · Question 1 · Source analysis",o.title,20,"Using Source 1, analyse and evaluate its value for investigating (i) "+o.focus+" and (ii) "+o.themes[0]+". (20 marks)","Analyse the content and provenance of both contemporary sources in relation to the specified enquiry. Use contextual knowledge to test, corroborate and challenge their claims; consider what each source can and cannot establish; reach a supported judgement about their combined value."),
+ q(id+"-source","Section A · Question 1 · Source analysis",o.title,20,o.sourceQuestion+" (20 marks)","Analyse and evaluate the content and provenance of both contemporary sources in relation to the specified enquiry. Use contextual knowledge to test, corroborate and challenge their claims; consider what each source can and cannot establish; reach a supported judgement about their combined value."),
  q(id+"-essay-a","Section B · Question 2",o.title,20,o.essayA+" (20 marks)","Develop a focused depth-study argument with detailed, accurate evidence. Analyse causes, consequences, change or significance as demanded by the question and reach a substantiated judgement."),
  q(id+"-essay-b","Section B · Question 3",o.title,20,o.essayB+" (20 marks)","Develop a focused depth-study argument with detailed, accurate evidence. Analyse causes, consequences, change or significance as demanded by the question and reach a substantiated judgement.")
  ];
