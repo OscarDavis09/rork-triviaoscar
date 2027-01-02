@@ -10,7 +10,6 @@ const CHANGING_PLACES=[
  q("cp-q11","Question 11 · Globalisation and deindustrialisation","Changing Places",15,"Assess the importance of globalisation in the decline of secondary industries in urban areas. (15 marks)","Analyse offshoring, international competition, changing trade patterns, technology, automation and the changing role of multinational corporations. Evaluate the roles of national policy, local decisions, resource changes and shifts in consumer demand, using contrasting urban examples."),
  q("cp-q12","Question 12 · Rural change","Changing Places",15,"Examine the ongoing challenges of managing change in rural places. (15 marks)","Discuss housing affordability, second homes, counter-urbanisation, ageing populations, transport and service access, digital connectivity, economic diversification, tourism, conservation and competing perceptions. Evaluate management responses and use specific rural examples.")
 ];
-const COASTAL:OriginalMockBlueprint=makeC1("coastal");
 function makeC1(landscape:"coastal"|"glaciated"):OriginalMockBlueprint{
  const id="eduqas-geography-a110-component1-"+landscape;
  const sectionA=landscape==="coastal"?[
@@ -26,7 +25,7 @@ function makeC1(landscape:"coastal"|"glaciated"):OriginalMockBlueprint{
  ];
  const sectionAIds=sectionA.slice(2).map(x=>x.id);
  const sectionBIds=[id+"-q11",id+"-q12"];
- const questions=[...sectionA.slice(0,2),...CHANGING_PLACES.map(x=>({...x,id:id+"-"+x.id.split("-").slice(-1)[0]})),...sectionA.slice(2)];
+ const questions=[...sectionA.slice(0,2),...sectionA.slice(2),...CHANGING_PLACES.map(x=>({...x,id:id+"-"+x.id.split("-").slice(-1)[0]}))];
  const q11=questions.find(x=>x.id===id+"-q11")!,q12=questions.find(x=>x.id===id+"-q12")!;
  return {id,title:"Eduqas A level Geography · Component 1 · Changing Landscapes and Changing Places · "+(landscape==="coastal"?"Coastal Landscapes":"Glaciated Landscapes"),qualification:"A-level",board:BOARD,subject:SUBJECT,specificationCode:"A110U10-1",specificationReferenceUrl:REF,paperNumber:1,tier:"Not applicable",durationMinutes:105,maximumMarks:82,calculatorAllowed:true,topics:["Changing Landscapes",landscape==="coastal"?"Coastal Landscapes":"Glaciated Landscapes","Changing Places","Geographical skills","Fieldwork and data interpretation"],questionTypes:["Written examination · 1 hour 45 minutes · 82 marks · 20.5% of the qualification.","Section A: answer the two compulsory 13-mark structured questions and ONE 15-mark essay from the chosen landscape route: coastal OR glaciated (41 marks).","Section B: answer the two compulsory 13-mark Changing Places questions and ONE 15-mark essay from two options (41 marks). Use specific examples, data, maps and diagrams where relevant."],optionalQuestionGroups:[{id:id+"-section-a-essay",title:"Section A · Choose ONE 15-mark landscape essay",requiredCount:1,questionIds:sectionAIds,questionSets:sectionAIds.map(questionId=>[questionId])},{id:id+"-section-b-essay",title:"Section B · Choose ONE 15-mark Changing Places essay",requiredCount:1,questionIds:sectionBIds,questionSets:sectionBIds.map(questionId=>[questionId])}],sourceMaterial:landscape==="coastal"?[
  {title:"Figure 1 · Beach-width change (constructed data)",text:"Annual survey of a sandy beach, 2012–2022. Change in beach width from the 2012 baseline (metres): 2012: 0; 2013: +2.1; 2014: −1.8; 2015: −4.6; 2016: +1.2; 2017: +3.4; 2018: −2.7; 2019: −5.1; 2020: +0.8; 2021: +2.6; 2022: +1.5. The series shows short-term fluctuations around an overall modest gain. Figures are invented for this practice paper."},
@@ -67,7 +66,9 @@ const SECTION_A_TECTONIC=[
  q("eduqas-geo-c3-tectonic-q1","Section A · Tectonic hazards essay 1","Tectonic Hazards",38,"Assess how far severe impacts from tectonic activity are concentrated at plate margins. (38 marks)","Analyse plate-boundary processes and hazard distribution, while considering intraplate earthquakes, hotspots, vulnerability, exposure, governance and levels of development. Use contrasting case studies and evaluate the relationship between physical hazard and disaster risk."),
  q("eduqas-geo-c3-tectonic-q2","Section A · Tectonic hazards essay 2","Tectonic Hazards",38,"Evaluate the relative importance of modifying the hazard event and reducing human vulnerability when mitigating tectonic risk. (38 marks)","Compare monitoring, prediction, land-use planning, engineering, education, preparedness, evacuation and emergency response. Evaluate how effectiveness varies with hazard type, development, governance, population characteristics and time scale.")
 ];
-const THEME_DEFINITIONS=[
+type ThemeOption={slug:string;prompt:string;guidance:string};
+type ThemeDefinition={slug:string;name:string;options?:ThemeOption[];contexts?:{name:string;slug:string;options:ThemeOption[]}[]};
+const THEME_DEFINITIONS:ThemeDefinition[]=[
  {slug:"ecosystems",name:"Ecosystems",options:[
   {slug:"biome-temperature",prompt:"Assess whether temperature is the dominant control on the global distribution of biomes. (45 marks)",guidance:"Analyse temperature, precipitation, seasonality, soils, latitude, altitude and oceanic influences. Apply to contrasting biomes and evaluate the relative importance of climatic and non-climatic controls."},
   {slug:"biodiversity-threats",prompt:"Evaluate the relative importance of direct and indirect human pressures as threats to biodiversity. (45 marks)",guidance:"Discuss habitat loss, over-exploitation, invasive species, pollution and climate change, distinguishing direct and indirect drivers. Use examples and evaluate their interactions and relative severity."}
@@ -102,7 +103,7 @@ function makeC3(pair:readonly [string,string],growthContext?:string):OriginalMoc
  const questions=[...SECTION_A_TECTONIC.map(x=>({...x,id:id+"-"+x.id.split("-").slice(-1)[0]}))];
  const groups=[{id:id+"-section-a",title:"Section A · Choose ONE 38-mark Tectonic Hazards essay",requiredCount:1,questionIds:[] as string[],questionSets:[] as string[][]}];
  for(const theme of selected){
-  const options=theme.slug==="growth"?(theme as typeof THEME_DEFINITIONS[number] & {contexts:NonNullable<typeof THEME_DEFINITIONS[1]["contexts"]>}).contexts?.find(x=>x.slug===growthContext)?.options??[]:(theme as {options?:{slug:string;prompt:string;guidance:string}[]}).options??[];
+  const options=theme.slug==="growth"?(theme.contexts?.find(x=>x.slug===growthContext)?.options??[]):(theme.options??[]);
   const questionIds:string[]=[];
   for(const option of options){
    const qid=id+"-"+theme.slug+"-"+option.slug;
