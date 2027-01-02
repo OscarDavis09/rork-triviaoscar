@@ -333,7 +333,7 @@ describe("AQA GCSE Geography 8035 original mock papers", () => {
     expect(papers[1].optionalQuestionGroups?.[0].requiredCount).toBe(1);
     expect(papers[1].optionalQuestionGroups?.[0].questionIds).toHaveLength(3);
     expect(papers[2].optionalQuestionGroups).toBeUndefined();
-    expect(getMockBlueprintQuestionCount(papers[0])).toBe(14);
+    expect(getMockBlueprintQuestionCount(papers[0])).toBe(15);
     expect(getMockBlueprintQuestionCount(papers[1])).toBe(18);
   });
 });
