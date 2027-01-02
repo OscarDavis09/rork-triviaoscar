@@ -25,6 +25,11 @@ describe("Pearson Edexcel GCSE Religious Studies B 1RB0 mocks",()=>{
         const selected=selectMockBlueprintQuestions(paper,{[group!.id]:ids});
         expect(selected?.reduce((sum,q)=>sum+q.marks,0)).toBe(102);
         expect(selected?.filter(q=>q.spagMarks===3)).toHaveLength(2);
+        const spagQuestions=selected?.filter(q=>q.spagMarks===3).map(q=>q.title)??[];
+        expect(spagQuestions.some(title=>title.includes("Question 1"))).toBe(true);
+        expect(spagQuestions.some(title=>title.includes("Question 3"))).toBe(true);
+        expect(spagQuestions.some(title=>title.includes("Question 2"))).toBe(false);
+        expect(spagQuestions.some(title=>title.includes("Question 4"))).toBe(false);
       }
     }
   });
