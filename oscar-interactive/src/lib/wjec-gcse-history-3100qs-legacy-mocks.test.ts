@@ -83,7 +83,7 @@ describe("WJEC GCSE History legacy 3100QS mocks",()=>{
     expect(WJEC_GCSE_HISTORY_3100QS_UNIT_1_MOCKS.map(p=>p.specificationCode)).toEqual(["3100QS / 3100UA0-1","3100QS / 3100UB0-1","3100QS / 3100UC0-1","3100QS / 3100UD0-1"]);
     expect(WJEC_GCSE_HISTORY_3100QS_UNIT_2_MOCKS.map(p=>p.specificationCode)).toEqual(["3100QS / 3100UE0-1","3100QS / 3100UF0-1","3100QS / 3100UG0-1","3100QS / 3100UH0-1"]);
     expect(WJEC_GCSE_HISTORY_3100QS_UNIT_3_MOCKS.map(p=>p.specificationCode)).toEqual(["3100QS / 3100UJ0-1","3100QS / 3100UK0-1","3100QS / 3100UL0-1","3100QS / 3100UM0-1"]);
-    expect(WJEC_GCSE_HISTORY_3100QS_UNIT_3_MOCKS.map(p=>p.sourceMaterial?.[3].title)).toEqual([
+    expect(WJEC_GCSE_HISTORY_3100QS_UNIT_3_MOCKS.map(p=>p.sourceMaterial?.[4].title)).toEqual([
       "Historic site · 'China', the industrial district of Merthyr Tydfil",
       "Historic site · urban Cardiff in the nineteenth century",
       "Historic site · Harlech Castle, c.1282–1647",
