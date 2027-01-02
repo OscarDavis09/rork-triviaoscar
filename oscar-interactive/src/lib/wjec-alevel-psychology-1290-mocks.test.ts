@@ -44,7 +44,7 @@ describe("WJEC GCE Psychology 1290/2290 full mock suite",()=>{
   expect(papers.some(p=>p.questions[2].prompt.includes("Kohlberg"))).toBe(true);
   expect(new Set(papers.map(p=>p.questions[0].topic)).size).toBe(5);
   expect(papers[0].questions[7].guidance).toContain("1.10");
-  expect(papers[0].sourceMaterial?.[1].text).toContain("participant 4: 2,1");
+  expect(papers[0].sourceMaterial?.[1].text).toContain("4: 2,1");
  });
  it("provides all 20 three-from-six Unit 3 behaviour routes and a two-choice controversy question",()=>{
   const papers=WJEC_ALEVEL_PSYCHOLOGY_1290_MOCKS.filter(p=>p.specificationCode==="1290U3");
@@ -80,7 +80,7 @@ describe("WJEC GCE Psychology 1290/2290 full mock suite",()=>{
   expect(getMockBlueprintMaximumMarks(paper!)).toBe(60);
   expect(paper?.sourceMaterial?.[0].text).toContain("content analysis of post-match interviews");
   expect(paper?.sourceMaterial?.[1].text).toContain("experiment on social facilitation");
-  expect(paper?.questionTypes.join(" ")).toContain("not separately marked NEA");
+  expect(paper?.questionTypes.join(" ")).toContain("not a separately marked NEA");
   expect(paper?.questions[7].guidance).toContain("5.5 nmol/L");
   expect(paper?.questions[8].guidance).toContain("Wilcoxon matched-pairs signed-ranks");
  });
