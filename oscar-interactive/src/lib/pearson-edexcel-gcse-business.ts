@@ -54,6 +54,7 @@ const theme1: Item[] = [
   short("Spotting a business opportunity",2,"State two ways a business can segment a consumer market.","Any two, such as age, income, location, lifestyle or buying behaviour."),
   calc("Putting a business idea into practice",3,"A business's sales rise from £40,000 to £46,000. Calculate the percentage increase.","Increase £6,000; percentage increase = 6,000 ÷ 40,000 × 100 = 15%."),
   long("Making the business effective",5,"Analyse how training employees could improve the performance of a small business.","Develop links to skills, productivity, quality, customer service, motivation and reduced errors; apply to a business context."),
+  short("Understanding external influences on business",2,"Identify two stakeholder groups that may be affected by a small business decision.","Any two relevant groups, such as employees, customers, owners, suppliers, local community or government."),
   long("Spotting a business opportunity",15,"A start-up has identified demand for reusable lunch containers among local commuters. Evaluate whether it should use penetration pricing when launching its product.","Consider low introductory prices, rapid customer acquisition, sales volume, cash flow, margins, competitor response, perceived quality and the ability to raise prices later. Apply to the target market and reach a justified conclusion. Indicative self-assessment only."),
 ];
 
@@ -76,6 +77,7 @@ const theme2: Item[] = [
   short("Making marketing decisions",2,"Identify two methods of promotion a business could use.","Any two, such as social media, advertising, sales promotion, sponsorship, public relations or direct marketing."),
   calc("Making financial decisions",3,"A business has fixed costs of £18,000 and contribution per unit of £6. Calculate its break-even output.","£18,000 ÷ £6 = 3,000 units."),
   long("Making human resource decisions",5,"Analyse how effective communication between managers and employees could improve business performance.","Develop links to clarity, coordination, motivation, fewer mistakes, problem-solving and employee voice."),
+  short("Making marketing decisions",2,"State two factors a business might consider when choosing a selling price.","Any two, such as costs, competitor prices, customer willingness to pay, brand positioning or demand."),
   long("Growing the business",15,"A successful regional retailer is considering expanding nationally through opening its own stores or using franchising. Evaluate which option it should choose.","Compare control, investment, speed, local knowledge, consistency, brand reputation, quality and financial risk. Apply to the retailer and reach a justified conclusion. Indicative self-assessment only."),
 ];
 
