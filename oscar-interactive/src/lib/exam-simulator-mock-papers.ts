@@ -16,6 +16,7 @@ import { CCEA_GCSE_CHEMISTRY_MOCKS } from "./ccea-gcse-chemistry-1110-mocks";
 import { CCEA_GCSE_PHYSICS_MOCKS } from "./ccea-gcse-physics-1210-mocks";
 import { EDUQAS_GCSE_MATHEMATICS_MOCKS } from "./eduqas-gcse-mathematics-c300-mocks";
 import { WJEC_GCSE_MATHEMATICS_NUMERACY_DOUBLE_AWARD_MOCKS } from "./wjec-gcse-maths-numeracy-double-award-3320-mocks";
+import { WJEC_GCSE_BIOLOGY_MOCKS } from "./wjec-gcse-biology-3400-mocks";
 
 export type OriginalMockQuestion = {
   id: string;
@@ -755,5 +756,5 @@ export const GCSE_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalMoc
   OCR: { Business: OCR_GCSE_BUSINESS_FULL_MOCKS, Mathematics: OCR_GCSE_MATHS_FULL_MOCKS, "Computer Science": OCR_GCSE_COMPUTER_SCIENCE_FULL_MOCKS, "English Language": OCR_GCSE_ENGLISH_LANGUAGE_FULL_MOCKS },
   CCEA: { Mathematics: CCEA_GCSE_MATHEMATICS_MOCKS, "English Language": CCEA_GCSE_ENGLISH_LANGUAGE_INTERIM_MOCKS, "English Literature": CCEA_GCSE_ENGLISH_LITERATURE_MOCKS, Biology: CCEA_GCSE_BIOLOGY_MOCKS, Chemistry: CCEA_GCSE_CHEMISTRY_MOCKS, Physics: CCEA_GCSE_PHYSICS_MOCKS },
   Eduqas: { Mathematics: EDUQAS_GCSE_MATHEMATICS_MOCKS },
-  WJEC: { "Mathematics and Numeracy (Double Award)": WJEC_GCSE_MATHEMATICS_NUMERACY_DOUBLE_AWARD_MOCKS },
+  WJEC: { "Mathematics and Numeracy (Double Award)": WJEC_GCSE_MATHEMATICS_NUMERACY_DOUBLE_AWARD_MOCKS, Biology: WJEC_GCSE_BIOLOGY_MOCKS },
 };
