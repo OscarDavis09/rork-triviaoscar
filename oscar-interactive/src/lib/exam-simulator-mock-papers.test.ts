@@ -388,6 +388,35 @@ describe("Pearson Edexcel GCSE Business 1BS0 original mock papers", () => {
   });
 });
 
+describe("OCR GCSE Business J204 original mock papers", () => {
+  const papers = GCSE_FULL_MOCKS_BY_BOARD.OCR.Business;
+
+  it("provides both 90-minute, 80-mark papers with the correct assessment split", () => {
+    expect(papers).toHaveLength(2);
+    expect(papers.map(paper => paper.specificationCode)).toEqual(["J204/01", "J204/02"]);
+    for (const paper of papers) {
+      expect(paper.durationMinutes).toBe(90);
+      expect(paper.maximumMarks).toBe(80);
+      expect(getMockBlueprintMaximumMarks(paper)).toBe(80);
+      expect(paper.questions.filter(question => question.type === "mcq")).toHaveLength(15);
+      expect(paper.questions.filter(question => question.type !== "mcq").reduce((sum, question) => sum + question.marks, 0)).toBe(65);
+      expect(paper.sourceMaterial).toHaveLength(3);
+      expect(paper.calculatorAllowed).toBe(true);
+    }
+  });
+
+  it("covers the correct content and uses stimulus-based written questions", () => {
+    expect(papers[0].topics).toEqual(["Business activity", "Marketing", "People"]);
+    expect(papers[1].topics).toEqual(["Operations", "Finance", "Influences on business", "The interdependent nature of business"]);
+    for (const paper of papers) {
+      expect(paper.questions).toHaveLength(35);
+      expect(paper.questions.slice(0,15).every(question => question.type === "mcq" && question.marks === 1)).toBe(true);
+      expect(paper.questions.slice(15).every(question => question.type !== "mcq" && question.guidance.trim().length > 15)).toBe(true);
+      expect(paper.questions.some(question => question.type === "long" && question.marks >= 7)).toBe(true);
+    }
+  });
+});
+
 describe("AQA GCSE Geography 8035 original mock papers", () => {
   const papers = AQA_GCSE_FULL_MOCKS.Geography;
   it("registers all three 90-minute papers with their official maximum marks", () => {
