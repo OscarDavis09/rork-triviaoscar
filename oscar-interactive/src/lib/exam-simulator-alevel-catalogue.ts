@@ -40,6 +40,7 @@ import { EDUQAS_ALEVEL_CHEMISTRY_FULL_MOCKS } from "./eduqas-alevel-chemistry-a4
 import { EDUQAS_ALEVEL_BIOLOGY_FULL_MOCKS } from "./eduqas-alevel-biology-a400qs-mocks";
 import { EDUQAS_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS } from "./eduqas-alevel-english-language-a700qs-mocks";
 import { EDUQAS_ALEVEL_BUSINESS_FULL_MOCKS } from "./eduqas-alevel-business-a510-mocks";
+import { EDUQAS_ALEVEL_SOCIOLOGY_MOCKS } from "./eduqas-alevel-sociology-a200qs-mocks";
 
 /** Single source of truth for A-level full-mock availability in Exam Paper Practice. */
 export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalMockBlueprint[]>> = {
@@ -94,6 +95,7 @@ export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalM
     Physics: EDUQAS_ALEVEL_PHYSICS_FULL_MOCKS,
     "English Language": EDUQAS_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS,
     Business: EDUQAS_ALEVEL_BUSINESS_FULL_MOCKS,
+    Sociology: EDUQAS_ALEVEL_SOCIOLOGY_MOCKS,
   },
   CCEA: {
     Mathematics: CCEA_ALEVEL_MATHEMATICS_MOCKS,
