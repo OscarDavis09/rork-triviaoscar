@@ -5,7 +5,7 @@ import { WJEC_ALEVEL_PSYCHOLOGY_1290_MOCKS, WJEC_ALEVEL_PSYCHOLOGY_1290_RULES } 
 
 describe("WJEC GCE Psychology 1290/2290 full mock suite",()=>{
  it("registers the four written units in the WJEC A-level catalogue",()=>{
-  expect(WJEC_ALEVEL_PSYCHOLOGY_1290_MOCKS).toHaveLength(27);
+  expect(WJEC_ALEVEL_PSYCHOLOGY_1290_MOCKS).toHaveLength(31);
   expect(ALEVEL_FULL_MOCKS_BY_BOARD.WJEC.Psychology).toEqual(WJEC_ALEVEL_PSYCHOLOGY_1290_MOCKS);
   expect(WJEC_ALEVEL_PSYCHOLOGY_1290_RULES.assessment.unit1.weighting).toBe(20);
   expect(WJEC_ALEVEL_PSYCHOLOGY_1290_RULES.assessment.unit2.weighting).toBe(20);
@@ -26,8 +26,9 @@ describe("WJEC GCE Psychology 1290/2290 full mock suite",()=>{
   expect(paper.maximumMarks).toBe(80);
   expect(paper.questions.map(q=>q.marks)).toEqual([3,3,10,8,10,10,10,10,16]);
   expect(getMockBlueprintMaximumMarks(paper)).toBe(80);
-  expect(paper.questions.some(q=>q.prompt.includes("Raine"))).toBe(false);
-  expect(paper.questions.some(q=>q.prompt.includes("Watson and Rayner"))).toBe(true);
+  const unit1Papers=WJEC_ALEVEL_PSYCHOLOGY_1290_MOCKS.filter(p=>p.specificationCode==="2290U1");
+  expect(unit1Papers).toHaveLength(5);
+  expect(unit1Papers.map(p=>p.questions[5].prompt)).toEqual(expect.arrayContaining(["Describe the findings and conclusions of Raine, Buchsbaum and LaCasse (1997) · Brain abnormalities in murderers. (10 marks)","Describe the findings and conclusions of Bowlby (1944) · Forty-four juvenile thieves. (10 marks)","Describe the findings and conclusions of Watson and Rayner (1920) · Conditioned Emotional Reactions. (10 marks)","Describe the findings and conclusions of Loftus and Palmer (1974) · Reconstruction of automobile destruction. (10 marks)","Describe the findings and conclusions of Myers and Diener (1995) · Who is happy?. (10 marks)"]));
   expect(paper.topics).toEqual(expect.arrayContaining(["Biological approach","Psychodynamic approach","Behaviourist approach","Cognitive approach","Positive approach"]));
  });
  it("provides five Unit 2 debate variants and covers both required classic studies",()=>{
