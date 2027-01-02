@@ -43,6 +43,8 @@ describe("WJEC GCE Psychology 1290/2290 full mock suite",()=>{
   expect(papers.some(p=>p.questions[2].prompt.includes("Milgram"))).toBe(true);
   expect(papers.some(p=>p.questions[2].prompt.includes("Kohlberg"))).toBe(true);
   expect(new Set(papers.map(p=>p.questions[0].topic)).size).toBe(5);
+  expect(papers[0].questions[7].guidance).toContain("1.10");
+  expect(papers[0].sourceMaterial?.[1].text).toContain("participant 4: 2,1");
  });
  it("provides all 20 three-from-six Unit 3 behaviour routes and a two-choice controversy question",()=>{
   const papers=WJEC_ALEVEL_PSYCHOLOGY_1290_MOCKS.filter(p=>p.specificationCode==="1290U3");
