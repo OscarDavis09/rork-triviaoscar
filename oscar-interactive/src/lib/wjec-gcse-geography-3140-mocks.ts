@@ -89,7 +89,7 @@ export const WJEC_GCSE_GEOGRAPHY_3140_MOCKS: OriginalMockBlueprint[] = [
     qualification:"GCSE",board:"WJEC",subject:"Geography",specificationCode:SPEC,specificationReferenceUrl:REF,
     paperNumber:1,tier:"Not applicable",durationMinutes:90,maximumMarks:90,calculatorAllowed:true,
     topics:["Drainage basin and rivers","Changing coastlines","Migration","Settlement change","Geographical skills"],
-    questionTypes:["Written examination · 90 marks · 90 minutes","Objective-response, short-response and extended-response questions in applied contexts","Original mock layout: 10 objective questions plus four applied case-study groups"],
+    questionTypes:["Qualifications Wales-approved Made for Wales specification; not available to centres in England","Written examination · 90 marks · 90 minutes","Objective-response, short-response and extended-response questions in applied contexts","Original mock layout: 10 objective questions plus four applied case-study groups"],
     sourceMaterial:[
       {title:"Resource A · River discharge and flood risk",text:"At a Welsh town, mean river discharge at an upstream monitoring site is 18 m³/s and at a downstream site is 27 m³/s after heavy rainfall. New housing is proposed near the floodplain. The council is considering flood warnings, upstream tree planting and raised embankments."},
       {title:"Resource B · Coastal change",text:"A coastal community records average cliff retreat of 0.6 m per year on a soft-rock headland. Tourism supports 22% of local employment. A sea wall could protect the main road but may alter sediment movement along the coast."},
@@ -103,7 +103,7 @@ export const WJEC_GCSE_GEOGRAPHY_3140_MOCKS: OriginalMockBlueprint[] = [
     qualification:"GCSE",board:"WJEC",subject:"Geography",specificationCode:SPEC,specificationReferenceUrl:REF,
     paperNumber:2,tier:"Not applicable",durationMinutes:420,maximumMarks:90,calculatorAllowed:true,
     topics:["Planning an enquiry","Locating and sampling","Collecting evidence","Processing and presenting evidence","Analysing and applying evidence","Drawing conclusions","Evaluating techniques"],
-    questionTypes:["Non-examination assessment practice · 90 marks · 7 hours, excluding fieldwork","Six-stage geographical enquiry model","Original practice brief; actual annual themes and assessment tasks must be checked in WJEC's current Assessment Pack"],
+    questionTypes:["Qualifications Wales-approved Made for Wales specification; not available to centres in England","Non-examination assessment practice · 90 marks · 7 hours, excluding fieldwork","Six-stage geographical enquiry model","Original practice brief; actual annual themes and assessment tasks must be checked in WJEC's current Assessment Pack"],
     sourceMaterial:[
       {title:"Practice fieldwork dataset",text:"For a settlement enquiry, students record environmental-quality scores at five sites: 3, 4, 5, 7 and 8 out of 10. Pedestrian counts over ten minutes are 24, 31, 46, 58 and 72. Average distance from the town centre is 0.2, 0.5, 0.9, 1.4 and 2.0 km. These are fictional practice data."},
       {title:"Fieldwork planning context",text:"The town centre has high pedestrian flows and mixed land use. The outer sites include residential areas, a retail park and a small industrial estate. Students must plan safe access, representative sampling and ethical collection of any questionnaire data."},
@@ -115,7 +115,7 @@ export const WJEC_GCSE_GEOGRAPHY_3140_MOCKS: OriginalMockBlueprint[] = [
     qualification:"GCSE",board:"WJEC",subject:"Geography",specificationCode:SPEC,specificationReferenceUrl:REF,
     paperNumber:3,tier:"Not applicable",durationMinutes:90,maximumMarks:90,calculatorAllowed:true,
     topics:["The geography of inequality","The highs and lows of our weather","Wild weather","Continual climate change","Managing global challenges"],
-    questionTypes:["Written examination · 90 marks · 90 minutes","Objective-response, short-response and extended-response questions in applied contexts","Original mock layout: 10 objective questions plus four applied case-study groups"],
+    questionTypes:["Qualifications Wales-approved Made for Wales specification; not available to centres in England","Written examination · 90 marks · 90 minutes","Objective-response, short-response and extended-response questions in applied contexts","Original mock layout: 10 objective questions plus four applied case-study groups"],
     sourceMaterial:[
       {title:"Resource A · Depression crossing Wales",text:"As a depression moves west to east, air pressure falls from 1018 hPa to 992 hPa. Cloud cover increases, prolonged rain arrives at the warm front, followed by heavier showers at the cold front. Temperature rises in the warm sector then falls behind the cold front."},
       {title:"Resource B · Inequality indicators",text:"A fictional region has GDP per capita of $12,000, compared with $4,800 in another region. Broadband access is 94% in urban areas and 62% in rural areas. Access to higher education also varies between local authorities."},
@@ -129,7 +129,7 @@ export const WJEC_GCSE_GEOGRAPHY_3140_MOCKS: OriginalMockBlueprint[] = [
     qualification:"GCSE",board:"WJEC",subject:"Geography",specificationCode:SPEC,specificationReferenceUrl:REF,
     paperNumber:4,tier:"Not applicable",durationMinutes:360,maximumMarks:60,calculatorAllowed:true,
     topics:["The concept of sustainability","Using evidence to identify issues","Potential benefits of proposed solutions","Potential negative impacts of proposed solutions","Sustainability impact assessment","Decision making"],
-    questionTypes:["Non-examination assessment practice · 60 marks · 6 hours","Research phase and decision-making response based on an original resource pack","Original practice task; real WJEC Resource Packs are released for the relevant assessment year and must not be anticipated or replaced by this mock"],
+    questionTypes:["Qualifications Wales-approved Made for Wales specification; not available to centres in England","Non-examination assessment practice · 60 marks · 6 hours","Research phase and decision-making response based on an original resource pack","Original practice task; real WJEC Resource Packs are released for the relevant assessment year and must not be anticipated or replaced by this mock"],
     sourceMaterial:[
       {title:"Practice decision-making brief · Coastal Futures",text:"A Welsh coastal authority must choose a sustainable plan for a changing coastal settlement. The options are: A) build a new sea wall and protect the existing seafront; B) restore dunes and wetlands while relocating the most exposed facilities; C) create a mixed approach with targeted defences, improved public transport and a managed retreat zone."},
       {title:"Option A · Sea wall",text:"Estimated cost £28 million. Protects 1.8 km of seafront and 420 homes. Construction would affect intertidal habitats and may increase erosion risk along adjacent unprotected sections. It offers strong short-term protection for the existing road and businesses."},
