@@ -82,6 +82,6 @@ export const OCR_GCSE_BIOLOGY_A_MOCKS:OriginalMockBlueprint[]=[
 ];
 OCR_GCSE_BIOLOGY_A_MOCKS.push(
  paper("ocr-gcse-biology-a-j247-paper-4-higher","Biology A · Paper 4 · Higher Tier","04",4,"Higher",["B4 Community level systems","B5 Genes, inheritance and selection","B6 Global challenges","B7 Practical skills","Synoptic B1–B3"],
- p4higher
+ [...OCR_GCSE_BIOLOGY_A_MOCKS[2].questions.filter(item=>item.type==="mcq").map((item,i)=>({...item,id:item.id.replace("02","04"),title:item.title.replace(/^\\d+/, (i+1).toString())})),...p4higher]
  )
 );
