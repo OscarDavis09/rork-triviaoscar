@@ -12,7 +12,7 @@ describe("AQA GCSE History 8145 full mock papers", () => {
       expect(paper.qualification).toBe("GCSE");
       expect(paper.board).toBe("AQA");
       expect(paper.subject).toBe("History");
-      expect(paper.specificationCode).toMatch(/^8145\\//);
+      expect(paper.specificationCode).toMatch(/^8145\//);
       expect(paper.durationMinutes).toBe(120);
       expect(paper.maximumMarks).toBe(84);
       expect(getMockBlueprintMaximumMarks(paper)).toBe(84);
