@@ -9,6 +9,7 @@ import { OCR_GCSE_BUSINESS_FULL_MOCKS } from "./ocr-gcse-business";
 import { OCR_GCSE_MATHS_FULL_MOCKS } from "./ocr-gcse-maths";
 import { OCR_GCSE_COMPUTER_SCIENCE_FULL_MOCKS } from "./ocr-gcse-computer-science";
 import { OCR_GCSE_ENGLISH_LANGUAGE_FULL_MOCKS } from "./ocr-gcse-english-language";
+import { OCR_GCSE_ENGLISH_LITERATURE_J352_FULL_MOCKS } from "./ocr-gcse-english-literature-j352-mocks";
 import { OCR_GCSE_BIOLOGY_A_MOCKS } from "./ocr-gcse-biology-a-j247-mocks";
 import { OCR_GCSE_BIOLOGY_B_MOCKS } from "./ocr-gcse-biology-b-j257-mocks";
 import { OCR_GCSE_CHEMISTRY_B_MOCKS } from "./ocr-gcse-chemistry-b-j258-mocks";
@@ -769,7 +770,7 @@ export const PEARSON_EDX_GCSE_FULL_MOCKS: Record<string, OriginalMockBlueprint[]
 export const GCSE_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalMockBlueprint[]>> = {
   AQA: AQA_GCSE_FULL_MOCKS,
   "Pearson Edexcel": PEARSON_EDX_GCSE_FULL_MOCKS,
-  OCR: { Business: OCR_GCSE_BUSINESS_FULL_MOCKS, Mathematics: OCR_GCSE_MATHS_FULL_MOCKS, "Computer Science": OCR_GCSE_COMPUTER_SCIENCE_FULL_MOCKS, "English Language": OCR_GCSE_ENGLISH_LANGUAGE_FULL_MOCKS, Biology: [...OCR_GCSE_BIOLOGY_A_MOCKS, ...OCR_GCSE_BIOLOGY_B_MOCKS], Chemistry: [...OCR_GCSE_CHEMISTRY_A_MOCKS, ...OCR_GCSE_CHEMISTRY_B_MOCKS], Physics: [...OCR_GCSE_PHYSICS_A_MOCKS, ...OCR_GCSE_PHYSICS_B_MOCKS] },
+  OCR: { Business: OCR_GCSE_BUSINESS_FULL_MOCKS, Mathematics: OCR_GCSE_MATHS_FULL_MOCKS, "Computer Science": OCR_GCSE_COMPUTER_SCIENCE_FULL_MOCKS, "English Language": OCR_GCSE_ENGLISH_LANGUAGE_FULL_MOCKS, "English Literature": OCR_GCSE_ENGLISH_LITERATURE_J352_FULL_MOCKS, Biology: [...OCR_GCSE_BIOLOGY_A_MOCKS, ...OCR_GCSE_BIOLOGY_B_MOCKS], Chemistry: [...OCR_GCSE_CHEMISTRY_A_MOCKS, ...OCR_GCSE_CHEMISTRY_B_MOCKS], Physics: [...OCR_GCSE_PHYSICS_A_MOCKS, ...OCR_GCSE_PHYSICS_B_MOCKS] },
   CCEA: { Mathematics: CCEA_GCSE_MATHEMATICS_MOCKS, "English Language": CCEA_GCSE_ENGLISH_LANGUAGE_INTERIM_MOCKS, "English Literature": CCEA_GCSE_ENGLISH_LITERATURE_MOCKS, Biology: CCEA_GCSE_BIOLOGY_MOCKS, Chemistry: CCEA_GCSE_CHEMISTRY_MOCKS, Physics: CCEA_GCSE_PHYSICS_MOCKS },
   Eduqas: { Mathematics: EDUQAS_GCSE_MATHEMATICS_MOCKS, "English Language": EDUQAS_GCSE_ENGLISH_LANGUAGE_MOCKS, "English Literature": EDUQAS_GCSE_ENGLISH_LITERATURE_MOCKS, Business: EDUQAS_GCSE_BUSINESS_MOCKS, "Computer Science": EDUQAS_GCSE_COMPUTER_SCIENCE_MOCKS, "Combined Science": EDUQAS_GCSE_COMBINED_SCIENCE_MOCKS },
   WJEC: { "Mathematics and Numeracy (Double Award)": WJEC_GCSE_MATHEMATICS_NUMERACY_DOUBLE_AWARD_MOCKS, Biology: WJEC_GCSE_BIOLOGY_MOCKS, Chemistry: WJEC_GCSE_CHEMISTRY_MOCKS, Physics: WJEC_GCSE_PHYSICS_MOCKS, "English Language": WJEC_GCSE_ENGLISH_LANGUAGE_LITERATURE_MOCKS },
