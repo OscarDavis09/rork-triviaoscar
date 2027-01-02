@@ -80,7 +80,9 @@ const UNIT3:OriginalMockBlueprint[]=combinations(BEHAVIOURS).map((selected,index
   questions.push(q(id+"-"+behaviour.slug+"-b","Section A · "+behaviour.name+" · Question part (b)",behaviour.name,15,behaviour.b,behaviour.bg));
   sources.push({title:"Section A · "+behaviour.name,text:"Original constructed practice context. "+behaviour.stimulus+" Students should connect explanations, evidence and modification methods, and evaluate the ethical and social implications."});
  }
- const c1=CONTROVERSIES[index%CONTROVERSIES.length],c2=CONTROVERSIES[(index+2)%CONTROVERSIES.length];
+ const controversyPairs=[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]] as const;
+ const pair=controversyPairs[index%controversyPairs.length];
+ const c1=CONTROVERSIES[pair[0]],c2=CONTROVERSIES[pair[1]];
  const c1id=id+"-controversy-"+c1.slug,c2id=id+"-controversy-"+c2.slug;
  questions.push(q(c1id,"Section B · "+c1.name,c1.name,25,c1.prompt,c1.guidance));
  questions.push(q(c2id,"Section B · "+c2.name,c2.name,25,c2.prompt,c2.guidance));
