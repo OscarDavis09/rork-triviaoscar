@@ -1,6 +1,6 @@
 # Exam Paper Practice — catalogue coverage and outstanding gaps
 
-Last audited: 2 January 2027 (updated for GCSE Religious Studies across boards and AQA/OCR A-level Computer Science)  
+Last audited: 2 January 2027 (updated for GCSE Religious Studies and AQA/OCR/Eduqas A-level Computer Science)  
 Scope: student-facing GCSE and A-level full mock catalogue in `exam-simulator-mock-papers.ts` and `exam-simulator-alevel-catalogue.ts`.
 
 This is an implementation inventory, not a claim that every specification in the UK is already represented. A subject being listed means at least one mock component is registered; it does **not** prove that every topic, tier, optional route, paper, practical assessment or assessment objective is complete. Each subject still needs specification-level content verification.
@@ -39,7 +39,7 @@ These are priorities for additional full-paper coverage, not an exhaustive list 
 
 ## Highest-priority A-level gaps
 
-1. **Computer Science** — AQA 7517 and OCR H446 are now registered with both written papers; outstanding gaps include other board specifications where offered.
+1. **Computer Science** — AQA 7517, OCR H446 and Eduqas A500QS are now registered with both written papers; outstanding gaps include other board specifications where offered.
 2. **History, Politics and Religious Studies** — AQA A-level History 7042 written Components 1 and 2 are now registered across all 12 breadth and 20 depth options. History remains a gap for Pearson Edexcel, OCR, WJEC/Eduqas and CCEA; Politics and Religious Studies remain major cross-board gaps.
 3. **Further Mathematics** — especially Pearson Edexcel and AQA specifications; do not treat ordinary Mathematics as equivalent.
 4. **WJEC Economics and Psychology** — currently absent from the WJEC A-level catalogue.
