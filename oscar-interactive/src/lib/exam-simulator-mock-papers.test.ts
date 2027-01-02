@@ -350,6 +350,44 @@ describe("Pearson Edexcel GCSE Mathematics 1MA1 original mock papers", () => {
   });
 });
 
+describe("Pearson Edexcel GCSE Business 1BS0 original mock papers", () => {
+  const papers = PEARSON_EDX_GCSE_FULL_MOCKS.Business;
+
+  it("provides both 105-minute, 90-mark papers with the published section tariffs", () => {
+    expect(papers).toHaveLength(2);
+    expect(papers.map(paper => paper.paperNumber)).toEqual([1, 2]);
+    for (const paper of papers) {
+      expect(paper.durationMinutes).toBe(105);
+      expect(paper.maximumMarks).toBe(90);
+      expect(paper.questions).toHaveLength(20);
+      expect(getMockBlueprintMaximumMarks(paper)).toBe(90);
+      const sectionMarks = [0, 0, 0];
+      paper.questions.forEach((question, index) => {
+        sectionMarks[index < 11 ? 0 : index < 16 ? 1 : 2] += question.marks;
+      });
+      expect(sectionMarks).toEqual([35, 30, 25]);
+      expect(paper.sourceMaterial).toHaveLength(2);
+      expect(paper.calculatorAllowed).toBe(true);
+      expect(paper.specificationCode).toBe("1BS0/0" + paper.paperNumber);
+    }
+  });
+
+  it("covers the correct theme and includes the required question formats", () => {
+    expect(papers[0].topics).toContain("Enterprise and entrepreneurship");
+    expect(papers[0].topics).toContain("Understanding external influences on business");
+    expect(papers[1].topics).toContain("Making marketing decisions");
+    expect(papers[1].topics).toContain("Making human resource decisions");
+    for (const paper of papers) {
+      const types = new Set(paper.questions.map(question => question.type));
+      expect(types.has("mcq")).toBe(true);
+      expect(types.has("short")).toBe(true);
+      expect(types.has("calculation")).toBe(true);
+      expect(types.has("long")).toBe(true);
+      expect(paper.questions.some(question => question.type === "long" && question.marks >= 12)).toBe(true);
+    }
+  });
+});
+
 describe("AQA GCSE Geography 8035 original mock papers", () => {
   const papers = AQA_GCSE_FULL_MOCKS.Geography;
   it("registers all three 90-minute papers with their official maximum marks", () => {
