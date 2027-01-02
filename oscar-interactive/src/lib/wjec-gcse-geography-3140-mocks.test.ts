@@ -14,6 +14,7 @@ describe("WJEC GCSE Geography 3140 (Made for Wales) component practice", () => {
       expect(paper.qualification).toBe("GCSE");
       expect(paper.subject).toBe("Geography");
       expect(paper.tier).toBe("Not applicable");
+      expect(paper.questionTypes.join(" ")).toContain("not available to centres in England");
       expect(getMockBlueprintMaximumMarks(paper)).toBe(paper.maximumMarks);
       expect(paper.sourceMaterial?.length).toBeGreaterThan(0);
     }
