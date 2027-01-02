@@ -33,10 +33,11 @@ describe("WJEC GCSE History 3130QS written unit mocks",()=>{
   it("preserves the one-medieval, one-early-modern and one-modern requirement across Units 1–3",()=>{
     expect(WJEC_GCSE_HISTORY_3130QS_RULES.permittedWrittenOptionPairs).toHaveLength(24);
     for(const [unit1Code,unit3Code] of WJEC_GCSE_HISTORY_3130QS_RULES.permittedWrittenOptionPairs){
-      const era1=unit1.topics.find(topic=>topic.startsWith(unit1Code));
-      const era3=unit3.topics.find(topic=>topic.startsWith(unit3Code));
+      const era1=WJEC_GCSE_HISTORY_3130QS_RULES.unit1Eras.find(([code])=>code===unit1Code)?.[1];
+      const era3=WJEC_GCSE_HISTORY_3130QS_RULES.unit3Eras.find(([code])=>code===unit3Code)?.[1];
       expect(era1).toBeDefined();
       expect(era3).toBeDefined();
+      expect(era1).not.toBe(era3);
     }
     expect(WJEC_GCSE_HISTORY_3130QS_RULES.periodRule).toContain("one medieval, one early modern and one modern");
     expect(WJEC_GCSE_HISTORY_3130QS_RULES.unit2Options).toHaveLength(6);
