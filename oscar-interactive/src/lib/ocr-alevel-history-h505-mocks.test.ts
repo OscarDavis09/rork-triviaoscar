@@ -21,6 +21,25 @@ describe("OCR A-level History A H505 mocks",()=>{
       expect(new Set(ids).size).toBe(ids.length);
     }
   });
+  it("provides substantial, distinct constructed source perspectives for British enquiries and thematic interpretations",()=>{
+    for(const paper of OCR_ALEVEL_HISTORY_H505_GROUP_1_MOCKS){
+      expect(paper.sourceMaterial).toHaveLength(4);
+      const texts=paper.sourceMaterial??[];
+      expect(new Set(texts.map(s=>s.text)).size).toBe(4);
+      for(const source of texts){
+        expect(source.text).toContain("Original constructed practice source");
+        expect(source.text).toContain(paper.topics[0]);
+        expect(source.text.split(/\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(80);
+      }
+    }
+    for(const paper of OCR_ALEVEL_HISTORY_H505_GROUP_3_MOCKS){
+      expect(paper.sourceMaterial).toHaveLength(2);
+      for(const source of paper.sourceMaterial??[]){
+        expect(source.text).toContain("Original constructed interpretation");
+        expect(source.text.split(/\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(75);
+      }
+    }
+  });
   it("matches the British period study and enquiry tariff",()=>{
     for(const paper of OCR_ALEVEL_HISTORY_H505_GROUP_1_MOCKS){
       expect(paper.paperNumber).toBe(1);

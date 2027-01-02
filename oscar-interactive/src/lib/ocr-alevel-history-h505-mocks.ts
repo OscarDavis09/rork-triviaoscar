@@ -68,7 +68,27 @@ const G3:Option[]=[
 ];
 function q(id:string,title:string,topic:string,marks:number,prompt:string,guidance:string):OriginalMockQuestion{return {id,title,topic,marks,prompt,guidance,type:marks>=20?"long":"short"};}
 function sourceText(option:Option,index:number,angle:string):string{
- return "Original constructed practice source, not an authentic historical document. "+angle+" The source is designed to represent one historically plausible perspective on "+option.focus+". It emphasises "+option.themes[index%option.themes.length].toLowerCase()+" and invites evaluation against the wider context of "+option.title+" ("+option.start+"–"+option.end+"). The attribution and wording are fictional for this practice assessment; do not cite it as a real primary source.";
+ const theme=option.themes[index%option.themes.length];
+ const period=option.start+"–"+option.end;
+ const voices=[
+  "An imagined memorandum prepared for a senior decision-maker",
+  "An imagined account written by a participant close to the events",
+  "An imagined criticism written by an opponent of the policy or leadership",
+  "An imagined report prepared by a contemporary observer looking back over the immediate developments"
+ ];
+ const purposes=[
+  "to advise what action should be taken and explain the risks of delay",
+  "to record how decisions affected people who experienced the events directly",
+  "to challenge the claims made by those who held political or institutional power",
+  "to explain the consequences of the developments for a wider contemporary audience"
+ ];
+ const limits=[
+  "The writer has access to political discussion but may understate the experiences of people outside the governing circle.",
+  "The account offers a close perspective but reflects one person's position, memory and access to information.",
+  "The criticism exposes tensions and failures but may select evidence to strengthen an opposing case.",
+  "The observer can identify patterns and consequences but may misunderstand motives or overlook events outside their immediate experience."
+ ];
+ return "Original constructed practice source; not an authentic historical document or a quotation from a named person. "+voices[index]+" in the period "+period+" of "+option.title+". The writer's stated purpose is "+purposes[index]+". The source addresses "+option.issue+" and places particular emphasis on "+theme.toLowerCase()+". It presents this issue as part of the wider development of "+option.focus+". "+angle+" The source is deliberately framed from a distinct viewpoint so that students can examine what the writer chooses to emphasise, what is omitted and how the account might be tested against other evidence. "+limits[index]+" Its fictional attribution and wording must not be cited as a real primary source.";
 }
 function makeG1(o:Option):OriginalMockBlueprint{
  const id="ocr-h505-"+o.code.toLowerCase();
@@ -97,7 +117,10 @@ function makeG3(o:Option):OriginalMockBlueprint{
  q(id+"-theme-b","Section B · Thematic essay choice B",o.title,25,"To what extent was "+o.themes[1]+" the main factor shaping "+o.focus+"? (25 marks)","Evaluate the theme across the whole period, integrating the specified depth studies where relevant. Compare competing factors and reach a substantiated judgement."),
  q(id+"-theme-c","Section B · Thematic essay choice C",o.title,25,"How far do you agree that "+o.themes[2]+" was the most significant development in "+o.focus+"? (25 marks)","Develop a coherent thematic essay across the full period. Assess significance and alternative developments, using accurate evidence and a clear judgement.")
  ];
- return {id,title:"A-level History A · Thematic study and historical interpretations · "+o.code+" "+o.title,qualification:"A-level",board:"OCR",subject:"History",specificationCode:"H505/"+o.code,specificationReferenceUrl:SPEC,paperNumber:3,tier:"Not applicable",durationMinutes:150,maximumMarks:80,calculatorAllowed:false,topics:[o.title,...o.themes],questionTypes:["Externally assessed written paper · 2 hours 30 minutes · 80 marks · 40% of A-level.","Section A: one compulsory 30-mark essay evaluating two historians' interpretations of one specified depth study.","Section B: answer TWO 25-mark thematic essays from three options; each response must cover the whole period."],sourceMaterial:[{title:"Section A · Interpretation 1 (constructed practice extract)",text:"Original constructed interpretation, not a quotation from a published historian. One interpretation argues that "+o.issue+". It emphasises "+o.themes[0].toLowerCase()+" and presents this as the key explanation for developments across "+o.start+"–"+o.end+". Its argument should be tested against the period's wider evidence and the specified depth studies."},{title:"Section A · Interpretation 2 (constructed practice extract)",text:"Original constructed interpretation, not a quotation from a published historian. A contrasting interpretation gives greater weight to "+o.themes[1].toLowerCase()+" and argues that "+o.themes[2].toLowerCase()+" limits the explanatory power of the first view. Learners should compare the interpretations' assumptions, evidence and emphasis using detailed knowledge."}],optionalQuestionGroups:[{id:id+"-theme-choice",title:"Section B · Choose TWO of THREE 25-mark thematic essays",requiredCount:2,questionIds:[id+"-theme-a",id+"-theme-b",id+"-theme-c"]}],questions:qs};
+ return {id,title:"A-level History A · Thematic study and historical interpretations · "+o.code+" "+o.title,qualification:"A-level",board:"OCR",subject:"History",specificationCode:"H505/"+o.code,specificationReferenceUrl:SPEC,paperNumber:3,tier:"Not applicable",durationMinutes:150,maximumMarks:80,calculatorAllowed:false,topics:[o.title,...o.themes],questionTypes:["Externally assessed written paper · 2 hours 30 minutes · 80 marks · 40% of A-level.","Section A: one compulsory 30-mark essay evaluating two historians' interpretations of one specified depth study.","Section B: answer TWO 25-mark thematic essays from three options; each response must cover the whole period."],sourceMaterial:[
+ {title:"Section A · Interpretation 1 (constructed practice extract)",text:"Original constructed interpretation, not a quotation from a published historian. The first interpretation argues that "+o.issue+". It gives particular weight to "+o.themes[0].toLowerCase()+", presenting this as the strongest explanation for developments across "+o.start+"–"+o.end+". Its case rests on the view that the factor shaped decisions, institutions and the choices available to historical actors. This interpretation is persuasive where the evidence shows a sustained influence, but it may give insufficient attention to regional differences, competing pressures or developments that changed the balance of power. Students should test its central claim against the specified depth studies and the chronology of the whole period."},
+ {title:"Section A · Interpretation 2 (constructed practice extract)",text:"Original constructed interpretation, not a quotation from a published historian. The second interpretation challenges the first by giving greater weight to "+o.themes[1].toLowerCase()+" and arguing that "+o.themes[2].toLowerCase()+" limits the explanatory power of a single-factor account. It places more emphasis on interaction between individuals, institutions and wider circumstances, and suggests that the outcome depended on how these forces combined over time. This view may explain developments that the first interpretation overlooks, although it can risk treating several causes as equally important. Students should compare the interpretations' assumptions, evidence, omissions and relative explanatory reach using detailed knowledge of the period and its specified depth studies."}
+],optionalQuestionGroups:[{id:id+"-theme-choice",title:"Section B · Choose TWO of THREE 25-mark thematic essays",requiredCount:2,questionIds:[id+"-theme-a",id+"-theme-b",id+"-theme-c"]}],questions:qs};
 }
 export const OCR_ALEVEL_HISTORY_H505_GROUP_1_MOCKS=G1.map(makeG1);
 export const OCR_ALEVEL_HISTORY_H505_GROUP_2_MOCKS=G2.map(makeG2);
