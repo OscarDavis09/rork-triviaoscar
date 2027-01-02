@@ -294,7 +294,7 @@ const paper1:OriginalMockBlueprint={
   paperNumber:1,tier:"Not applicable",durationMinutes:80,maximumMarks:52,calculatorAllowed:false,
   topics:thematicOptions.map(option=>option.name),
   questionTypes:["Written examination · 1 hour 20 minutes · 52 marks","Select one linked thematic study and historic environment option","Section A · historic environment: 16 marks (2 + 2 + 8 + 4)","Section B · thematic study: 36 marks (4 + 12 + 16 + 4 SPaG)","Current question numbering and timings from summer 2025 onwards"],
-  optionalQuestionGroups:[optionalGroup("pearson-1hi0-p1-option-choice","Select one linked thematic study and historic environment option, then one judgement question",paper1Sets.flat())],
+  optionalQuestionGroups:[optionalGroup("pearson-1hi0-p1-option-choice","Select one linked thematic study and historic environment option, then one judgement question",paper1Sets)],
   sourceMaterial:thematicOptions.flatMap(option=>pack("Paper 1",option)),
   questions:paper1Questions,
 };
@@ -307,8 +307,8 @@ const paper2:OriginalMockBlueprint={
   topics:[...periodOptions.map(option=>option.name),...britishOptions.map(option=>option.name)],
   questionTypes:["Written examination · 1 hour 50 minutes · 64 marks","Two separate question-and-answer booklets: P (period study) and B (British depth study)","Booklet P: 32 marks; two consequence questions, analytical narrative and two of three significance parts","Booklet B: 32 marks; two feature questions, causation and one of two judgement essays","Current question numbering and timings from summer 2025 onwards"],
   optionalQuestionGroups:[
-    optionalGroup("pearson-1hi0-p2-period-choice","Booklet P · Select one period study and one of the three valid two-part significance combinations",periodSets.flat()),
-    optionalGroup("pearson-1hi0-p2-british-choice","Booklet B · Select one British depth study and one judgement question",britishSets.flat()),
+    optionalGroup("pearson-1hi0-p2-period-choice","Booklet P · Select one period study and one of the three valid two-part significance combinations",periodSets),
+    optionalGroup("pearson-1hi0-p2-british-choice","Booklet B · Select one British depth study and one judgement question",britishSets),
   ],
   sourceMaterial:[...periodOptions.flatMap(option=>pack("Paper 2 · Period study",option)),...britishOptions.flatMap(option=>pack("Paper 2 · British depth study",option))],
   questions:paper2Questions,
@@ -321,7 +321,7 @@ const paper3:OriginalMockBlueprint={
   paperNumber:3,tier:"Not applicable",durationMinutes:90,maximumMarks:52,calculatorAllowed:false,
   topics:modernOptions.map(option=>option.name),
   questionTypes:["Written examination · 1 hour 30 minutes · 52 marks","Select one modern depth study option","Section A: 16 marks · source inference and one of two causation questions","Section B: 36 marks · four-part source and interpretations enquiry","Q3(d) includes 4 SPaG marks; current Q2 choice introduced for summer 2025 onwards"],
-  optionalQuestionGroups:[optionalGroup("pearson-1hi0-p3-option-choice","Select one modern depth study and one of the two causation questions",modernSets.flat())],
+  optionalQuestionGroups:[optionalGroup("pearson-1hi0-p3-option-choice","Select one modern depth study and one of the two causation questions",modernSets)],
   sourceMaterial:modernOptions.flatMap(option=>pack("Paper 3",option)),
   questions:paper3Questions,
 };
