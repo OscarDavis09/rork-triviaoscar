@@ -5,6 +5,7 @@ export type OriginalMockQuestion = {
   title: string;
   prompt: string;
   marks: number;
+  spagMarks?: number;
   guidance: string;
   type: "short" | "long" | "calculation" | "mcq";
   options?: [string, string, string, string];
