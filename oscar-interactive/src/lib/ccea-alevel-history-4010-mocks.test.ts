@@ -35,7 +35,8 @@ describe("CCEA GCE History 4010 full mock coverage",()=>{
    expect(paper.questions.map(q=>q.marks)).toEqual([8,22,8,22,8,22]);
    expect(getMockBlueprintMaximumMarks(paper)).toBe(60);
    expect(paper.optionalQuestionGroups?.[0].questionSets).toHaveLength(3);
-   expect(paper.optionalQuestionGroups?.[0].requiredCount).toBe(2);
+   expect(paper.optionalQuestionGroups?.[0].requiredCount).toBe(4);
+   expect(paper.optionalQuestionGroups?.[0].questionSets?.every(set=>set.length===4)).toBe(true);
   }
   for(const paper of CCEA_ALEVEL_HISTORY_4010_A21_MOCKS){
    expect(paper.durationMinutes).toBe(75);
