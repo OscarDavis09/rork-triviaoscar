@@ -28,6 +28,16 @@ describe("WJEC GCSE History legacy 3100QS mocks",()=>{
       }
     }
   });
+  it("provides substantial constructed source material for every Unit 2 and Unit 3 option",()=>{
+    for(const paper of [...WJEC_GCSE_HISTORY_3100QS_UNIT_2_MOCKS,...WJEC_GCSE_HISTORY_3100QS_UNIT_3_MOCKS]){
+      expect(paper.sourceMaterial).toBeDefined();
+      for(const source of (paper.sourceMaterial??[]).slice(0,4)){
+        expect(source.text).toContain("Constructed");
+        expect(source.text.split(/\\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(65);
+        expect(source.text).toContain("Original");
+      }
+    }
+  });
   it("matches the Unit 1 and Unit 2 50-mark papers plus 3 SPaG marks",()=>{
     for(const paper of WJEC_GCSE_HISTORY_3100QS_UNIT_1_MOCKS){
       expect(paper.paperNumber).toBe(1);
