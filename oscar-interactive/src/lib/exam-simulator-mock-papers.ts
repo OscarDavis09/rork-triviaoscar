@@ -1,6 +1,7 @@
 import { AQA_GCSE_GEOGRAPHY_PAPER_1, AQA_GCSE_GEOGRAPHY_PAPER_2, AQA_GCSE_GEOGRAPHY_PAPER_3 } from "./exam-simulator-geography";
 import { PEARSON_EDX_GCSE_MATHS_FULL_MOCKS } from "./pearson-edexcel-gcse-maths";
 import { PEARSON_EDX_GCSE_BUSINESS_FULL_MOCKS } from "./pearson-edexcel-gcse-business";
+import { OCR_GCSE_BUSINESS_FULL_MOCKS } from "./ocr-gcse-business";
 
 export type OriginalMockQuestion = {
   id: string;
@@ -734,4 +735,5 @@ export const PEARSON_EDX_GCSE_FULL_MOCKS: Record<string, OriginalMockBlueprint[]
 export const GCSE_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalMockBlueprint[]>> = {
   AQA: AQA_GCSE_FULL_MOCKS,
   "Pearson Edexcel": PEARSON_EDX_GCSE_FULL_MOCKS,
+  OCR: { Business: OCR_GCSE_BUSINESS_FULL_MOCKS },
 };
