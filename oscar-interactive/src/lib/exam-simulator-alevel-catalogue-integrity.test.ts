@@ -59,6 +59,14 @@ describe("A-level full mock catalogue integrity and availability", () => {
     expect(economics.map(paper => paper.durationMinutes)).toEqual([120, 120, 120]);
   });
 
+  it("exposes all four WJEC A-level Sociology 1200QS units", () => {
+    const sociology = ALEVEL_FULL_MOCKS_BY_BOARD.WJEC?.Sociology ?? [];
+    expect(sociology).toHaveLength(4);
+    expect(sociology.map(paper => paper.specificationCode)).toEqual(["1200QS", "1200QS", "1200QS", "1200QS"]);
+    expect(sociology.map(paper => paper.maximumMarks)).toEqual([60, 90, 70, 100]);
+    expect(sociology.map(paper => paper.durationMinutes)).toEqual([75, 120, 120, 135]);
+  });
+
   it("exposes all three OCR A-level Sociology H580 papers", () => {
     const sociology = ALEVEL_FULL_MOCKS_BY_BOARD.OCR?.Sociology ?? [];
     expect(sociology).toHaveLength(3);
