@@ -474,21 +474,38 @@ export default function ExamSimulator() {
                 return <section key={group.id} className="rounded-xl border border-[#DCE3EA] p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-semibold text-[#182230]">{group.title}</h3>
-                    <span className="text-xs font-semibold text-[#315D80]">Choose {group.requiredCount} of {group.questionIds.length}</span>
+                    <span className="text-xs font-semibold text-[#315D80]">{group.questionSets?.length ? "Choose one complete topic" : `Choose ${group.requiredCount} of ${group.questionIds.length}`}</span>
                   </div>
-                  <div className="mt-3 space-y-2">
+                  {group.questionSets?.length ? <div className="mt-3 space-y-3">
+                    {group.questionSets.map((questionSet, setIndex) => {
+                      const questions = questionSet.map(id => pendingMock.questions.find(item => item.id === id)).filter((question): question is NonNullable<typeof question> => Boolean(question));
+                      const checked = selected.length === questionSet.length && questionSet.every(id => selected.includes(id));
+                      return <label key={questionSet[0] ?? setIndex} className={"block cursor-pointer rounded-lg border p-3 " + (checked ? "border-[#527DA0] bg-[#EEF5FA]" : "border-[#E1E6ED] bg-white")}>
+                        <span className="flex items-start gap-3">
+                          <input type="radio" name={group.id} className="mt-1" checked={checked} onChange={() => setOptionalSelections(previous => ({ ...previous, [group.id]: questionSet }))}/>
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-sm font-semibold text-[#182230]">{questions[0]?.topic ?? `Option ${setIndex + 1}`} · {questions.reduce((sum, question) => sum + question.marks, 0)} marks</span>
+                            {questions.map(question => <span key={question.id} className="mt-2 block text-sm leading-6 text-[#526579]"><strong>{question.title} · {question.marks} marks</strong><br/>{question.prompt}</span>)}
+                          </span>
+                        </span>
+                      </label>;
+                    })}
+                  </div> : <div className="mt-3 space-y-2">
                     {group.questionIds.map(id => {
                       const question = pendingMock.questions.find(item => item.id === id);
                       if (!question) return null;
                       const checked = selected.includes(id);
                       return <label key={id} className={"flex cursor-pointer items-start gap-3 rounded-lg border p-3 " + (checked ? "border-[#527DA0] bg-[#EEF5FA]" : "border-[#E1E6ED] bg-white")}>
-                        <input type="checkbox" className="mt-1" checked={checked} disabled={!checked && selected.length >= group.requiredCount} onChange={event => { const checked = event.target.checked; setOptionalSelections(previous => { const current = previous[group.id] ?? []; return { ...previous, [group.id]: checked ? [...current, id] : current.filter(value => value !== id) }; }); }}/>
+                        <input type="checkbox" className="mt-1" checked={checked} disabled={!checked && selected.length >= group.requiredCount} onChange={event => { const checked = event.target.checked; setOptionalSelections(previous => { const current = previous[group.id] ?? []; return { ...previous, [group.id]: checked ? [...current, id] : current.filter(value => value !== id) }; })}/>
                         <span className="min-w-0">
                           <span className="block text-sm font-semibold text-[#182230]">{question.title} · {question.marks} marks</span>
                           <span className="mt-1 block text-sm leading-6 text-[#526579]">{question.prompt}</span>
                         </span>
                       </label>;
                     })}
+                  </div>}
+                </section>;
+              })}
                   </div>
                 </section>;
               })}
