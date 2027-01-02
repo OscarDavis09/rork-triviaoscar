@@ -317,9 +317,10 @@ export default function ExamSimulator() {
   const eligibleBankQuestionCount = verifiedBank ? verifiedBank.questions.filter((q) => selectedTier === "Not applicable" || q.tier === "Not applicable" || q.tier === selectedTier).length : 0;
   const availableBankPapers = Math.min(2, Math.floor(eligibleBankQuestionCount / 50));
   const availableFullMockBlueprints = level === "GCSE" ? (GCSE_FULL_MOCKS_BY_BOARD[board]?.[subject] ?? []) : [];
+  const tierMatchedFullMockBlueprints = availableFullMockBlueprints.filter(candidate => candidate.tier === "Not applicable" || candidate.tier === selectedTier);
 
   function startBoardMockPaper(paperNumber: number, selections: Record<string, string[]> = {}) {
-    const blueprint = availableFullMockBlueprints.find(candidate => candidate.paperNumber === paperNumber);
+    const blueprint = tierMatchedFullMockBlueprints.find(candidate => candidate.paperNumber === paperNumber);
     if (!blueprint) return;
     const selectedQuestions = selectMockBlueprintQuestions(blueprint, selections);
     if (!selectedQuestions) return;
@@ -340,7 +341,7 @@ export default function ExamSimulator() {
   }
 
   function requestBoardMockPaper(paperNumber: number) {
-    const blueprint = availableFullMockBlueprints.find(candidate => candidate.paperNumber === paperNumber);
+    const blueprint = tierMatchedFullMockBlueprints.find(candidate => candidate.paperNumber === paperNumber);
     if (!blueprint) return;
     if (blueprint.optionalQuestionGroups?.length) {
       setPendingMock(blueprint);
@@ -487,7 +488,7 @@ export default function ExamSimulator() {
                   <div className="mb-5">
                     <div className="mb-3 flex flex-wrap items-center gap-2"><span className="rounded-full bg-[#173B5E] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Full mock exams</span><span className="text-xs text-[#54738E]">Original · {board} GCSE {subject} · Specification-aligned · Mixed difficulty</span></div>
                     <div className="grid gap-4 sm:grid-cols-2">
-                      {availableFullMockBlueprints.map(blueprint => (
+                      {tierMatchedFullMockBlueprints.map(blueprint => (
                         <article key={blueprint.id} className="rounded-2xl border-2 border-[#315D80] bg-[#F5F9FC] p-5">
                           <h3 className="text-lg font-semibold">{blueprint.title} · Full mock exam</h3>
                           <p className="mt-2 text-sm leading-6 text-[#526579]">A complete timed paper covering {blueprint.topics.join(", ").toLowerCase()}. {subject === "Mathematics" ? (blueprint.calculatorAllowed ? "Calculator permitted." : "Non-calculator paper.") : subject === "English Language" ? "Includes original unseen reading sources, retrieval, language and structure analysis, evaluation and extended writing." : subject === "Business" ? "Three sections: multiple-choice and short answers, then two original case-study/data-response sections with calculations and extended evaluation." : subject === "Economics" ? "Two sections: ten multiple-choice questions, calculations, short responses and extended data-response evaluation." : subject === "Sociology" ? "Two sections, each with two multiple-choice questions, short answers and extended 12-mark sociological evaluation." : subject === "Psychology" ? "Four 25-mark sections per paper, mixing multiple-choice, short answers, research scenarios and extended evaluation." : subject === "Computer Science" ? "Python programming and computational thinking in Paper 1; computing concepts, SQL, security and impacts in Paper 2." : subject === "Geography" ? "Three 90-minute papers covering physical, human and applied geography, with original resource material and the exam board's optional question routes." : "Includes multiple-choice, structured, calculation, practical-method and extended-response questions."}</p>
