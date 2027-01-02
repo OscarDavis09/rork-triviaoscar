@@ -24,6 +24,8 @@ describe("WJEC GCE A-level Business four-unit mock suite",()=>{
   expect(p.sourceMaterial).toHaveLength(2);
   expect(p.questions.reduce((s,q)=>s+q.marks,0)).toBe(80);
   expect(p.questions.filter(q=>q.type==="calculation")).toHaveLength(2);
+  expect(p.questions.find(q=>q.id==="wjec-bus-u2-q3")?.prompt).toContain("operating profit margin");
+  expect(p.questions.find(q=>q.id==="wjec-bus-u2-q3")?.guidance).toContain("8%");
   expect(getMockBlueprintQuestionCount(p)).toBe(7);
  });
  it("covers A2 strategic analysis and investment appraisal in Unit 3",()=>{
@@ -32,6 +34,7 @@ describe("WJEC GCE A-level Business four-unit mock suite",()=>{
   expect(p.questions.reduce((s,q)=>s+q.marks,0)).toBe(80);
   expect(p.questions.some(q=>q.title.includes("moving average"))).toBe(false);
   expect(p.questions.some(q=>q.title.includes("Decision-making"))).toBe(true);
+  expect(p.questions.find(q=>q.id==="wjec-bus-u3-q6")?.guidance).toContain("ARR=£30k/£300k×100=10%");
   expect(p.questions.some(q=>q.title.includes("Strategic recommendation"))).toBe(true);
  });
  it("requires exactly one of three essays in Unit 4 while preserving an 80-mark paper",()=>{
