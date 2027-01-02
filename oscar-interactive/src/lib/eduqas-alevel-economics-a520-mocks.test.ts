@@ -33,7 +33,7 @@ describe("Eduqas A level Economics A520 full mock suite",()=>{
   expect(paper.questions.slice(0,5).reduce((sum,q)=>sum+q.marks,0)).toBe(40);
   expect(paper.questions.slice(5).reduce((sum,q)=>sum+q.marks,0)).toBe(40);
   expect(paper.sourceMaterial).toHaveLength(2);
-  expect(paper.sourceMaterial?.[1].text).toContain("Marginal revenue");
+  expect(paper.sourceMaterial?.[1].text).toContain("Bob's Barbers");
   expect(paper.questions[6].guidance).toContain("£230");
   expect(paper.questions[6].guidance).toContain("30 haircuts per day");
   expect(getMockBlueprintMaximumMarks(paper)).toBe(80);
