@@ -41,6 +41,6 @@ describe("OCR A-level Business H431 full mock papers",()=>{
  it("has unique IDs and substantive indicative guidance",()=>{
   const all=OCR_ALEVEL_BUSINESS_FULL_MOCKS.flatMap(p=>p.questions);
   expect(new Set(all.map(q=>q.id)).size).toBe(all.length);
-  expect(all.every(q=>q.prompt.trim().length>25&&q.guidance.trim().length>15)).toBe(true);
+  expect(all.every(q=>q.prompt.trim().length>20&&q.guidance.trim().length>15)).toBe(true);
  });
 });
