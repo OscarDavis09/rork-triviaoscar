@@ -55,6 +55,7 @@ import { EDUQAS_ALEVEL_BIOLOGY_FULL_MOCKS } from "./eduqas-alevel-biology-a400qs
 import { EDUQAS_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS } from "./eduqas-alevel-english-language-a700qs-mocks";
 import { EDUQAS_ALEVEL_BUSINESS_FULL_MOCKS } from "./eduqas-alevel-business-a510-mocks";
 import { EDUQAS_ALEVEL_SOCIOLOGY_MOCKS } from "./eduqas-alevel-sociology-a200qs-mocks";
+import { EDUQAS_ALEVEL_GEOGRAPHY_A110_MOCKS } from "./eduqas-alevel-geography-a110-mocks";
 import { EDUQAS_ALEVEL_COMPUTER_SCIENCE_A500QS_MOCKS } from "./eduqas-alevel-computer-science-a500qs-mocks";
 
 /** Single source of truth for A-level full-mock availability in Exam Paper Practice. */
@@ -125,6 +126,7 @@ export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalM
     "English Language": EDUQAS_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS,
     Business: EDUQAS_ALEVEL_BUSINESS_FULL_MOCKS,
     Sociology: EDUQAS_ALEVEL_SOCIOLOGY_MOCKS,
+    Geography: EDUQAS_ALEVEL_GEOGRAPHY_A110_MOCKS,
   },
   CCEA: {
     History: CCEA_ALEVEL_HISTORY_2019_MOCKS,
