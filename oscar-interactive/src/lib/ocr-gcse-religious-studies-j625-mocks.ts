@@ -82,16 +82,16 @@ const shortCourseThemes=[
  {code:"C",name:"Dialogue between religious and non-religious beliefs and attitudes",focus:"dialogue between religious and non-religious beliefs"}
 ];
 function shortCourseReligionQuestions(religion:Religion,route:string):OriginalMockQuestion[]{
- const id=\`ocr-gcse-rs-j125-\${route}-\${religion.code}\`;
+ const id=`ocr-gcse-rs-j125-${route}-${religion.code}`;
  const focus=[religion.beliefs[0],religion.practices[0]];
  const tariffs=[[3,3,6,6,15],[3,3,6,6,15]];
  return focus.flatMap((topic,index)=>tariffs[index].map((marks,part)=>{
   const prompts=[
-   \`State one key teaching about \${topic} in \${religion.name}. (3 marks)\`,
-   \`Describe one way in which \${topic} influences \${religion.name} believers. (3 marks)\`,
-   \`Explain two ways in which \${topic} is understood in \${religion.name}. (6 marks)\`,
-   \`Explain why \${topic} is important for \${religion.name} individuals and communities. (6 marks)\`,
-   \`“\${topic} is the most important aspect of \${religion.name} belief and practice.” Discuss. (15 marks)\`
+   `State one key teaching about ${topic} in ${religion.name}. (3 marks)`,
+   `Describe one way in which ${topic} influences ${religion.name} believers. (3 marks)`,
+   `Explain two ways in which ${topic} is understood in ${religion.name}. (6 marks)`,
+   `Explain why ${topic} is important for ${religion.name} individuals and communities. (6 marks)`,
+   `“${topic} is the most important aspect of ${religion.name} belief and practice.” Discuss. (15 marks)`
   ];
   const guidance=[
    "Award accurate religious knowledge.",
@@ -100,24 +100,24 @@ function shortCourseReligionQuestions(religion:Religion,route:string):OriginalMo
    "Develop a clear explanation of significance for belief, identity, worship or daily life.",
    "Develop a balanced argument, use relevant sources of wisdom and authority, consider alternatives and reach a justified conclusion. This is one of the two extended responses carrying the short course's 6 SPaG marks."
   ];
-  return question(\`\${id}-q\${index+1}-\${String.fromCharCode(97+part)}\`,\`Section A · \${religion.name} · Question \${index+1}(\${String.fromCharCode(97+part)})\`,topic,marks,prompts[part],guidance[part],part===4?3:undefined);
+  return question(`${id}-q${index+1}-${String.fromCharCode(97+part)}`,`Section A · ${religion.name} · Question ${index+1}(${String.fromCharCode(97+part)})`,topic,marks,prompts[part],guidance[part],part===4?3:undefined);
  }));
 }
 const shortCourseRoutes:[string,string,OriginalMockQuestion[]][]=[];
 for(let a=0;a<shortCourseReligions.length;a++)for(let b=a+1;b<shortCourseReligions.length;b++){
  const first=shortCourseReligions[a],second=shortCourseReligions[b];
- const route=\`\${first.code}-\${second.code}\`;
+ const route=`${first.code}-${second.code}`;
  shortCourseRoutes.push([first.name,second.name,[...shortCourseReligionQuestions(first,route),...shortCourseReligionQuestions(second,route)]]);
 }
 const shortCourseThemeQuestions:OriginalMockQuestion[]=[];
 shortCourseThemes.forEach((theme,index)=>{
- const id=\`ocr-gcse-rs-j125-theme-\${theme.code.toLowerCase()}\`;
+ const id=`ocr-gcse-rs-j125-theme-${theme.code.toLowerCase()}`;
  const marks=[3,6,6,15];
  const prompts=[
-  \`State one religious or non-religious view about \${theme.focus}. (3 marks)\`,
-  \`Describe two different views about \${theme.focus}. (6 marks)\`,
-  \`Explain why \${theme.focus} is important for people with religious and non-religious beliefs. (6 marks)\`,
-  \`“Dialogue and understanding are the best ways to address disagreement about \${theme.focus}.” Discuss this statement. Use the perspective of one of the religions you selected in Section A and refer to non-religious views. (15 marks)\`
+  `State one religious or non-religious view about ${theme.focus}. (3 marks)`,
+  `Describe two different views about ${theme.focus}. (6 marks)`,
+  `Explain why ${theme.focus} is important for people with religious and non-religious beliefs. (6 marks)`,
+  `“Dialogue and understanding are the best ways to address disagreement about ${theme.focus}.” Discuss this statement. Use the perspective of one of the religions you selected in Section A and refer to non-religious views. (15 marks)`
  ];
  const guidance=[
   "Award accurate knowledge of a relevant religious or non-religious viewpoint.",
@@ -125,7 +125,7 @@ shortCourseThemes.forEach((theme,index)=>{
   "Explain the significance of the issue for religious and non-religious people.",
   "Develop a balanced argument, apply one of the selected religions' teachings and sources of authority, consider non-religious viewpoints and reach a justified conclusion."
  ];
- for(let part=0;part<4;part++)shortCourseThemeQuestions.push(question(\`\${id}-\${String.fromCharCode(97+part)}\`,\`Section \${theme.code} · \${theme.name} · Part \${String.fromCharCode(97+part)}\`,theme.name,marks[part],prompts[part],guidance[part]));
+ for(let part=0;part<4;part++)shortCourseThemeQuestions.push(question(`${id}-${String.fromCharCode(97+part)}`,`Section ${theme.code} · ${theme.name} · Part ${String.fromCharCode(97+part)}`,theme.name,marks[part],prompts[part],guidance[part]));
 });
 export const OCR_GCSE_RELIGIOUS_STUDIES_J125_SHORT_MOCKS:OriginalMockBlueprint[]=[{
  id:"ocr-gcse-rs-j125-short-course",
