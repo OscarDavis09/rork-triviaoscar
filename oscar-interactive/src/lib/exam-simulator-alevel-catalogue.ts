@@ -9,6 +9,7 @@ import { AQA_ALEVEL_BUSINESS_FULL_MOCKS } from "./aqa-alevel-business-7132-mocks
 import { AQA_ALEVEL_GEOGRAPHY_FULL_MOCKS } from "./aqa-alevel-geography-7037-mocks";
 import { AQA_ALEVEL_HISTORY_FULL_MOCKS } from "./aqa-alevel-history-7042-mocks";
 import { AQA_ALEVEL_RELIGIOUS_STUDIES_FULL_MOCKS } from "./aqa-alevel-religious-studies-7062-mocks";
+import { AQA_ALEVEL_POLITICS_FULL_MOCKS } from "./aqa-alevel-politics-7152-mocks";
 import { AQA_ALEVEL_COMPUTER_SCIENCE_7517_MOCKS } from "./aqa-alevel-computer-science-7517-mocks";
 import { CCEA_ALEVEL_BUSINESS_MOCKS } from "./ccea-alevel-business-studies-3210-mocks";
 import { CCEA_ALEVEL_BIOLOGY_MOCKS } from "./ccea-alevel-biology-mocks";
@@ -65,6 +66,7 @@ export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalM
     Geography: AQA_ALEVEL_GEOGRAPHY_FULL_MOCKS,
     History: AQA_ALEVEL_HISTORY_FULL_MOCKS,
     "Religious Studies": AQA_ALEVEL_RELIGIOUS_STUDIES_FULL_MOCKS,
+    Politics: AQA_ALEVEL_POLITICS_FULL_MOCKS,
   },
   "Pearson Edexcel": {
     Economics: PEARSON_ALEVEL_ECONOMICS_FULL_MOCKS,
