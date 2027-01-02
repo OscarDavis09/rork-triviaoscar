@@ -32,6 +32,14 @@ describe("OCR GCSE Geography B J384 current-specification mock papers", () => {
     ]);
     expect(OCR_GCSE_GEOGRAPHY_B_MOCKS[0].questions.filter(q => q.topic === "Physical geography fieldwork")).toHaveLength(1);
     expect(OCR_GCSE_GEOGRAPHY_B_MOCKS[1].questions.filter(q => q.topic === "Human geography fieldwork")).toHaveLength(1);
+    for (const paper of OCR_GCSE_GEOGRAPHY_B_MOCKS.slice(0, 2)) {
+      for (const topic of paper.topics.slice(0, 4)) {
+        expect(paper.questions.some(question => question.topic === topic), topic).toBe(true);
+      }
+    }
+    const developmentGuidance = OCR_GCSE_GEOGRAPHY_B_MOCKS[1].questions.find(q => q.id === "ocr-ggeo-b-p2-q5")?.guidance ?? "";
+    expect(developmentGuidance).toContain("debt relief");
+    expect(developmentGuidance).toContain("dependency");
   });
 
   it("matches the 70-mark component structures and includes SPaG within each paper tariff", () => {
