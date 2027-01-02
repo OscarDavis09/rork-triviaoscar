@@ -250,7 +250,7 @@ const phys3w: Written[] = [
 ];
 const physSource = [{title:"Source A · Original pendulum measurements",text:"Pendulum length L (m): 0.20, 0.30, 0.40, 0.50. Mean period T (s): 0.90, 1.10, 1.27, 1.42. These are original illustrative practice measurements; students should calculate T² and evaluate scatter and timing uncertainty."}];
 const physP1 = paper("Physics","H556",1,"Modelling physics (01)",135,100,["Modules 1, 2, 3 and 5","Foundations","Forces and motion","Energy and materials","Newtonian world","Gravitational fields","Astrophysics"],[...mcq("Physics",1,phys1mcq),...written("Physics",1,phys1w,15)]);
-const physP2 = paper("Physics","H556",2,"Exploring physics (02)",135,100,["Modules 1, 2, 4 and 6","Electricity","Waves","Quantum physics","Particles","Medical physics","Practical skills"],[...mcq("Physics",2,phys2mcq),...written("Physics",2,phys2w,15)],physSource);
+const physP2 = paper("Physics","H556",2,"Exploring physics (02)",135,100,["Modules 1, 2, 4 and 6","Electricity","Waves","Quantum physics","Particles","Medical physics","Practical skills"],[...mcq("Physics",2,phys2mcq),...written("Physics",2,phys2w,15)]);
 const physP3 = paper("Physics","H556",3,"Unified physics (03)",90,70,["Synoptic assessment across Modules 1–6","Oscillations","Fields","Electromagnetic induction","Quantum physics","Particles","Astrophysics","Practical analysis"],written("Physics",3,phys3w),physSource);
 
 export const OCR_ALEVEL_SCIENCE_FULL_MOCKS: OriginalMockBlueprint[] = [
