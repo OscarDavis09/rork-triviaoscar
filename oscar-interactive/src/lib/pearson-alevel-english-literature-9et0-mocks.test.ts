@@ -14,9 +14,9 @@ describe("Pearson Edexcel A-level English Literature 9ET0 full written papers",(
   const p=PEARSON_ALEVEL_ENGLISH_LITERATURE_FULL_MOCKS[0];
   const [shakespeare,other]=p.optionalQuestionGroups??[];
   expect(shakespeare?.requiredCount).toBe(1);
-  expect(shakespeare?.questionIds).toHaveLength(8);
+  expect(shakespeare?.questionIds).toHaveLength(16);
   expect(other?.requiredCount).toBe(1);
-  expect(other?.questionIds).toHaveLength(8);
+  expect(other?.questionIds).toHaveLength(16);
   expect(getMockBlueprintQuestionCount(p)).toBe(2);
   const selected=selectMockBlueprintQuestions(p,{
    [shakespeare!.id]:["pearson-9et0-p1-sh-hamlet"],
@@ -29,7 +29,7 @@ describe("Pearson Edexcel A-level English Literature 9ET0 full written papers",(
   const p=PEARSON_ALEVEL_ENGLISH_LITERATURE_FULL_MOCKS[1];
   const group=p.optionalQuestionGroups?.[0];
   expect(group?.requiredCount).toBe(1);
-  expect(group?.questionIds).toHaveLength(6);
+  expect(group?.questionIds).toHaveLength(12);
   expect(p.questions.every(q=>q.marks===40)).toBe(true);
   expect(getMockBlueprintQuestionCount(p)).toBe(1);
   expect(p.sourceMaterial?.[0].text).toContain("At least one of the two texts must be pre-1900");
@@ -40,7 +40,7 @@ describe("Pearson Edexcel A-level English Literature 9ET0 full written papers",(
   expect(sectionA?.requiredCount).toBe(1);
   expect(sectionA?.questionIds).toHaveLength(2);
   expect(sectionB?.requiredCount).toBe(1);
-  expect(sectionB?.questionIds).toHaveLength(6);
+  expect(sectionB?.questionIds).toHaveLength(12);
   expect(getMockBlueprintQuestionCount(p)).toBe(2);
   expect(p.sourceMaterial?.[0].text).toContain("The Map Room");
   const selected=selectMockBlueprintQuestions(p,{
