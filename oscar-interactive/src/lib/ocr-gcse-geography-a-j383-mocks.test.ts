@@ -24,9 +24,9 @@ describe("OCR GCSE Geography A J383 full mocks", () => {
     expect(OCR_GCSE_GEOGRAPHY_A_MOCKS[0].topics).toEqual(["Landscapes of the UK","People of the UK","UK environmental challenges"]);
     expect(OCR_GCSE_GEOGRAPHY_A_MOCKS[1].topics).toEqual(["Ecosystems of the planet","People of the planet","Environmental threats to our planet"]);
     for(const paper of OCR_GCSE_GEOGRAPHY_A_MOCKS.slice(0,2)){
-      expect(paper.questions.map(q=>q.marks)).toEqual([20,20,20]);
+      expect(paper.questions.map(q=>q.marks)).toEqual([2,6,12,2,6,12,2,6,12]);
       expect(paper.questions.reduce((s,q)=>s+q.marks,0)).toBe(60);
-      expect(paper.questions.filter(q=>q.spagMarks===3)).toHaveLength(1);
+      expect(paper.questions.filter(q=>q.spagMarks===3)).toHaveLength(3);
     }
   });
 
@@ -36,14 +36,15 @@ describe("OCR GCSE Geography A J383 full mocks", () => {
     expect(paper.questions.reduce((s,q)=>s+q.marks,0)).toBe(80);
     expect(paper.questions.filter(q=>q.topic==="Fieldwork assessment")).toHaveLength(4);
     expect(paper.questions.find(q=>q.id==="ocr-ggeo-a-p3-q8")?.spagMarks).toBe(3);
+    expect(paper.questions.reduce((sum,q)=>sum+(q.spagMarks??0),0)).toBe(3);
   });
 
   it("pins the exact map, statistics and data-processing answers", () => {
     const all=OCR_GCSE_GEOGRAPHY_A_MOCKS.flatMap(p=>p.questions);
     const guidance=(id:string)=>all.find(q=>q.id===id)?.guidance??"";
-    expect(guidance("ocr-ggeo-a-p1-q1")).toContain("1.8 m/year");
-    expect(guidance("ocr-ggeo-a-p2-q1")).toContain("30%");
-    expect(guidance("ocr-ggeo-a-p2-q2")).toContain("11 years");
+    expect(guidance("ocr-ggeo-a-p1-q1c")).toContain("1.8 m/year");
+    expect(guidance("ocr-ggeo-a-p2-q1c")).toContain("30%");
+    expect(guidance("ocr-ggeo-a-p2-q2c")).toContain("11-year gap");
     expect(guidance("ocr-ggeo-a-p3-q1")).toContain("1.6 km");
     expect(guidance("ocr-ggeo-a-p3-q1")).toContain("4271");
     expect(guidance("ocr-ggeo-a-p3-q2")).toContain("3.5 m³/s");
