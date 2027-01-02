@@ -97,7 +97,7 @@ for(let i=0;i<religions.length;i++){
  }
 }
 const religionRoutes=religionPairs.map((pair,index)=>{
- const routeId=`${routeType}-route-${String(index+1).padStart(2,"0")}`;
+ const routeId=`route-${String(index+1).padStart(2,"0")}`;
  return [...religionRoute(pair[0],routeId),...religionRoute(pair[1],routeId)];
 });
 const paper1:OriginalMockBlueprint={
@@ -142,7 +142,7 @@ for(let a=0;a<6;a++){
 }
 function buildThemePaper(id:string,title:string,routeType:"2A"|"2B",combos:Theme[][]):OriginalMockBlueprint{
  const routes=combos.map((combo,index)=>{
-  const routeId=`route-${String(index+1).padStart(2,"0")}`;
+  const routeId=`${routeType}-route-${String(index+1).padStart(2,"0")}`;
   return combo.flatMap((theme,themeIndex)=>themeRoute(theme,routeId,themeIndex===0));
  });
  return {
