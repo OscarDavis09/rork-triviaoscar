@@ -53,6 +53,7 @@ describe("AQA A-level Politics 7152 mocks",()=>{
   });
   it("keeps the comparative requirement on Paper 2 and registers Politics in the catalogue",()=>{
     expect(AQA_ALEVEL_POLITICS_7152_PAPER_2[0].questionTypes.some(t=>t.includes("comparative essays"))).toBe(true);
+    expect(AQA_ALEVEL_POLITICS_7152_PAPER_1[0].questionTypes.some(t=>t.includes("comparative essays"))).toBe(false);
     expect(AQA_ALEVEL_POLITICS_7152_RULES.paperStructure).toContain("All three papers are compulsory");
     expect(ALEVEL_FULL_MOCKS_BY_BOARD.AQA.Politics).toEqual(AQA_ALEVEL_POLITICS_FULL_MOCKS);
     for(const paper of AQA_ALEVEL_POLITICS_FULL_MOCKS){
