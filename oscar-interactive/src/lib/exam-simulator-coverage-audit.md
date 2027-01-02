@@ -14,7 +14,7 @@ This is an implementation inventory, not a claim that every specification in the
 | OCR | Combined Science A Gateway J250 (six papers at Foundation and Higher), Combined Science B Twenty First Century J260 (four papers at each tier), Business, Economics J205, History A J410, Mathematics, Computer Science, English Language, English Literature, Biology A/B, Chemistry A/B, Physics A/B, Geography A/B, Religious Studies J625 and J125 Short Course |
 | CCEA | Mathematics, English Language (interim coverage), English Literature, Biology, Chemistry, Physics, Business, Geography, History 4010, Religious Studies 3150 (Units 1 and 3 written exams), Religious Studies 4610 |
 | Eduqas | Religious Studies C120 Route A, C120 Route B and C125 Short Course, Geography A C111QS, Geography B C112QS, Mathematics, English Language, English Literature, Business, Computer Science, Combined Science |
-| WJEC | History 3130QS (Made for Wales; written Units 1 and 3 only), Mathematics and Numeracy (Double Award), Geography 3140QS (Made for Wales), Biology, Chemistry, Physics, English Language and Literature, Business, Religious Studies 3150 (2025 written Units 1 and 3) |
+| WJEC | History 3100QS (legacy; written Units 1–3) and 3130QS (Made for Wales; written Units 1 and 3 only), Mathematics and Numeracy (Double Award), Geography 3140QS (Made for Wales), Biology, Chemistry, Physics, English Language and Literature, Business, Religious Studies 3150 (2025 written Units 1 and 3) |
 
 ## A-level catalogue currently registered
 
