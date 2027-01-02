@@ -9,7 +9,7 @@ This is an implementation inventory, not a claim that every specification in the
 
 | Board | Registered subjects/specifications |
 |---|---|
-| AQA | Biology, Chemistry, Physics, Mathematics, English Language, English Literature, Business, Economics, Geography, Sociology, Psychology, Computer Science |
+| AQA | Combined Science: Trilogy 8464 (six papers, Foundation and Higher), Biology, Chemistry, Physics, Mathematics, English Language, English Literature, Business, Economics, Geography, Sociology, Psychology, Computer Science |
 | Pearson Edexcel | Geography A, English Language, English Literature, Mathematics, Business, Biology, Chemistry, Physics |
 | OCR | Business, Economics J205, Mathematics, Computer Science, English Language, English Literature, Biology A/B, Chemistry A/B, Physics A/B, Geography A/B |
 | CCEA | Mathematics, English Language (interim coverage), English Literature, Biology, Chemistry, Physics, Business, Geography |
@@ -31,7 +31,7 @@ This is an implementation inventory, not a claim that every specification in the
 
 These are priorities for additional full-paper coverage, not an exhaustive list of every qualification each board offers.
 
-1. **Combined Science** — AQA Trilogy/Synergy, OCR Gateway/Twenty First Century and Pearson Edexcel Combined Science. Separate Biology/Chemistry/Physics mocks do not replace combined-science papers: combined courses have their own specification mapping, practical coverage and paper structures.
+1. **Combined Science** — AQA Trilogy 8464 is now registered with all six papers at Foundation and Higher tier. Outstanding major gaps: AQA Synergy 8465, OCR Gateway J250, OCR Twenty First Century J260 and Pearson Edexcel Combined Science. Separate Biology/Chemistry/Physics mocks do not replace combined-science papers: combined courses have their own specification mapping, practical coverage and paper structures.
 2. **History and Religious Studies** — absent from the registered GCSE catalogue across all six boards.
 3. **Computer Science and Psychology variants** — OCR and Eduqas Computer Science are registered; Pearson Edexcel and CCEA Computer Science remain gaps, as do additional psychology specifications such as OCR J203 and other boards' relevant specifications.
 4. **WJEC/Eduqas and CCEA breadth** — extend beyond the currently registered core subjects into the relevant Geography/History/RS, languages, humanities and vocationally adjacent GCSE subjects where the board offers them.
