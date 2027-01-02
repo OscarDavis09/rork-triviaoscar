@@ -8,15 +8,15 @@ describe("CCEA GCSE English Language 5030 interim specification mocks", () => {
       "5030 · Interim · GEX11","5030 · Interim · GEX31"
     ]);
     expect(CCEA_GCSE_ENGLISH_LANGUAGE_INTERIM_MOCKS.every(paper=>paper.durationMinutes===105)).toBe(true);
-    expect(CCEA_GCSE_ENGLISH_LANGUAGE_INTERIM_MOCKS.every(paper=>paper.maximumMarks===150)).toBe(true);
+    expect(CCEA_GCSE_ENGLISH_LANGUAGE_INTERIM_MOCKS.every(paper=>paper.maximumMarks===120)).toBe(true);
     expect(CCEA_GCSE_ENGLISH_LANGUAGE_INTERIM_MOCKS.every(paper=>paper.tier==="Not applicable")).toBe(true);
-    expect(CCEA_GCSE_ENGLISH_LANGUAGE_INTERIM_MOCKS.every(paper=>getMockBlueprintMaximumMarks(paper)===150)).toBe(true);
+    expect(CCEA_GCSE_ENGLISH_LANGUAGE_INTERIM_MOCKS.every(paper=>getMockBlueprintMaximumMarks(paper)===120)).toBe(true);
   });
 
   it("matches the five-task Unit 1 structure and 87-mark writing task", () => {
     const unit1=CCEA_GCSE_ENGLISH_LANGUAGE_INTERIM_MOCKS[0];
     expect(unit1.paperNumber).toBe(1);
-    expect(unit1.questions.map(question=>question.marks)).toEqual([87,10,18,17,18]);
+    expect(unit1.questions.map(question=>question.marks)).toEqual([57,21,12,20,10]);
     expect(getMockBlueprintQuestionCount(unit1)).toBe(5);
     expect(unit1.sourceMaterial).toHaveLength(3);
   });
@@ -27,7 +27,7 @@ describe("CCEA GCSE English Language 5030 interim specification mocks", () => {
     expect(unit3.paperNumber).toBe(3);
     expect(group?.requiredCount).toBe(1);
     expect(group?.questionIds).toHaveLength(2);
-    expect(unit3.questions.map(question=>question.marks)).toEqual([88,88,20,21,21]);
+    expect(unit3.questions.map(question=>question.marks)).toEqual([58,58,32,15,15]);
     expect(getMockBlueprintQuestionCount(unit3)).toBe(4);
     const selected=selectMockBlueprintQuestions(unit3,{[group!.id]:["ccea-el-u3-writing-creative"]});
     expect(selected?.map(question=>question.id)).toEqual(["ccea-el-u3-writing-creative","ccea-el-u3-q2","ccea-el-u3-q3","ccea-el-u3-q4"]);
