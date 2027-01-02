@@ -1,6 +1,7 @@
 import { AQA_GCSE_GEOGRAPHY_PAPER_1, AQA_GCSE_GEOGRAPHY_PAPER_2, AQA_GCSE_GEOGRAPHY_PAPER_3 } from "./exam-simulator-geography";
 import { AQA_GCSE_HISTORY_8145_MOCKS } from "./aqa-gcse-history-8145-mocks";
 import { AQA_GCSE_ENGLISH_LITERATURE_MOCKS } from "./aqa-gcse-english-literature-8702-mocks";
+import { AQA_GCSE_COMBINED_SCIENCE_TRILOGY_MOCKS } from "./aqa-gcse-combined-science-trilogy-mocks";
 import { PEARSON_EDX_GCSE_MATHS_FULL_MOCKS } from "./pearson-edexcel-gcse-maths";
 import { PEARSON_EDX_GCSE_BUSINESS_FULL_MOCKS } from "./pearson-edexcel-gcse-business";
 import { PEARSON_EDX_GCSE_BIOLOGY_FULL_MOCKS } from "./pearson-edexcel-gcse-biology";
@@ -724,6 +725,7 @@ export const AQA_GCSE_COMPUTER_SCIENCE_PAPER_2: OriginalMockBlueprint = {
  ]};
 
 export const AQA_GCSE_FULL_MOCKS: Record<string, OriginalMockBlueprint[]> = {
+  "Combined Science": AQA_GCSE_COMBINED_SCIENCE_TRILOGY_MOCKS,
   Biology: [AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2],
   Chemistry: [AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2],
   Physics: [AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2],
