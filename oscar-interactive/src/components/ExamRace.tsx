@@ -678,7 +678,7 @@ export default function ExamRace({ content }: { content?: SiteContentData }) {
   return (
     <main className="min-h-screen bg-slate-950 px-4 py-8 text-white">
       <div className="mx-auto max-w-3xl">
-        <a href="/" className="text-sm text-cyan-400 hover:text-cyan-300">{copy("backLink", "← Back to projects")}</a>
+        <a href="/" className="text-sm text-cyan-400 hover:text-cyan-300">← Back to Study Hub</a>
 
         <header className="mb-8 mt-6 text-center">
           <div className="mb-3 text-5xl">🏁</div>
