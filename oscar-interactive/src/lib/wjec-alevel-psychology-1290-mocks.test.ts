@@ -48,6 +48,7 @@ describe("WJEC GCE Psychology 1290/2290 full mock suite",()=>{
   const papers=WJEC_ALEVEL_PSYCHOLOGY_1290_MOCKS.filter(p=>p.specificationCode==="1290U3");
   expect(papers).toHaveLength(20);
   const allTopics=new Set(papers.flatMap(p=>p.topics));
+  expect(new Set(papers.map(p=>p.questions.slice(-2).map(q=>q.topic).sort().join("|"))).size).toBe(10);
   for(const behaviour of ["Addictive behaviours","Autistic spectrum behaviours","Bullying behaviours","Criminal behaviours","Schizophrenia","Stress"]){
    expect(allTopics.has(behaviour)).toBe(true);
   }
