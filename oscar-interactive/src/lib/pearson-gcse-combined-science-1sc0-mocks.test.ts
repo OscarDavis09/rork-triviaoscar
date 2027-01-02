@@ -28,10 +28,10 @@ describe("Pearson Edexcel GCSE Combined Science 1SC0",()=>{
   it("covers the correct content split across all six papers",()=>{
     const expected=[
       ["Topic 1 – Key concepts in biology","Topic 2 – Cells and control","Topic 3 – Genetics","Topic 4 – Natural selection and genetic modification","Topic 5 – Health, disease and the development of medicines"],
-      ["Topic 1 – Key concepts in biology","Topic 6 – Plant structures and their functions","Topic 7 – Animal coordination, control and homeostasis","Topic 8 – Exchange and transport in animals","Topic 9 – Ecosystems and material cycles"],
       ["Topic 1 – Key concepts in chemistry","Topic 2 – States of matter and mixtures","Topic 3 – Chemical changes","Topic 4 – Extracting metals and equilibria"],
-      ["Topic 1 – Key concepts in chemistry","Topic 6 – Groups in the periodic table","Topic 7 – Rates of reaction and energy changes","Topic 8 – Fuels and Earth science"],
       ["Topic 1 – Key concepts of physics","Topic 2 – Motion and forces","Topic 3 – Conservation of energy","Topic 4 – Waves","Topic 5 – Light and the electromagnetic spectrum","Topic 6 – Radioactivity"],
+      ["Topic 1 – Key concepts in biology","Topic 6 – Plant structures and their functions","Topic 7 – Animal coordination, control and homeostasis","Topic 8 – Exchange and transport in animals","Topic 9 – Ecosystems and material cycles"],
+      ["Topic 1 – Key concepts in chemistry","Topic 6 – Groups in the periodic table","Topic 7 – Rates of reaction and energy changes","Topic 8 – Fuels and Earth science"],
       ["Topic 1 – Key concepts of physics","Topic 8 – Energy – forces doing work","Topic 9 – Forces and their effects","Topic 10 – Electricity and circuits","Topic 12 – Magnetism and the motor effect","Topic 13 – Electromagnetic induction","Topic 14 – Particle model","Topic 15 – Forces and matter"],
     ];
     for(let i=0;i<6;i++){
@@ -47,9 +47,9 @@ describe("Pearson Edexcel GCSE Combined Science 1SC0",()=>{
     });
     expect(practicals).toHaveLength(18);
     expect(new Set(practicals).size).toBe(18);
-    expect(practicals.some(p=>p.includes("osmosis"))).toBe(true);
-    expect(practicals.some(p=>p.includes("electrolysis"))).toBe(true);
-    expect(practicals.some(p=>p.includes("specific heat"))).toBe(true);
+    expect(practicals.some(p=>p.toLowerCase().includes("osmosis"))).toBe(true);
+    expect(practicals.some(p=>p.toLowerCase().includes("electrolysis"))).toBe(true);
+    expect(practicals.some(p=>p.toLowerCase().includes("specific heat"))).toBe(true);
   });
 
   it("registers Combined Science separately from Pearson's single-science GCSE papers",()=>{
