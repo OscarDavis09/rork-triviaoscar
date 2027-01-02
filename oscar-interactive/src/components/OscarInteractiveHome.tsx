@@ -57,7 +57,7 @@ const PROJECTS: Project[] = [
 ];
 
 const EXAM_REVISION_PROJECTS = PROJECTS.filter((project) => project.race);
-const FUN_LEARNING_PROJECTS = PROJECTS.filter((project) => !project.race);;
+const FUN_LEARNING_PROJECTS = PROJECTS.filter((project) => !project.race);
 
 type HomeCopy = Record<string, unknown>;
 
@@ -86,8 +86,9 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
     : homeText(content, project.race ? "raceTitle" : "triviaTitle", project.title);
   const titleKey = project.simulator ? "paperPracticeTitle" : project.race ? "raceTitle" : "triviaTitle";
   const ctaKey = project.simulator ? "simulatorCta" : project.race ? "raceCta" : "triviaCta";
-  const kindKey = project.simulator ? "paperPracticeKind" : project.race ? "raceKind" : "triviaKind";
+  const kindKey = project.simulator ? "simulatorKind" : project.race ? "raceKind" : "triviaKind";
   const altKey = project.simulator ? "simulatorAlt" : project.race ? "raceAlt" : "triviaAlt";
+  const summary = homeText(content, project.simulator ? "simulatorSummary" : project.race ? "raceSummary" : "triviaSummary", project.summary);
 
   return (
     <a
@@ -137,7 +138,7 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
       </span>
       <span className="flex flex-1 flex-col p-6">
         <span className="block text-xl font-bold tracking-tight text-[#17181C]">{project.simulator ? homeText(content, titleKey, project.title) : title}</span>
-        <span className="mt-2 block flex-1 leading-relaxed text-[#4B4E57]">{project.summary}</span>
+        <span className="mt-2 block flex-1 leading-relaxed text-[#4B4E57]">{summary}</span>
         <span className="mt-4 flex flex-wrap gap-1.5" aria-label={`${title} highlights`}>
           {homeList(content, project.simulator ? "simulatorChips" : project.race ? "raceChips" : "triviaChips", project.chips).map((chip) => (
             <span key={chip} className="rounded-full bg-[#F1EFE8] px-2.5 py-1 text-xs font-medium text-[#5C5F66]">
@@ -185,7 +186,7 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
           </div>
         </section>
 
-                <section id="projects" className="scroll-mt-6 pb-16" aria-labelledby="projects-heading">
+        <section id="projects" className="scroll-mt-6 pb-16" aria-labelledby="projects-heading">
           <div className="border-t border-[#E4E1D8] pt-10">
             <h2 id="projects-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">{homeText(content, "projectsHeading", "Study Hub")}</h2>
             <p className="mt-1.5 text-[#5C5F66]">
@@ -197,7 +198,7 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
             <h3 className="text-xl font-bold tracking-tight text-[#17181C] sm:text-2xl">Exam Revision</h3>
             <div className="mt-4 grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {EXAM_REVISION_PROJECTS.map((project) => (
-                <ProjectCard key={project.title} content={content} project={project} />
+                <ProjectCard key={project.title} content={content} project={{ ...project, summary: project.simulator ? project.summary : content?.hubExamRaceSummary ?? project.summary }} />
               ))}
             </div>
           </div>
