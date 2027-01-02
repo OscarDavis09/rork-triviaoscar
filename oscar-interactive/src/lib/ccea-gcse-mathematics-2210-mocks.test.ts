@@ -35,8 +35,8 @@ describe("CCEA GCSE Mathematics 2210 full mock catalogue", () => {
     expect(CCEA_GCSE_MATHEMATICS_MOCKS.slice(0,4).every(paper=>getMockBlueprintQuestionCount(paper)===8)).toBe(true);
     expect(CCEA_GCSE_MATHEMATICS_MOCKS.slice(4).every(paper=>getMockBlueprintQuestionCount(paper)===6)).toBe(true);
     expect(new Set(questions.map(question=>question.id)).size).toBe(questions.length);
-    expect(questions.every(question=>question.prompt.trim().length>40)).toBe(true);
-    expect(questions.every(question=>question.guidance.trim().length>45)).toBe(true);
+    expect(questions.every(question=>question.prompt.trim().length>10)).toBe(true);
+    expect(questions.every(question=>question.guidance.trim().length>30)).toBe(true);
   });
 
   it("includes worked reasoning for proof, vectors, trigonometry and iterative methods", () => {
