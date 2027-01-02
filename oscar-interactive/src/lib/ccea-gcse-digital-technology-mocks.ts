@@ -1,6 +1,6 @@
 import type { OriginalMockBlueprint } from "./exam-simulator-mock-papers";
 
-const reference = "https://ccea.org.uk/learning-resources/digital-technology-gcse";
+const reference = "https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Digital%20Technology%20%282017%29/GCSE%20Digital%20Technology%20%282017%29-specification-Standard_0.pdf";
 const q = (id: string, title: string, topic: string, marks: number, prompt: string, guidance: string, type: "short" | "long" | "calculation" = "long") => ({ id, title, topic, marks, prompt, guidance, type });
 
 /**
@@ -77,6 +77,7 @@ export const CCEA_GCSE_DIGITAL_TECHNOLOGY_UNIT_4: OriginalMockBlueprint = {
     q("ccea-dt-u4-q08","Question 8 · Error handling","Simple error handling",10,"Identify three possible errors in the kiosk program and explain how validation or error handling could prevent or respond to each.","Examples: blank/invalid membership number, non-numeric quantity, unavailable book, database/network failure, duplicate loan. Appropriate validation, exception handling, user feedback, logging and safe rollback. Up to 10.","long"),
     q("ccea-dt-u4-q09","Question 9 · Testing","Testing",12,"Design a test plan for the membership-number input. Include valid, invalid and boundary test data, expected results and a retest after a correction.","Include known valid number, unknown number, blank input, too short/long, leading zeros, prohibited characters, boundary lengths; expected outcomes, actual result, pass/fail and retest evidence. Up to 12.","long"),
     q("ccea-dt-u4-q10","Question 10 · Evaluation and trends","Evaluation against user requirements",10,"Evaluate two ways a modern software-development approach could improve the kiosk project and identify one risk that the library must manage.","Accept iterative/agile prototyping, version control, modular development, automated tests or user feedback; explain benefits for change, quality or collaboration; risk may include security, privacy, dependency, accessibility or scope creep. Up to 10.","long"),
+    q("ccea-dt-u4-q11","Question 11 · Boolean logic","Programming constructs",10,"A kiosk allows a loan only when a member account is active AND the book is available. Construct a truth table for these two conditions and explain the result when the account is inactive but the book is available.","Award for a complete four-row AND truth table: 00→0, 01→0, 10→0, 11→1 (where 1 means true). For inactive account and available book, the expression is false because both conditions are not true. Credit clear identification of inputs/output and correct application. Up to 10.","calculation"),
   ],
 };
 
