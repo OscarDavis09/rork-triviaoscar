@@ -45,6 +45,8 @@ describe("CCEA GCSE Mathematics 2210 full mock catalogue", () => {
     const m4=CCEA_GCSE_MATHEMATICS_MOCKS.find(paper=>paper.specificationCode.includes("M4"))!;
     expect(m4.questions.find(question=>question.title.includes("Functions and iteration"))?.guidance).toContain("x1=4.000");
     const m8=CCEA_GCSE_MATHEMATICS_MOCKS.find(paper=>paper.specificationCode.includes("M8")&&paper.specificationCode.includes("Paper 2"))!;
-    expect(m8.questions.find(question=>question.title.includes("Vectors"))?.guidance).toContain("(b−3a)/6");
+    expect(m8.questions.find(question=>question.title.includes("Indirect proportion"))?.guidance).toContain("y=72/x²");
+    expect(m8.questions.find(question=>question.title.includes("Gradient at a point"))?.guidance).toContain("instantaneous rate of change");
+    expect(CCEA_GCSE_MATHEMATICS_MOCKS.flatMap(paper=>paper.questions).some(question=>/normal distribution|differentiat|variance/i.test(question.prompt))).toBe(false);
   });
 });
