@@ -94,11 +94,11 @@ describe("full mock catalogue integrity", () => {
         expect(question.topic.trim(), questionContext).not.toBe("");
 
         if (question.type === "mcq") {
-          const expectedOptionCount = question.id.startsWith("wjec-econ-u1-") ? 5 : 4;
+          const expectedOptionCount = (question.id.startsWith("wjec-econ-u1-") || question.id.startsWith("eduqas-econ-c1-")) ? 5 : 4;
           expect(question.options?.length, questionContext).toBe(expectedOptionCount);
           expect(Number.isInteger(question.correctAnswerIndex), questionContext).toBe(true);
           expect(question.correctAnswerIndex, questionContext).toBeGreaterThanOrEqual(0);
-          expect(question.correctAnswerIndex, questionContext).toBeLessThan(4);
+          expect(question.correctAnswerIndex, questionContext).toBeLessThan(question.options?.length ?? 0);
           expect(question.options?.every(option => option.trim().length > 0), questionContext).toBe(true);
         }
       }
