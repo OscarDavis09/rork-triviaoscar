@@ -133,6 +133,7 @@ l("Geometry and measures",7,"A right-angled triangle has opposite side 8 cm and 
 l("Algebra",7,"The sequence is 3, 8, 15, 24, 35. Find an expression for the nth term.","Differences 5,7,9,11; second difference 2; quadratic coefficient 1. Expression n²+2n."),
 c("Statistics",5,"A data set has mean 18 for 10 values. Nine values total 155. Find the tenth value.","Total 180; missing value 25."),
 l("Probability",5,"A bag contains 5 red and 4 blue counters. Two are selected without replacement. Find the probability of one red and one blue in any order.","5/9×4/8 + 4/9×5/8=40/72=5/9."),
+c("Number",5,"A price rises from £80 to £92. Calculate the percentage increase.","Increase £12; percentage increase=12÷80×100=15%."),
 ];
 
 const h2:Item[]=[
@@ -160,6 +161,7 @@ l("Geometry and measures",7,"In a triangle, two sides are 7 cm and 10 cm with in
 l("Algebra",7,"A quadratic sequence begins 4, 11, 22, 37, 56. Find its nth term.","Second difference 4; coefficient 2; fit 2n²+n+1."),
 c("Statistics",5,"The mean of 8 values is 12. Seven values total 79. Find the eighth value.","96−79=17."),
 l("Probability",5,"Events A and B are independent, P(A)=0.4 and P(B)=0.5. Find P(A or B).","0.4+0.5−0.2=0.7."),
+l("Ratio, proportion and rates of change",5,"A quantity y is inversely proportional to x. When x=4, y=15. Find y when x=10.","xy=60; y=60÷10=6."),
 ];
 
 const h3:Item[]=[
@@ -187,6 +189,7 @@ l("Algebra",7,"The curve y=x²−8x+11. Find its turning point and the roots of 
 l("Geometry and measures",7,"A triangle has sides 8 cm and 11 cm with included angle 42°. Calculate its area to 1 decimal place.","Area=½×8×11×sin42°≈29.5 cm²."),
 c("Statistics",5,"The lower quartile is 17 and upper quartile is 42. Find the interquartile range.","25."),
 l("Ratio, proportion and rates of change",5,"A value y is inversely proportional to x. y=12 when x=5. Find y when x=8.","xy=k=60; y=60/8=7.5."),
+c("Statistics",5,"The mean of 6 values is 14. Five values are 9, 11, 12, 16 and 18. Find the sixth value.","Total=84; known total=66; missing value=18."),
 ];
 
 export const OCR_GCSE_MATHS_FULL_MOCKS:OriginalMockBlueprint[]=[
