@@ -78,6 +78,7 @@ const chemistryUnit5Analysis = buildUnit("Chemistry", "1410QS", 5, "Practical Ex
   ["Practical methods", "Titration", "Organic analysis", "Data processing", "Evaluation"],
   [
     { title:"Practical analysis · Titration and identification", topic:"Practical analysis", type:"long", marks:30, prompt:"Use Source A to calculate the concentration of the sodium hydroxide solution, determine the molar mass of the unknown monoprotic acid and identify a plausible acid. Evaluate the precision of the titres and describe one additional test that could support the identification.", guidance:"Mean titre 24.65 cm³; n(HCl)=0.100×0.0250=0.00250 mol; 1:1 neutralisation gives same moles NaOH in 24.65 cm³, c≈0.101 mol dm⁻³; acid aliquot contains 0.1014×0.02000≈0.002028 mol; total acid moles≈0.02028 mol; Mr≈0.933/0.02028=46.0 g mol⁻¹, consistent with methanoic acid; discuss concordance and uncertainty. Up to 30." },
+  ],
   [
     { title:"Source A · Original practical analysis data", text:"A 25.00 cm³ aliquot of 0.100 mol dm⁻³ hydrochloric acid is titrated against sodium hydroxide. Concordant titres are 24.60, 24.65 and 24.70 cm³. A separate 0.933 g sample of an unknown monoprotic carboxylic acid is dissolved and made up to 250.0 cm³; a 25.00 cm³ aliquot requires 20.00 cm³ of the standardised sodium hydroxide solution. These are original illustrative practice values." },
   ],
@@ -138,6 +139,7 @@ const physicsUnit5Analysis = buildUnit("Physics", "1420QS", 5, "Practical Examin
   ["Practical analysis", "Data processing", "Uncertainty", "Evaluation"],
   [
     { title:"Practical analysis · Oscillation data", topic:"Practical analysis", type:"calculation", marks:25, prompt:"Use Source A to calculate T² for each mass, plot or describe the expected relationship, determine the gradient using the first and last points, and explain how the gradient can be used to estimate the spring constant. Evaluate uncertainty.", guidance:"Calculate T² values 0.36, 0.64, 0.81, 1.00s²; gradient=(1.00−0.36)/(0.40−0.10)=2.13s²kg⁻¹; for T²=4π²m/k, k=4π²/gradient≈18.6N m⁻¹; discuss timing uncertainty, repeats, parallax and best-fit line. Up to 25." },
+  ],
   [
     { title:"Source A · Original oscillation data", text:"Mass (kg): 0.10, 0.20, 0.30, 0.40. Mean period T (s): 0.60, 0.80, 0.90, 1.00. These original illustrative results are provided for plotting T² against mass and evaluating uncertainty." },
   ],
