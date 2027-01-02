@@ -4,6 +4,7 @@ import { PEARSON_EDX_GCSE_BUSINESS_FULL_MOCKS } from "./pearson-edexcel-gcse-bus
 import { OCR_GCSE_BUSINESS_FULL_MOCKS } from "./ocr-gcse-business";
 import { OCR_GCSE_MATHS_FULL_MOCKS } from "./ocr-gcse-maths";
 import { OCR_GCSE_COMPUTER_SCIENCE_FULL_MOCKS } from "./ocr-gcse-computer-science";
+import { OCR_GCSE_ENGLISH_LANGUAGE_FULL_MOCKS } from "./ocr-gcse-english-language";
 
 export type OriginalMockQuestion = {
   id: string;
@@ -737,5 +738,5 @@ export const PEARSON_EDX_GCSE_FULL_MOCKS: Record<string, OriginalMockBlueprint[]
 export const GCSE_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalMockBlueprint[]>> = {
   AQA: AQA_GCSE_FULL_MOCKS,
   "Pearson Edexcel": PEARSON_EDX_GCSE_FULL_MOCKS,
-  OCR: { Business: OCR_GCSE_BUSINESS_FULL_MOCKS, Mathematics: OCR_GCSE_MATHS_FULL_MOCKS, "Computer Science": OCR_GCSE_COMPUTER_SCIENCE_FULL_MOCKS },
+  OCR: { Business: OCR_GCSE_BUSINESS_FULL_MOCKS, Mathematics: OCR_GCSE_MATHS_FULL_MOCKS, "Computer Science": OCR_GCSE_COMPUTER_SCIENCE_FULL_MOCKS, "English Language": OCR_GCSE_ENGLISH_LANGUAGE_FULL_MOCKS },
 };
