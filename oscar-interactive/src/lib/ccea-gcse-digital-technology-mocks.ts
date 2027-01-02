@@ -61,7 +61,7 @@ export const CCEA_GCSE_DIGITAL_TECHNOLOGY_UNIT_4: OriginalMockBlueprint = {
   id: "ccea-gcse-digital-technology-2650-unit-4",
   title: "Unit 4 · Digital Development Concepts (Programming route)",
   qualification: "GCSE", board: "CCEA", subject: "Digital Technology (Programming)",
-  specificationCode: "2650/4", specificationReferenceUrl: reference,
+  specificationCode: "2610/4", specificationReferenceUrl: reference,
   paperNumber: 4, tier: "Not applicable", durationMinutes: 90, maximumMarks: 120,
   topics: ["Contemporary trends in software development", "Digital data", "Digital design principles", "Programming constructs", "Simple error handling", "Testing", "Evaluation against user requirements"],
   questionTypes: ["Algorithm design and tracing", "Data representation calculations", "Programming constructs", "Testing and evaluation", "Extended scenario responses"],
@@ -85,7 +85,7 @@ const makeRouteCore = (route: "multimedia" | "programming"): OriginalMockBluepri
   ...CCEA_GCSE_DIGITAL_TECHNOLOGY_UNIT_1,
   id: `ccea-gcse-digital-technology-2650-unit-1-${route}`,
   subject: route === "multimedia" ? "Digital Technology (Multimedia)" : "Digital Technology (Programming)",
-  specificationCode: route === "multimedia" ? "2650/1 · Multimedia route" : "2650/1 · Programming route",
+  specificationCode: route === "multimedia" ? "2650/1" : "2610/1",
   questions: CCEA_GCSE_DIGITAL_TECHNOLOGY_UNIT_1.questions.map(question => ({
     ...question,
     id: `${question.id}-${route}`,
