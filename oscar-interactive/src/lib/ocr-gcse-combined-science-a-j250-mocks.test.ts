@@ -14,7 +14,7 @@ describe("OCR GCSE Combined Science A Gateway J250",()=>{
     for(const paper of OCR_GCSE_COMBINED_SCIENCE_A_J250_MOCKS){
       expect(paper.board).toBe("OCR");
       expect(paper.qualification).toBe("GCSE");
-      expect(paper.subject).toBe("Combined Science");
+      expect(paper.subject).toBe("Combined Science A (Gateway)");
       expect(paper.specificationCode).toBe("J250");
       expect(paper.maximumMarks).toBe(60);
       expect(paper.durationMinutes).toBe(70);
@@ -56,7 +56,7 @@ describe("OCR GCSE Combined Science A Gateway J250",()=>{
   });
 
   it("registers J250 separately from the single-science GCSE mocks",()=>{
-    expect(GCSE_FULL_MOCKS_BY_BOARD.OCR?.["Combined Science"]).toHaveLength(12);
+    expect(GCSE_FULL_MOCKS_BY_BOARD.OCR?.["Combined Science A (Gateway)"]).toHaveLength(12);
     expect(GCSE_FULL_MOCKS_BY_BOARD.OCR?.Biology).toBeDefined();
     expect(GCSE_FULL_MOCKS_BY_BOARD.OCR?.Chemistry).toBeDefined();
     expect(GCSE_FULL_MOCKS_BY_BOARD.OCR?.Physics).toBeDefined();
