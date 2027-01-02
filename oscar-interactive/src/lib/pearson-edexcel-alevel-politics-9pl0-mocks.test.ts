@@ -37,7 +37,7 @@ describe("Pearson Edexcel A-level Politics 9PL0 mocks",()=>{
   });
   it("uses the 12+12+60 assessment structure for USA and Global Paper 3",()=>{
     for(const paper of PEARSON_EDEXCEL_ALEVEL_POLITICS_9PL0_PAPER_3){
-      expect(paper.questions.map(q=>q.marks)).toEqual([12,12,30,30,30]);
+      expect(paper.questions.map(q=>q.marks)).toEqual([12,12,12,30,30,30]);
       expect(paper.optionalQuestionGroups?.map(g=>g.requiredCount)).toEqual([1,2]);
       expect(paper.optionalQuestionGroups?.map(g=>g.questionIds.length)).toEqual([2,3]);
       const groups=paper.optionalQuestionGroups!;
