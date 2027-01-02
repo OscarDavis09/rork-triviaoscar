@@ -33,7 +33,7 @@ describe("Eduqas A-level Sociology A200QS full mocks", () => {
     expect(selectMockBlueprintQuestions(paper,selections)?.reduce((s,q)=>s+q.marks,0)).toBe(120);
   });
 
-  it("matches Component 2's two compulsory 30-mark methods questions", () => {
+  it("matches Component 2's 10-mark synopsis and 50-mark research-design structure", () => {
     const paper=EDUQAS_ALEVEL_SOCIOLOGY_MOCKS[1];
     expect(paper.questions.map(q=>q.marks)).toEqual([10,50]);
     expect(paper.questions.reduce((s,q)=>s+q.marks,0)).toBe(60);
