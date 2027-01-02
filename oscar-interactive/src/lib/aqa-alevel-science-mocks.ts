@@ -1,4 +1,6 @@
 import type { OriginalMockBlueprint, OriginalMockQuestion } from "./exam-simulator-mock-papers";
+import { AQA_ALEVEL_CHEMISTRY_7405_QUESTIONS } from "./aqa-alevel-chemistry-7405";
+import { AQA_ALEVEL_PHYSICS_7408_QUESTIONS } from "./aqa-alevel-physics-7408";
 
 type DraftQuestion = Omit<OriginalMockQuestion, "id" | "title"> & { title: string };
 
@@ -35,6 +37,26 @@ function makePaper(
     })),
   };
 }
+
+function bankMcqs(
+  bank: Array<{ topic: string; question: string; answers: [string, string, string, string]; correctAnswerIndex: number; explanation: string }>,
+  section: string,
+): DraftQuestion[] {
+  return bank.map((question, index) => ({
+    title: `${section} · Multiple choice ${index + 1}`,
+    topic: question.topic,
+    type: "mcq",
+    marks: 1,
+    prompt: question.question,
+    options: question.answers,
+    correctAnswerIndex: question.correctAnswerIndex,
+    guidance: question.explanation,
+  }));
+}
+
+const physicsPaper1Mcqs = bankMcqs(AQA_ALEVEL_PHYSICS_7408_QUESTIONS.slice(0, 25), "Section B");
+const physicsPaper2Mcqs = bankMcqs(AQA_ALEVEL_PHYSICS_7408_QUESTIONS.slice(40, 65), "Section B");
+const chemistryPaper3Mcqs = bankMcqs(AQA_ALEVEL_CHEMISTRY_7405_QUESTIONS.slice(0, 30), "Section C");
 
 const biology = [
   makePaper("Biology", "7402", 1, 91, ["Biological molecules", "Cells", "Exchange", "Genetic information and variation"], [
@@ -73,10 +95,10 @@ const chemistry = [
     { title:"4. Transition metals and analysis", topic:"Transition metals", type:"long", marks:25, prompt:"Explain why transition metals can form coloured compounds, variable oxidation states and complex ions. Describe how ligand substitution can change the colour and shape of a complex, and outline how spectroscopy can be used to analyse a sample.", guidance:"Credit partially filled d orbitals; d-d transitions and absorption of visible wavelengths; variable oxidation states; ligands donating lone pairs to form coordinate bonds; coordination number and geometry; ligand substitution changing splitting/absorbed wavelength; calibration curve/Beer-Lambert relationship and suitable analytical interpretation. Up to 25." },
   ]),
   makePaper("Chemistry", "7405", 3, 90, ["Practical skills", "Analysis", "Synoptic application"], [
-    { title:"1. Quantitative practical methods", topic:"Practical skills", type:"calculation", marks:25, prompt:"Describe how to carry out an acid-base titration to determine the concentration of an unknown solution. Explain how to select an indicator, obtain concordant titres, calculate the mean titre and use the balanced equation to calculate the unknown concentration. Include key uncertainty and safety considerations.", guidance:"Credit pipette and burette rinsing; accurate pipetting; suitable indicator from pH transition range; rough then repeat titrations; concordant titres and mean; mole calculation n=cv; stoichiometric ratio; concentration calculation; reading uncertainty, endpoint judgement, repeats and appropriate PPE. Up to 25." },
+    { title:"1. Quantitative practical methods", topic:"Practical skills", type:"calculation", marks:20, prompt:"Describe how to carry out an acid-base titration to determine the concentration of an unknown solution. Explain how to select an indicator, obtain concordant titres, calculate the mean titre and use the balanced equation to calculate the unknown concentration. Include key uncertainty and safety considerations.", guidance:"Credit pipette and burette rinsing; accurate pipetting; suitable indicator from pH transition range; rough then repeat titrations; concordant titres and mean; mole calculation n=cv; stoichiometric ratio; concentration calculation; reading uncertainty, endpoint judgement, repeats and appropriate PPE. Up to 25." },
     { title:"2. Spectroscopic analysis", topic:"Analysis", type:"long", marks:20, prompt:"A compound has a molecular ion peak, an infrared spectrum and proton NMR data. Explain how each technique contributes to identifying the compound. Discuss what can be inferred from a molecular ion peak, characteristic IR absorptions, chemical shifts, integration and splitting patterns.", guidance:"Credit molecular ion for Mr; IR functional-group absorptions and bond vibrations; NMR chemical environment and shielding; integration for relative proton numbers; splitting from neighbouring non-equivalent protons using n+1 in simple cases; combine evidence and recognise limitations. Up to 20." },
     { title:"3. Practical evaluation", topic:"Practical skills", type:"long", marks:20, prompt:"A student prepares a soluble salt by reacting an insoluble base with an acid, then crystallises the product. Evaluate the method, explaining how to ensure the acid is fully neutralised, how to remove excess solid, and how to obtain dry crystals of good purity.", guidance:"Credit warming acid; add excess insoluble base until no more reacts; filtration to remove excess solid; evaporation to near saturation; cooling for crystallisation; filtration and washing with a little cold distilled water; drying; avoid heating to dryness; safety and yield/purity trade-off. Up to 20." },
-    { title:"4. Synoptic chemical reasoning", topic:"Synoptic application", type:"long", marks:25, prompt:"A manufacturer is choosing between two reaction routes to make an organic product. Evaluate the routes using atom economy, percentage yield, reaction rate, equilibrium position, energy requirements, hazard, waste and cost. Explain why the route with the highest percentage yield may not be the most sustainable or economical.", guidance:"Credit correct atom economy and yield distinction; rate and equilibrium are separate; energy and catalyst costs; hazards and waste treatment; renewable feedstocks and solvent choice; process safety; lifecycle and economic trade-offs; reasoned conclusion based on stated data. Up to 25." },
+    ...chemistryPaper3Mcqs,
   ]),
 ];
 
@@ -85,13 +107,13 @@ const physics = [
     { title:"1. Mechanics and momentum", topic:"Measurements and mechanics", type:"calculation", marks:20, prompt:"A trolley of mass 0.80 kg moving at 1.5 m s−1 collides with a stationary trolley of mass 1.20 kg. They join and move together. Calculate their common velocity, determine the kinetic energy before and after the collision, and explain whether momentum and kinetic energy are conserved. State assumptions.", guidance:"Credit total initial momentum 0.80×1.5; final mass 2.00 kg; common velocity 0.60 m s−1; initial KE 0.90 J; final KE 0.36 J; momentum conserved in isolated system; kinetic energy not conserved in inelastic collision; energy transferred to internal energy/sound/deformation. Up to 20." },
     { title:"2. Waves and superposition", topic:"Waves", type:"long", marks:20, prompt:"Explain the conditions required for two-source interference to produce a stable pattern. Describe how fringe spacing depends on wavelength, source separation and distance to the screen, and explain how a student could use an interference pattern to estimate the wavelength of light.", guidance:"Credit coherent sources with constant phase difference; same frequency; path difference and constructive/destructive conditions; double-slit relation w=λD/s; identify variables and units; measure multiple fringe spacings to reduce uncertainty; control alignment and ambient light. Up to 20." },
     { title:"3. Electric fields and circuits", topic:"Measurements and mechanics", type:"calculation", marks:20, prompt:"Two point charges are separated by a known distance in air. Explain how to calculate the force between them and the electric field strength at a point. Describe the field pattern around a positive point charge and explain how potential difference relates to energy transferred per unit charge.", guidance:"Credit Coulomb's law F=Q1Q2/(4πε0r²); field strength E=F/Q or kQ/r²; radial outward field for positive charge; field-line density indicates strength; V=W/Q; consistent units and vector direction. Up to 20." },
-    { title:"4. Particle physics", topic:"Particles and radiation", type:"long", marks:25, prompt:"Describe the evidence that led to the development of the nuclear model of the atom. Explain the roles of protons, neutrons and electrons, and use conservation laws to analyse a particle interaction in which a neutron changes into a proton, an electron and an electron antineutrino.", guidance:"Credit alpha-scattering observations and small dense positive nucleus; mostly empty space; proton/neutron/electron properties; beta-minus decay equation; conservation of charge, baryon number and lepton number; electron antineutrino; correct particle symbols and reasoning. Up to 25." },
+    ...physicsPaper1Mcqs,
   ]),
   makePaper("Physics", "7408", 2, 85, ["Thermal physics", "Fields", "Nuclear physics"], [
     { title:"1. Thermal physics", topic:"Thermal physics", type:"calculation", marks:20, prompt:"A fixed mass of gas is heated in a sealed rigid container. Explain the change in pressure using the kinetic theory model. Then describe how internal energy is related to the random kinetic and potential energies of molecules, and distinguish temperature from internal energy.", guidance:"Credit higher mean molecular kinetic energy; greater rate of momentum transfer and force on walls; volume constant; pressure rises; internal energy as total microscopic kinetic and potential energy; temperature proportional to mean random kinetic energy for ideal gas; mass and state affect internal energy. Up to 20." },
     { title:"2. Gravitational fields", topic:"Fields", type:"calculation", marks:20, prompt:"A satellite moves in a circular orbit around Earth. Explain why its speed can remain constant while its velocity changes, derive the relationship between orbital speed and radius using gravitational force as the centripetal force, and describe how orbital period varies with orbital radius.", guidance:"Credit centripetal acceleration towards centre; velocity direction changes; GMm/r²=mv²/r; v=√(GM/r); T=2πr/v; T² proportional to r³; distinguish speed and velocity; valid assumptions of circular orbit and central mass. Up to 20." },
     { title:"3. Magnetic fields and induction", topic:"Fields", type:"long", marks:20, prompt:"Explain how an alternating emf is induced when a coil rotates in a uniform magnetic field. Discuss the factors affecting the magnitude of the induced emf and use Faraday's and Lenz's laws to explain the direction of the induced current.", guidance:"Credit changing magnetic flux linkage; rate of change; emf=NΔΦ/Δt; coil turns, area, field strength and angular speed; sinusoidal output for uniform rotation; Lenz's law opposes the change causing it; correct direction reasoning. Up to 20." },
-    { title:"4. Nuclear physics", topic:"Nuclear physics", type:"long", marks:25, prompt:"Compare alpha, beta-minus and gamma radiation in terms of their nature, ionising ability, penetration and deflection in electric or magnetic fields. Explain radioactive decay using the random nature of individual decay and the statistical behaviour of a large sample, and describe how half-life can be determined from experimental data.", guidance:"Credit alpha helium nucleus, beta electron, gamma photon; relative ionisation and penetration; charge/mass and deflection; exponential decay; random individual events but predictable large-sample rate; half-life definition; plot activity/count rate against time with background correction; semi-log or half-value analysis and uncertainty. Up to 25." },
+    ...physicsPaper2Mcqs,
   ]),
   makePaper("Physics", "7408", 3, 80, ["Practical skills", "Data analysis", "Astrophysics option"], [
     { title:"1. Required practical evaluation", topic:"Practical skills", type:"long", marks:20, prompt:"Describe how to investigate the relationship between the extension of a spring and the applied force. Explain how to obtain reliable measurements, identify the limit of proportionality, and evaluate sources of uncertainty and safety risks.", guidance:"Credit clamp stand and spring; measure original length; add known masses incrementally; allow oscillations to stop; measure extension at eye level; repeat and average; plot force against extension; identify departure from straight line; avoid overloading and falling masses; parallax and zero errors. Up to 20." },
