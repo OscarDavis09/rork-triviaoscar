@@ -1,0 +1,73 @@
+# Exam Paper Practice — catalogue coverage and outstanding gaps
+
+Last audited: 2 January 2027  
+Scope: student-facing GCSE and A-level full mock catalogue in `exam-simulator-mock-papers.ts` and `exam-simulator-alevel-catalogue.ts`.
+
+This is an implementation inventory, not a claim that every specification in the UK is already represented. A subject being listed means at least one mock component is registered; it does **not** prove that every topic, tier, optional route, paper, practical assessment or assessment objective is complete. Each subject still needs specification-level content verification.
+
+## GCSE catalogue currently registered
+
+| Board | Registered subjects/specifications |
+|---|---|
+| AQA | Biology, Chemistry, Physics, Mathematics, English Language, English Literature, Business, Economics, Geography, Sociology, Psychology, Computer Science |
+| Pearson Edexcel | Geography A, English Language, English Literature, Mathematics, Business, Biology, Chemistry, Physics |
+| OCR | Business, Economics J205, Mathematics, Computer Science, English Language, English Literature, Biology A/B, Chemistry A/B, Physics A/B, Geography A/B |
+| CCEA | Mathematics, English Language (interim coverage), English Literature, Biology, Chemistry, Physics, Business, Geography |
+| Eduqas | Geography A C111QS, Geography B C112QS, Mathematics, English Language, English Literature, Business, Computer Science, Combined Science |
+| WJEC | Mathematics and Numeracy (Double Award), Geography 3140QS (Made for Wales), Biology, Chemistry, Physics, English Language and Literature, Business |
+
+## A-level catalogue currently registered
+
+| Board | Registered subjects/specifications |
+|---|---|
+| AQA | Mathematics, Psychology, Sociology, Biology, Chemistry, Physics, English Language, English Literature, Business, Economics, Geography |
+| Pearson Edexcel | Economics, Psychology, Mathematics, Biology, Chemistry, Physics, English Language, English Literature, Business, Geography |
+| OCR | Economics, Sociology, Mathematics A H240 and Mathematics B H640, Biology, Chemistry, Physics, English Language, English Literature, Business, Geography |
+| WJEC | Mathematics, Biology, Chemistry, Physics, English Language, English Literature, Business, Sociology |
+| Eduqas | Biology, Chemistry, Physics, English Language, Business, Sociology |
+| CCEA | Mathematics, Physics, Biology, Chemistry, Business, Economics |
+
+## Highest-priority GCSE gaps
+
+These are priorities for additional full-paper coverage, not an exhaustive list of every qualification each board offers.
+
+1. **Combined Science** — AQA Trilogy/Synergy, OCR Gateway/Twenty First Century and Pearson Edexcel Combined Science. Separate Biology/Chemistry/Physics mocks do not replace combined-science papers: combined courses have their own specification mapping, practical coverage and paper structures.
+2. **History and Religious Studies** — absent from the registered GCSE catalogue across all six boards.
+3. **Computer Science and Psychology variants** — OCR and Eduqas Computer Science are registered; Pearson Edexcel and CCEA Computer Science remain gaps, as do additional psychology specifications such as OCR J203 and other boards' relevant specifications.
+4. **WJEC/Eduqas and CCEA breadth** — extend beyond the currently registered core subjects into the relevant Geography/History/RS, languages, humanities and vocationally adjacent GCSE subjects where the board offers them.
+5. **English Language quality** — CCEA English Language is explicitly interim coverage and needs a full specification/assessment audit before it is described as complete.
+
+## Highest-priority A-level gaps
+
+1. **Computer Science** — notably OCR H446, plus other board specifications where offered.
+2. **History, Politics and Religious Studies** — broad, high-demand subjects not represented consistently across the six boards.
+3. **Further Mathematics** — especially Pearson Edexcel and AQA specifications; do not treat ordinary Mathematics as equivalent.
+4. **WJEC Economics and Psychology** — currently absent from the WJEC A-level catalogue.
+5. **Eduqas Geography, Economics and Mathematics** — Eduqas A-level Geography and Economics are important outstanding specifications.
+6. **CCEA English, Geography, History, Psychology and Sociology** — significant subject gaps in the current CCEA A-level catalogue.
+
+## Specification-level audit still required
+
+For every registered specification, check all of the following against the current official specification and assessment materials before calling it complete:
+
+- Every compulsory paper/unit and current assessment series structure.
+- Exact paper/component duration, raw marks, weighting and any scaling.
+- Optional routes and choice rules, including equal-mark alternative bundles.
+- Tier, calculator and formula-sheet rules where applicable.
+- All mandatory topics, sub-topics, practical skills, fieldwork and synoptic content.
+- Command words, question types, source/resource booklet use and authentic section structure.
+- Question-level tariffs, SPaG allocation and exact numerical answer guidance.
+- Whether any component is non-exam assessment, internally marked, externally marked or annually refreshed.
+- Written-response guidance must remain clearly labelled as indicative student guidance unless it is a validated mark scheme; the current simulator does not provide examiner-grade AI marking.
+
+## Important qualification-specific caveats
+
+- **WJEC GCSE Geography 3140QS** is the Qualifications Wales-approved Made for Wales specification (first award 2027) and is not available to centres in England. Its Unit 2 and Unit 4 mocks are original NEA practice, not the annual secure WJEC assessment packs.
+- **Eduqas GCSE Geography A/B** are separate specifications and must remain distinct. Geography A optional themes are implemented as mutually exclusive complete routes.
+- **OCR GCSE Geography A J383 and B J384** are separate specifications; their components must not be conflated.
+- **AQA A-level Geography 7037** has two written papers plus a separately assessed NEA; the NEA is not a third timed written paper.
+- A catalogue entry alone is not evidence that all content is present. The cross-catalogue integrity suite checks structural registration, marks, metadata and MCQ key validity; it cannot establish full semantic/specification fidelity.
+
+## Release standard
+
+Do not mark a specification as complete merely because a build or structural test passes. A release-ready subject needs a reviewed coverage matrix against the current specification, independent verification of numerical answer keys and option routes, and regression tests for the complete paper set. Where the official board changes its specification or assessment materials, the audit must be refreshed before the affected mocks are presented as current.
