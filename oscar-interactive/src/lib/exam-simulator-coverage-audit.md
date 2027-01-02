@@ -1,6 +1,6 @@
 # Exam Paper Practice — catalogue coverage and outstanding gaps
 
-Last audited: 2 January 2027 (updated for GCSE Religious Studies and AQA A-level History and Religious Studies)  
+Last audited: 2 January 2027 (updated for GCSE Religious Studies, AQA Combined Science Synergy and AQA/OCR/Eduqas A-level Computer Science)  
 Scope: student-facing GCSE and A-level full mock catalogue in `exam-simulator-mock-papers.ts` and `exam-simulator-alevel-catalogue.ts`.
 
 This is an implementation inventory, not a claim that every specification in the UK is already represented. A subject being listed means at least one mock component is registered; it does **not** prove that every topic, tier, optional route, paper, practical assessment or assessment objective is complete. Each subject still needs specification-level content verification.
@@ -9,7 +9,7 @@ This is an implementation inventory, not a claim that every specification in the
 
 | Board | Registered subjects/specifications |
 |---|---|
-| AQA | Combined Science: Trilogy 8464 (six papers, Foundation and Higher), History 8145, Religious Studies A 8062, Religious Studies B 8063, Biology, Chemistry, Physics, Mathematics, English Language, English Literature, Business, Economics, Geography, Sociology, Psychology, Computer Science |
+| AQA | Combined Science: Trilogy 8464 and Synergy 8465 (all written papers, Foundation and Higher), History 8145, Religious Studies A 8062, Religious Studies B 8063, Biology, Chemistry, Physics, Mathematics, English Language, English Literature, Business, Economics, Geography, Sociology, Psychology, Computer Science |
 | Pearson Edexcel | Combined Science 1SC0, History 1HI0, Geography A, Religious Studies A 1RA0 and B 1RB0, English Language, English Literature, Mathematics, Business, Biology, Chemistry, Physics |
 | OCR | Combined Science A Gateway J250 (six papers at Foundation and Higher), Combined Science B Twenty First Century J260 (four papers at each tier), Business, Economics J205, History A J410, Mathematics, Computer Science, English Language, English Literature, Biology A/B, Chemistry A/B, Physics A/B, Geography A/B, Religious Studies J625 and J125 Short Course |
 | CCEA | Mathematics, English Language (interim coverage), English Literature, Biology, Chemistry, Physics, Business, Geography, History 4010, Religious Studies 3150 (Units 1 and 3 written exams), Religious Studies 4610 |
@@ -20,18 +20,18 @@ This is an implementation inventory, not a claim that every specification in the
 
 | Board | Registered subjects/specifications |
 |---|---|
-| AQA | Mathematics, Psychology, Sociology, Biology, Chemistry, Physics, English Language, English Literature, Business, Economics, Geography, History 7042 (11 breadth and 19 depth options; Component 3 is NEA), Religious Studies 7062 (both components; five faith options) |
+| AQA | Computer Science 7517, Mathematics, Psychology, Sociology, Biology, Chemistry, Physics, English Language, English Literature, Business, Economics, Geography, History 7042 (11 breadth and 19 depth options; Component 3 is NEA), Religious Studies 7062 (both components; five faith options) |
 | Pearson Edexcel | Economics, Psychology, Mathematics, Biology, Chemistry, Physics, English Language, English Literature, Business, Geography |
 | OCR | Computer Science H446, Economics, Sociology, Mathematics A H240 and Mathematics B H640, Biology, Chemistry, Physics, English Language, English Literature, Business, Geography |
 | WJEC | Mathematics, Biology, Chemistry, Physics, English Language, English Literature, Business, Sociology |
-| Eduqas | Biology, Chemistry, Physics, English Language, Business, Sociology |
+| Eduqas | Computer Science A500QS, Biology, Chemistry, Physics, English Language, Business, Sociology |
 | CCEA | Mathematics, Physics, Biology, Chemistry, Business, Economics |
 
 ## Highest-priority GCSE gaps
 
 These are priorities for additional full-paper coverage, not an exhaustive list of every qualification each board offers.
 
-1. **Combined Science** — AQA Trilogy 8464 is now registered with all six papers at Foundation and Higher tier. Outstanding major gaps: AQA Synergy 8465 and Pearson Edexcel Combined Science. Separate Biology/Chemistry/Physics mocks do not replace combined-science papers: combined courses have their own specification mapping, practical coverage and paper structures.
+1. **Combined Science** — AQA Trilogy 8464, AQA Synergy 8465 and Pearson Edexcel Combined Science 1SC0 are now registered. Both AQA Synergy and Pearson Edexcel 1SC0 include all papers at Foundation and Higher tier. Remaining work is deeper specification-level content and practical verification across every science paper.
 2. **History and Religious Studies** — AQA History 8145, Pearson Edexcel History 1HI0 and OCR History A J410 are registered. Religious Studies is now represented across AQA 8062/8063, Pearson Edexcel 1RA0/1RB0, OCR J625/J125, CCEA 4610, Eduqas C120 Routes A/B and C125 Short Course, and WJEC 3150 Units 1 and 3. Every registered RS specification still needs a topic-level content audit. Pearson Edexcel 1RB0 includes all three Areas of Study and seven religion options; the simulator now explains its two-of-three and different-religion entry rules. WJEC Units 2 and 4 are NEA and must not be represented as timed written papers. History 4010 is registered for CCEA; History remains a gap for Eduqas and WJEC.
 3. **Computer Science and Psychology variants** — OCR and Eduqas Computer Science are registered; Pearson Edexcel and CCEA Computer Science remain gaps, as do additional psychology specifications such as OCR J203 and other boards' relevant specifications.
 4. **WJEC/Eduqas and CCEA breadth** — extend beyond the currently registered core subjects into the relevant Geography/History/RS, languages, humanities and vocationally adjacent GCSE subjects where the board offers them.
