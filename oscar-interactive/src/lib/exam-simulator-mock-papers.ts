@@ -1,4 +1,5 @@
 import { AQA_GCSE_GEOGRAPHY_PAPER_1, AQA_GCSE_GEOGRAPHY_PAPER_2, AQA_GCSE_GEOGRAPHY_PAPER_3 } from "./exam-simulator-geography";
+import { AQA_GCSE_HISTORY_8145_MOCKS } from "./aqa-gcse-history-8145-mocks";
 import { AQA_GCSE_ENGLISH_LITERATURE_MOCKS } from "./aqa-gcse-english-literature-8702-mocks";
 import { PEARSON_EDX_GCSE_MATHS_FULL_MOCKS } from "./pearson-edexcel-gcse-maths";
 import { PEARSON_EDX_GCSE_BUSINESS_FULL_MOCKS } from "./pearson-edexcel-gcse-business";
@@ -734,6 +735,7 @@ export const AQA_GCSE_FULL_MOCKS: Record<string, OriginalMockBlueprint[]> = {
   Sociology: [AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2],
   Psychology: [AQA_GCSE_PSYCHOLOGY_PAPER_1, AQA_GCSE_PSYCHOLOGY_PAPER_2],
   "Computer Science": [AQA_GCSE_COMPUTER_SCIENCE_PAPER_1, AQA_GCSE_COMPUTER_SCIENCE_PAPER_2],
+  History: AQA_GCSE_HISTORY_8145_MOCKS,
 };
 
 export const PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_1: OriginalMockBlueprint = {
