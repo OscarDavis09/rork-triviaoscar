@@ -20,29 +20,37 @@ function question(id:string,title:string,topic:string,marks:number,prompt:string
  return {id,title,topic,marks,prompt,guidance,type:marks<=3?"short":"long",...(spagMarks?{spagMarks}:{})};
 }
 function buildBeliefsPaper(religion:Religion):OriginalMockBlueprint{
- const id=`ocr-gcse-rs-j625-${religion.code}-beliefs`;
- const questionParts:OriginalMockQuestion[]=[];
- religion.beliefs.forEach((belief,index)=>{
-  const qid=`${id}-q${index+1}`;
-  const first=index===0;
-  const last=index===3;
-  questionParts.push(
-   question(qid+"a",`Question ${index+1}(a) · Knowledge`,belief,3,`State one key teaching about ${belief} in ${religion.name}. (3 marks)`,`Award up to 3 marks for accurate, relevant knowledge and clear development. ${religion.sources}`),
-   question(qid+"b",`Question ${index+1}(b) · Understanding`,belief,3,`Describe one way in which ${belief} influences the beliefs or lives of ${religion.name} believers. (3 marks)`,"Award for a clear description with accurate religious detail."),
-   question(qid+"c",`Question ${index+1}(c) · Explanation`,belief,6,`Explain two ways in which ${belief} is understood within ${religion.name}. (6 marks)`,"Explain two distinct teachings or interpretations, using accurate detail and relevant sources of wisdom or authority."),
-   question(qid+"d",`Question ${index+1}(d) · Analysis`,belief,6,`Explain why ${belief} is significant for ${religion.name} individuals and communities. (6 marks)`,"Develop a clear chain of reasoning about significance for beliefs, identity, worship or daily life. Consider differing views where relevant."),
-   question(qid+"e",`Question ${index+1}(e) · Discuss`,belief,last?12:15,`“${belief} is the most important aspect of ${religion.name} belief.” Discuss this statement. ( ${last?12:15} marks)`,`Develop a balanced response with accurate knowledge, relevant sources of wisdom and authority, and reasoned evaluation. Consider alternative views and reach a supported conclusion.${!last?" The first extended response carries the component's 3 SPaG marks.":""}`,!last?3:undefined)
-  );
+ const id=\`ocr-gcse-rs-j625-\${religion.code}-beliefs\`;
+ const focuses=[religion.beliefs[0],religion.practices[0]];
+ const tariffs=[[3,3,6,6,15],[3,3,6,6,12]];
+ const questions:OriginalMockQuestion[]=[];
+ focuses.forEach((focus,index)=>{
+  const qid=\`\${id}-q\${index+1}\`;
+  const marks=tariffs[index];
+  const prompts=[
+   \`State one key teaching about \${focus} in \${religion.name}. (\${marks[0]} marks)\`,
+   \`Describe one way in which \${focus} influences the beliefs or lives of \${religion.name} believers. (\${marks[1]} marks)\`,
+   \`Explain two ways in which \${focus} is understood within \${religion.name}. (\${marks[2]} marks)\`,
+   \`Explain why \${focus} is significant for \${religion.name} individuals and communities. (\${marks[3]} marks)\`,
+   \`“\${focus} is the most important aspect of \${religion.name} belief and practice.” Discuss this statement. (\${marks[4]} marks)\`
+  ];
+  const guidance=[
+   "Award accurate, relevant knowledge and a clear statement.",
+   "Award a clear description with accurate religious detail.",
+   "Explain two distinct teachings or interpretations, using accurate detail and relevant sources of wisdom or authority.",
+   "Develop a clear chain of reasoning about significance for belief, identity, worship or daily life. Consider differing views where relevant.",
+   \`Develop a balanced response with accurate knowledge, relevant sources of wisdom and authority, and reasoned evaluation. Consider alternative views and reach a supported conclusion.\${index===0?" The first extended response carries the component's 3 SPaG marks.":""}\`
+  ];
+  for(let part=0;part<5;part++){
+   questions.push(question(\`\${qid}-\${String.fromCharCode(97+part)}\`,\`Question \${index+1}(\${String.fromCharCode(97+part)}) · \${["Knowledge","Understanding","Explanation","Analysis","Discuss"][part]}\`,focus,marks[part],prompts[part],guidance[part],part===4&&index===0?3:undefined));
+  }
  });
- // The OCR paper is two five-part questions, each with its own topic focus. The two sets are
- // balanced to the published 63-mark tariff: 33 marks for Q1 and 30 for Q2.
- const questions=questionParts;
  return {
-  id,title:`Religious Studies · ${religion.name}: Beliefs and teachings & Practices`,qualification:"GCSE",board:"OCR",subject:"Religious Studies",specificationCode:`J625/${religion.code}`,specificationReferenceUrl:REF,paperNumber:Number(religion.code),tier:"Not applicable",durationMinutes:60,maximumMarks:63,calculatorAllowed:false,
+  id,title:\`Religious Studies · \${religion.name}: Beliefs and teachings & Practices\`,qualification:"GCSE",board:"OCR",subject:"Religious Studies",specificationCode:\`J625/\${religion.code}\`,specificationReferenceUrl:REF,paperNumber:Number(religion.code),tier:"Not applicable",durationMinutes:60,maximumMarks:63,calculatorAllowed:false,
   topics:[...religion.beliefs,...religion.practices],
-  questionTypes:["Component Group 1 · 1 hour · 63 marks · 25% of GCSE","Two compulsory five-part questions covering beliefs and teachings and practices","OCR command structure: short AO1 recall, AO1 description, AO1/AO2 explanation and a 15-mark extended Discuss response","3 SPaG marks are included in the first extended response","The five-part questions are represented as separate answer fields to support realistic timed practice"],
+  questionTypes:["Component Group 1 · 1 hour · 63 marks · 25% of GCSE","Two compulsory five-part questions: one beliefs and teachings focus and one practices focus","OCR command structure: 3-mark AO1 recall, 3-mark AO1 description, 6-mark AO1 explanation, 6-mark AO1 explanation and 15/12-mark extended Discuss response","3 SPaG marks are included in the first extended response","The five-part structure is represented as ten separate answer fields for realistic practice"],
   sourceMaterial:[{title:religion.name+" · Sources of wisdom and authority",text:religion.sources}],
-  questions:questions.map((q,index)=>index===19?{...q,marks:12}:q)
+  questions
  };
 }
 function buildThemesPaper(religion:Religion):OriginalMockBlueprint{
