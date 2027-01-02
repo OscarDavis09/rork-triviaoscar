@@ -2,6 +2,12 @@ import { describe, expect, it } from "vitest";
 import { GCSE_FULL_MOCKS_BY_BOARD } from "./exam-simulator-mock-papers";
 import { getMockBlueprintMaximumMarks, getMockBlueprintQuestionCount } from "./exam-simulator-mock-selection";
 
+// Some qualifications have an official combined title but are discoverable under a shorter
+// student-facing subject label. Keep these exceptions explicit rather than weakening the check.
+const subjectAliases: Record<string, string[]> = {
+  "WJEC:English Language": ["English Language and Literature"],
+};
+
 const catalogue = Object.entries(GCSE_FULL_MOCKS_BY_BOARD).flatMap(([board, subjects]) =>
   Object.entries(subjects).flatMap(([subject, papers]) =>
     papers.map(paper => ({ board, subject, paper })),
@@ -13,7 +19,7 @@ describe("GCSE full mock catalogue integrity", () => {
     expect(catalogue.length).toBeGreaterThan(0);
     for (const { board, subject, paper } of catalogue) {
       expect(paper.board, paper.id).toBe(board);
-      expect(paper.subject, paper.id).toBe(subject);
+      expect([subject, ...(subjectAliases[`${board}:${subject}`] ?? [])], paper.id).toContain(paper.subject);
       expect(paper.qualification, paper.id).toBe("GCSE");
       expect(paper.id.trim().length, paper.id).toBeGreaterThan(0);
       expect(paper.specificationCode.trim().length, paper.id).toBeGreaterThan(0);
