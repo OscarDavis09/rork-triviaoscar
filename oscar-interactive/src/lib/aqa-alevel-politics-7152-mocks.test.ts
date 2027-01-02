@@ -28,6 +28,9 @@ describe("AQA A-level Politics 7152 mocks",()=>{
       expect(paper.questions[3].title).toContain("Extract");
       expect(paper.optionalQuestionGroups?.[0].requiredCount).toBe(1);
       expect(paper.sourceMaterial).toHaveLength(2);
+      const thinker=paper.title.includes("Liberalism extract")?"John Stuart Mill":paper.title.includes("Conservatism extract")?"Edmund Burke":"Karl Marx";
+      expect(paper.sourceMaterial?.[0].title).toContain(thinker);
+      expect(paper.sourceMaterial?.every(source=>source.text.includes("not a direct quotation"))).toBe(true);
       const group=paper.optionalQuestionGroups![0];
       const selected=selectMockBlueprintQuestions(paper,{[group.id]:[group.questionIds[0]]});
       expect(selected?.reduce((sum,q)=>sum+q.marks,0)).toBe(77);
