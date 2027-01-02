@@ -1,7 +1,7 @@
 import type { OriginalMockBlueprint, OriginalMockQuestion } from "./exam-simulator-mock-papers";
 
 const reference="https://ccea.org.uk/downloads/docs/Specifications/GCSE/GCSE%20Mathematics%20%282017%29/GCSE%20Mathematics%20%282017%29-specification-standard.pdf";
-function q(id:string,title:string,topic:string,marks:number,prompt:string,guidance:string,type:"short"|"long"|"calculation"="calculation"):OriginalMockQuestion {
+function q(id:string,title:string,topic:string,marks:number,prompt:string,guidance:string,type:"short"|"long"|"calculation"="long"):OriginalMockQuestion {
   return {id,title,topic,marks,prompt,guidance,type};
 }
 
@@ -59,7 +59,7 @@ const m4:OriginalMockBlueprint={
  questionTypes:["Structured multi-step questions","Algebraic modelling","Proof and justification","Advanced geometry and statistics"],
  questions:[
  q("ccea-m4-q1","1 · Algebraic fractions and indices","Algebra",10,"(a) Simplify (6x²y)/(9xy³). (b) Solve 3/(x−1)=2. (c) Expand and simplify (2x−3)(x+4)−(x−2)².","(a) 2x/(3y²) (3). (b) 3=2x−2, x=5/2 (3). (c) 2x²+5x−12−(x²−4x+4)=x²+9x−16 (4)."),
- q("ccea-m4-q2","2 · Functions and iteration","Algebra",12,"The function f(x)=√(3x+1). (a) Find f(5). (b) Find f⁻¹(x). (c) Use the iteration xₙ₊₁=√(20−xₙ), starting with x₀=4, to calculate x₁, x₂ and x₃ to 3 decimal places.","(a) 4 (2). (b) y=√(3x+1), y²=3x+1, x=(y²−1)/3; f⁻¹(x)=(x²−1)/3 (5). (c) x1=4.000, x2=4.000, x3=4.000 (5)."),
+ q("ccea-m4-q2","2 · Functions and iteration","Algebra",12,"The function f(x)=√(3x+1). (a) Find f(5). (b) Find f⁻¹(x). (c) Use the iteration xₙ₊₁=√(20−xₙ), starting with x₀=4, to calculate x₁, x₂ and x₃ to 3 decimal places.","(a) 4 (2). (b) y=√(3x+1), y²=3x+1, x=(y²−1)/3; f⁻¹(x)=(x²−1)/3 (5). (c) x1=2.828, x2=4.144, x3=3.982 (5)."),
  q("ccea-m4-q3","3 · Algebraic modelling","Algebra",12,"A rectangular field has perimeter 64 m. Its length is 4 m greater than twice its width. (a) Form an equation in w. (b) Find the dimensions. (c) Calculate the area.","(a) 2(2w+4)+2w=64 (4). (b) 6w+8=64, w=56/6=9⅓ m; length 22⅔ m (5). (c) 211 5/9 m² (3)."),
  q("ccea-m4-q4","4 · Exponential growth and decay","Number",12,"A car is bought for £24 000 and depreciates by 18% each year. (a) Write a formula for its value after n years. (b) Calculate its value after 4 years. (c) Find the first whole number of years after which its value is below £10 000.","(a) V=24000(0.82)^n (3). (b) £10,860. (accept £10,859.9) (4). (c) n=4 gives above £10,000; n=5 gives £8,905, so 5 years (5)."),
  q("ccea-m4-q5","5 · Trigonometry in three dimensions","Geometry and measures",14,"A cuboid measures 8 cm by 6 cm by 5 cm. (a) Calculate the length of its space diagonal. (b) Calculate the angle between the space diagonal and the base of the cuboid. (c) Calculate the angle between the space diagonal and the 8 cm edge.","(a) √(8²+6²+5²)=√125=5√5≈11.18 cm (5). (b) Base diagonal 10; tan θ=5/10, θ=26.6° (5). (c) cos θ=8/√125, θ=44.2° (4)."),
