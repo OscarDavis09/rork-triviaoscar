@@ -71,7 +71,7 @@ describe("AQA GCSE History 8145 full mock papers", () => {
   it("preserves the AQA question sequence, source skills and extended-response tariffs", () => {
     expect(paper1.questions.some(question => question.marks === 12 && question.prompt.includes("How far do you agree?"))).toBe(true);
     expect(paper1.questions.some(question => question.marks === 20 && question.spagMarks === 4)).toBe(true);
-    expect(paper2.questions.some(question => question.marks === 8 && question.prompt.includes("How useful is this source?"))).toBe(true);
+    expect(paper2.questions.some(question => question.marks === 8 && question.prompt.includes("How useful is this source for an enquiry"))).toBe(true);
     expect(paper2.questions.some(question => question.marks === 20 && question.spagMarks === 4)).toBe(true);
     expect(paper2.questions.some(question => question.prompt.includes("2027 – The Spanish Armada") && question.prompt.includes("2028 – Kenilworth Castle"))).toBe(true);
     expect(paper2.questions.some(question => question.prompt.includes("2027 – The Battle of Hastings") && question.prompt.includes("2028 – The White Tower"))).toBe(true);
