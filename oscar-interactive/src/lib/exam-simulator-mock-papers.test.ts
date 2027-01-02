@@ -293,7 +293,7 @@ describe("AQA GCSE Psychology 8182 original mock papers", () => {
 describe("AQA GCSE full mock catalogue", () => {
   it("registers every original full mock exactly once", () => {
     const papers = Object.values(AQA_GCSE_FULL_MOCKS).flat();
-    expect(papers).toHaveLength(43);
+    expect(papers).toHaveLength(51);
     expect(new Set(papers.map(paper => paper.id)).size).toBe(papers.length);
     expect(papers.every(paper => paper.board === "AQA" && paper.qualification === "GCSE")).toBe(true);
     expect(papers.every(paper => getMockBlueprintMaximumMarks(paper) === paper.maximumMarks)).toBe(true);
@@ -303,6 +303,9 @@ describe("AQA GCSE full mock catalogue", () => {
       if (subject === "Combined Science") {
         expect(papers.map(paper => paper.paperNumber)).toEqual([1,1,2,2,1,1,2,2,1,1,2,2]);
         expect(papers.map(paper => paper.tier)).toEqual(["Foundation","Higher","Foundation","Higher","Foundation","Higher","Foundation","Higher","Foundation","Higher","Foundation","Higher"]);
+      } else if (subject === "Combined Science: Synergy") {
+        expect(papers.map(paper => paper.paperNumber)).toEqual([1,2,3,4,1,2,3,4]);
+        expect(papers.map(paper => paper.tier)).toEqual(["Foundation","Foundation","Foundation","Foundation","Higher","Higher","Higher","Higher"]);
       } else if (subject === "Religious Studies A") {
         expect(papers.map(paper => paper.paperNumber)).toEqual([1, 2, 2]);
         expect(papers.map(paper => paper.id)).toEqual([
