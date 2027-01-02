@@ -20,6 +20,16 @@ describe("CCEA GCE History 2019",()=>{
       expect(new Set(ids).size).toBe(ids.length);
     }
   });
+  it("provides substantial option-specific constructed sources and interpretations",()=>{
+    for(const paper of [...CCEA_ALEVEL_HISTORY_2019_AS1_MOCKS,...CCEA_ALEVEL_HISTORY_2019_A22_MOCKS]){
+      expect(paper.sourceMaterial?.length).toBeGreaterThanOrEqual(3);
+      for(const source of paper.sourceMaterial??[]){
+        expect(source.text).toContain("Original constructed");
+        expect(source.text).toContain(paper.topics[0]);
+        expect(source.text.split(/\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(75);
+      }
+    }
+  });
   it("matches AS 1's 10-mark short response, 20-mark source and 30-mark interpretations structure",()=>{
     for(const paper of CCEA_ALEVEL_HISTORY_2019_AS1_MOCKS){
       expect(paper.durationMinutes).toBe(90);
@@ -57,10 +67,13 @@ describe("CCEA GCE History 2019",()=>{
       expect(paper.durationMinutes).toBe(150);
       expect(paper.maximumMarks).toBe(80);
       expect(paper.questions.map(q=>q.marks)).toEqual([15,20,25,20,20]);
+      expect(paper.questions[0].prompt).toContain("How valuable is Source 1");
+      expect(paper.questions[1].prompt).toContain("Source 1 and Source 2");
+      expect(paper.questions[1].prompt).toContain("How far do the sources support the view");
       expect(paper.optionalQuestionGroups?.[0].requiredCount).toBe(1);
-      expect(paper.sourceMaterial).toHaveLength(5);
-      expect(paper.sourceMaterial?.slice(0,3).every(s=>s.text.includes("not an authentic historical document"))).toBe(true);
-      expect(paper.sourceMaterial?.slice(3).every(s=>s.text.includes("not a quotation from a published historian"))).toBe(true);
+      expect(paper.sourceMaterial).toHaveLength(4);
+      expect(paper.sourceMaterial?.slice(0,2).every(s=>s.text.includes("not an authentic historical document"))).toBe(true);
+      expect(paper.sourceMaterial?.slice(2).every(s=>s.text.includes("not a quotation from a published historian"))).toBe(true);
     }
   });
   it("records the AS/A2 weightings and registers CCEA History",()=>{
