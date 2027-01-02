@@ -15,14 +15,14 @@ describe("Eduqas A-level Physics A420QS full mock components",()=>{
   const p=EDUQAS_ALEVEL_PHYSICS_FULL_MOCKS[0];
   expect(p.questions.reduce((sum,q)=>sum+q.marks,0)).toBe(100);
   expect(p.questions.find(q=>q.id==="eduqas-phy-c1-comprehension")?.marks).toBe(20);
-  expect(p.sourceMaterial?.[0].text).toContain("Regenerative braking");
+  expect(p.sourceMaterial?.[0].text).toContain("traction motors as generators");
   expect(getMockBlueprintQuestionCount(p)).toBe(8);
  });
  it("covers Electricity and the Universe in the compulsory Component 2 paper",()=>{
   const p=EDUQAS_ALEVEL_PHYSICS_FULL_MOCKS[1];
   expect(p.questions).toHaveLength(6);
   expect(p.questions.reduce((sum,q)=>sum+q.marks,0)).toBe(100);
-  for(const topic of ["Conduction of electricity","D.C. circuits","Capacitance","Solids under stress","Gravitational fields","Astrophysics"]){
+  for(const topic of ["Conduction of electricity","D.C. circuits","Capacitance","Solids under stress","Electrostatic and gravitational fields","Using radiation to investigate stars","Orbits and the wider Universe"]){
    expect(p.topics).toContain(topic);
   }
  });
