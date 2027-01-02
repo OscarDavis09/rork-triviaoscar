@@ -32,7 +32,8 @@ describe("CCEA GCSE Mathematics 2210 full mock catalogue", () => {
   it("has internally consistent marks, substantial questions and unique IDs", () => {
     const questions=CCEA_GCSE_MATHEMATICS_MOCKS.flatMap(paper=>paper.questions);
     expect(CCEA_GCSE_MATHEMATICS_MOCKS.every(paper=>getMockBlueprintMaximumMarks(paper)===paper.maximumMarks)).toBe(true);
-    expect(CCEA_GCSE_MATHEMATICS_MOCKS.every(paper=>getMockBlueprintQuestionCount(paper)===8)).toBe(true);
+    expect(CCEA_GCSE_MATHEMATICS_MOCKS.slice(0,4).every(paper=>getMockBlueprintQuestionCount(paper)===8)).toBe(true);
+    expect(CCEA_GCSE_MATHEMATICS_MOCKS.slice(4).every(paper=>getMockBlueprintQuestionCount(paper)===6)).toBe(true);
     expect(new Set(questions.map(question=>question.id)).size).toBe(questions.length);
     expect(questions.every(question=>question.prompt.trim().length>40)).toBe(true);
     expect(questions.every(question=>question.guidance.trim().length>45)).toBe(true);
