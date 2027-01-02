@@ -46,11 +46,12 @@ describe("Pearson Edexcel A-level Psychology 9PS0 full mocks", () => {
     expect(selectMockBlueprintQuestions(paper,{[group?.id??""]:mixed})).toBeNull();
   });
 
-  it("matches Paper 3's 24 + 24 + 32 section tariffs", () => {
+  it("matches Paper 3's research methods, review of studies and issues/debates tariffs", () => {
     const paper=PEARSON_ALEVEL_PSYCHOLOGY_FULL_MOCKS[2];
-    expect(paper.questions.slice(0,4).reduce((s,q)=>s+q.marks,0)).toBe(24);
-    expect(paper.questions.slice(4,8).reduce((s,q)=>s+q.marks,0)).toBe(24);
-    expect(paper.questions.slice(8).map(q=>q.marks)).toEqual([12,20]);
+    expect(paper.questions.map(q=>q.marks)).toEqual([16,8,8,16,12,20]);
+    expect(paper.questions.slice(0,2).reduce((s,q)=>s+q.marks,0)).toBe(24);
+    expect(paper.questions.slice(2,4).reduce((s,q)=>s+q.marks,0)).toBe(24);
+    expect(paper.questions.slice(4).reduce((s,q)=>s+q.marks,0)).toBe(32);
     expect(paper.questions.reduce((s,q)=>s+q.marks,0)).toBe(80);
   });
 
