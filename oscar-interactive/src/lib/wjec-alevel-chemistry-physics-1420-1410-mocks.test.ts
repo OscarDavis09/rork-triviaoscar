@@ -38,6 +38,15 @@ describe("WJEC A-level Chemistry 1410QS and Physics 1420QS full mock units", () 
     expect(unit4.questions[4].prompt).toContain("Choose ONE option");
   });
 
+  it("checks selected spectroscopy, titration and mechanics results", () => {
+    const chemistryUnit4 = WJEC_ALEVEL_CHEMISTRY_PHYSICS_UNITS.find(unit => unit.subject === "Chemistry" && unit.paperNumber === 4)!;
+    expect(chemistryUnit4.questions[3].guidance).toContain("methyl ethanoate");
+    const chemistryAnalysis = WJEC_ALEVEL_CHEMISTRY_PHYSICS_UNITS.find(unit => unit.subject === "Chemistry" && unit.paperNumber === 5 && unit.maximumMarks === 30 && unit.durationMinutes === 60)!;
+    expect(chemistryAnalysis.questions[0].guidance).toContain("46.0 g mol⁻¹");
+    const physicsUnit1 = WJEC_ALEVEL_CHEMISTRY_PHYSICS_UNITS.find(unit => unit.subject === "Physics" && unit.paperNumber === 1)!;
+    expect(physicsUnit1.questions[1].guidance).toContain("9.0 m s⁻¹");
+  });
+
   it("includes substantive prompts, guidance and unique question IDs", () => {
     const questions = WJEC_ALEVEL_CHEMISTRY_PHYSICS_UNITS.flatMap(unit => unit.questions);
     expect(questions).toHaveLength(38);
