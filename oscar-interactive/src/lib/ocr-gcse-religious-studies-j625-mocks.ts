@@ -82,15 +82,15 @@ const shortCourseThemes=[
  {code:"C",name:"Dialogue between religious and non-religious beliefs and attitudes",focus:"dialogue between religious and non-religious beliefs"}
 ];
 function shortCourseReligionQuestions(religion:Religion,route:string):OriginalMockQuestion[]{
- const id=\`ocr-gcse-rs-j125-\${route}-\${religion.code}\`;
+ const id=`ocr-gcse-rs-j125-${route}-${religion.code}`;
  const topic=religion.beliefs[0];
  const marks=[3,3,6,6,15];
  const prompts=[
-  \`State one key teaching about \${topic} in \${religion.name}. (3 marks)\`,
-  \`Describe one way in which \${topic} influences \${religion.name} believers. (3 marks)\`,
-  \`Explain two ways in which \${topic} is understood in \${religion.name}. (6 marks)\`,
-  \`Explain why \${topic} is important for \${religion.name} individuals and communities. (6 marks)\`,
-  \`“\${topic} is the most important aspect of \${religion.name} belief.” Discuss. (15 marks)\`
+  `State one key teaching about ${topic} in ${religion.name}. (3 marks)`,
+  `Describe one way in which ${topic} influences ${religion.name} believers. (3 marks)`,
+  `Explain two ways in which ${topic} is understood in ${religion.name}. (6 marks)`,
+  `Explain why ${topic} is important for ${religion.name} individuals and communities. (6 marks)`,
+  `“${topic} is the most important aspect of ${religion.name} belief.” Discuss. (15 marks)`
  ];
  const guidance=[
   "Award accurate religious knowledge.",
@@ -99,7 +99,7 @@ function shortCourseReligionQuestions(religion:Religion,route:string):OriginalMo
   "Develop a clear explanation of significance for belief, identity, worship or daily life.",
   "Develop a balanced argument, use relevant sources of wisdom and authority, consider alternatives and reach a justified conclusion. This is one of the two extended responses carrying the short course's 6 SPaG marks."
  ];
- return marks.map((mark,part)=>question(\`\${id}-\${String.fromCharCode(97+part)}\`,\`Section A · \${religion.name} · Part \${String.fromCharCode(97+part)}\`,topic,mark,prompts[part],guidance[part],part===4?3:undefined));
+ return marks.map((mark,part)=>question(`${id}-${String.fromCharCode(97+part)}`,`Section A · ${religion.name} · Part ${String.fromCharCode(97+part)}`,topic,mark,prompts[part],guidance[part],part===4?3:undefined));
 }
 const shortCourseRoutes:[string,string,OriginalMockQuestion[]][]=[];
 for(let a=0;a<shortCourseReligions.length;a++)for(let b=a+1;b<shortCourseReligions.length;b++){
