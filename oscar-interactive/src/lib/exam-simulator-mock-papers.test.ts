@@ -1,5 +1,6 @@
 import { getMockBlueprintMaximumMarks, getMockBlueprintQuestionCount } from "./exam-simulator-mock-selection";
 import { describe, expect, it } from "vitest";
+import { filterMockBlueprintsForTier } from "./exam-simulator-tier-filter";
 import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2, AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2, AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2, AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2, AQA_GCSE_PSYCHOLOGY_PAPER_1, AQA_GCSE_PSYCHOLOGY_PAPER_2, AQA_GCSE_COMPUTER_SCIENCE_PAPER_1, AQA_GCSE_COMPUTER_SCIENCE_PAPER_2, AQA_GCSE_FULL_MOCKS, PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_1, PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_2, PEARSON_EDX_GCSE_FULL_MOCKS, GCSE_FULL_MOCKS_BY_BOARD } from "./exam-simulator-mock-papers";
 
 describe("AQA GCSE Biology Paper 1 original mock blueprint", () => {
@@ -806,5 +807,22 @@ describe("full mock catalogue integrity", () => {
         }
       }
     }
+  });
+});
+
+
+describe("AQA GCSE tiered full-mock availability", () => {
+  it("does not expose mixed-difficulty AQA blueprints as Foundation or Higher papers", () => {
+    const tieredAqaPapers = [
+      AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2,
+      AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2,
+      AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2,
+      AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2,
+      AQA_GCSE_MATHEMATICS_PAPER_3,
+    ];
+    expect(tieredAqaPapers).toHaveLength(9);
+    expect(tieredAqaPapers.every(paper => paper.tier === "Not applicable")).toBe(true);
+    expect(filterMockBlueprintsForTier(tieredAqaPapers, { requiresTier: true, selectedTier: "Foundation" })).toEqual([]);
+    expect(filterMockBlueprintsForTier(tieredAqaPapers, { requiresTier: true, selectedTier: "Higher" })).toEqual([]);
   });
 });
