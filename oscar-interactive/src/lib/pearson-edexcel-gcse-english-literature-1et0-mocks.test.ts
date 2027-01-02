@@ -47,6 +47,7 @@ describe("Pearson Edexcel GCSE English Literature 1ET0 full mock papers",()=>{
   expect(p2.questions.filter(q=>q.topic==="Nineteenth-century novel")).toHaveLength(7);
   expect(p2.questions.filter(q=>q.topic==="Anthology poetry comparison")).toHaveLength(4);
   expect(["Relationships","Conflict","Time and Place","Belonging"].every(cluster=>p2.questions.some(q=>q.title.includes(cluster)))).toBe(true);
+  for(const poem of ["My Last Duchess","Exposure","London","The Émigrée"]) expect(p2.questions.some(q=>q.prompt.includes(poem))).toBe(true);
  });
  it("provides two original unseen poems and is transparent about set-text extracts",()=>{
   const [p1,p2]=PEARSON_EDX_GCSE_ENGLISH_LITERATURE_FULL_MOCKS;
