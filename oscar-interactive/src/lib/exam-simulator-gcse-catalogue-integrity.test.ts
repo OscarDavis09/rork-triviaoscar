@@ -55,6 +55,7 @@ describe("GCSE full mock catalogue integrity", () => {
         if (question.type !== "mcq") continue;
         expect(question.options?.length, question.id).toBe(4);
         expect(question.options?.every(option => option.trim().length > 0), question.id).toBe(true);
+        expect(new Set(question.options).size, question.id).toBe(4);
         expect(Number.isInteger(question.correctAnswerIndex), question.id).toBe(true);
         expect(question.correctAnswerIndex, question.id).toBeGreaterThanOrEqual(0);
         expect(question.correctAnswerIndex, question.id).toBeLessThan(4);
