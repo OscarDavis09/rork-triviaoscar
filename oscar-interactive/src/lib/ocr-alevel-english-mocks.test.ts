@@ -65,6 +65,9 @@ describe("OCR A-level English Language H470 and English Literature H472 full moc
     expect(historical?.text).toContain("not an authentic archival document");
     expect(language2.sourceMaterial?.[0].text).toContain("Broad IPA transcription");
     const literature2 = OCR_ALEVEL_ENGLISH_FULL_MOCKS.find(paper => paper.specificationCode === "H472" && paper.paperNumber === 2)!;
+    expect(literature2.sourceMaterial).toHaveLength(5);
+    expect(literature2.sourceMaterial?.map(source => source.title).join(" ")).toContain("The Immigrant Experience");
+    expect(literature2.questions[0].prompt).toContain("corresponding to the topic you have studied");
     expect(literature2.sourceMaterial?.[0].text).toContain("independently written for examination practice");
   });
 
