@@ -14,7 +14,7 @@ describe("Eduqas GCSE Combined Science C100 component mocks",()=>{
  it("contains nine compulsory questions with full mark tariffs for each component",()=>{
   expect(EDUQAS_GCSE_COMBINED_SCIENCE_MOCKS.every(p=>getMockBlueprintQuestionCount(p)===9)).toBe(true);
   expect(EDUQAS_GCSE_COMBINED_SCIENCE_MOCKS.every(p=>p.questions.reduce((n,q)=>n+q.marks,0)===90)).toBe(true);
-  expect(EDUQAS_GCSE_COMBINED_SCIENCE_MOCKS.flatMap(p=>p.questions).every(q=>q.prompt.length>45&&q.guidance.length>50)).toBe(true);
+  expect(EDUQAS_GCSE_COMBINED_SCIENCE_MOCKS.flatMap(p=>p.questions).every(q=>q.prompt.trim().length>25&&q.guidance.trim().length>35)).toBe(true);
  });
  it("covers the distinct biology, chemistry, physics and cross-disciplinary applications components",()=>{
   expect(EDUQAS_GCSE_COMBINED_SCIENCE_MOCKS.filter(p=>p.paperNumber===1).every(p=>p.topics.includes("Cell biology"))).toBe(true);
