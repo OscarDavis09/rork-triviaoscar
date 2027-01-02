@@ -51,6 +51,13 @@ describe("A-level full mock catalogue integrity and availability", () => {
     expect(physics.map(paper => paper.durationMinutes)).toEqual([105, 105, 60, 60, 120, 120, 60, 60]);
   });
 
+  it("exposes all three updated AQA A-level Psychology 7182 papers", () => {
+    const psychology = ALEVEL_FULL_MOCKS_BY_BOARD.AQA?.Psychology ?? [];
+    expect(psychology).toHaveLength(3);
+    expect(psychology.map(paper => paper.maximumMarks)).toEqual([96, 96, 96]);
+    expect(psychology.map(paper => paper.durationMinutes)).toEqual([120, 120, 120]);
+  });
+
   it("has no empty advertised board-subject collections or incorrect board mappings", () => {
     for (const [board, subjects] of Object.entries(ALEVEL_FULL_MOCKS_BY_BOARD)) {
       expect(Object.keys(subjects).length, board).toBeGreaterThan(0);
