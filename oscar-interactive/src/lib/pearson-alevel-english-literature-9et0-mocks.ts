@@ -105,7 +105,7 @@ const p3Groups=[
 const paper3=paper("pearson-alevel-english-literature-9et0-paper-3","Paper 3 · Poetry",3,135,60,
  ["Post-2000 specified poetry","Poetry from a specified pre- or post-1900 period","Poetic form and language","Comparative poetry","Literary and historical contexts"],
  [...p3SectionA,...p3SectionB],
- [{title:"Section A · Original unseen contemporary poem",text:"The Map Room
+ [{title:"Section A · Original unseen contemporary poem",text:`The Map Room
 
 I keep the town folded in a drawer,
 a paper coast, a street that ends in rain.
@@ -122,7 +122,7 @@ it leaves the voices, weather, change behind.
 Yet when I trace the route with careful hands,
 the missing streets return inside my mind.
 
-This is an original practice poem, written for this mock examination. Candidates should compare it with one named poem from their studied Poems of the Decade anthology."}],
+This is an original practice poem, written for this mock examination. Candidates should compare it with one named poem from their studied Poems of the Decade anthology.`}],
  p3Groups
 );
 
