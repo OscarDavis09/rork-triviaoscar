@@ -13,7 +13,7 @@ describe("CCEA GCSE English Language 5030 interim specification mocks", () => {
     expect(CCEA_GCSE_ENGLISH_LANGUAGE_INTERIM_MOCKS.every(paper=>getMockBlueprintMaximumMarks(paper)===120)).toBe(true);
   });
 
-  it("matches the five-task Unit 1 structure and 87-mark writing task", () => {
+  it("matches the five-task Unit 1 structure and 57-mark writing task", () => {
     const unit1=CCEA_GCSE_ENGLISH_LANGUAGE_INTERIM_MOCKS[0];
     expect(unit1.paperNumber).toBe(1);
     expect(unit1.questions.map(question=>question.marks)).toEqual([57,21,12,20,10]);
