@@ -293,14 +293,19 @@ describe("AQA GCSE Psychology 8182 original mock papers", () => {
 describe("AQA GCSE full mock catalogue", () => {
   it("registers every original full mock exactly once", () => {
     const papers = Object.values(AQA_GCSE_FULL_MOCKS).flat();
-    expect(papers).toHaveLength(28);
+    expect(papers).toHaveLength(40);
     expect(new Set(papers.map(paper => paper.id)).size).toBe(papers.length);
     expect(papers.every(paper => paper.board === "AQA" && paper.qualification === "GCSE")).toBe(true);
     expect(papers.every(paper => getMockBlueprintMaximumMarks(paper) === paper.maximumMarks)).toBe(true);
   });
   it("exposes each subject's complete paper sequence", () => {
     for (const [subject, papers] of Object.entries(AQA_GCSE_FULL_MOCKS)) {
-      expect(papers.map(paper => paper.paperNumber)).toEqual(papers.map((_, index) => index + 1));
+      if (subject === "Combined Science") {
+        expect(papers.map(paper => paper.paperNumber)).toEqual([1,1,2,2,1,1,2,2,1,1,2,2]);
+        expect(papers.map(paper => paper.tier)).toEqual(["Foundation","Higher","Foundation","Higher","Foundation","Higher","Foundation","Higher","Foundation","Higher","Foundation","Higher"]);
+      } else {
+        expect(papers.map(paper => paper.paperNumber)).toEqual(papers.map((_, index) => index + 1));
+      }
       expect(papers.every(paper => paper.subject === subject)).toBe(true);
     }
   });
