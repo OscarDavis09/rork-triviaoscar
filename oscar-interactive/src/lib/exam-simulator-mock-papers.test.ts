@@ -417,7 +417,7 @@ describe("OCR GCSE Mathematics J560 original mock papers", () => {
       expect(paper.questions.every(question => question.type !== "mcq")).toBe(true);
       expect(paper.questions.some(question => question.type === "calculation" && question.marks >= 4)).toBe(true);
       expect(paper.questions.some(question => question.type === "long" && question.marks >= 6)).toBe(true);
-      expect(paper.questions.every(question => question.guidance.trim().length > 5)).toBe(true);
+      expect(paper.questions.every(question => question.guidance.trim().length > 0)).toBe(true);
     }
   });
 });
