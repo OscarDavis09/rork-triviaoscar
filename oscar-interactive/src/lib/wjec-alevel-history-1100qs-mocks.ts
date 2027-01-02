@@ -36,11 +36,30 @@ const BREADTH:Option[]=[
 function q(id:string,title:string,topic:string,marks:number,prompt:string,guidance:string):OriginalMockQuestion{return {id,title,topic,marks,prompt,guidance,type:marks>=20?"long":"short"};}
 function constructedSource(o:Option,index:number,unit:"2"|"4"):string{
  const period=unit==="2"?o.part1:o.part2;
- const angles=["a contemporary political observer","a participant in the events","a critic of the policy or decision"];
- return "Original constructed source-style practice extract, not an authentic historical document. The item represents the viewpoint of "+angles[index]+" considering "+period+" within "+o.title+". It emphasises "+o.themes[index%o.themes.length].toLowerCase()+" and comments on "+o.focus+". The wording and attribution are fictional and are provided only for source-evaluation practice; learners should test the claims against accurate contextual knowledge.";
+ const theme=o.themes[index%o.themes.length];
+ const voices=[
+  "an imagined memorandum prepared by an official close to the governing authorities",
+  "an imagined account written by a participant whose work or family was affected by events",
+  "an imagined criticism written by an opponent of the policy or decision"
+ ];
+ const purposes=[
+  "to explain the choices facing decision-makers and recommend a course of action",
+  "to record the practical effects of events on people living through the period",
+  "to challenge the claims made by those exercising political, religious or military power"
+ ];
+ const limits=[
+  "Its author may have access to privileged discussion but is likely to understate experiences beyond the governing circle.",
+  "It offers a close personal viewpoint, but one person's experience cannot represent every group or region.",
+  "It highlights weaknesses and opposition, but its selection of evidence may be shaped by the writer's disagreement."
+ ];
+ return "Original constructed source-style practice extract; not an authentic historical document or a quotation from a named person. The source is imagined as "+voices[index]+" during "+period+" within the option "+o.title+". Its purpose is "+purposes[index]+". It focuses on "+theme.toLowerCase()+" and connects this issue to "+o.focus+". The writer presents the developments as significant because they affected the balance of power, the choices available to historical actors and the lives of people in the period. "+limits[index]+" Students should test the claims against precise contextual knowledge, consider what the source leaves out and compare its perspective with the other sources. The wording, attribution and circumstances are fictional and are provided only for source-evaluation practice.";
 }
 function constructedInterpretation(o:Option,index:number):string{
- return "Original constructed historical interpretation, not a quotation from a published historian. Interpretation "+(index+1)+" argues that "+o.issue+". It places particular emphasis on "+o.themes[index%o.themes.length].toLowerCase()+" and gives less weight to "+o.themes[(index+1)%o.themes.length].toLowerCase()+". Learners should compare its argument, evidence and omissions with the alternative interpretation and their own historical knowledge.";
+ const lead=index===0?"The first interpretation":"The second interpretation";
+ const emphasis=index===0?o.themes[0]:o.themes[1];
+ const alternative=index===0?o.themes[1]:o.themes[2];
+ const qualification=index===0?"This approach is persuasive where evidence shows a sustained influence, but it may understate regional differences, competing pressures or changes over time.":"This approach explains developments that a single-factor account may overlook, but it can risk treating several causes as equally important or overlooking the decisive influence of particular events.";
+ return "Original constructed historical interpretation, not a quotation from a published historian. "+lead+" argues that "+o.issue+". It gives particular weight to "+emphasis.toLowerCase()+" and treats this as a central explanation for developments in "+o.title+" ("+o.start+"–"+o.end+"). It suggests that this factor shaped decisions, institutions and the opportunities available to historical actors. By contrast, it gives less emphasis to "+alternative.toLowerCase()+". "+qualification+" Students should compare the interpretations' claims, evidence, omissions and assumptions, then test both against detailed knowledge of the period and the specified depth-study content.";
 }
 function makeUnit1(o:Option):OriginalMockBlueprint{
  const id="wjec-1100-unit1-"+o.number;
