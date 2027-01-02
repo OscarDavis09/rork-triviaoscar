@@ -71,6 +71,11 @@ describe("OCR A-level Geography H481 full mock papers", () => {
     expect(guidance("ocr-alevel-geo-p1-q2b-ii")).toContain("2.45 cm");
     expect(guidance("ocr-alevel-geo-p1-q3b-i")).toContain("5.0 knots");
     expect(guidance("ocr-alevel-geo-p1-q3b-ii")).toContain("2.83 knots");
+    expect(guidance("ocr-alevel-geo-p3-climate-q1")).toContain("420 ppm");
+    expect(guidance("ocr-alevel-geo-p3-disease-q1")).toContain("220 cases");
+    expect(guidance("ocr-alevel-geo-p3-oceans-q1")).toContain("42%");
+    expect(guidance("ocr-alevel-geo-p3-food-q1")).toContain("2,900 kcal");
+    expect(guidance("ocr-alevel-geo-p3-hazards-q1")).toContain("$3.2 billion");
     const ids = all.map(q => q.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const paper of OCR_ALEVEL_GEOGRAPHY_FULL_MOCKS) {
