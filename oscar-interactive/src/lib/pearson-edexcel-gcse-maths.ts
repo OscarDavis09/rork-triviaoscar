@@ -138,7 +138,7 @@ const h1: Item[] = [
   calc("Algebra",4,"Solve simultaneously: 2x + y = 11 and x − y = 1.","Add equations: 3x=12, x=4, y=3."),
   short("Number",4,"A length is given as 8.4 cm to the nearest 0.1 cm. Write the error interval.","8.35 ≤ length < 8.45 cm."),
   calc("Statistics",4,"The lower quartile is 18 and the upper quartile is 43. Find the interquartile range.","43 − 18 = 25."),
-  long("Geometry and measures",5,"A right-angled triangle has opposite side 7 cm and hypotenuse 12 cm for angle θ. Calculate θ to one decimal place.","sin θ=7/12; θ≈35.7°."),
+  long("Geometry and measures",5,"A right-angled triangle has shorter sides 7 cm and 24 cm. Find the hypotenuse, then write the exact values of sin θ, cos θ and tan θ where θ is opposite the 7 cm side.","Hypotenuse 25 cm by Pythagoras; sin θ=7/25, cos θ=24/25, tan θ=7/24."),
   calc("Probability",5,"Events A and B are independent. P(A)=0.4 and P(B)=0.7. Find P(A and B) and P(A or B).","Intersection 0.28; union 0.4+0.7−0.28=0.82."),
   long("Algebra",5,"A quadratic sequence begins 5, 12, 23, 38. Find an expression for the nth term.","Second difference 4, so coefficient of n² is 2; expression 2n²+n+2."),
   calc("Geometry and measures",5,"A vector a=(3,−2) and b=(−1,4). Find 2a−b.","2a=(6,−4); subtract b gives (7,−8)."),
@@ -146,7 +146,7 @@ const h1: Item[] = [
   calc("Measures",6,"A car accelerates uniformly from 8 m/s to 20 m/s in 4 seconds. Calculate its acceleration.","(20−8)/4 = 3 m/s²."),
   long("Geometry and measures",6,"Describe the effect of a reflection in y=x on the coordinates of a point (a,b). Apply it to (−3,5).","Coordinates swap: (a,b) maps to (b,a); image is (5,−3)."),
   calc("Algebra",6,"Given f(x)=2x−3 and g(x)=x², calculate gf(2).","f(2)=1; g(1)=1."),
-  long("Algebra",5,"Use one iteration of xₙ₊₁=√(10−xₙ) starting with x₀=2. Give x₁ to 3 decimal places.","√8 ≈ 2.828.")
+  long("Algebra",5,"Use the iteration xₙ₊₁=(xₙ+6)/2 starting with x₀=2. Calculate x₁ and x₂, then describe what happens to the values.","x₁=4 and x₂=5; the values move towards the fixed point 6.")
 ];
 
 const h2: Item[] = [
