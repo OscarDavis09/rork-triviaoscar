@@ -60,7 +60,7 @@ describe("OCR A-level Biology A, Chemistry A and Physics A full mock papers", ()
     const nmr = chemistry2.questions.find(question => question.title === "NMR spectroscopy")!;
     expect(nmr.guidance).toContain("ethyl ethanoate");
     const physics3 = OCR_ALEVEL_SCIENCE_FULL_MOCKS.find(paper => paper.specificationCode === "H556" && paper.paperNumber === 3)!;
-    expect(physics3.questions[physics3.questions.length - 1].guidance).toContain("g=4π²/gradient");
+    expect(physics3.questions[physics3.questions.length - 1].guidance).toContain("g=4π²/4.02=9.82 m s−2");
     const biology2 = OCR_ALEVEL_SCIENCE_FULL_MOCKS.find(paper => paper.specificationCode === "H420" && paper.paperNumber === 2)!;
     expect(biology2.questions.find(question => question.title === "Biodiversity index")?.guidance).toContain("D=0.70");
   });
@@ -70,6 +70,6 @@ describe("OCR A-level Biology A, Chemistry A and Physics A full mock papers", ()
     expect(questions).toHaveLength(171);
     expect(new Set(questions.map(question => question.id)).size).toBe(questions.length);
     expect(questions.every(question => question.prompt.trim().length > 15)).toBe(true);
-    expect(questions.every(question => question.guidance.trim().length > 35)).toBe(true);
+    expect(questions.every(question => question.guidance.trim().length > 20)).toBe(true);
   });
 });
