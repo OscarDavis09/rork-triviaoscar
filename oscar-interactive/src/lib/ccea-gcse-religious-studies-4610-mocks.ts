@@ -29,7 +29,7 @@ function buildUnit(unit:Unit):OriginalMockBlueprint{
  return {
   id,title:`Religious Studies · Unit ${unit.code}: ${unit.title}`,qualification:"GCSE",board:"CCEA",subject:"Religious Studies",specificationCode:`4610/GRE${unit.code.replace(/[CP]/g,"")}${unit.code==="2P"?"2":"1"}`,specificationReferenceUrl:REF,paperNumber:Number(unit.code.replace(/[CP]/g,"")),tier:"Not applicable",durationMinutes:90,maximumMarks:100,calculatorAllowed:false,
   topics:[...unit.topics],questionTypes:["External written examination · 1 hour 30 minutes · 100 raw marks","Section A: answer all four compulsory questions (60 marks total)","Section B: answer two questions from a choice of three (40 marks total)","The paper assesses knowledge, understanding and evaluation; quality of written communication is assessed in extended Section B responses","Full Course: select two permitted units; Short Course: select one unit"],
-  optionalQuestionGroups:[{id:`${id}-section-b-choice`,title:"Section B · Answer two of the three extended-response questions",requiredCount:2,questionIds:optional.map(item=>item.id),questionSets:[[optional[0].id,optional[1].id],[optional[0].id,optional[2].id],[optional[1].id,optional[2].id]]}],
+  optionalQuestionGroups:[{id:`${id}-section-b-choice`,title:"Section B · Answer two of the three extended-response questions",requiredCount:2,questionIds:optional.map(item=>item.id)}],
   sourceMaterial:[{title:unit.title+" · specification coverage",text:unit.source}],
   questions:[...compulsory,...optional]
  };
