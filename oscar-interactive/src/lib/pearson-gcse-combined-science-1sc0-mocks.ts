@@ -71,10 +71,10 @@ const topics:Record<string,string[]> = {
 };
 const paperDetails:Record<string,{subject:"Biology"|"Chemistry"|"Physics";paper:number;title:string;corePracticals:string[]}> = {
  bio1:{subject:"Biology",paper:1,title:"Biology 1",corePracticals:["Microscopy and magnification","Osmosis in potato tissue","Enzyme activity and pH"]},
- bio2:{subject:"Biology",paper:2,title:"Biology 2",corePracticals:["Photosynthesis and light intensity","Respiration in living organisms","Ecology fieldwork using quadrats and belt transects"]},
- chem1:{subject:"Chemistry",paper:3,title:"Chemistry 1",corePracticals:["Chromatography of inks","pH change during neutralisation","Preparation of pure hydrated copper sulfate crystals","Electrolysis of copper sulfate"]},
- chem2:{subject:"Chemistry",paper:4,title:"Chemistry 2",corePracticals:["Rates of reaction: gas production and colour change"]},
- phys1:{subject:"Physics",paper:5,title:"Physics 1",corePracticals:["Force, mass and acceleration","Wave speed, frequency and wavelength","Refraction in glass blocks"]},
+ bio2:{subject:"Biology",paper:4,title:"Biology 2",corePracticals:["Photosynthesis and light intensity","Respiration in living organisms","Ecology fieldwork using quadrats and belt transects"]},
+ chem1:{subject:"Chemistry",paper:2,title:"Chemistry 1",corePracticals:["Chromatography of inks","pH change during neutralisation","Preparation of pure hydrated copper sulfate crystals","Electrolysis of copper sulfate"]},
+ chem2:{subject:"Chemistry",paper:5,title:"Chemistry 2",corePracticals:["Rates of reaction: gas production and colour change"]},
+ phys1:{subject:"Physics",paper:3,title:"Physics 1",corePracticals:["Force, mass and acceleration","Wave speed, frequency and wavelength","Refraction in glass blocks"]},
  phys2:{subject:"Physics",paper:6,title:"Physics 2",corePracticals:["Current, potential difference and resistance","Density of solids and liquids","Specific heat capacity of water and melting ice","Extension and work done for a spring"]},
 };
 
