@@ -16,6 +16,7 @@ import { PEARSON_EDEXCEL_GCSE_HISTORY_1HI0_MOCKS } from "./pearson-edexcel-gcse-
 import { PEARSON_EDEXCEL_GCSE_RELIGIOUS_STUDIES_A_1RA0_MOCKS } from "./pearson-edexcel-gcse-religious-studies-a-1ra0-mocks";
 import { PEARSON_EDEXCEL_GCSE_RELIGIOUS_STUDIES_B_1RB0_MOCKS } from "./pearson-edexcel-gcse-religious-studies-b-1rb0-mocks";
 import { PEARSON_GCSE_COMPUTER_SCIENCE_1CP2_MOCKS } from "./pearson-gcse-computer-science-1cp2-mocks";
+import { PEARSON_GCSE_PSYCHOLOGY_1PS0_MOCKS } from "./pearson-gcse-psychology-1ps0-mocks";
 import { PEARSON_EDX_GCSE_GEOGRAPHY_A_MOCKS } from "./pearson-edexcel-gcse-geography-a-1ga0-mocks";
 import { PEARSON_EDX_GCSE_ENGLISH_LITERATURE_FULL_MOCKS } from "./pearson-edexcel-gcse-english-literature-1et0-mocks";
 import { OCR_GCSE_HISTORY_A_J410_MOCKS } from "./ocr-gcse-history-a-j410-mocks";
@@ -819,6 +820,7 @@ export const PEARSON_EDX_GCSE_FULL_MOCKS: Record<string, OriginalMockBlueprint[]
   "Religious Studies A": PEARSON_EDEXCEL_GCSE_RELIGIOUS_STUDIES_A_1RA0_MOCKS,
   "Religious Studies B": PEARSON_EDEXCEL_GCSE_RELIGIOUS_STUDIES_B_1RB0_MOCKS,
   "Computer Science": PEARSON_GCSE_COMPUTER_SCIENCE_1CP2_MOCKS,
+  Psychology: PEARSON_GCSE_PSYCHOLOGY_1PS0_MOCKS,
 };
 
 export const GCSE_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalMockBlueprint[]>> = {
