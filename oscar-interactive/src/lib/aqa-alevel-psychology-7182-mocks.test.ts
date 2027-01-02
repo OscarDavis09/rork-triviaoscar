@@ -38,23 +38,22 @@ describe("AQA A-level Psychology 7182 updated specification mocks", () => {
   });
 
   it("pins the intended correct answer for every Psychology multiple-choice item", () => {
-    const expected: Record<string,number> = {
-      "aqa-psych-p1-a-mcq":1,
-      "aqa-psych-p1-b-mcq":2,
-      "aqa-psych-p1-c-mcq":1,
-      "aqa-psych-p1-d-mcq":1,
-      "aqa-psych-p2-a-mcq":0,
-      "aqa-psych-p2-b-mcq":1,
-      "aqa-psych-p2-c1-mcq":3,
-      "aqa-psych-p2-c2-mcq":1,
-      "aqa-psych-p3-a-mcq":2,
+    const expected: Record<string,string> = {
+      "aqa-psych-p1-a-mcq":"Normative social influence",
+      "aqa-psych-p1-b-mcq":"Visuo-spatial sketchpad",
+      "aqa-psych-p1-c-mcq":"A child uses a caregiver as a safe point from which to explore",
+      "aqa-psych-p1-d-mcq":"Cognitive",
+      "aqa-psych-p2-a-mcq":"Behaviourist",
+      "aqa-psych-p2-b-mcq":"Sympathetic branch",
+      "aqa-psych-p2-c1-mcq":"Ratio",
+      "aqa-psych-p2-c2-mcq":"Spearman's rho",
+      "aqa-psych-p3-a-mcq":"Interactionist approach",
     };
     const questions=AQA_ALEVEL_PSYCHOLOGY_FULL_MOCKS.flatMap(paper=>paper.questions);
-    for(const [id,index] of Object.entries(expected)){
+    for(const [id,answer] of Object.entries(expected)){
       const question=questions.find(item=>item.id===id);
       expect(question, id).toBeDefined();
-      expect(question?.correctAnswerIndex, id).toBe(index);
-      expect(question?.options?.[index], id).toBeTruthy();
+      expect(question?.options?.[question.correctAnswerIndex ?? -1], id).toBe(answer);
     }
     expect(questions.filter(question=>question.type==="mcq")).toHaveLength(Object.keys(expected).length);
   });
