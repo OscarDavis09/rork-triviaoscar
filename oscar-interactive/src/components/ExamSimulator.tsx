@@ -15,10 +15,11 @@ type Question = { id: string; title: string; prompt: string; marks: number; spag
 type Paper = { id: string; level: Level; board: Board; subject: Subject; tier: string; title: string; duration: number; questions: Question[]; format?: "board-bank-mcq" | "general-sampler" | "full-mock"; paperNumber?: number; specificationCode?: string; topics?: string[]; questionTypes?: string[]; calculatorAllowed?: boolean; sourceMaterial?: { title: string; text: string }[] };
 
 const BOARDS: Board[] = ["AQA", "Pearson Edexcel", "OCR", "WJEC", "Eduqas", "CCEA"];
-const SUBJECTS: Subject[] = ["Mathematics", "Combined Science", "English Language", "English Literature", "Biology", "Chemistry", "Physics", "Business", "Economics", "Geography", "History", "Computer Science", "Psychology", "Sociology", "Religious Studies"];
+const SUBJECTS: Subject[] = ["Mathematics", "Combined Science", "English Language", "English Literature", "Biology", "Chemistry", "Physics", "Business", "Economics", "Geography", "History", "Computer Science", "Psychology", "Sociology", "Religious Studies", "Religious Studies A"];
 const GCSE_TIER_SUBJECTS: Subject[] = ["Mathematics", "Biology", "Chemistry", "Physics", "Combined Science"];
 function usesGcseTier(subject: Subject) { return GCSE_TIER_SUBJECTS.includes(subject); }
 const QUESTION_SETS: Record<Subject, { gcse: Question[]; alevel: Question[] }> = {
+  "Religious Studies A": { gcse: [], alevel: [] },
   Mathematics: {
     gcse: [
       { id:"m1", title:"Algebraic reasoning", prompt:"Solve the equation 3(2x − 5) = 4x + 7. Show each stage of your working.", marks:4, guidance:"Expand the brackets, collect the x terms, isolate x and show a valid sequence of steps.", keywords:["expand","collect","x = 11"], type:"calculation" },
