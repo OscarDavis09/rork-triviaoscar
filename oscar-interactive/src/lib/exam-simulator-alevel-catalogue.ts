@@ -26,6 +26,7 @@ import { OCR_B_ALEVEL_MATHEMATICS_H640_FULL_MOCKS } from "./ocr-alevel-maths-h64
 import { OCR_ALEVEL_SCIENCE_FULL_MOCKS } from "./ocr-alevel-science-mocks";
 import { OCR_ALEVEL_ENGLISH_FULL_MOCKS } from "./ocr-alevel-english-mocks";
 import { OCR_ALEVEL_BUSINESS_FULL_MOCKS } from "./ocr-alevel-business-h431-mocks";
+import { OCR_ALEVEL_ECONOMICS_FULL_MOCKS } from "./ocr-alevel-economics-h460-mocks";
 import { WJEC_ALEVEL_MATHEMATICS_FULL_MOCKS } from "./wjec-alevel-maths-1300qs-mocks";
 import { WJEC_ALEVEL_BUSINESS_MOCKS } from "./wjec-alevel-business-mocks";
 import { WJEC_ALEVEL_BIOLOGY_FULL_MOCK_UNITS } from "./wjec-alevel-biology-1400qs-mocks";
@@ -64,6 +65,7 @@ export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalM
     Business: PEARSON_ALEVEL_BUSINESS_FULL_MOCKS,
   },
   OCR: {
+    Economics: OCR_ALEVEL_ECONOMICS_FULL_MOCKS,
     Sociology: OCR_ALEVEL_SOCIOLOGY_FULL_MOCKS,
     Mathematics: [...OCR_ALEVEL_MATHEMATICS_H240_FULL_MOCKS, ...OCR_B_ALEVEL_MATHEMATICS_H640_FULL_MOCKS],
     Biology: OCR_ALEVEL_SCIENCE_FULL_MOCKS.filter(paper => paper.subject === "Biology"),
