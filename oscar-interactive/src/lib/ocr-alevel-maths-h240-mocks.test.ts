@@ -27,6 +27,11 @@ describe("OCR A-level Mathematics A H240 full mock papers", () => {
     expect(statistics.sourceMaterial?.[0].text).toContain("original illustrative values");
   });
 
+  it("checks the exact binomial significance result in the statistics paper", () => {
+    expect(OCR_ALEVEL_MATHEMATICS_H240_FULL_MOCKS[1].questions[9].guidance).toContain("0.0245");
+    expect(OCR_ALEVEL_MATHEMATICS_H240_FULL_MOCKS[1].questions[9].guidance).toContain("reject H0");
+  });
+
   it("checks selected exact results and has unique substantive questions", () => {
     const questions = OCR_ALEVEL_MATHEMATICS_H240_FULL_MOCKS.flatMap(paper => paper.questions);
     expect(questions).toHaveLength(30);
