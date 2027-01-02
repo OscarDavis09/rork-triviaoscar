@@ -227,7 +227,7 @@ describe("A-level full mock catalogue integrity and availability", () => {
         expect(new Set(question.options).size, question.id).toBe(expectedOptionCount);
         expect(Number.isInteger(question.correctAnswerIndex), question.id).toBe(true);
         expect(question.correctAnswerIndex, question.id).toBeGreaterThanOrEqual(0);
-        expect(question.correctAnswerIndex, question.id).toBeLessThan(4);
+        expect(question.correctAnswerIndex, question.id).toBeLessThan(question.options?.length ?? 0);
       }
     }
   });
