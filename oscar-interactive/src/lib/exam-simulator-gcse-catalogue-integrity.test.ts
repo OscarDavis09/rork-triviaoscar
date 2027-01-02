@@ -29,6 +29,14 @@ describe("GCSE full mock catalogue integrity", () => {
     }
   });
 
+  it("exposes all three CCEA GCSE Geography 3910 units", () => {
+    const geography = GCSE_FULL_MOCKS_BY_BOARD.CCEA?.Geography ?? [];
+    expect(geography).toHaveLength(3);
+    expect(geography.map(paper => paper.specificationCode)).toEqual(["3910", "3910", "3910"]);
+    expect(geography.map(paper => paper.maximumMarks)).toEqual([100, 100, 40]);
+    expect(geography.map(paper => paper.durationMinutes)).toEqual([90, 90, 60]);
+  });
+
   it("exposes all three Pearson Edexcel GCSE Geography A 1GA0 papers with 2026 timings", () => {
     const geography = GCSE_FULL_MOCKS_BY_BOARD["Pearson Edexcel"]?.Geography ?? [];
     expect(geography).toHaveLength(3);
