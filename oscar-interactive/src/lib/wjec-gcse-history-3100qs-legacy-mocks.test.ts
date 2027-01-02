@@ -23,7 +23,7 @@ describe("WJEC GCSE History legacy 3100QS mocks",()=>{
       expect(paper.sourceMaterial).toHaveLength(4);
       for(const source of paper.sourceMaterial??[]){
         expect(source.text).toContain("Constructed");
-        expect(source.text.split(/\\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(65);
+        expect(source.text.split(/\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(65);
         expect(source.text).toContain("Original");
       }
     }
@@ -33,7 +33,7 @@ describe("WJEC GCSE History legacy 3100QS mocks",()=>{
       expect(paper.sourceMaterial).toBeDefined();
       for(const source of (paper.sourceMaterial??[]).slice(0,4)){
         expect(source.text).toContain("Constructed");
-        expect(source.text.split(/\\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(65);
+        expect(source.text.split(/\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(65);
         expect(source.text).toContain("Original");
       }
     }
