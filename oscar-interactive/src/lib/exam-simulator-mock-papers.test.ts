@@ -198,7 +198,7 @@ describe("AQA GCSE Economics 8136 original mock papers", () => {
   it("pins the correct answer text for all 20 economics multiple-choice questions", () => {
     const expected = [
       ["Land","The next best alternative given up","A rise in the price of a substitute","A rightward shift in supply","£400","Firms face pressure to keep prices and quality competitive","Factory noise affecting nearby residents","Workers can become more skilled at a particular task","£1,800","It rises"],
-      ["Output adjusted for changes in prices","A sustained rise in the general price level","A person without a job who is actively seeking and available for work","Increasing government spending","The return on saving increases","It falls","Imports of goods exceed exports","Investment in education and training","Value Added Tax","A more progressive tax system"],
+      ["Output adjusted for changes in prices","A sustained rise in the general price level","A person without a job who is actively seeking and available for work","Increasing government spending","Increase the return on saving","It falls","Imports of goods exceed exports","Investment in education and training","Value Added Tax","A more progressive tax system"],
     ];
     for (const [index, paper] of [AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2].entries()) {
       const mcqs = paper.questions.filter(question => question.type === "mcq");
