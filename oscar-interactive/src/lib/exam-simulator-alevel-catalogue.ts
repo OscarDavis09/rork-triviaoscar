@@ -8,7 +8,7 @@ import { AQA_ALEVEL_ENGLISH_FULL_MOCKS } from "./aqa-alevel-english-mocks";
 import { AQA_ALEVEL_BUSINESS_FULL_MOCKS } from "./aqa-alevel-business-7132-mocks";
 import { AQA_ALEVEL_GEOGRAPHY_FULL_MOCKS } from "./aqa-alevel-geography-7037-mocks";
 import { AQA_ALEVEL_HISTORY_FULL_MOCKS } from "./aqa-alevel-history-7042-mocks";
-import { AQA_ALEVEL_COMPUTER_SCIENCE_7517_MOCKS } from "./aqa-alevel-computer-science-7517-mocks";
+import { AQA_ALEVEL_RELIGIOUS_STUDIES_FULL_MOCKS } from "./aqa-alevel-religious-studies-7062-mocks";
 import { CCEA_ALEVEL_BUSINESS_MOCKS } from "./ccea-alevel-business-studies-3210-mocks";
 import { CCEA_ALEVEL_BIOLOGY_MOCKS } from "./ccea-alevel-biology-mocks";
 import { CCEA_ALEVEL_CHEMISTRY_MOCKS } from "./ccea-alevel-chemistry-mocks";
@@ -45,13 +45,11 @@ import { EDUQAS_ALEVEL_BIOLOGY_FULL_MOCKS } from "./eduqas-alevel-biology-a400qs
 import { EDUQAS_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS } from "./eduqas-alevel-english-language-a700qs-mocks";
 import { EDUQAS_ALEVEL_BUSINESS_FULL_MOCKS } from "./eduqas-alevel-business-a510-mocks";
 import { EDUQAS_ALEVEL_SOCIOLOGY_MOCKS } from "./eduqas-alevel-sociology-a200qs-mocks";
-import { EDUQAS_ALEVEL_COMPUTER_SCIENCE_A500QS_MOCKS } from "./eduqas-alevel-computer-science-a500qs-mocks";
 
 /** Single source of truth for A-level full-mock availability in Exam Paper Practice. */
 export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalMockBlueprint[]>> = {
   AQA: {
     Mathematics: AQA_ALEVEL_MATHEMATICS_FULL_MOCKS,
-    "Computer Science": AQA_ALEVEL_COMPUTER_SCIENCE_7517_MOCKS,
     Psychology: AQA_ALEVEL_PSYCHOLOGY_FULL_MOCKS,
     Sociology: AQA_ALEVEL_SOCIOLOGY_FULL_MOCKS,
     Biology: AQA_ALEVEL_SCIENCE_FULL_MOCKS.filter(paper => paper.subject === "Biology"),
@@ -63,6 +61,7 @@ export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalM
     Economics: AQA_ALEVEL_ECONOMICS_FULL_MOCKS,
     Geography: AQA_ALEVEL_GEOGRAPHY_FULL_MOCKS,
     History: AQA_ALEVEL_HISTORY_FULL_MOCKS,
+    "Religious Studies": AQA_ALEVEL_RELIGIOUS_STUDIES_FULL_MOCKS,
   },
   "Pearson Edexcel": {
     Economics: PEARSON_ALEVEL_ECONOMICS_FULL_MOCKS,
@@ -99,7 +98,6 @@ export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalM
     Sociology: WJEC_ALEVEL_SOCIOLOGY_MOCKS,
   },
   Eduqas: {
-    "Computer Science": EDUQAS_ALEVEL_COMPUTER_SCIENCE_A500QS_MOCKS,
     Biology: EDUQAS_ALEVEL_BIOLOGY_FULL_MOCKS,
     Chemistry: EDUQAS_ALEVEL_CHEMISTRY_FULL_MOCKS,
     Physics: EDUQAS_ALEVEL_PHYSICS_FULL_MOCKS,
