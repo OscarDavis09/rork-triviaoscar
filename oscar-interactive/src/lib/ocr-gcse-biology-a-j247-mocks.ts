@@ -56,4 +56,10 @@ export const OCR_GCSE_BIOLOGY_A_MOCKS:OriginalMockBlueprint[]=[
  q("ocr-bio-j247-02-q17","17 · Climate change and ecosystems","B6 Global challenges",11,"Explain how increasing atmospheric carbon dioxide can affect global climate and ecosystems. Include the greenhouse effect and one likely biological consequence.","Carbon dioxide is a greenhouse gas (2); absorbs outgoing infrared radiation (2); increased concentration enhances warming (2); changes temperature/rainfall patterns (2); alters habitats/distribution/breeding/food availability (2); one linked consequence such as coral bleaching or range shift (1)."),
  q("ocr-bio-j247-02-q18","18 · Extended response: ecosystems and human impact","B4 Community level systems",6,"A new road is planned through a woodland. Explain how the development could affect biodiversity and ecosystem processes, and evaluate actions that could reduce its impact. Include habitat fragmentation, food webs and conservation.","Level 3 (5–6): integrated explanation of habitat loss/fragmentation, population isolation, edge effects, food-web disruption and at least two evaluated mitigation measures such as wildlife corridors, timing works, habitat restoration and monitoring. Level 2 (3–4): accurate effects and some mitigation with limited evaluation. Level 1 (1–2): isolated statements. 0: no relevant content. Original indicative rubric, not an OCR mark scheme.")
  ])
+
+OCR_GCSE_BIOLOGY_A_MOCKS.push(
+ paper("ocr-gcse-biology-a-j247-paper-4-higher","Biology A · Paper 4 · Higher Tier","04",4,"Higher",["B4 Community level systems","B5 Genes, inheritance and selection","B6 Global challenges","B7 Practical skills","Synoptic B1–B3"],
+ OCR_GCSE_BIOLOGY_A_MOCKS[2].questions.map((item,i)=>({...item,id:item.id.replace("02","04"),title:item.title.replace(/^\\d+/,(i+1).toString()),prompt:item.prompt+" Higher-tier response: support your explanation with linked biological mechanisms and use precise scientific terminology.",guidance:item.guidance+" For full credit, apply the principle to the context and explain the causal links."}))
+ )
+);
 ];
