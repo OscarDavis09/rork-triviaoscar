@@ -188,7 +188,7 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
 
         <section id="projects" className="scroll-mt-6 pb-16" aria-labelledby="projects-heading">
           <div className="border-t border-[#E4E1D8] pt-10">
-            <h2 id="projects-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">{homeText(content, "projectsHeading", "Study Hub")}</h2>
+            <h2 id="projects-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">Study Hub</h2>
             <p className="mt-1.5 text-[#5C5F66]">
               Choose how you want to learn: prepare for exams or enjoy a quick learning game.
             </p>
@@ -239,7 +239,7 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
             <a href="/about" className="transition hover:text-[#17181C]">About</a>
             <a href="/about#feedback" className="transition hover:text-[#17181C]">Feedback</a>
             <a href="/about#contact" className="transition hover:text-[#17181C]">Contact us</a>
-            <a href="#projects" className="inline-flex items-center gap-1.5 transition hover:text-[#17181C]">{homeText(content, "footerBack", "Back to the Study Hub")}<ArrowRight className="h-4 w-4" /></a>
+            <a href="#projects" className="inline-flex items-center gap-1.5 transition hover:text-[#17181C]">Back to the Study Hub<ArrowRight className="h-4 w-4" /></a>
           </nav>
         </div>
       </footer>
