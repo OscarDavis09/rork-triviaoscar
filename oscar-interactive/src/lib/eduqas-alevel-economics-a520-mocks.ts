@@ -87,14 +87,12 @@ const C3_OPTIONS=[
   q("eduqas-econ-c3-trade-b2","Section C · Option B · Part (b)","Trade and Development · Development policy",20,"Evaluate the effectiveness of international aid and foreign direct investment in promoting sustainable economic development. (20 marks)","Analyse capital, technology, employment, skills and infrastructure against dependency, profit repatriation, volatility, conditionality, environmental costs and governance. Compare with trade, education and institutional reform.")
  ]}
 ];
-function makeC3Question(option:typeof C3_OPTIONS[number],paperId:string):OriginalMockQuestion[]{return option.parts.map((part,index)=>({...part,id:paperId+"-"+option.id+"-part-"+(index+1)}));}
-const C3_QUESTIONS:OriginalMockQuestion[]=[];
-const C3_GROUPS=C3_OPTIONS.reduce<NonNullable<OriginalMockBlueprint["optionalQuestionGroups"]>>((groups,option)=>{
- const ids=option.parts.map((part,index)=>"eduqas-economics-a520-component3-"+option.id+"-part-"+(index+1));
- C3_QUESTIONS.push(...makeC3Question(option,"eduqas-economics-a520-component3"));
- groups.push({id:"eduqas-economics-a520-component3-section-"+option.section.toLowerCase(),title:"Section "+option.section+" · "+(option.section==="A"?"Microeconomics":option.section==="B"?"Macroeconomics":"Trade and Development")+" · Choose ONE complete 30-mark essay",requiredCount:2,questionIds:ids,questionSets:[ids]});
- return groups;
-},[]);
+const C3_QUESTIONS:OriginalMockQuestion[]=C3_OPTIONS.flatMap(option=>option.parts.map((part,index)=>({...part,id:"eduqas-economics-a520-component3-"+option.id+"-part-"+(index+1)})));
+const C3_GROUPS:NonNullable<OriginalMockBlueprint["optionalQuestionGroups"]>=["A","B","C"].map(section=>{
+ const options=C3_OPTIONS.filter(option=>option.section===section);
+ const questionSets=options.map(option=>option.parts.map((part,index)=>"eduqas-economics-a520-component3-"+option.id+"-part-"+(index+1)));
+ return {id:"eduqas-economics-a520-component3-section-"+section.toLowerCase(),title:"Section "+section+" · "+(section==="A"?"Microeconomics":section==="B"?"Macroeconomics":"Trade and Development")+" · Choose ONE complete 30-mark essay",requiredCount:2,questionIds:questionSets.flat(),questionSets};
+});
 const C3:OriginalMockBlueprint={
  id:"eduqas-economics-a520-component3",title:"Eduqas A level Economics · Component 3 · Evaluating Economic Models and Policies",qualification:"A-level",board:BOARD,subject:SUBJECT,specificationCode:"A520U30-1",specificationReferenceUrl:REF,paperNumber:3,tier:"Not applicable",durationMinutes:150,maximumMarks:90,calculatorAllowed:true,topics:["Microeconomics","Macroeconomics","Trade and Development","Market structures","Market failure","Monetary policy","Fiscal policy","International trade","Economic development"],questionTypes:["Written examination · 2 hours 30 minutes · 90 marks · 40% of the qualification.","Answer ONE complete 30-mark essay in each of three sections: A Microeconomics, B Macroeconomics and C Trade and Development.","Each selected essay contains a 10-mark analytical part (a) and a 20-mark evaluative part (b). There are two choices in each section; all three sections are compulsory."],optionalQuestionGroups:C3_GROUPS,questions:C3_QUESTIONS
 };
