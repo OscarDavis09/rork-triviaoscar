@@ -10,7 +10,7 @@ This is an implementation inventory, not a claim that every specification in the
 | Board | Registered subjects/specifications |
 |---|---|
 | AQA | Combined Science: Trilogy 8464 (six papers, Foundation and Higher), History 8145, Religious Studies A 8062, Religious Studies B 8063, Biology, Chemistry, Physics, Mathematics, English Language, English Literature, Business, Economics, Geography, Sociology, Psychology, Computer Science |
-| Pearson Edexcel | History 1HI0, Geography A, Religious Studies A 1RA0 and B 1RB0, English Language, English Literature, Mathematics, Business, Biology, Chemistry, Physics |
+| Pearson Edexcel | Combined Science 1SC0, History 1HI0, Geography A, Religious Studies A 1RA0 and B 1RB0, English Language, English Literature, Mathematics, Business, Biology, Chemistry, Physics |
 | OCR | Combined Science A Gateway J250 (six papers at Foundation and Higher), Combined Science B Twenty First Century J260 (four papers at each tier), Business, Economics J205, History A J410, Mathematics, Computer Science, English Language, English Literature, Biology A/B, Chemistry A/B, Physics A/B, Geography A/B, Religious Studies J625 and J125 Short Course |
 | CCEA | Mathematics, English Language (interim coverage), English Literature, Biology, Chemistry, Physics, Business, Geography, History 4010, Religious Studies 3150 (Units 1 and 3 written exams), Religious Studies 4610 |
 | Eduqas | Religious Studies C120 Route A, C120 Route B and C125 Short Course, Geography A C111QS, Geography B C112QS, Mathematics, English Language, English Literature, Business, Computer Science, Combined Science |
