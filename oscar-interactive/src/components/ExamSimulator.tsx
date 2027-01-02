@@ -354,7 +354,7 @@ export default function ExamSimulator() {
   }
 
   function requestBoardMockPaper(blueprintId: string) {
-    const blueprint = tierMatchedFullMockBlueprints.find(candidate => candidate.paperNumber === paperNumber);
+    const blueprint = tierMatchedFullMockBlueprints.find(candidate => candidate.id === blueprintId);
     if (!blueprint) return;
     if (blueprint.optionalQuestionGroups?.length) {
       setPendingMock(blueprint);
