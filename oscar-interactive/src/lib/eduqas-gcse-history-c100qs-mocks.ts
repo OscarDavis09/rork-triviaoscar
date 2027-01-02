@@ -70,3 +70,15 @@ function buildThematicPaper():OriginalMockBlueprint{
  return {id:"eduqas-gcse-history-c100-component-2-thematic",title:"History · Component 2: Studies in Breadth · Thematic Study",qualification:"GCSE",board:"Eduqas",subject:"History",specificationCode:"C100U20-Thematic",specificationReferenceUrl:REF,paperNumber:2,tier:"Not applicable",durationMinutes:75,maximumMarks:59,calculatorAllowed:false,topics:thematic.map(o=>o.name),questionTypes:["Written examination · 1 hour 15 minutes · 59 marks","Choose one Thematic Study from options 2E–2H","The selected theme spans c.500 to the present day and includes an historic site study","Compulsory questions assess change, continuity, similarity, difference, significance and the historic environment","The extended judgement includes 4 SPaG marks"],optionalQuestionGroups:[{id:"eduqas-c100-c2-thematic-option",title:"Choose ONE Thematic Study",requiredCount:4,questionIds:routes.flat().map(q=>q.id),questionSets:routes.map(route=>route.map(q=>q.id))}],sourceMaterial:thematic.map(o=>({title:o.name+" · Historical context",text:o.focus+". Key content: "+o.events+". Include an appropriate historic site study."})),questions:routes.flat()};
 }
 export const EDUQAS_GCSE_HISTORY_C100QS_MOCKS:OriginalMockBlueprint[]=[buildDepthPaper("british",british),buildDepthPaper("non-british",nonBritish),buildPeriodPaper(),buildThematicPaper()];
+
+export const EDUQAS_GCSE_HISTORY_C100QS_RULES = {
+  required: "All four written papers are compulsory: British depth, non-British depth, period study and thematic study.",
+  eraRule: "The British and non-British Studies in Depth must be from different historical eras.",
+  permittedDepthPairs: [
+    ["1A","1F"],["1A","1G"],["1A","1H"],
+    ["1B","1E"],["1B","1G"],["1B","1H"],
+    ["1C","1E"],["1C","1F"],
+    ["1D","1E"],["1D","1F"]
+  ],
+  sourceNote: "All source extracts in these mocks are original constructed practice sources, not historical primary-source quotations."
+} as const;
