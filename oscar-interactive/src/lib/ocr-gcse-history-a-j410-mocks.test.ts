@@ -56,6 +56,15 @@ describe("OCR GCSE History A J410 full mock papers",()=>{
     expect(component3.topics.some(topic=>topic.includes("English Reformation") && topic.includes("Kenilworth Castle"))).toBe(true);
     expect(component3.topics.some(topic=>topic.includes("Personal Rule to Restoration") && topic.includes("Kenilworth Castle"))).toBe(true);
     expect(component3.questions.some(q=>q.marks===25 && q.spagMarks===5)).toBe(true);
+    const linkedPairs = [
+      ["Migration to Britain", "Impact of Empire on Britain", "Spitalfields"],
+      ["Power: Monarchy and Democracy", "English Reformation", "Kenilworth Castle"],
+      ["War and British Society", "Personal Rule to Restoration", "Kenilworth Castle"],
+    ];
+    for (const [theme,depth,site] of linkedPairs) {
+      expect(component2.topics.some(topic=>topic.includes(theme))).toBe(true);
+      expect(component3.topics.some(topic=>topic.includes(depth) && topic.includes(site))).toBe(true);
+    }
   });
 
   it("labels all constructed historical material and registers the OCR History A catalogue",()=>{
