@@ -6,6 +6,7 @@ import { countWords, getRemainingExamSeconds, getWrittenAssessmentStatus, markEx
 import { GCSE_FULL_MOCKS_BY_BOARD, type OriginalMockBlueprint } from "@/lib/exam-simulator-mock-papers";
 import { ALEVEL_FULL_MOCKS_BY_BOARD } from "@/lib/exam-simulator-alevel-catalogue";
 import { getMockBlueprintMaximumMarks, getMockBlueprintQuestionCount, selectMockBlueprintQuestions } from "@/lib/exam-simulator-mock-selection";
+import { filterMockBlueprintsForTier } from "@/lib/exam-simulator-tier-filter";
 import { readJsonSafely, writeJsonSafely } from "@/lib/exam-simulator-storage";
 
 type Level = "GCSE" | "A-level";
@@ -342,7 +343,7 @@ export default function ExamSimulator() {
   const eligibleBankQuestionCount = verifiedBank ? verifiedBank.questions.filter((q) => selectedTier === "Not applicable" || q.tier === "Not applicable" || q.tier === selectedTier).length : 0;
   const availableBankPapers = Math.min(2, Math.floor(eligibleBankQuestionCount / 50));
   const availableFullMockBlueprints = level === "GCSE" ? (GCSE_FULL_MOCKS_BY_BOARD[board]?.[subject] ?? []) : (ALEVEL_FULL_MOCKS_BY_BOARD[board]?.[subject] ?? []);
-  const tierMatchedFullMockBlueprints = availableFullMockBlueprints.filter(candidate => candidate.tier === "Not applicable" || candidate.tier === selectedTier);
+  const tierMatchedFullMockBlueprints = filterMockBlueprintsForTier(availableFullMockBlueprints, { requiresTier: level === "GCSE" && usesGcseTier(subject), selectedTier });
 
   function startBoardMockPaper(blueprintId: string, selections: Record<string, string[]> = {}) {
     const blueprint = tierMatchedFullMockBlueprints.find(candidate => candidate.id === blueprintId);
@@ -571,7 +572,7 @@ export default function ExamSimulator() {
             <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_340px]">
               <div className="rounded-2xl border border-[#E1E6ED] bg-white p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-xl font-semibold">Available practice papers</h2><span className="text-xs text-[#718096]">No unlocks · choose freely</span></div>
-                {availableFullMockBlueprints.length === 0 && (
+                {tierMatchedFullMockBlueprints.length === 0 && (
                   <div role="status" className="mt-4 rounded-xl border border-[#E8D9B7] bg-[#FFFCF5] p-4 text-sm leading-6 text-[#725A2E]">
                     <strong>No full-format mock exam is currently listed for this {level} {board} {subject} combination.</strong>
                     {verifiedBank && availableBankPapers > 0
@@ -579,7 +580,7 @@ export default function ExamSimulator() {
                       : " Any general topic sampler shown below is not verified against this exam board's specification and should not be treated as an exam-board paper. Full mock coverage for this combination remains outstanding."}
                   </div>
                 )}
-                {availableFullMockBlueprints.length > 0 && (
+                {tierMatchedFullMockBlueprints.length > 0 && (
                   <div className="mb-5">
                     <div className="mb-3 flex flex-wrap items-center gap-2"><span className="rounded-full bg-[#173B5E] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Full mock exams</span><span className="text-xs text-[#54738E]">Original · {board} {level} {subject} · Specification-aligned · Mixed difficulty</span></div>
                     <div className="grid gap-4 sm:grid-cols-2">
