@@ -202,68 +202,68 @@ function pack(section:string,option:HistoryOption) {
 }
 
 function buildPaper1Route(option:HistoryOption,essayChoice:"a"|"b"):OriginalMockQuestion[] {
-  const id=\`pearson-history-1hi0-p1-\${option.code.toLowerCase()}-route-\${essayChoice}\`;
+  const id=`pearson-history-1hi0-p1-${option.code.toLowerCase()}-route-${essayChoice}`;
   const topic=option.name;
   return [
-    q(\`\${id}-q1a\`,\`\${option.code} · Q1(a) Historic environment\`,topic,2,\`Describe one feature of \${option.focus}.\`,"Award one mark for an accurate feature and one for a relevant detail. Accept precise site-specific knowledge."),
-    q(\`\${id}-q1b\`,\`\${option.code} · Q1(b) Historic environment\`,topic,2,\`Describe a second feature of \${option.focus}.\`,"Award one mark for an accurate feature and one for a relevant detail. Do not credit repetition of the first answer."),
-    q(\`\${id}-q2a\`,\`\${option.code} · Q2(a) Source usefulness\`,topic,8,\`How useful are Sources A and B for an enquiry into \${option.focus}? Explain your answer using the sources and your own knowledge.\`,"Evaluate both sources using precise content, provenance, purpose and historical context. Explain what each source can and cannot reveal for this particular enquiry. Support judgements with own knowledge."),
-    q(\`\${id}-q2b\`,\`\${option.code} · Q2(b) Follow-up enquiry\`,topic,4,\`What other source could you use to find out more about \${option.focus}, and what would this source help you to discover?\`,"Identify a relevant, specific source and explain what information it could provide. Credit local/national records, maps, photographs, newspapers, official reports, personal accounts or other appropriate evidence."),
-    q(\`\${id}-q3\`,\`\${option.code} · Q3 Similarity or difference over time\`,topic,4,\`Explain one way in which \${option.eventA} was similar to or different from \${option.eventB}.\`,"Make a direct comparison and support it with accurate knowledge from both periods/events. Explain the nature of the similarity or difference."),
-    q(\`\${id}-q4\`,\`\${option.code} · Q4 Process of change\`,topic,12,\`Explain why \${option.development} changed over time. You may use the following in your answer: government policy; science, technology or social attitudes.\`,"Explain the process of change through developed causal links. Use accurate evidence across the relevant periods and consider how factors interacted. Do not simply describe developments in chronological order."),
+    q(`${id}-q1a`,`${option.code} · Q1(a) Historic environment`,topic,2,`Describe one feature of ${option.focus}.`,"Award one mark for an accurate feature and one for a relevant detail. Accept precise site-specific knowledge."),
+    q(`${id}-q1b`,`${option.code} · Q1(b) Historic environment`,topic,2,`Describe a second feature of ${option.focus}.`,"Award one mark for an accurate feature and one for a relevant detail. Do not credit repetition of the first answer."),
+    q(`${id}-q2a`,`${option.code} · Q2(a) Source usefulness`,topic,8,`How useful are Sources A and B for an enquiry into ${option.focus}? Explain your answer using the sources and your own knowledge.`,"Evaluate both sources using precise content, provenance, purpose and historical context. Explain what each source can and cannot reveal for this particular enquiry. Support judgements with own knowledge."),
+    q(`${id}-q2b`,`${option.code} · Q2(b) Follow-up enquiry`,topic,4,`What other source could you use to find out more about ${option.focus}, and what would this source help you to discover?`,"Identify a relevant, specific source and explain what information it could provide. Credit local/national records, maps, photographs, newspapers, official reports, personal accounts or other appropriate evidence."),
+    q(`${id}-q3`,`${option.code} · Q3 Similarity or difference over time`,topic,4,`Explain one way in which ${option.eventA} was similar to or different from ${option.eventB}.`,"Make a direct comparison and support it with accurate knowledge from both periods/events. Explain the nature of the similarity or difference."),
+    q(`${id}-q4`,`${option.code} · Q4 Process of change`,topic,12,`Explain why ${option.development} changed over time. You may use the following in your answer: government policy; science, technology or social attitudes.`,"Explain the process of change through developed causal links. Use accurate evidence across the relevant periods and consider how factors interacted. Do not simply describe developments in chronological order."),
     ...(essayChoice==="a"?[
-      q(\`\${id}-q5\`,\`\${option.code} · Q5 Extended judgement\`,topic,20,\`\u2018\${option.eventA} was the most important turning point in \${option.focus}.\u2019 How far do you agree?\`,"Indicative levels: 16–20 sustained analysis of turning points and continuity, accurate evidence across the full period and a substantiated judgement; 11–15 developed explanation and supported conclusion; 6–10 relevant knowledge with some analysis; 1–5 limited relevant points. Up to 4 marks for SPaG and specialist terminology.",4),
+      q(`${id}-q5`,`${option.code} · Q5 Extended judgement`,topic,20,`\u2018${option.eventA} was the most important turning point in ${option.focus}.\u2019 How far do you agree?`,"Indicative levels: 16–20 sustained analysis of turning points and continuity, accurate evidence across the full period and a substantiated judgement; 11–15 developed explanation and supported conclusion; 6–10 relevant knowledge with some analysis; 1–5 limited relevant points. Up to 4 marks for SPaG and specialist terminology.",4),
     ]:[
-      q(\`\${id}-q6\`,\`\${option.code} · Q6 Alternative extended judgement\`,topic,20,\`\u2018\${option.development} was mainly caused by changes in government policy.\u2019 How far do you agree?\`,"Evaluate government policy against other relevant factors such as attitudes, individuals, institutions, science, technology, war, economic conditions or social organisation. Cover the relevant time span, use precise examples and reach a supported judgement. Up to 4 marks for SPaG and specialist terminology.",4),
+      q(`${id}-q6`,`${option.code} · Q6 Alternative extended judgement`,topic,20,`\u2018${option.development} was mainly caused by changes in government policy.\u2019 How far do you agree?`,"Evaluate government policy against other relevant factors such as attitudes, individuals, institutions, science, technology, war, economic conditions or social organisation. Cover the relevant time span, use precise examples and reach a supported judgement. Up to 4 marks for SPaG and specialist terminology.",4),
     ]),
   ];
 }
 
 function buildPeriodRoute(option:HistoryOption,combo:"ab"|"ac"|"bc"):OriginalMockQuestion[] {
-  const id=\`pearson-history-1hi0-p2-\${option.code.toLowerCase()}-route-\${combo}\`;
+  const id=`pearson-history-1hi0-p2-${option.code.toLowerCase()}-route-${combo}`;
   const topic=option.name;
   const significanceParts = {
-    a:q(\`\${id}-q3a\`,\`\${option.code} · Booklet P Q3(a) Significance\`,topic,6,\`Explain the importance of \${option.eventA} for the development of \${option.focus}.\`,"Explain the difference it made to the situation and subsequent developments. Support with accurate knowledge."),
-    b:q(\`\${id}-q3b\`,\`\${option.code} · Booklet P Q3(b) Significance\`,topic,6,\`Explain the importance of \${option.eventB} for the development of \${option.focus}.\`,"Explain the significance and consequences of the event, with specific contextual evidence."),
-    c:q(\`\${id}-q3c\`,\`\${option.code} · Booklet P Q3(c) Significance\`,topic,6,\`Explain the importance of a different individual or development that changed \${option.focus}.\`,"Identify a relevant individual/development, explain the difference it made and support the explanation with accurate knowledge."),
+    a:q(`${id}-q3a`,`${option.code} · Booklet P Q3(a) Significance`,topic,6,`Explain the importance of ${option.eventA} for the development of ${option.focus}.`,"Explain the difference it made to the situation and subsequent developments. Support with accurate knowledge."),
+    b:q(`${id}-q3b`,`${option.code} · Booklet P Q3(b) Significance`,topic,6,`Explain the importance of ${option.eventB} for the development of ${option.focus}.`,"Explain the significance and consequences of the event, with specific contextual evidence."),
+    c:q(`${id}-q3c`,`${option.code} · Booklet P Q3(c) Significance`,topic,6,`Explain the importance of a different individual or development that changed ${option.focus}.`,"Identify a relevant individual/development, explain the difference it made and support the explanation with accurate knowledge."),
   };
   return [
-    q(\`\${id}-q1a\`,\`\${option.code} · Booklet P Q1(a)\`,topic,4,\`Explain one consequence of \${option.eventA}.\`,"Explain one accurate consequence with a developed link between the event and its effect. Award for specific contextual knowledge."),
-    q(\`\${id}-q1b\`,\`\${option.code} · Booklet P Q1(b)\`,topic,4,\`Explain one consequence of \${option.eventB}.\`,"Explain one accurate consequence with a developed link between the event and its effect. Do not repeat the consequence used in Q1(a)."),
-    q(\`\${id}-q2\`,\`\${option.code} · Booklet P Q2 Analytical narrative\`,topic,12,\`Write an analytical narrative account of \${option.development}.\`,"Create a logical, chronological account with linked explanation of why events unfolded as they did. Include accurate events, connections and consequences; avoid a disconnected list."),
+    q(`${id}-q1a`,`${option.code} · Booklet P Q1(a)`,topic,4,`Explain one consequence of ${option.eventA}.`,"Explain one accurate consequence with a developed link between the event and its effect. Award for specific contextual knowledge."),
+    q(`${id}-q1b`,`${option.code} · Booklet P Q1(b)`,topic,4,`Explain one consequence of ${option.eventB}.`,"Explain one accurate consequence with a developed link between the event and its effect. Do not repeat the consequence used in Q1(a)."),
+    q(`${id}-q2`,`${option.code} · Booklet P Q2 Analytical narrative`,topic,12,`Write an analytical narrative account of ${option.development}.`,"Create a logical, chronological account with linked explanation of why events unfolded as they did. Include accurate events, connections and consequences; avoid a disconnected list."),
     ...combo.split("").map(key=>significanceParts[key as keyof typeof significanceParts]),
   ];
 }
 
 function buildBritishRoute(option:HistoryOption,essayChoice:"a"|"b"):OriginalMockQuestion[] {
-  const id=\`pearson-history-1hi0-p2-\${option.code.toLowerCase()}-route-\${essayChoice}\`;
+  const id=`pearson-history-1hi0-p2-${option.code.toLowerCase()}-route-${essayChoice}`;
   const topic=option.name;
   return [
-    q(\`\${id}-q1a\`,\`\${option.code} · Booklet B Q1(a)\`,topic,2,\`Describe one feature of \${option.focus}.\`,"Award one mark for a valid feature and one for a precise supporting detail."),
-    q(\`\${id}-q1b\`,\`\${option.code} · Booklet B Q1(b)\`,topic,2,\`Describe a different feature of \${option.focus}.\`,"Award one mark for a valid feature and one for a precise supporting detail. Do not repeat Q1(a)."),
-    q(\`\${id}-q2\`,\`\${option.code} · Booklet B Q2 Causation\`,topic,12,\`Explain why \${option.development}.\`,"Explain at least two relevant reasons or a developed chain of causation, supported by precise knowledge. Show how factors led to the outcome."),
+    q(`${id}-q1a`,`${option.code} · Booklet B Q1(a)`,topic,2,`Describe one feature of ${option.focus}.`,"Award one mark for a valid feature and one for a precise supporting detail."),
+    q(`${id}-q1b`,`${option.code} · Booklet B Q1(b)`,topic,2,`Describe a different feature of ${option.focus}.`,"Award one mark for a valid feature and one for a precise supporting detail. Do not repeat Q1(a)."),
+    q(`${id}-q2`,`${option.code} · Booklet B Q2 Causation`,topic,12,`Explain why ${option.development}.`,"Explain at least two relevant reasons or a developed chain of causation, supported by precise knowledge. Show how factors led to the outcome."),
     ...(essayChoice==="a"?[
-      q(\`\${id}-q3\`,\`\${option.code} · Booklet B Q3 Judgement\`,topic,16,\`\u2018\${option.eventA} was more important than \${option.eventB}.\u2019 How far do you agree?\`,"Evaluate both developments and any other relevant factor. Use precise evidence, explain relative importance and reach a substantiated judgement."),
+      q(`${id}-q3`,`${option.code} · Booklet B Q3 Judgement`,topic,16,`\u2018${option.eventA} was more important than ${option.eventB}.\u2019 How far do you agree?`,"Evaluate both developments and any other relevant factor. Use precise evidence, explain relative importance and reach a substantiated judgement."),
     ]:[
-      q(\`\${id}-q4\`,\`\${option.code} · Booklet B Q4 Alternative judgement\`,topic,16,\`\u2018The main reason for change in \${option.focus} was the actions of the monarch.\u2019 How far do you agree?\`,"Evaluate royal action against other relevant political, military, religious, economic and social factors. Use accurate evidence and reach a substantiated judgement."),
+      q(`${id}-q4`,`${option.code} · Booklet B Q4 Alternative judgement`,topic,16,`\u2018The main reason for change in ${option.focus} was the actions of the monarch.\u2019 How far do you agree?`,"Evaluate royal action against other relevant political, military, religious, economic and social factors. Use accurate evidence and reach a substantiated judgement."),
     ]),
   ];
 }
 
 function buildModernRoute(option:HistoryOption,choice:"a"|"b"):OriginalMockQuestion[] {
-  const id=\`pearson-history-1hi0-p3-\${option.code.toLowerCase()}-route-\${choice}\`;
+  const id=`pearson-history-1hi0-p3-${option.code.toLowerCase()}-route-${choice}`;
   const topic=option.name;
   return [
-    q(\`\${id}-q1\`,\`\${option.code} · Q1 Source inference\`,topic,4,\`What can you learn from Source A about \${option.focus}? Use the source and your own knowledge.\`,"Make a supported inference from a precise source detail and add accurate contextual knowledge. Credit two developed inferences."),
+    q(`${id}-q1`,`${option.code} · Q1 Source inference`,topic,4,`What can you learn from Source A about ${option.focus}? Use the source and your own knowledge.`,"Make a supported inference from a precise source detail and add accurate contextual knowledge. Credit two developed inferences."),
     ...(choice==="a"?[
-      q(\`\${id}-q2a\`,\`\${option.code} · Q2(a) Explain why\`,topic,12,\`Explain why \${option.eventA} happened.\`,"Explain several relevant reasons with developed causal links and accurate supporting knowledge. Avoid a purely descriptive answer."),
+      q(`${id}-q2a`,`${option.code} · Q2(a) Explain why`,topic,12,`Explain why ${option.eventA} happened.`,"Explain several relevant reasons with developed causal links and accurate supporting knowledge. Avoid a purely descriptive answer."),
     ]:[
-      q(\`\${id}-q2b\`,\`\${option.code} · Q2(b) Explain why\`,topic,12,\`Explain why \${option.eventB} happened.\`,"Explain several relevant reasons with developed causal links and accurate supporting knowledge. Avoid a purely descriptive answer."),
+      q(`${id}-q2b`,`${option.code} · Q2(b) Explain why`,topic,12,`Explain why ${option.eventB} happened.`,"Explain several relevant reasons with developed causal links and accurate supporting knowledge. Avoid a purely descriptive answer."),
     ]),
-    q(\`\${id}-q3a\`,\`\${option.code} · Q3(a) Source utility\`,topic,8,\`How useful are Sources A and B for an enquiry into \${option.development}? Explain your answer using the sources and your own knowledge.\`,"Evaluate both contemporary sources in relation to the enquiry. Analyse content, provenance, purpose and context; explain strengths and limitations with precise evidence."),
-    q(\`\${id}-q3b\`,\`\${option.code} · Q3(b) Difference between interpretations\`,topic,4,\`Study Interpretations 1 and 2. Explain one way in which the interpretations differ about \${option.focus}.\`,"Identify a clear difference in the views and support it with precise detail from both interpretations. Do not explain why they differ in this part."),
-    q(\`\${id}-q3c\`,\`\${option.code} · Q3(c) Reasons for difference\`,topic,4,\`Suggest one reason why Interpretations 1 and 2 differ about \${option.focus}.\`,"Explain a reason grounded in the interpretations' selection, emphasis or treatment of evidence. Support the explanation with details from the interpretations and relevant source/contextual material."),
-    q(\`\${id}-q3d\`,\`\${option.code} · Q3(d) Evaluate an interpretation\`,topic,20,\`How far do you agree with Interpretation 2 about \${option.development}? Use both interpretations and your knowledge of the historical context.\`,"Evaluate the claims in Interpretation 2, explicitly use Interpretation 1 as a contrasting or supporting view, and test both against precise contextual knowledge. Do not treat interpretations as sources or assess their reliability. Reach a substantiated judgement. Up to 4 marks for SPaG and specialist terminology.",4),
+    q(`${id}-q3a`,`${option.code} · Q3(a) Source utility`,topic,8,`How useful are Sources A and B for an enquiry into ${option.development}? Explain your answer using the sources and your own knowledge.`,"Evaluate both contemporary sources in relation to the enquiry. Analyse content, provenance, purpose and context; explain strengths and limitations with precise evidence."),
+    q(`${id}-q3b`,`${option.code} · Q3(b) Difference between interpretations`,topic,4,`Study Interpretations 1 and 2. Explain one way in which the interpretations differ about ${option.focus}.`,"Identify a clear difference in the views and support it with precise detail from both interpretations. Do not explain why they differ in this part."),
+    q(`${id}-q3c`,`${option.code} · Q3(c) Reasons for difference`,topic,4,`Suggest one reason why Interpretations 1 and 2 differ about ${option.focus}.`,"Explain a reason grounded in the interpretations' selection, emphasis or treatment of evidence. Support the explanation with details from the interpretations and relevant source/contextual material."),
+    q(`${id}-q3d`,`${option.code} · Q3(d) Evaluate an interpretation`,topic,20,`How far do you agree with Interpretation 2 about ${option.development}? Use both interpretations and your knowledge of the historical context.`,"Evaluate the claims in Interpretation 2, explicitly use Interpretation 1 as a contrasting or supporting view, and test both against precise contextual knowledge. Do not treat interpretations as sources or assess their reliability. Reach a substantiated judgement. Up to 4 marks for SPaG and specialist terminology.",4),
   ];
 }
 
