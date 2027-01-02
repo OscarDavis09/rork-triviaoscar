@@ -51,6 +51,14 @@ describe("A-level full mock catalogue integrity and availability", () => {
     expect(physics.map(paper => paper.durationMinutes)).toEqual([105, 105, 60, 60, 120, 120, 60, 60]);
   });
 
+  it("exposes all three OCR A-level Economics H460 papers", () => {
+    const economics = ALEVEL_FULL_MOCKS_BY_BOARD.OCR?.Economics ?? [];
+    expect(economics).toHaveLength(3);
+    expect(economics.map(paper => paper.specificationCode)).toEqual(["H460", "H460", "H460"]);
+    expect(economics.map(paper => paper.maximumMarks)).toEqual([80, 80, 80]);
+    expect(economics.map(paper => paper.durationMinutes)).toEqual([120, 120, 120]);
+  });
+
   it("exposes all three OCR A-level Sociology H580 papers", () => {
     const sociology = ALEVEL_FULL_MOCKS_BY_BOARD.OCR?.Sociology ?? [];
     expect(sociology).toHaveLength(3);
