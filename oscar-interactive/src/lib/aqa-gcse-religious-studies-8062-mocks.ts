@@ -148,7 +148,7 @@ function buildThemePaper(id:string,title:string,routeType:"2A"|"2B",combos:Theme
  return {
   id,title,qualification:"GCSE",board:"AQA",subject:"Religious Studies A",specificationCode:`8062/${routeType}`,specificationReferenceUrl:REF,
   paperNumber:2,tier:"Not applicable",durationMinutes:105,maximumMarks:99,calculatorAllowed:false,
-  topics:themes.map(theme=>theme.name),
+  topics:(routeType==="2A"?themes.slice(0,6):themes).map(theme=>theme.name),
   questionTypes:[
    "Written examination · 1 hour 45 minutes · 99 marks (96 content + 3 SPaG)",
    routeType==="2A"?"Route 2A · select four themes from A–F (religious, philosophical and ethical studies)":"Route 2B · select two themes from A–F and answer both textual studies themes G and H",
@@ -156,7 +156,7 @@ function buildThemePaper(id:string,title:string,routeType:"2A"|"2B",combos:Theme
    "SPaG is assessed in all 12-mark evaluation responses; AQA includes the best SPaG performance in the paper total. For score accounting, the simulator records the paper-level best-of 3 SPaG marks on the first selected theme only.",
   ],
   optionalQuestionGroups:[{id:`aqa-rs-8062-p2-${routeType}-theme-choice`,title:routeType==="2A"?"Select four themes from A–F":"Select two themes from A–F; Themes G and H are compulsory",requiredCount:20,questionIds:routes.flat().map(item=>item.id),questionSets:routes.map(set=>set.map(item=>item.id))}],
-  sourceMaterial:themes.map(theme=>({title:`Theme ${theme.code} · ${theme.name} · Practice notes`,text:theme.sources})),
+  sourceMaterial:(routeType==="2A"?themes.slice(0,6):themes).map(theme=>({title:`Theme ${theme.code} · ${theme.name} · Practice notes`,text:theme.sources})),
   questions:routes.flat(),
  };
 }
