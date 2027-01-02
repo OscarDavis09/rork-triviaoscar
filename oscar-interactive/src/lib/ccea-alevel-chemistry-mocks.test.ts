@@ -20,6 +20,17 @@ describe("CCEA GCE A-level Chemistry 1110 six-unit mock suite",()=>{
    expect(p.questions.reduce((s,q)=>s+q.marks,0)).toBe(p.maximumMarks);
   }
  });
+ it("keys every A2 multiple-choice item to the correct option",()=>{
+  const a2Theory=CCEA_ALEVEL_CHEMISTRY_MOCKS.slice(3,5);
+  const expected=[
+   ["Atoms and total charge","k = rate ÷ [A]","It does not change Kc","HCl","Higher temperature","sp²","Acidified dichromate under reflux with excess oxidising agent","s⁻¹","All C–C bonds are equivalent because of electron delocalisation","A hydroxynitrile"],
+   ["The molecular mass-to-charge ratio of the intact ion","A carbonyl C=O bond","Three","Distance moved by spot ÷ distance moved by solvent front","Cu²⁺","Reduction: a species gains electrons","–NH₂","Peptide","Chromatography","+7"]
+  ];
+  a2Theory.forEach((paper,index)=>{
+   const mcqs=paper.questions.filter(question=>question.type==="mcq");
+   expect(mcqs.map(question=>question.options?.[question.correctAnswerIndex ?? -1])).toEqual(expected[index]);
+  });
+ });
  it("includes practical Booklet B written tasks and does not claim to simulate laboratory Booklet A",()=>{
   const as3=CCEA_ALEVEL_CHEMISTRY_MOCKS[2],a23=CCEA_ALEVEL_CHEMISTRY_MOCKS[5];
   expect(as3.questions.reduce((s,q)=>s+q.marks,0)).toBe(55);
@@ -30,7 +41,7 @@ describe("CCEA GCE A-level Chemistry 1110 six-unit mock suite",()=>{
  it("covers quantitative physical chemistry, analytical methods and organic synthesis",()=>{
   const all=CCEA_ALEVEL_CHEMISTRY_MOCKS.flatMap(p=>p.questions);
   expect(all.some(q=>q.id==="ccea-chem-as1-q6"&&q.guidance.includes("0.0800 mol dm⁻³"))).toBe(true);
-  expect(all.some(q=>q.id==="ccea-chem-a22-q2"&&q.guidance.includes("methyl ethanoate"))).toBe(true);
+  expect(all.some(q=>q.id==="ccea-chem-a22-q2"&&q.guidance.includes("Methyl ethanoate"))).toBe(true);
   expect(all.some(q=>q.id==="ccea-chem-a21-q3"&&q.guidance.includes("2.87"))).toBe(true);
  });
  it("uses unique identifiers and substantial indicative guidance",()=>{
