@@ -20,33 +20,33 @@ function question(id:string,title:string,topic:string,marks:number,prompt:string
  return {id,title,topic,marks,prompt,guidance,type:marks<=3?"short":"long",...(spagMarks?{spagMarks}:{})};
 }
 function buildBeliefsPaper(religion:Religion):OriginalMockBlueprint{
- const id=\`ocr-gcse-rs-j625-\${religion.code}-beliefs\`;
+ const id=`ocr-gcse-rs-j625-${religion.code}-beliefs`;
  const focuses=[religion.beliefs[0],religion.practices[0]];
  const tariffs=[[3,3,6,6,15],[3,3,6,6,12]];
  const questions:OriginalMockQuestion[]=[];
  focuses.forEach((focus,index)=>{
-  const qid=\`\${id}-q\${index+1}\`;
+  const qid=`${id}-q${index+1}`;
   const marks=tariffs[index];
   const prompts=[
-   \`State one key teaching about \${focus} in \${religion.name}. (\${marks[0]} marks)\`,
-   \`Describe one way in which \${focus} influences the beliefs or lives of \${religion.name} believers. (\${marks[1]} marks)\`,
-   \`Explain two ways in which \${focus} is understood within \${religion.name}. (\${marks[2]} marks)\`,
-   \`Explain why \${focus} is significant for \${religion.name} individuals and communities. (\${marks[3]} marks)\`,
-   \`“\${focus} is the most important aspect of \${religion.name} belief and practice.” Discuss this statement. (\${marks[4]} marks)\`
+   `State one key teaching about ${focus} in ${religion.name}. (${marks[0]} marks)`,
+   `Describe one way in which ${focus} influences the beliefs or lives of ${religion.name} believers. (${marks[1]} marks)`,
+   `Explain two ways in which ${focus} is understood within ${religion.name}. (${marks[2]} marks)`,
+   `Explain why ${focus} is significant for ${religion.name} individuals and communities. (${marks[3]} marks)`,
+   `“${focus} is the most important aspect of ${religion.name} belief and practice.” Discuss this statement. (${marks[4]} marks)`
   ];
   const guidance=[
    "Award accurate, relevant knowledge and a clear statement.",
    "Award a clear description with accurate religious detail.",
    "Explain two distinct teachings or interpretations, using accurate detail and relevant sources of wisdom or authority.",
    "Develop a clear chain of reasoning about significance for belief, identity, worship or daily life. Consider differing views where relevant.",
-   \`Develop a balanced response with accurate knowledge, relevant sources of wisdom and authority, and reasoned evaluation. Consider alternative views and reach a supported conclusion.\${index===0?" The first extended response carries the component's 3 SPaG marks.":""}\`
+   `Develop a balanced response with accurate knowledge, relevant sources of wisdom and authority, and reasoned evaluation. Consider alternative views and reach a supported conclusion.${index===0?" The first extended response carries the component's 3 SPaG marks.":""}`
   ];
   for(let part=0;part<5;part++){
-   questions.push(question(\`\${qid}-\${String.fromCharCode(97+part)}\`,\`Question \${index+1}(\${String.fromCharCode(97+part)}) · \${["Knowledge","Understanding","Explanation","Analysis","Discuss"][part]}\`,focus,marks[part],prompts[part],guidance[part],part===4&&index===0?3:undefined));
+   questions.push(question(`${qid}-${String.fromCharCode(97+part)}`,`Question ${index+1}(${String.fromCharCode(97+part)}) · ${["Knowledge","Understanding","Explanation","Analysis","Discuss"][part]}`,focus,marks[part],prompts[part],guidance[part],part===4&&index===0?3:undefined));
   }
  });
  return {
-  id,title:\`Religious Studies · \${religion.name}: Beliefs and teachings & Practices\`,qualification:"GCSE",board:"OCR",subject:"Religious Studies",specificationCode:\`J625/\${religion.code}\`,specificationReferenceUrl:REF,paperNumber:Number(religion.code),tier:"Not applicable",durationMinutes:60,maximumMarks:63,calculatorAllowed:false,
+  id,title:`Religious Studies · ${religion.name}: Beliefs and teachings & Practices`,qualification:"GCSE",board:"OCR",subject:"Religious Studies",specificationCode:`J625/${religion.code}`,specificationReferenceUrl:REF,paperNumber:Number(religion.code),tier:"Not applicable",durationMinutes:60,maximumMarks:63,calculatorAllowed:false,
   topics:[...religion.beliefs,...religion.practices],
   questionTypes:["Component Group 1 · 1 hour · 63 marks · 25% of GCSE","Two compulsory five-part questions: one beliefs and teachings focus and one practices focus","OCR command structure: 3-mark AO1 recall, 3-mark AO1 description, 6-mark AO1 explanation, 6-mark AO1 explanation and 15/12-mark extended Discuss response","3 SPaG marks are included in the first extended response","The five-part structure is represented as ten separate answer fields for realistic practice"],
   sourceMaterial:[{title:religion.name+" · Sources of wisdom and authority",text:religion.sources}],
