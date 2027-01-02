@@ -28,7 +28,7 @@ describe("OCR GCSE Religious Studies J625 component mocks",()=>{
       expect(getMockBlueprintMaximumMarks(paper)).toBe(126);
       expect(paper.questions).toHaveLength(16);
       expect(paper.questions.reduce((sum,q)=>sum+q.marks,0)).toBe(126);
-      expect(paper.questions.filter(q=>q.spagMarks===3)).toHaveLength(2);
+      expect(paper.questions.filter(q=>q.spagMarks===3)).toHaveLength(6);
     }
   });
   it("records the permitted combination rule and the four required themes",()=>{
@@ -61,6 +61,7 @@ describe("OCR GCSE Religious Studies J625 component mocks",()=>{
       const selected=paper.questions.filter(q=>!paper.optionalQuestionGroups?.[0].questionIds.includes(q.id)||ids.includes(q.id));
       expect(selected.reduce((sum,q)=>sum+q.marks,0)).toBe(126);
       expect(selected.filter(q=>q.topic==="Relationships and families"||q.topic==="Dialogue between religious and non-religious beliefs and attitudes").length).toBe(8);
+      expect(selected.filter(q=>q.spagMarks===3)).toHaveLength(2);
     }
     expect(paper.questions.filter(q=>q.spagMarks===3)).toHaveLength(2);
     expect(paper.topics).toEqual(["Beliefs and teachings","Relationships and families","Dialogue between religious and non-religious beliefs and attitudes"]);
