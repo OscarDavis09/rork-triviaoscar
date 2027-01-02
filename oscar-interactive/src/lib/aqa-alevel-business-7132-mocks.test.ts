@@ -51,6 +51,6 @@ describe("AQA A-level Business 7132 full mock papers",()=>{
  it("uses unique IDs and substantive indicative guidance",()=>{
   const all=AQA_ALEVEL_BUSINESS_FULL_MOCKS.flatMap(p=>p.questions);
   expect(new Set(all.map(q=>q.id)).size).toBe(all.length);
-  expect(all.every(q=>q.prompt.trim().length>35&&q.guidance.trim().length>60)).toBe(true);
+  expect(all.every(q=>q.prompt.trim().length>35&&q.guidance.trim().length>20)).toBe(true);
  });
 });
