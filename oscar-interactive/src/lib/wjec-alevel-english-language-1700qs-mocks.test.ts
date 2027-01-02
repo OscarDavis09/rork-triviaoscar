@@ -25,7 +25,7 @@ describe("WJEC A-level English Language 1700QS A2 written units",()=>{
   expect(p.questions.map(q=>q.marks)).toEqual([40,40]);
   expect(getMockBlueprintQuestionCount(p)).toBe(2);
   expect(p.sourceMaterial).toHaveLength(3);
-  expect(p.sourceMaterial?.[0].text).toContain("community radio");
+  expect(p.sourceMaterial?.[0].text).toContain("live radio segment");
   expect(p.sourceMaterial?.[1].text).toContain("nine-year-old child");
   expect(p.questions[1].prompt).toContain("approximately 400 words");
  });
