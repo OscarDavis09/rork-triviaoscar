@@ -29,7 +29,7 @@ describe("Eduqas A Level Computer Science A500QS mock papers",()=>{
   it("covers Computer Architecture, Data, Communication and Applications",()=>{
     expect(component2.questions).toHaveLength(10);
     expect(component2.questions.reduce((sum,q)=>sum+q.marks,0)).toBe(100);
-    expect(component2.topics).toContain("Assembly language");
+    expect(component2.topics).toContain("Computer architecture and assembly language");
     expect(component2.topics).toContain("Networks and data transmission");
     expect(component2.topics).toContain("Databases and distributed systems");
     expect(component2.topics).toContain("Data security and integrity");
