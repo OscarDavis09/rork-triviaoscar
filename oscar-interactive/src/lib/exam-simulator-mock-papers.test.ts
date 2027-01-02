@@ -1,6 +1,6 @@
 import { getMockBlueprintMaximumMarks, getMockBlueprintQuestionCount } from "./exam-simulator-mock-selection";
 import { describe, expect, it } from "vitest";
-import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2, AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2, AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2, AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2, AQA_GCSE_PSYCHOLOGY_PAPER_1, AQA_GCSE_PSYCHOLOGY_PAPER_2, AQA_GCSE_COMPUTER_SCIENCE_PAPER_1, AQA_GCSE_COMPUTER_SCIENCE_PAPER_2, AQA_GCSE_FULL_MOCKS, PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_1, PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_2, GCSE_FULL_MOCKS_BY_BOARD } from "./exam-simulator-mock-papers";
+import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2, AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2, AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2, AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2, AQA_GCSE_PSYCHOLOGY_PAPER_1, AQA_GCSE_PSYCHOLOGY_PAPER_2, AQA_GCSE_COMPUTER_SCIENCE_PAPER_1, AQA_GCSE_COMPUTER_SCIENCE_PAPER_2, AQA_GCSE_FULL_MOCKS, PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_1, PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_2, PEARSON_EDX_GCSE_FULL_MOCKS, GCSE_FULL_MOCKS_BY_BOARD } from "./exam-simulator-mock-papers";
 
 describe("AQA GCSE Biology Paper 1 original mock blueprint", () => {
   it("matches the published paper duration and maximum marks", () => {
@@ -314,6 +314,39 @@ describe("Pearson Edexcel GCSE English Language 1EN0 original mock papers", () =
     expect(GCSE_FULL_MOCKS_BY_BOARD["Pearson Edexcel"]["English Language"]).toHaveLength(2);
     expect(GCSE_FULL_MOCKS_BY_BOARD.AQA["English Language"]).toHaveLength(2);
     expect(GCSE_FULL_MOCKS_BY_BOARD["Pearson Edexcel"]["English Language"].every(paper => paper.board === "Pearson Edexcel")).toBe(true);
+  });
+});
+
+describe("Pearson Edexcel GCSE Mathematics 1MA1 original mock papers", () => {
+  const papers = PEARSON_EDX_GCSE_FULL_MOCKS.Mathematics;
+
+  it("provides three 90-minute, 80-mark papers at each tier", () => {
+    expect(papers).toHaveLength(6);
+    for (const tier of ["Foundation", "Higher"] as const) {
+      const tierPapers = papers.filter(paper => paper.tier === tier);
+      expect(tierPapers.map(paper => paper.paperNumber)).toEqual([1, 2, 3]);
+      expect(tierPapers.every(paper => paper.durationMinutes === 90 && paper.maximumMarks === 80)).toBe(true);
+      expect(tierPapers.every(paper => paper.questions.length === 20)).toBe(true);
+      expect(tierPapers.every(paper => getMockBlueprintMaximumMarks(paper) === 80)).toBe(true);
+    }
+  });
+
+  it("keeps Paper 1 non-calculator and Papers 2 and 3 calculator-based", () => {
+    for (const paper of papers) {
+      expect(paper.calculatorAllowed).toBe(paper.paperNumber !== 1);
+      expect(paper.specificationCode).toBe("1MA1/" + paper.paperNumber + (paper.tier === "Foundation" ? "F" : "H"));
+      expect(paper.board).toBe("Pearson Edexcel");
+    }
+  });
+
+  it("includes multiple-choice, written and multi-step mathematical responses", () => {
+    for (const paper of papers) {
+      const types = new Set(paper.questions.map(question => question.type));
+      expect(types.has("mcq")).toBe(true);
+      expect(types.has("short")).toBe(true);
+      expect(types.has("calculation")).toBe(true);
+      expect(types.has("long")).toBe(true);
+    }
   });
 });
 
