@@ -16,6 +16,10 @@ describe("Pearson Edexcel A-level Mathematics 9MA0 full mock papers", () => {
     }
   });
 
+  it("states the correct domain for a finite positive-integer binomial expansion", () => {
+    expect(PEARSON_ALEVEL_MATHEMATICS_FULL_MOCKS[0].questions[0].guidance).toContain("all real values of x");
+  });
+
   it("keeps pure mathematics on Papers 1 and 2 and statistics/mechanics on Paper 3", () => {
     expect(PEARSON_ALEVEL_MATHEMATICS_FULL_MOCKS[0].topics).toContain("Differentiation");
     expect(PEARSON_ALEVEL_MATHEMATICS_FULL_MOCKS[1].topics).toContain("Integration");
