@@ -48,6 +48,13 @@ describe("WJEC GCE Economics 2520/1520 full mocks",()=>{
   expect(u3.sourceMaterial?.[0].text).toContain("Case study 5");
   expect(u3.sourceMaterial?.[1].text).toContain("Singapore");\n  expect(u3.sourceMaterial?.[1].text).toContain("CPTPP");\n  expect(u3.questions[9].prompt).toContain("tariff diagram");
  });
+ it("checks the numerical working embedded in the Unit 3 practice guidance",()=>{
+  const u3=WJEC_ALEVEL_ECONOMICS_2520_MOCKS[2];
+  expect(u3.questions[3].guidance).toContain("£1,062,000");
+  expect(u3.questions[3].guidance).toContain("£354,000");
+  expect(u3.questions[3].guidance).toContain("£6,000 decrease");
+  expect(u3.questions[5].guidance).toContain("$89,492");
+ });
  it("models Unit 4 as one complete 30-mark question in each of three sections",()=>{
   const u4=WJEC_ALEVEL_ECONOMICS_2520_MOCKS[3];
   expect(u4.specificationCode).toBe("1520U40-1");
