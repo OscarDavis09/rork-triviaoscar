@@ -4,8 +4,8 @@ import { getMockBlueprintMaximumMarks } from "./exam-simulator-mock-selection";
 import { GCSE_FULL_MOCKS_BY_BOARD } from "./exam-simulator-mock-papers";
 
 describe("OCR GCSE Religious Studies J625 component mocks",()=>{
-  const group1=OCR_GCSE_RELIGIOUS_STUDIES_J625_MOCKS.filter(p=>p.specificationCode.startsWith("J625/0"));
-  const group2=OCR_GCSE_RELIGIOUS_STUDIES_J625_MOCKS.filter(p=>p.specificationCode.startsWith("J625/1"));
+  const group1=OCR_GCSE_RELIGIOUS_STUDIES_J625_MOCKS.filter(p=>Number(p.specificationCode.split("/")[1])<=5);
+  const group2=OCR_GCSE_RELIGIOUS_STUDIES_J625_MOCKS.filter(p=>Number(p.specificationCode.split("/")[1])>=6);
   it("registers all five beliefs and practices and all five religion-perspective components",()=>{
     expect(OCR_GCSE_RELIGIOUS_STUDIES_J625_MOCKS).toHaveLength(10);
     expect(group1).toHaveLength(5);
