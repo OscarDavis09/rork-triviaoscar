@@ -35,7 +35,7 @@ describe("Pearson Edexcel GCSE History 1HI0 full mock papers",()=>{
       expect(selectedMarks(paper1,ids)).toBe(52);
     }
     expect(paper1.questions.some(q=>q.prompt.includes("How useful are Sources A and B"))).toBe(true);
-    expect(paper1.questions.some(q=>q.prompt.includes("follow-up enquiry"))).toBe(true);
+    expect(paper1.questions.some(q=>q.title.includes("Follow-up enquiry"))).toBe(true);
     expect(paper1.questions.some(q=>q.spagMarks===4 && q.marks===20)).toBe(true);
   });
 
