@@ -109,7 +109,7 @@ export const WJEC_ALEVEL_HISTORY_1100QS_RULES={
  depthOptions:DEPTH.map(o=>({number:o.number,title:o.title,start:o.start,end:o.end,region:o.region,unit2Part:o.part1,unit4Part:o.part2})),
  unit3Options:BREADTH.map(o=>({number:o.number,title:o.title,start:o.start,end:o.end})),
  allowedUnit3ByUnit1Depth:ALLOWED_UNIT3,
- note:"The Unit 2 and Unit 4 papers must use the same depth study. Unit 1 options 1–4 (Wales and England) must pair with depth options 5–8; Unit 1 options 5–8 must pair with depth options 1–4. Unit 3 must follow the specification's permitted-combination table. The earliest and latest dates across examined Units 1–4 must span at least 200 years. Unit 5 NEA does not count toward this range."
+ note:"The Unit 2 and Unit 4 papers must use the same depth study. Unit 1 options 1–4 (Wales and England) must pair with depth options 5–8; Unit 1 options 5–8 must pair with depth options 1–4. Unit 3 must follow the specification's permitted-combination table, which is authoritative for option eligibility. The specification also requires at least a 200-year chronological range across examined Units 1–4; because published option title dates can understate the full content studied for a listed route, centres should verify the exact taught-content span and seek WJEC guidance rather than overriding the published matrix. Unit 5 NEA does not count toward this range."
 } as const;
 export const WJEC_ALEVEL_HISTORY_1100QS_NEA={
  code:"1100UN",title:"Unit 5 · Historical Interpretations",assessment:"Non-examination assessment",maximumMarks:60,weighting:20,wordCount:"3000–4000 words",
