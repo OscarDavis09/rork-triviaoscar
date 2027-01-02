@@ -17,9 +17,9 @@ describe("CCEA GCSE Religious Studies 4610 unit mocks",()=>{
       expect(getMockBlueprintMaximumMarks(paper)).toBe(100);
       const group=paper.optionalQuestionGroups?.[0];
       expect(group?.requiredCount).toBe(2);
-      expect(group?.questionSets).toHaveLength(3);
-      for(const ids of group?.questionSets??[]){
-        expect(ids).toHaveLength(2);
+      expect(group?.questionIds).toHaveLength(3);
+      const [a,b,c]=group!.questionIds;
+      for(const ids of [[a,b],[a,c],[b,c]]){
         const selected=selectMockBlueprintQuestions(paper,{[group!.id]:ids});
         expect(selected?.reduce((sum,q)=>sum+q.marks,0)).toBe(100);
       }
