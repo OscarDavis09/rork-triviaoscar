@@ -102,7 +102,7 @@ export function isValidWjecAlevelHistoryCombination(unit1:number,depth:number,un
 export const WJEC_ALEVEL_HISTORY_1100QS_RULES={
  required:"One Unit 1 period study, one Unit 2/4 depth study (the same option in both units), one Unit 3 breadth study and mandatory Unit 5 NEA.",
  assessment:{unit1:{durationMinutes:90,maximumMarks:60,weighting:20},unit2:{durationMinutes:105,maximumMarks:60,weighting:20},unit3:{durationMinutes:105,maximumMarks:60,weighting:20},unit4:{durationMinutes:105,maximumMarks:60,weighting:20},unit5:{durationMinutes:null,maximumMarks:60,weighting:20,wordCount:"3000–4000 words"}},
- unit1Options:U1.map(o=>({number:o.number,title:o.title,start:o.start,end:o.end,region:o.region})),
+ unit1Options:U1.map(o=>({number:o.number,title:o.title,start:o.start,end:o.end,shortStart:o.shortStart,shortEnd:o.shortEnd,region:o.region})),
  depthOptions:DEPTH.map(o=>({number:o.number,title:o.title,start:o.start,end:o.end,region:o.region,unit2Part:o.part1,unit4Part:o.part2})),
  unit3Options:BREADTH.map(o=>({number:o.number,title:o.title,start:o.start,end:o.end})),
  allowedUnit3ByUnit1Depth:ALLOWED_UNIT3,
