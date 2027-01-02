@@ -58,7 +58,7 @@ describe("WJEC GCSE Geography 3140 (Made for Wales) component practice", () => {
       "Potential negative impacts of proposed solutions","Sustainability impact assessment","Decision making",
     ]));
     expect(WJEC_GCSE_GEOGRAPHY_3140_MOCKS[1].questionTypes.join(" ")).toContain("excluding fieldwork");
-    expect(WJEC_GCSE_GEOGRAPHY_3140_MOCKS[3].questionTypes.join(" ")).toContain("annual");
+    expect(WJEC_GCSE_GEOGRAPHY_3140_MOCKS[3].questionTypes.join(" ")).toContain("real WJEC Resource Packs");
   });
 
   it("registers the new Made for Wales specification without replacing existing WJEC geography content", () => {
