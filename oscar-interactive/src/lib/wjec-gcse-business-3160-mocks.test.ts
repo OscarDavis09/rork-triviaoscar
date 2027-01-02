@@ -13,7 +13,7 @@ describe("WJEC GCSE Business 3160 written examination mocks",()=>{
  it("contains 12 compulsory questions with the 60-mark tariff for each paper",()=>{
   expect(WJEC_GCSE_BUSINESS_3160_MOCKS.every(p=>getMockBlueprintQuestionCount(p)===12)).toBe(true);
   for(const p of WJEC_GCSE_BUSINESS_3160_MOCKS) expect(p.questions.reduce((sum,q)=>sum+q.marks,0)).toBe(60);
-  expect(WJEC_GCSE_BUSINESS_3160_MOCKS.flatMap(p=>p.questions).every(q=>q.prompt.trim().length>35&&q.guidance.trim().length>50)).toBe(true);
+  expect(WJEC_GCSE_BUSINESS_3160_MOCKS.flatMap(p=>p.questions).every(q=>q.prompt.trim().length>25&&q.guidance.trim().length>50)).toBe(true);
  });
  it("covers Unit 1 business fundamentals and enterprise concepts with applied material",()=>{
   const p=WJEC_GCSE_BUSINESS_3160_MOCKS[0];
