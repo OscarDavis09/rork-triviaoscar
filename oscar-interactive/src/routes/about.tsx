@@ -12,7 +12,7 @@ export const Route = createFileRoute("/about")({
   head: (ctx) => ({
     meta: seo(ctx, {
       title: "About, Contact & Feedback — Interactive Education",
-      description: "Learn about the Interactive Education Study Hub, explore exam revision and full exam-paper practice, contact the creator or share feedback.",
+      description: "Learn about the Study Hub, explore exam revision and full exam-paper practice, contact the creator or share feedback.",
     }).meta,
   }),
   loader: async () => ({ content: await getContent() }),
@@ -104,6 +104,10 @@ function AboutContent({ content }: { content?: SiteContentData }) {
               <h2 className="mb-2 text-xl font-bold tracking-tight text-[#17181C]">Exam Paper Practice</h2>
               <p>Choose your GCSE or A-level qualification, exam board and subject, then complete original practice papers online. <Link to="/exam-simulator" className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">Practise exam papers</Link>.</p>
             </div>
+            <div>
+              <h2 className="mb-2 text-xl font-bold tracking-tight text-[#17181C]">Exam Race</h2>
+              <p>Build your subject knowledge with a timed multiple-choice revision game, compete against simulated rivals and learn from the explanations. <Link to="/exam-race" className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">Play Exam Race</Link>.</p>
+            </div>
             {content?.aboutRaceProject?.trim() && (
               <div id="race-project" className="scroll-mt-8">
                 <h2 className="mb-2 text-xl font-bold tracking-tight text-[#17181C]">{content?.homeCopy?.raceTitle as string || "Exam Race"}</h2>
@@ -192,7 +196,7 @@ function AboutContent({ content }: { content?: SiteContentData }) {
         </section>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#E4E1D8] pt-7">
-          <p className="text-sm text-[#8A8D94]">Interactive Education · Independent projects, built to explore.</p>
+          <p className="text-sm text-[#8A8D94]">Interactive Education · Your Study Hub.</p>
           <Link to="/" className="inline-flex items-center gap-2 font-semibold text-[#8A5E0B] hover:text-[#17181C]">Back to Study Hub <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </main>
