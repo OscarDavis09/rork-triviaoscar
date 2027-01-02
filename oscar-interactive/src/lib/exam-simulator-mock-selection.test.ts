@@ -69,4 +69,37 @@ describe("optional question selection for board-format mock exams", () => {
     const inconsistent = { ...blueprint, questions: blueprint.questions.map(question => question.id === "option-b" ? { ...question, marks: 4 } : question) };
     expect(getMockBlueprintMaximumMarks(inconsistent)).toBeNaN();
   });
+
+  it("rejects duplicate question IDs within or across optional groups", () => {
+    const duplicateWithin = {
+      ...blueprint,
+      optionalQuestionGroups: [{ ...blueprint.optionalQuestionGroups![0], questionIds: ["option-a", "option-a"] }],
+    };
+    expect(getMockBlueprintMaximumMarks(duplicateWithin)).toBeNaN();
+    expect(getMockBlueprintQuestionCount(duplicateWithin)).toBeNaN();
+    expect(selectMockBlueprintQuestions(duplicateWithin, { "section-c": ["option-a", "option-a"] })).toBeNull();
+
+    const overlapping = {
+      ...blueprint,
+      optionalQuestionGroups: [
+        blueprint.optionalQuestionGroups![0],
+        { id: "section-d", title: "Choose one", requiredCount: 1, questionIds: ["option-c", "option-b"] },
+      ],
+    };
+    expect(getMockBlueprintMaximumMarks(overlapping)).toBeNaN();
+    expect(getMockBlueprintQuestionCount(overlapping)).toBeNaN();
+    expect(selectMockBlueprintQuestions(overlapping, { "section-c": ["option-a", "option-b"], "section-d": ["option-c"] })).toBeNull();
+  });
+
+  it("rejects duplicate optional-group identifiers", () => {
+    const duplicateGroup = {
+      ...blueprint,
+      optionalQuestionGroups: [
+        blueprint.optionalQuestionGroups![0],
+        { id: "section-c", title: "Another choice", requiredCount: 1, questionIds: ["option-b", "option-c"] },
+      ],
+    };
+    expect(getMockBlueprintMaximumMarks(duplicateGroup)).toBeNaN();
+    expect(selectMockBlueprintQuestions(duplicateGroup, { "section-c": ["option-a"] })).toBeNull();
+  });
 });
