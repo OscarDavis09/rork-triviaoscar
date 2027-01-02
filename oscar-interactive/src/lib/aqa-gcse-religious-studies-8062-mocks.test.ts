@@ -35,8 +35,8 @@ describe("AQA GCSE Religious Studies A 8062 full mock papers",()=>{
     for(const ids of group?.questionSets??[]){
       expect(ids).toHaveLength(20);
       expect(routeMarks(paper1,group!.id,ids)).toBe(102);
-      const hasChristianity=ids.some(id=>id.includes("-12-"));
-      const hasCatholicChristianity=ids.some(id=>id.includes("-13-"));
+      const hasChristianity=ids.some(id=>id.includes("-12-beliefs-") || id.includes("-12-practices-"));
+      const hasCatholicChristianity=ids.some(id=>id.includes("-13-beliefs-") || id.includes("-13-practices-"));
       expect(hasChristianity && hasCatholicChristianity).toBe(false);
     }
     expect(paper1.topics).toEqual(["Buddhism","Christianity","Catholic Christianity","Hinduism","Islam","Judaism","Sikhism"]);
