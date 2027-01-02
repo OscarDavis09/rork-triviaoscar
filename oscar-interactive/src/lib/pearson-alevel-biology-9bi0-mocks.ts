@@ -18,7 +18,7 @@ function buildPaper(number: number, title: string, duration: number, marks: numb
     durationMinutes: duration,
     maximumMarks: marks,
     topics,
-    questionTypes: ["Multiple-choice", "Short open response", "Calculations", "Data analysis", "Extended writing"],
+    questionTypes: ["Short open response", "Open response", "Calculations", "Data analysis", "Extended writing"],
     ...(sourceMaterial ? { sourceMaterial } : {}),
     questions: questions.map((question, index) => ({
       ...question,
