@@ -142,7 +142,7 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
       </span>
       <span className="flex flex-1 flex-col p-6">
         <span className="block text-xl font-bold tracking-tight text-[#17181C]">{project.simulator ? "Exam Paper Practice" : homeText(content, project.race ? "raceTitle" : "triviaTitle", project.title)}</span>
-        <span className="mt-2 block flex-1 leading-relaxed text-[#4B4E57]">{project.simulator ? project.summary : homeText(content, project.race ? "raceSummary" : "triviaSummary", project.summary)}</span>
+        <span className="mt-2 block flex-1 leading-relaxed text-[#4B4E57]">{project.race ? project.summary : homeText(content, "triviaSummary", project.summary)}</span>
         <span className="mt-4 flex flex-wrap gap-1.5" aria-label={`${project.simulator ? "Exam Paper Practice" : homeText(content, project.race ? "raceTitle" : "triviaTitle", project.title)} highlights`}>
           {homeList(content, project.simulator ? "simulatorChips" : project.race ? "raceChips" : "triviaChips", project.chips).map((chip) => (
             <span key={chip} className="rounded-full bg-[#F1EFE8] px-2.5 py-1 text-xs font-medium text-[#5C5F66]">
