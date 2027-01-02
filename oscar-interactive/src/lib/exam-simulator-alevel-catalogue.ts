@@ -1,4 +1,5 @@
 import type { OriginalMockBlueprint } from "./exam-simulator-mock-papers";
+import { AQA_ALEVEL_ECONOMICS_FULL_MOCKS } from "./aqa-alevel-economics-7136-mocks";
 import { AQA_ALEVEL_MATHEMATICS_FULL_MOCKS } from "./aqa-alevel-maths-7357-mocks";
 import { AQA_ALEVEL_SCIENCE_FULL_MOCKS } from "./aqa-alevel-science-mocks";
 import { AQA_ALEVEL_ENGLISH_FULL_MOCKS } from "./aqa-alevel-english-mocks";
@@ -39,6 +40,7 @@ export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalM
     "English Language": AQA_ALEVEL_ENGLISH_FULL_MOCKS.filter(paper => paper.subject === "English Language"),
     "English Literature": AQA_ALEVEL_ENGLISH_FULL_MOCKS.filter(paper => paper.subject === "English Literature"),
     Business: AQA_ALEVEL_BUSINESS_FULL_MOCKS,
+    Economics: AQA_ALEVEL_ECONOMICS_FULL_MOCKS,
   },
   "Pearson Edexcel": {
     Mathematics: PEARSON_ALEVEL_MATHEMATICS_FULL_MOCKS,
