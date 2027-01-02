@@ -80,7 +80,7 @@ function buildPaper(key:"biology"|"chemistry"|"physics"|"combined",tier:"Foundat
  return {
   id:`ocr-gcse-combined-science-j260-${key}-${tier.toLowerCase()}`,
   title:`Combined Science B · ${titles[key]} · ${tier} tier`,
-  qualification:"GCSE",board:"OCR",subject:"Combined Science",specificationCode:SPEC,
+  qualification:"GCSE",board:"OCR",subject:"Combined Science B (Twenty First Century)",specificationCode:SPEC,
   specificationReferenceUrl:REF,paperNumber,tier,durationMinutes:105,
   maximumMarks:key==="combined"?75:95,calculatorAllowed:true,
   topics:topicMap[key],
