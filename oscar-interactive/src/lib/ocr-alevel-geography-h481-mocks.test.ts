@@ -54,12 +54,10 @@ describe("OCR A-level Geography H481 full mock papers", () => {
     expect(group?.questionSets?.every(set => set.length === 8)).toBe(true);
     expect(group?.questionSets?.every(set => set.reduce((sum, id) => sum + (paper.questions.find(q => q.id === id)?.marks ?? 0), 0) === 108)).toBe(true);
     expect(getMockBlueprintQuestionCount(paper)).toBe(8);
-    expect(paper.questions.map(q => q.marks)).toEqual([
-      3, 3, 3, 3, 3,
-      6, 6, 6, 6, 6,
-      12, 12, 12, 12, 12,
-      33, 33, 33, 33, 33,
-    ]);
+    expect(paper.questions).toHaveLength(80);
+    const firstSet = group?.questionSets?.[0] ?? [];
+    expect(firstSet.map(id => paper.questions.find(q => q.id === id)?.marks)).toEqual([3, 3, 6, 6, 12, 12, 33, 33]);
+    expect(new Set(paper.questions.map(q => q.id)).size).toBe(80);
   });
 
   it("pins statistical calculation guidance and unique identifiers", () => {
