@@ -51,6 +51,25 @@ describe("WJEC A-level History 1100QS",()=>{
       expect(paper.questions[1].prompt).toContain("Interpretations 1 and 2");
     }
   });
+  it("provides distinct, substantial and option-specific constructed sources for depth studies",()=>{
+    for(const paper of WJEC_ALEVEL_HISTORY_1100QS_UNIT_2_MOCKS){
+      expect(paper.sourceMaterial).toHaveLength(5);
+      expect(new Set((paper.sourceMaterial??[]).map(s=>s.text)).size).toBe(5);
+      for(const source of paper.sourceMaterial??[]){
+        expect(source.text).toContain("Original constructed");
+        expect(source.text).toContain(paper.topics[0]);
+        expect(source.text.split(/\\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(75);
+      }
+    }
+    for(const paper of WJEC_ALEVEL_HISTORY_1100QS_UNIT_4_MOCKS){
+      expect(paper.sourceMaterial).toHaveLength(3);
+      for(const source of paper.sourceMaterial??[]){
+        expect(source.text).toContain("Original constructed");
+        expect(source.text).toContain(paper.topics[0]);
+        expect(source.text.split(/\\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(75);
+      }
+    }
+  });
   it("matches Unit 3's whole-period and focused compulsory essays",()=>{
     for(const paper of WJEC_ALEVEL_HISTORY_1100QS_UNIT_3_MOCKS){
       expect(paper.durationMinutes).toBe(105);
