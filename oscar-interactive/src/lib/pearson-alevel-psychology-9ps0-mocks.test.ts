@@ -22,10 +22,11 @@ describe("Pearson Edexcel A-level Psychology 9PS0 full mocks", () => {
   it("matches Paper 1's five section totals", () => {
     const paper=PEARSON_ALEVEL_PSYCHOLOGY_FULL_MOCKS[0];
     expect(paper.questions.slice(0,5).reduce((s,q)=>s+q.marks,0)).toBe(16);
+    expect(paper.questions.slice(5,9).map(q=>q.marks)).toEqual([4,3,3,8]);
     expect(paper.questions.slice(5,9).reduce((s,q)=>s+q.marks,0)).toBe(18);
     expect(paper.questions.slice(9,13).reduce((s,q)=>s+q.marks,0)).toBe(18);
-    expect(paper.questions.slice(13,17).reduce((s,q)=>s+q.marks,0)).toBe(18);
-    expect(paper.questions.slice(17).map(q=>q.marks)).toEqual([8,12]);
+    expect(paper.questions.slice(13,16).map(q=>q.marks)).toEqual([7,3,8]);
+    expect(paper.questions.slice(16).map(q=>q.marks)).toEqual([8,12]);
     expect(paper.questions.reduce((s,q)=>s+q.marks,0)).toBe(90);
   });
 
