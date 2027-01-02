@@ -15,6 +15,14 @@ describe("Pearson Edexcel A-level Chemistry and Physics full mock papers", () =>
     }
   });
 
+  it("supplies the data required for Chemistry Paper 2 kinetics and activation-energy calculations", () => {
+    const paper = PEARSON_ALEVEL_CHEMISTRY_PHYSICS_FULL_MOCKS.find(item => item.subject === "Chemistry" && item.paperNumber === 2)!;
+    expect(paper.sourceMaterial).toHaveLength(2);
+    expect(paper.questions[2].prompt).toContain("Sources A and B");
+    expect(paper.sourceMaterial?.[0].text).toContain("Experiment 3");
+    expect(paper.sourceMaterial?.[1].text).toContain("330 K");
+  });
+
   it("keeps Chemistry Paper 3 practical assessment at half of the paper", () => {
     const paper = PEARSON_ALEVEL_CHEMISTRY_PHYSICS_FULL_MOCKS.find(item => item.subject === "Chemistry" && item.paperNumber === 3)!;
     expect(paper.questions[0].marks + paper.questions[1].marks).toBe(60);
