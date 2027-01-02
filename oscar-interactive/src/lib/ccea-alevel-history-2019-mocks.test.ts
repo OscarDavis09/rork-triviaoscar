@@ -49,7 +49,7 @@ describe("CCEA GCE History 2019",()=>{
       expect(paper.maximumMarks).toBe(40);
       expect(paper.questions.map(q=>q.marks)).toEqual([40,40]);
       expect(paper.optionalQuestionGroups?.[0].requiredCount).toBe(1);
-      expect(paper.questionTypes.some(t=>t.includes("synoptic essay"))).toBe(true);
+      expect(paper.questions.every(q=>q.prompt.includes("synoptic")||q.prompt.includes("period"))).toBe(true);
     }
   });
   it("matches A2 2's source, interpretations and essay structure",()=>{
