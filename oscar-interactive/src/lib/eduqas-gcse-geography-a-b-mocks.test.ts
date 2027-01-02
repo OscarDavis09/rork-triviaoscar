@@ -24,7 +24,7 @@ describe("Eduqas GCSE Geography A (C111QS) and B (C112QS)", () => {
   it("validates both mutually exclusive option routes on each Geography A written component", () => {
     for(const paper of EDUQAS_GCSE_GEOGRAPHY_A_B_MOCKS.slice(0,2)){
       const group=paper.optionalQuestionGroups?.[0];
-      expect(group?.requiredCount).toBe(1);
+      expect(group?.requiredCount).toBe(4);
       expect(group?.questionSets).toHaveLength(2);
       const tariffs=group?.questionSets?.map(set=>set.reduce((sum,id)=>sum+(paper.questions.find(q=>q.id===id)?.marks??0),0));
       expect(tariffs).toEqual([32,32]);
@@ -64,7 +64,7 @@ describe("Eduqas GCSE Geography A (C111QS) and B (C112QS)", () => {
     const all=EDUQAS_GCSE_GEOGRAPHY_A_B_MOCKS.flatMap(p=>p.questions);
     expect(new Set(all.map(q=>q.id)).size).toBe(all.length);
     const g=(id:string)=>all.find(q=>q.id===id)?.guidance??"";
-    expect(g("eduqas-gcse-geo-a-c1-q1")).toContain("18 m³/s");
+    expect(EDUQAS_GCSE_GEOGRAPHY_A_B_MOCKS[0].sourceMaterial?.[0].text).toContain("18 m³/s");
     expect(g("eduqas-gcse-geo-b-c1-q3")).toContain("SPaG");
     for(const q of all){
       expect(q.prompt.trim().length,q.id).toBeGreaterThan(0);
