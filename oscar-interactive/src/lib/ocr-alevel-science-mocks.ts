@@ -27,7 +27,7 @@ function paper(subject: "Biology" | "Chemistry" | "Physics", code: "H420" | "H43
         ? "https://www.ocr.org.uk/qualifications/as-and-a-level/chemistry-a-h032-h432-from-2015/"
         : "https://www.ocr.org.uk/qualifications/as-and-a-level/physics-a-h156-h556-from-2015/",
     paperNumber: number, tier: "Not applicable", durationMinutes: duration, maximumMarks: marks,
-    calculatorAllowed: subject !== "Biology",
+    calculatorAllowed: true,
     topics, questionTypes: number === 3
       ? ["Structured short answer", "Problem solving", "Calculations", "Practical analysis", "Extended response"]
       : ["Multiple choice (15 marks)", "Structured short answer", "Problem solving", "Calculations", "Practical skills", "Extended response"],
@@ -105,8 +105,8 @@ const bio3w: Written[] = [
 ];
 const bioSource = [{title:"Source A · Original illustrative restoration data",text:"Mean above-ground plant biomass (g m⁻²) from two fictional restored grassland plots: Year 1, Plot X 300 and Plot Y 280; Year 2, X 360 and Y 320; Year 3, X 450 and Y 370; Year 4, X 540 and Y 420. These values are original practice data, not OCR's prescribed dataset."}];
 const bioP1 = paper("Biology","H420",1,"Biological processes (01)",135,100,["Modules 1, 2, 3 and 5","Cell biology","Biological molecules","Membranes","Exchange and transport","Photosynthesis and respiration","Homeostasis"],[...mcq("Biology",1,bio1mcq),...written("Biology",1,bio1w,15)]);
-const bioP2 = paper("Biology","H420",2,"Biological diversity (02)",135,100,["Modules 1, 2, 4 and 6","Communicable diseases","Immunity","Biodiversity","Evolution","Genetics","Ecosystems"],[...mcq("Biology",2,bio2mcq),...written("Biology",2,bio2w,15)],bioSource);
-const bioP3 = paper("Biology","H420",3,"Unified biology (03)",90,70,["Synoptic assessment across Modules 1–6","Cell biology","Energy","Genetics","Homeostasis","Evolution","Ecology","Practical skills"],written("Biology",3,bio3w));
+const bioP2 = paper("Biology","H420",2,"Biological diversity (02)",135,100,["Modules 1, 2, 4 and 6","Communicable diseases","Immunity","Biodiversity","Evolution","Genetics","Ecosystems"],[...mcq("Biology",2,bio2mcq),...written("Biology",2,bio2w,15)]);
+const bioP3 = paper("Biology","H420",3,"Unified biology (03)",90,70,["Synoptic assessment across Modules 1–6","Cell biology","Energy","Genetics","Homeostasis","Evolution","Ecology","Practical skills"],written("Biology",3,bio3w),bioSource);
 
 // OCR Chemistry A (H432): 01 modules 1,2,3,5; 02 modules 1,2,4,6; 03 synoptic.
 const chem1mcq: MCQ[] = [
