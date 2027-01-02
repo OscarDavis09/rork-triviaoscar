@@ -72,6 +72,8 @@ export type OriginalMockBlueprint = {
     title: string;
     requiredCount: number;
     questionIds: string[];
+    /** Mutually exclusive complete question bundles, e.g. select one topic and answer all its questions. */
+    questionSets?: string[][];
   }[];
 };
 

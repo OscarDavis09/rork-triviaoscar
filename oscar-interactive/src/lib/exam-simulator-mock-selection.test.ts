@@ -35,6 +35,28 @@ const blueprint: OriginalMockBlueprint = {
   }],
 };
 
+const bundledBlueprint: OriginalMockBlueprint = {
+  ...blueprint,
+  id: "bundled-topic-test-paper",
+  maximumMarks: 18,
+  questions: [
+    { id: "required", title: "Compulsory", prompt: "Required", marks: 4, guidance: "Guidance", type: "short", topic: "Core" },
+    { id: "a1", title: "A1", prompt: "A1", marks: 2, guidance: "Guidance", type: "short", topic: "Option A" },
+    { id: "a2", title: "A2", prompt: "A2", marks: 4, guidance: "Guidance", type: "short", topic: "Option A" },
+    { id: "a3", title: "A3", prompt: "A3", marks: 8, guidance: "Guidance", type: "long", topic: "Option A" },
+    { id: "b1", title: "B1", prompt: "B1", marks: 4, guidance: "Guidance", type: "short", topic: "Option B" },
+    { id: "b2", title: "B2", prompt: "B2", marks: 2, guidance: "Guidance", type: "short", topic: "Option B" },
+    { id: "b3", title: "B3", prompt: "B3", marks: 8, guidance: "Guidance", type: "long", topic: "Option B" },
+  ],
+  optionalQuestionGroups: [{
+    id: "topic",
+    title: "Choose one complete topic",
+    requiredCount: 3,
+    questionIds: ["a1","a2","a3","b1","b2","b3"],
+    questionSets: [["a1","a2","a3"],["b1","b2","b3"]],
+  }],
+};
+
 describe("optional question selection for board-format mock exams", () => {
   it("calculates the selected route's maximum marks and question count", () => {
     expect(getMockBlueprintMaximumMarks(blueprint)).toBe(16);
@@ -53,6 +75,17 @@ describe("optional question selection for board-format mock exams", () => {
     expect(selectMockBlueprintQuestions(blueprint, { "section-c": ["option-a", "option-b", "option-c"] })).toBeNull();
     expect(selectMockBlueprintQuestions(blueprint, { "section-c": ["option-a", "option-a"] })).toBeNull();
     expect(selectMockBlueprintQuestions(blueprint, { "section-c": ["option-a", "required-1"] })).toBeNull();
+  });
+
+  it("selects exactly one complete optional question bundle and rejects mixed-topic routes", () => {
+    expect(getMockBlueprintMaximumMarks(bundledBlueprint)).toBe(18);
+    expect(getMockBlueprintQuestionCount(bundledBlueprint)).toBe(4);
+    expect(selectMockBlueprintQuestions(bundledBlueprint,{topic:["a1","a2","a3"]})?.map(question=>question.id))
+      .toEqual(["required","a1","a2","a3"]);
+    expect(selectMockBlueprintQuestions(bundledBlueprint,{topic:["b1","b2","b3"]})?.map(question=>question.id))
+      .toEqual(["required","b1","b2","b3"]);
+    expect(selectMockBlueprintQuestions(bundledBlueprint,{topic:["a1","a2","b3"]})).toBeNull();
+    expect(selectMockBlueprintQuestions(bundledBlueprint,{topic:["a1","a2"]})).toBeNull();
   });
 
   it("returns the full compulsory paper unchanged when there are no optional groups", () => {

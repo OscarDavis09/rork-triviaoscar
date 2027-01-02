@@ -114,6 +114,16 @@ describe("A-level full mock catalogue integrity and availability", () => {
         expect(new Set(group.questionIds).size, group.id).toBe(group.questionIds.length);
         expect(group.questionIds.every(id => paper.questions.some(question => question.id === id)), group.id).toBe(true);
         expect(Number.isInteger(group.requiredCount) && group.requiredCount > 0 && group.requiredCount <= group.questionIds.length, group.id).toBe(true);
+        if (group.questionSets?.length) {
+          const flattened = group.questionSets.flat();
+          expect(new Set(flattened).size, group.id).toBe(flattened.length);
+          expect(new Set(flattened), group.id).toEqual(new Set(group.questionIds));
+          const tariffs = group.questionSets.map(set => {
+            expect(set).toHaveLength(group.requiredCount);
+            return set.reduce((total, id) => total + (paper.questions.find(question => question.id === id)?.marks ?? 0), 0);
+          });
+          expect(new Set(tariffs).size, group.id).toBe(1);
+        }
       }
     }
   });
