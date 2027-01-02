@@ -2,6 +2,7 @@ import { AQA_GCSE_GEOGRAPHY_PAPER_1, AQA_GCSE_GEOGRAPHY_PAPER_2, AQA_GCSE_GEOGRA
 import { PEARSON_EDX_GCSE_MATHS_FULL_MOCKS } from "./pearson-edexcel-gcse-maths";
 import { PEARSON_EDX_GCSE_BUSINESS_FULL_MOCKS } from "./pearson-edexcel-gcse-business";
 import { PEARSON_EDX_GCSE_BIOLOGY_FULL_MOCKS } from "./pearson-edexcel-gcse-biology";
+import { PEARSON_EDX_GCSE_CHEMISTRY_FULL_MOCKS } from "./pearson-edexcel-gcse-chemistry";
 import { OCR_GCSE_BUSINESS_FULL_MOCKS } from "./ocr-gcse-business";
 import { OCR_GCSE_MATHS_FULL_MOCKS } from "./ocr-gcse-maths";
 import { OCR_GCSE_COMPUTER_SCIENCE_FULL_MOCKS } from "./ocr-gcse-computer-science";
@@ -735,6 +736,7 @@ export const PEARSON_EDX_GCSE_FULL_MOCKS: Record<string, OriginalMockBlueprint[]
   Mathematics: PEARSON_EDX_GCSE_MATHS_FULL_MOCKS,
   Business: PEARSON_EDX_GCSE_BUSINESS_FULL_MOCKS,
   Biology: PEARSON_EDX_GCSE_BIOLOGY_FULL_MOCKS,
+  Chemistry: PEARSON_EDX_GCSE_CHEMISTRY_FULL_MOCKS,
 };
 
 export const GCSE_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalMockBlueprint[]>> = {
