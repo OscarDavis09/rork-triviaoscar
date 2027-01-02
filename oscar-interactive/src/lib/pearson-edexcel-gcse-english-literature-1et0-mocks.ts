@@ -34,10 +34,10 @@ const novels=[
  ["frankenstein","Frankenstein","ambition, responsibility, prejudice and isolation"]
 ] as const;
 const collections=[
- ["relationships","Relationships","love, family, conflict, memory and changing relationships"],
- ["conflict","Conflict","war, power, prejudice, violence and resistance"],
- ["time-place","Time and Place","landscape, memory, identity and belonging in place"],
- ["belonging","Belonging","home, identity, migration, culture and community"]
+ ["relationships","Relationships","love, family, conflict, memory and changing relationships","My Last Duchess"],
+ ["conflict","Conflict","war, power, prejudice, violence and resistance","Exposure"],
+ ["time-place","Time and Place","landscape, memory, identity and belonging in place","London"],
+ ["belonging","Belonging","home, identity, migration, culture and community","The Émigrée"]
 ] as const;
 
 const paper1Questions:OriginalMockQuestion[]=[
@@ -63,8 +63,8 @@ const paper2Questions:OriginalMockQuestion[]=[
  ...novels.map(([id,name,theme])=>q(`pearson-1et0-p2-novel-${id}`,`Section A · ${name}`,"Nineteenth-century novel",40,
  `Answer BOTH parts on ${name}. (a) Using the extract supplied for your chosen novel, analyse how the writer presents ${theme.split(",")[0]}. Explore language, form and structure. (20) (b) Explore how ${theme} is presented elsewhere in the novel. Support your response with precise references. (20)`,
  `Part (a), 20 marks: analyse the printed extract closely, explaining how language, form and structure create meanings and effects (AO2). Part (b), 20 marks: show secure knowledge of the whole novel, select relevant moments and develop an interpretation of the writer's ideas; context is credited where it illuminates the text (AO1/AO3). Strong responses move beyond narrative retelling and connect extract detail to the wider novel.`)),
- ...collections.map(([id,name,theme])=>q(`pearson-1et0-p2-poetry-${id}`,`Section B, Part 1 · ${name} anthology`,"Anthology poetry comparison",20,
- `From the ${name} collection, compare how ${theme} are presented in the named poem printed in the question booklet and ONE other poem from the same collection. Analyse the poets' language, form and structure, and make relevant connections between the poems.`,
+ ...collections.map(([id,name,theme,namedPoem])=>q(`pearson-1et0-p2-poetry-${id}`,`Section B, Part 1 · ${name} anthology`,"Anthology poetry comparison",20,
+ `From the ${name} collection, compare how ${theme} are presented in ${namedPoem} and ONE other poem from the same collection. Analyse the poets' language, form and structure, and make relevant connections between the poems.`,
  `20-mark comparative response. Reward a clear comparison of ideas and methods, close analysis of language/form/structure, relevant contextual understanding and a coherent personal interpretation. Candidates should compare throughout rather than write two disconnected mini-essays. The named poem is supplied in the exam; students select a second poem from the same collection. Each collection contains fifteen poems.`)),
  q("pearson-1et0-p2-unseen","Section B, Part 2 · Unseen poetry comparison","Unseen poetry",20,
  "Read the two original unseen poems in the source booklet. Compare how the poets present a person's relationship with home and belonging. Analyse language, form and structure, and support your response with references to both poems.",
