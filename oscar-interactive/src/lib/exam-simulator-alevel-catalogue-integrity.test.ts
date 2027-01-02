@@ -221,7 +221,7 @@ describe("A-level full mock catalogue integrity and availability", () => {
       expect(question.guidance.trim().length, question.id).toBeGreaterThan(0);
       expect(Number.isInteger(question.marks) && question.marks > 0, question.id).toBe(true);
       if (question.type === "mcq") {
-        const expectedOptionCount = question.id.startsWith("wjec-econ-u1-") ? 5 : 4;
+        const expectedOptionCount = (question.id.startsWith("wjec-econ-u1-") || question.id.startsWith("eduqas-econ-c1-")) ? 5 : 4;
         expect(question.options?.length, question.id).toBe(expectedOptionCount);
         expect(question.options?.every(option => option.trim().length > 0), question.id).toBe(true);
         expect(new Set(question.options).size, question.id).toBe(expectedOptionCount);
