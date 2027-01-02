@@ -44,10 +44,10 @@ describe("OCR A-level Biology A, Chemistry A and Physics A full mock papers", ()
   });
 
   it("keeps original source material with the papers that use it", () => {
-    const biology2 = OCR_ALEVEL_SCIENCE_FULL_MOCKS.find(paper => paper.specificationCode === "H420" && paper.paperNumber === 2)!;
+    const biology3 = OCR_ALEVEL_SCIENCE_FULL_MOCKS.find(paper => paper.specificationCode === "H420" && paper.paperNumber === 3)!;
     const physics3 = OCR_ALEVEL_SCIENCE_FULL_MOCKS.find(paper => paper.specificationCode === "H556" && paper.paperNumber === 3)!;
-    expect(biology2.sourceMaterial?.[0].text).toContain("fictional restored grassland plots");
-    expect(biology2.questions.some(question => question.prompt.includes("Source A"))).toBe(true);
+    expect(biology3.sourceMaterial?.[0].text).toContain("fictional restored grassland plots");
+    expect(biology3.questions.some(question => question.prompt.includes("Source A"))).toBe(true);
     expect(physics3.sourceMaterial?.[0].text).toContain("original illustrative practice measurements");
     expect(physics3.questions.some(question => question.prompt.includes("Source A"))).toBe(true);
   });
