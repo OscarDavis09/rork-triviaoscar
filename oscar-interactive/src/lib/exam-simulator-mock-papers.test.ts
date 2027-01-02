@@ -1,3 +1,4 @@
+import { getMockBlueprintMaximumMarks, getMockBlueprintQuestionCount } from "./exam-simulator-mock-selection";
 import { describe, expect, it } from "vitest";
 import { AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2, AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2, AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2, AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2, AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2, AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2, AQA_GCSE_PSYCHOLOGY_PAPER_1, AQA_GCSE_PSYCHOLOGY_PAPER_2, AQA_GCSE_COMPUTER_SCIENCE_PAPER_1, AQA_GCSE_COMPUTER_SCIENCE_PAPER_2, AQA_GCSE_FULL_MOCKS, PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_1, PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_2, GCSE_FULL_MOCKS_BY_BOARD } from "./exam-simulator-mock-papers";
 
@@ -265,10 +266,10 @@ describe("AQA GCSE Psychology 8182 original mock papers", () => {
 describe("AQA GCSE full mock catalogue", () => {
   it("registers every original full mock exactly once", () => {
     const papers = Object.values(AQA_GCSE_FULL_MOCKS).flat();
-    expect(papers).toHaveLength(21);
+    expect(papers).toHaveLength(24);
     expect(new Set(papers.map(paper => paper.id)).size).toBe(papers.length);
     expect(papers.every(paper => paper.board === "AQA" && paper.qualification === "GCSE")).toBe(true);
-    expect(papers.every(paper => paper.questions.reduce((sum, question) => sum + question.marks, 0) === paper.maximumMarks)).toBe(true);
+    expect(papers.every(paper => getMockBlueprintMaximumMarks(paper) === paper.maximumMarks)).toBe(true);
   });
   it("exposes each subject's complete paper sequence", () => {
     for (const [subject, papers] of Object.entries(AQA_GCSE_FULL_MOCKS)) {
@@ -316,6 +317,27 @@ describe("Pearson Edexcel GCSE English Language 1EN0 original mock papers", () =
   });
 });
 
+describe("AQA GCSE Geography 8035 original mock papers", () => {
+  const papers = AQA_GCSE_FULL_MOCKS.Geography;
+  it("registers all three 90-minute papers with their official maximum marks", () => {
+    expect(papers).toHaveLength(3);
+    expect(papers.map(paper => paper.paperNumber)).toEqual([1, 2, 3]);
+    expect(papers.map(paper => paper.maximumMarks)).toEqual([88, 88, 76]);
+    expect(papers.every(paper => paper.durationMinutes === 90)).toBe(true);
+    expect(papers.every(paper => getMockBlueprintMaximumMarks(paper) === paper.maximumMarks)).toBe(true);
+  });
+
+  it("models both optional Section C routes exactly and counts only selected questions", () => {
+    expect(papers[0].optionalQuestionGroups?.[0].requiredCount).toBe(2);
+    expect(papers[0].optionalQuestionGroups?.[0].questionIds).toHaveLength(3);
+    expect(papers[1].optionalQuestionGroups?.[0].requiredCount).toBe(1);
+    expect(papers[1].optionalQuestionGroups?.[0].questionIds).toHaveLength(3);
+    expect(papers[2].optionalQuestionGroups).toBeUndefined();
+    expect(getMockBlueprintQuestionCount(papers[0])).toBe(15);
+    expect(getMockBlueprintQuestionCount(papers[1])).toBe(19);
+  });
+});
+
 describe("full mock catalogue integrity", () => {
   const allPapers = Object.values(GCSE_FULL_MOCKS_BY_BOARD).flatMap(subjects =>
     Object.values(subjects).flatMap(papers => papers)
@@ -331,7 +353,7 @@ describe("full mock catalogue integrity", () => {
   it("keeps every paper's question tariffs equal to its published maximum mark total", () => {
     for (const paper of allPapers) {
       expect(paper.questions.length, paper.id).toBeGreaterThan(0);
-      expect(paper.questions.reduce((sum, question) => sum + question.marks, 0), paper.id).toBe(paper.maximumMarks);
+      expect(getMockBlueprintMaximumMarks(paper), paper.id).toBe(paper.maximumMarks);
       expect(paper.durationMinutes, paper.id).toBeGreaterThan(0);
       expect(paper.specificationCode.trim(), paper.id).not.toBe("");
       expect(paper.specificationReferenceUrl.trim(), paper.id).toMatch(/^https:\/\//);
@@ -377,6 +399,42 @@ describe("full mock catalogue integrity", () => {
       for (const question of paper.questions.filter(item => item.type === "mcq")) {
         expect(question.options?.every(option => option.trim().length > 0), question.id).toBe(true);
         expect(new Set(question.options).size, question.id).toBe(4);
+      }
+    }
+  });
+
+  it("keeps SPaG marks within question tariffs and matches Geography paper totals", () => {
+    for (const paper of AQA_GCSE_FULL_MOCKS.Geography) {
+      for (const question of paper.questions) {
+        if (question.spagMarks !== undefined) {
+          expect(Number.isInteger(question.spagMarks), question.id).toBe(true);
+          expect(question.spagMarks, question.id).toBeGreaterThan(0);
+          expect(question.spagMarks, question.id).toBeLessThan(question.marks);
+        }
+      }
+    }
+    expect(AQA_GCSE_FULL_MOCKS.Geography.map(paper =>
+      paper.questions.reduce((total, question) => total + (question.spagMarks ?? 0), 0)
+    )).toEqual([3, 3, 6]);
+  });
+
+  it("validates every optional question group and its equal-mark alternatives", () => {
+    for (const paper of allPapers) {
+      const groupedQuestionIds = new Set<string>();
+      const groupIds = new Set<string>();
+      for (const group of paper.optionalQuestionGroups ?? []) {
+        expect(group.id.trim().length, paper.id).toBeGreaterThan(0);
+        expect(groupIds.has(group.id), paper.id).toBe(false);
+        groupIds.add(group.id);
+        expect(Number.isInteger(group.requiredCount), group.id).toBe(true);
+        expect(group.requiredCount, group.id).toBeGreaterThan(0);
+        expect(group.questionIds.length, group.id).toBeGreaterThan(group.requiredCount);
+        expect(new Set(group.questionIds).size, group.id).toBe(group.questionIds.length);
+        const options = group.questionIds.map(id => paper.questions.find(question => question.id === id));
+        expect(options.every(Boolean), group.id).toBe(true);
+        expect(options.every(question => question && !groupedQuestionIds.has(question.id)), group.id).toBe(true);
+        for (const id of group.questionIds) groupedQuestionIds.add(id);
+        expect(new Set(options.map(question => question?.marks)).size, group.id).toBe(1);
       }
     }
   });

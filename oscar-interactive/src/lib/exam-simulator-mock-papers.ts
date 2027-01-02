@@ -1,8 +1,11 @@
+import { AQA_GCSE_GEOGRAPHY_PAPER_1, AQA_GCSE_GEOGRAPHY_PAPER_2, AQA_GCSE_GEOGRAPHY_PAPER_3 } from "./exam-simulator-geography";
+
 export type OriginalMockQuestion = {
   id: string;
   title: string;
   prompt: string;
   marks: number;
+  spagMarks?: number;
   guidance: string;
   type: "short" | "long" | "calculation" | "mcq";
   options?: [string, string, string, string];
@@ -27,6 +30,12 @@ export type OriginalMockBlueprint = {
   topics: string[];
   questionTypes: string[];
   questions: OriginalMockQuestion[];
+  optionalQuestionGroups?: {
+    id: string;
+    title: string;
+    requiredCount: number;
+    questionIds: string[];
+  }[];
 };
 
 /**
@@ -675,6 +684,7 @@ export const AQA_GCSE_FULL_MOCKS: Record<string, OriginalMockBlueprint[]> = {
   "English Language": [AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2],
   Business: [AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2],
   Economics: [AQA_GCSE_ECONOMICS_PAPER_1, AQA_GCSE_ECONOMICS_PAPER_2],
+  Geography: [AQA_GCSE_GEOGRAPHY_PAPER_1, AQA_GCSE_GEOGRAPHY_PAPER_2, AQA_GCSE_GEOGRAPHY_PAPER_3],
   Sociology: [AQA_GCSE_SOCIOLOGY_PAPER_1, AQA_GCSE_SOCIOLOGY_PAPER_2],
   Psychology: [AQA_GCSE_PSYCHOLOGY_PAPER_1, AQA_GCSE_PSYCHOLOGY_PAPER_2],
   "Computer Science": [AQA_GCSE_COMPUTER_SCIENCE_PAPER_1, AQA_GCSE_COMPUTER_SCIENCE_PAPER_2],
