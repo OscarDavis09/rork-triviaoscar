@@ -9,9 +9,9 @@ This is an implementation inventory, not a claim that every specification in the
 
 | Board | Registered subjects/specifications |
 |---|---|
-| AQA | Combined Science: Trilogy 8464 (six papers, Foundation and Higher), Biology, Chemistry, Physics, Mathematics, English Language, English Literature, Business, Economics, Geography, Sociology, Psychology, Computer Science |
-| Pearson Edexcel | Geography A, English Language, English Literature, Mathematics, Business, Biology, Chemistry, Physics |
-| OCR | Combined Science A Gateway J250 (six papers at Foundation and Higher), Business, Economics J205, Mathematics, Computer Science, English Language, English Literature, Biology A/B, Chemistry A/B, Physics A/B, Geography A/B |
+| AQA | Combined Science: Trilogy 8464 (six papers, Foundation and Higher), History 8145, Biology, Chemistry, Physics, Mathematics, English Language, English Literature, Business, Economics, Geography, Sociology, Psychology, Computer Science |
+| Pearson Edexcel | History 1HI0, Geography A, English Language, English Literature, Mathematics, Business, Biology, Chemistry, Physics |
+| OCR | Combined Science A Gateway J250 (six papers at Foundation and Higher), Business, Economics J205, History A J410, Mathematics, Computer Science, English Language, English Literature, Biology A/B, Chemistry A/B, Physics A/B, Geography A/B |
 | CCEA | Mathematics, English Language (interim coverage), English Literature, Biology, Chemistry, Physics, Business, Geography |
 | Eduqas | Geography A C111QS, Geography B C112QS, Mathematics, English Language, English Literature, Business, Computer Science, Combined Science |
 | WJEC | Mathematics and Numeracy (Double Award), Geography 3140QS (Made for Wales), Biology, Chemistry, Physics, English Language and Literature, Business |
