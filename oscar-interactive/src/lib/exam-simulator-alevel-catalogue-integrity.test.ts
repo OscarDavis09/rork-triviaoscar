@@ -173,7 +173,7 @@ describe("A-level full mock catalogue integrity and availability", () => {
       set.length === 8 && set.reduce((sum, id) => sum + (debates.questions.find(q => q.id === id)?.marks ?? 0), 0) === 108
     )).toBe(true);
     for (const topic of ["Climate change", "Disease dilemmas", "Exploring oceans", "Future of food", "Hazardous Earth"]) {
-      expect(debates.questions.filter(q => q.topic === topic)).toHaveLength(4);
+      expect(debates.questions.filter(q => q.topic === topic)).toHaveLength(16);
     }
     for (const paper of geography) expect(paper.questionTypes.join(" ")).toContain("Separate NEA");
   });
