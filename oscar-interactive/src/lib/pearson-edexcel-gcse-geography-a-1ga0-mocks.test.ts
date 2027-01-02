@@ -60,6 +60,20 @@ describe("Pearson Edexcel GCSE Geography A 1GA0 full mocks", () => {
     expect(selected?.reduce((s,q)=>s+q.marks,0)).toBe(64);
   });
 
+  it("pins exact answers for the embedded numerical resources", () => {
+    const all=PEARSON_EDX_GCSE_GEOGRAPHY_A_MOCKS.flatMap(paper=>paper.questions);
+    const guidance=(id:string)=>all.find(question=>question.id===id)?.guidance ?? "";
+    expect(guidance("pe-ggeo-a-p1-q5")).toContain("6 cm");
+    expect(guidance("pe-ggeo-a-p1-q7")).toContain("7.5%");
+    expect(guidance("pe-ggeo-a-p2-q4")).toContain("20%");
+    expect(guidance("pe-ggeo-a-p2-q6")).toContain("45%");
+    expect(guidance("pe-ggeo-a-p2-q7")).toContain("72%");
+    expect(guidance("pe-ggeo-a-p3-r2")).toContain("0.53 m/s");
+    expect(guidance("pe-ggeo-a-p3-c2")).toContain("IQR = 4 mm");
+    expect(guidance("pe-ggeo-a-p3-u2")).toContain("greatest range: 8 − 4 = 4");
+    expect(guidance("pe-ggeo-a-p3-rural2")).toContain("80%");
+  });
+
   it("provides unique question IDs, complete guidance and usable resource data", () => {
     const papers=PEARSON_EDX_GCSE_GEOGRAPHY_A_MOCKS;
     const questions=papers.flatMap(p=>p.questions);
