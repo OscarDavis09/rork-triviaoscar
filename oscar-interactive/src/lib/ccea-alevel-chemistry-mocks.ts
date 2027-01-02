@@ -89,7 +89,7 @@ const a22=paper("ccea-alevel-chemistry-a22","A2 2 · Analytical, Transition Meta
  ["Chromatography","Filtration","Crystallisation","Distillation only"][i%4],
  ["+2","+4","+6","+7"][i%4]
  ][i] as [string,string,string,string],[
- 0,0,2,1,1,0,0,1,0,2
+ 0,0,2,1,1,0,0,1,0,3
  ][i], "Correct response follows from the relevant analytical or inorganic chemistry principle.")),
  q("ccea-chem-a22-q1","Section B · Mass spectra and fragmentation","Mass spectrometry",16,"Interpret a mass spectrum with a molecular ion at m/z 88 and major fragments at m/z 73, 60 and 43. Explain how fragmentation patterns can help identify a molecular structure.","Molecular ion gives Mr 88; fragments arise from bond cleavage and stable cations; differences in m/z can indicate loss of CH₃, CO or other groups; use pattern with other evidence, avoid unique identification from one peak (16)."),
  q("ccea-chem-a22-q2","Section B · NMR and IR spectroscopy","NMR spectroscopy",16,"A compound has formula C₃H₆O₂. Its IR spectrum has a strong absorption near 1740 cm⁻¹ and its proton NMR has a singlet integrating to 3H and a singlet integrating to 3H. Propose a structure and explain the evidence.","Methyl ethanoate CH₃COOCH₃ (8); ester C=O absorption near 1740; two distinct methyl environments, each 3H singlet; no acid O-H (8)."),
