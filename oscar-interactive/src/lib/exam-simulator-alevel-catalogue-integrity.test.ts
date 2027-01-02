@@ -59,6 +59,20 @@ describe("A-level full mock catalogue integrity", () => {
       expect(paper.questionTypes.length, paper.id).toBeGreaterThan(0);
     }
   });
+  it("keeps each imported collection registered to its declared exam board", () => {
+    const collections: { board: string; papers: OriginalMockBlueprint[] }[] = [
+      { board: "AQA", papers: [...AQA_ALEVEL_MATHEMATICS_FULL_MOCKS, ...AQA_ALEVEL_SCIENCE_FULL_MOCKS, ...AQA_ALEVEL_ENGLISH_FULL_MOCKS, ...AQA_ALEVEL_BUSINESS_FULL_MOCKS] },
+      { board: "CCEA", papers: [...CCEA_ALEVEL_BUSINESS_MOCKS, ...CCEA_ALEVEL_BIOLOGY_MOCKS, ...CCEA_ALEVEL_CHEMISTRY_MOCKS] },
+      { board: "Pearson Edexcel", papers: [...PEARSON_ALEVEL_MATHEMATICS_FULL_MOCKS, ...PEARSON_ALEVEL_BIOLOGY_FULL_MOCKS, ...PEARSON_ALEVEL_CHEMISTRY_PHYSICS_FULL_MOCKS, ...PEARSON_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS, ...PEARSON_ALEVEL_ENGLISH_LITERATURE_FULL_MOCKS, ...PEARSON_ALEVEL_BUSINESS_FULL_MOCKS] },
+      { board: "OCR", papers: [...OCR_ALEVEL_MATHEMATICS_H240_FULL_MOCKS, ...OCR_B_ALEVEL_MATHEMATICS_H640_FULL_MOCKS, ...OCR_ALEVEL_SCIENCE_FULL_MOCKS, ...OCR_ALEVEL_ENGLISH_FULL_MOCKS, ...OCR_ALEVEL_BUSINESS_FULL_MOCKS] },
+      { board: "WJEC", papers: [...WJEC_ALEVEL_MATHEMATICS_FULL_MOCKS, ...WJEC_ALEVEL_BUSINESS_MOCKS, ...WJEC_ALEVEL_BIOLOGY_FULL_MOCK_UNITS, ...WJEC_ALEVEL_CHEMISTRY_PHYSICS_UNITS, ...WJEC_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS, ...WJEC_ALEVEL_ENGLISH_LITERATURE_FULL_MOCKS] },
+      { board: "Eduqas", papers: [...EDUQAS_ALEVEL_PHYSICS_FULL_MOCKS, ...EDUQAS_ALEVEL_CHEMISTRY_FULL_MOCKS, ...EDUQAS_ALEVEL_BIOLOGY_FULL_MOCKS, ...EDUQAS_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS, ...EDUQAS_ALEVEL_BUSINESS_FULL_MOCKS] },
+    ];
+    for (const collection of collections) {
+      expect(collection.papers.length, collection.board).toBeGreaterThan(0);
+      for (const paper of collection.papers) expect(paper.board, paper.id).toBe(collection.board);
+    }
+  });
   it("uses unique paper and question identifiers across all A-level catalogues", () => {
     const paperIds = catalogue.map(paper => paper.id);
     expect(new Set(paperIds).size).toBe(paperIds.length);
