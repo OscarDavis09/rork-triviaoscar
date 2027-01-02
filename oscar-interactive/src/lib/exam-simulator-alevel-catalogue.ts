@@ -30,6 +30,7 @@ import { OCR_ALEVEL_BUSINESS_FULL_MOCKS } from "./ocr-alevel-business-h431-mocks
 import { OCR_ALEVEL_ECONOMICS_FULL_MOCKS } from "./ocr-alevel-economics-h460-mocks";
 import { WJEC_ALEVEL_MATHEMATICS_FULL_MOCKS } from "./wjec-alevel-maths-1300qs-mocks";
 import { WJEC_ALEVEL_BUSINESS_MOCKS } from "./wjec-alevel-business-mocks";
+import { WJEC_ALEVEL_SOCIOLOGY_MOCKS } from "./wjec-alevel-sociology-1200qs-mocks";
 import { WJEC_ALEVEL_BIOLOGY_FULL_MOCK_UNITS } from "./wjec-alevel-biology-1400qs-mocks";
 import { WJEC_ALEVEL_CHEMISTRY_PHYSICS_UNITS } from "./wjec-alevel-chemistry-physics-1420-1410-mocks";
 import { WJEC_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS } from "./wjec-alevel-english-language-1700qs-mocks";
@@ -85,6 +86,7 @@ export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalM
     "English Language": WJEC_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS,
     "English Literature": WJEC_ALEVEL_ENGLISH_LITERATURE_FULL_MOCKS,
     Business: WJEC_ALEVEL_BUSINESS_MOCKS,
+    Sociology: WJEC_ALEVEL_SOCIOLOGY_MOCKS,
   },
   Eduqas: {
     Biology: EDUQAS_ALEVEL_BIOLOGY_FULL_MOCKS,
