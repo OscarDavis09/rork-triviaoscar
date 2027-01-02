@@ -12,6 +12,7 @@ import { AQA_ALEVEL_RELIGIOUS_STUDIES_FULL_MOCKS } from "./aqa-alevel-religious-
 import { AQA_ALEVEL_POLITICS_FULL_MOCKS } from "./aqa-alevel-politics-7152-mocks";
 import { AQA_ALEVEL_COMPUTER_SCIENCE_7517_MOCKS } from "./aqa-alevel-computer-science-7517-mocks";
 import { CCEA_ALEVEL_BUSINESS_MOCKS } from "./ccea-alevel-business-studies-3210-mocks";
+import { CCEA_ALEVEL_HISTORY_4010_MOCKS } from "./ccea-alevel-history-4010-mocks";
 import { CCEA_ALEVEL_BIOLOGY_MOCKS } from "./ccea-alevel-biology-mocks";
 import { CCEA_ALEVEL_CHEMISTRY_MOCKS } from "./ccea-alevel-chemistry-mocks";
 import { CCEA_ALEVEL_ECONOMICS_MOCKS } from "./ccea-alevel-economics-4410-mocks";
@@ -128,5 +129,6 @@ export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalM
     Chemistry: CCEA_ALEVEL_CHEMISTRY_MOCKS,
     Business: CCEA_ALEVEL_BUSINESS_MOCKS,
     Economics: CCEA_ALEVEL_ECONOMICS_MOCKS,
+    History: CCEA_ALEVEL_HISTORY_4010_MOCKS,
   },
 };
