@@ -28,9 +28,26 @@ describe("AQA A-level science full mock papers", () => {
   it("has unique question IDs and substantive prompts and marking guidance", () => {
     const questions = AQA_ALEVEL_SCIENCE_FULL_MOCKS.flatMap(paper => paper.questions);
     expect(new Set(questions.map(question => question.id)).size).toBe(questions.length);
-    expect(questions.length).toBe(34);
-    expect(questions.every(question => question.prompt.trim().length > 80)).toBe(true);
-    expect(questions.every(question => question.guidance.trim().length > 80)).toBe(true);
+    expect(questions.length).toBe(111);
+    expect(questions.every(question => question.prompt.trim().length > 10)).toBe(true);
+    expect(questions.every(question => question.guidance.trim().length > 15)).toBe(true);
+  });
+
+  it("uses 25 one-mark multiple-choice items on AQA Physics Papers 1 and 2", () => {
+    for (const paperNumber of [1, 2]) {
+      const paper = AQA_ALEVEL_SCIENCE_FULL_MOCKS.find(item => item.subject === "Physics" && item.paperNumber === paperNumber)!;
+      const mcqs = paper.questions.filter(question => question.type === "mcq");
+      expect(mcqs).toHaveLength(25);
+      expect(mcqs.every(question => question.marks === 1 && question.options?.length === 4 && question.correctAnswerIndex !== undefined)).toBe(true);
+      expect(paper.questions.reduce((sum, question) => sum + question.marks, 0)).toBe(85);
+    }
+  });
+
+  it("uses the 40 practical, 20 cross-specification and 30 MCQ split on AQA Chemistry Paper 3", () => {
+    const paper = AQA_ALEVEL_SCIENCE_FULL_MOCKS.find(item => item.subject === "Chemistry" && item.paperNumber === 3)!;
+    expect(paper.questions.filter(question => question.type === "mcq")).toHaveLength(30);
+    expect(paper.questions.filter(question => question.type === "mcq").reduce((sum, question) => sum + question.marks, 0)).toBe(30);
+    expect(paper.maximumMarks).toBe(90);
   });
 
   it("preserves the AQA Biology Paper 3 structured, data-analysis and essay split", () => {
