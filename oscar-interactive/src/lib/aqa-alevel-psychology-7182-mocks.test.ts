@@ -37,6 +37,28 @@ describe("AQA A-level Psychology 7182 updated specification mocks", () => {
     for (const group of paper.optionalQuestionGroups ?? []) expect(group.questionIds).toHaveLength(3);
   });
 
+  it("pins the intended correct answer for every Psychology multiple-choice item", () => {
+    const expected: Record<string,number> = {
+      "aqa-psych-p1-a-mcq":1,
+      "aqa-psych-p1-b-mcq":2,
+      "aqa-psych-p1-c-mcq":1,
+      "aqa-psych-p1-d-mcq":1,
+      "aqa-psych-p2-a-mcq":0,
+      "aqa-psych-p2-b-mcq":1,
+      "aqa-psych-p2-c1-mcq":3,
+      "aqa-psych-p2-c2-mcq":1,
+      "aqa-psych-p3-a-mcq":2,
+    };
+    const questions=AQA_ALEVEL_PSYCHOLOGY_FULL_MOCKS.flatMap(paper=>paper.questions);
+    for(const [id,index] of Object.entries(expected)){
+      const question=questions.find(item=>item.id===id);
+      expect(question, id).toBeDefined();
+      expect(question?.correctAnswerIndex, id).toBe(index);
+      expect(question?.options?.[index], id).toBeTruthy();
+    }
+    expect(questions.filter(question=>question.type==="mcq")).toHaveLength(Object.keys(expected).length);
+  });
+
   it("uses unique identifiers and complete guidance, including question-specific MCQ keys", () => {
     const ids = AQA_ALEVEL_PSYCHOLOGY_FULL_MOCKS.flatMap(paper=>paper.questions.map(question=>question.id));
     expect(new Set(ids).size).toBe(ids.length);
