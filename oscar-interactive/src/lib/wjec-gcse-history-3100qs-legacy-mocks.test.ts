@@ -18,6 +18,26 @@ describe("WJEC GCSE History legacy 3100QS mocks",()=>{
       expect(paper.questions.every(q=>q.prompt.trim().length>25 && q.guidance.trim().length>25)).toBe(true);
     }
   });
+  it("provides substantial, clearly constructed source material for every Unit 1 option",()=>{
+    for(const paper of WJEC_GCSE_HISTORY_3100QS_UNIT_1_MOCKS){
+      expect(paper.sourceMaterial).toHaveLength(4);
+      for(const source of paper.sourceMaterial??[]){
+        expect(source.text).toContain("Constructed");
+        expect(source.text.split(/\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(65);
+        expect(source.text).toContain("Original");
+      }
+    }
+  });
+  it("provides substantial constructed source material for every Unit 2 and Unit 3 option",()=>{
+    for(const paper of [...WJEC_GCSE_HISTORY_3100QS_UNIT_2_MOCKS,...WJEC_GCSE_HISTORY_3100QS_UNIT_3_MOCKS]){
+      expect(paper.sourceMaterial).toBeDefined();
+      for(const source of (paper.sourceMaterial??[]).slice(0,4)){
+        expect(source.text).toContain("Constructed");
+        expect(source.text.split(/\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(65);
+        expect(source.text).toContain("Original");
+      }
+    }
+  });
   it("matches the Unit 1 and Unit 2 50-mark papers plus 3 SPaG marks",()=>{
     for(const paper of WJEC_GCSE_HISTORY_3100QS_UNIT_1_MOCKS){
       expect(paper.paperNumber).toBe(1);
@@ -63,7 +83,7 @@ describe("WJEC GCSE History legacy 3100QS mocks",()=>{
     expect(WJEC_GCSE_HISTORY_3100QS_UNIT_1_MOCKS.map(p=>p.specificationCode)).toEqual(["3100QS / 3100UA0-1","3100QS / 3100UB0-1","3100QS / 3100UC0-1","3100QS / 3100UD0-1"]);
     expect(WJEC_GCSE_HISTORY_3100QS_UNIT_2_MOCKS.map(p=>p.specificationCode)).toEqual(["3100QS / 3100UE0-1","3100QS / 3100UF0-1","3100QS / 3100UG0-1","3100QS / 3100UH0-1"]);
     expect(WJEC_GCSE_HISTORY_3100QS_UNIT_3_MOCKS.map(p=>p.specificationCode)).toEqual(["3100QS / 3100UJ0-1","3100QS / 3100UK0-1","3100QS / 3100UL0-1","3100QS / 3100UM0-1"]);
-    expect(WJEC_GCSE_HISTORY_3100QS_UNIT_3_MOCKS.map(p=>p.sourceMaterial?.[3].title)).toEqual([
+    expect(WJEC_GCSE_HISTORY_3100QS_UNIT_3_MOCKS.map(p=>p.sourceMaterial?.[4].title)).toEqual([
       "Historic site · 'China', the industrial district of Merthyr Tydfil",
       "Historic site · urban Cardiff in the nineteenth century",
       "Historic site · Harlech Castle, c.1282–1647",
