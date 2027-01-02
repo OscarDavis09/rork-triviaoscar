@@ -30,19 +30,58 @@ const themes:Theme[]=[
 function q(id:string,title:string,topic:string,marks:number,prompt:string,guidance:string,options?:[string,string,string,string],correctAnswerIndex?:number,spagMarks?:number):OriginalMockQuestion{
  return {id,title,topic,marks,prompt,guidance,type:options?"mcq":"long",...(options?{options,correctAnswerIndex}:{}),...(spagMarks?{spagMarks}:{})};
 }
+
+function beliefOptionsFor(religion:Religion):[string,string,string,string] {
+ const options:Record<string,[string,string,string,string]> = {
+  "11":["The Four Noble Truths explain suffering and the path to its cessation.","God is a Trinity of Father, Son and Holy Spirit.","Tawhid means that Allah is one and unique.","The covenant with Abraham is central to Jewish identity."],
+  "12":["God is understood as Trinity: Father, Son and Holy Spirit.","Brahman is the ultimate reality and atman is the true self.","The Four Noble Truths explain the origin and cessation of suffering.","The Five Ks identify members of the Khalsa."],
+  "13":["The Magisterium has authority to interpret scripture and tradition.","The Eightfold Path is the Buddhist route to the end of suffering.","Tawhid is the Islamic belief in the oneness of Allah.","Moksha is liberation from samsara in Hindu traditions."],
+  "14":["Atman is the true self and moksha is liberation from samsara.","The Trinity describes Father, Son and Holy Spirit.","The Torah is the central written source of Jewish law.","The Five Pillars structure Muslim worship."],
+  "15":["Tawhid is the belief in the absolute oneness of Allah.","Brahman is the ultimate reality in Hindu traditions.","The Trinity is the Christian understanding of God as three persons.","The Guru Granth Sahib is the eternal Guru in Sikhism."],
+  "16":["The covenant and the Torah are central to Jewish belief and practice.","The Four Noble Truths explain the nature of suffering.","The Five Pillars are the central duties of Muslims.","The Trinity is a central Christian doctrine."],
+  "17":["Ik Onkar expresses belief in one God, Waheguru.","The Four Noble Truths describe suffering and its cessation.","The covenant with Abraham is central to Judaism.","The Eucharist is a Christian sacrament."],
+ };
+ return options[religion.code];
+}
+function practiceOptionsFor(religion:Religion):[string,string,string,string] {
+ const options:Record<string,[string,string,string,string]> = {
+  "11":["Meditation and puja are important Buddhist practices.","Baptism and the Eucharist are Christian sacraments.","Salah and Zakah are two of the Five Pillars of Islam.","Shabbat and keeping kosher are Jewish practices."],
+  "12":["Baptism and the Eucharist are important Christian practices.","Puja and darshan are Hindu practices.","Salah and Hajj are Muslim practices.","Langar and the Five Ks are Sikh practices."],
+  "13":["The seven sacraments and the Eucharist are central Catholic practices.","The Five Precepts are Buddhist ethical commitments.","Shabbat and Pesach are Jewish practices.","The Five Pillars are central Islamic practices."],
+  "14":["Puja at home or in a mandir is a central Hindu practice.","The Eucharist is a Christian sacrament.","Salah is the Muslim practice of daily prayer.","Langar is the Sikh community kitchen."],
+  "15":["Salah, Zakah, Sawm and Hajj are among the Five Pillars.","Puja and pilgrimage to Varanasi are Hindu practices.","Shabbat is the Jewish day of rest.","The Eucharist is a Christian sacrament."],
+  "16":["Shabbat, Torah study and keeping kosher are Jewish practices.","The Five Pillars structure Muslim worship.","Puja and darshan are Hindu practices.","Baptism and the Eucharist are Christian practices."],
+  "17":["Langar, sewa and the Five Ks are important Sikh practices.","The Eucharist and baptism are Christian sacraments.","Salah and Hajj are Muslim practices.","Shabbat and kosher laws are Jewish practices."],
+ };
+ return options[religion.code];
+}
+function themeOptionsFor(theme:Theme):[string,string,string,string] {
+ const options:Record<string,[string,string,string,string]> = {
+  A:["Marriage and family responsibilities are understood differently across religious traditions.","The cosmological argument is a proof of God's existence.","Just war theory sets conditions for the use of force.","The Five Pillars are duties of Muslim worship."],
+  B:["Stewardship and the sanctity of life influence religious views about the environment and medical ethics.","The Trinity describes the Christian understanding of God.","The death penalty is a form of religious pilgrimage.","The Eightfold Path is a theory of the origins of the universe."],
+  C:["The design and cosmological arguments offer different reasons for belief in God.","Zakah is the Islamic duty of giving to charity.","The Eucharist is a Christian response to crime.","Shabbat is a Jewish festival celebrating the harvest."],
+  D:["Pacifism rejects the use of violence, while just war theory sets conditions for war.","The covenant with Abraham explains marriage and divorce.","The Five Ks are rules for environmental stewardship.","The cosmological argument explains the origins of the universe."],
+  E:["Religious views about crime and punishment consider justice, forgiveness and the protection of society.","The Trinity is the Christian understanding of God.","The Hajj is the annual pilgrimage to Mecca.","The design argument is used to explain the origins of life."],
+  F:["Human dignity, equality and care for the poor are central to many religious approaches to social justice.","The Four Noble Truths explain the nature of suffering.","The Eucharist is a Christian sacrament.","The Big Bang theory is a religious source of authority."],
+  G:["St Mark describes Jesus' ministry, teaching, miracles, death and resurrection.","St Mark is primarily a text about the history of the Roman Empire.","St Mark teaches that Jesus never performed miracles.","St Mark contains the Five Pillars of Islam."],
+  H:["St Mark presents religious, moral and spiritual truths through Jesus' teaching and actions.","St Mark is a legal code setting out the laws of the Roman Senate.","St Mark teaches that forgiveness is impossible.","St Mark is a Hindu text about moksha."],
+ };
+ return options[theme.code];
+}
+
 function religionRoute(religion:Religion,routeId:string):OriginalMockQuestion[]{
  const id=`aqa-rs-8062-p1-${routeId}-${religion.code}`;
  const topic=`The study of religions · ${religion.name}`;
  return [
   q(`${id}-beliefs-q1`,`${religion.name} · Beliefs 1(a) Multiple choice`,topic,1,`Which statement best represents a central ${religion.name} belief connected with ${religion.beliefs[0]}?`,`Select the most accurate statement. ${religion.beliefSource}`,[
-   religion.beliefs[0],religion.beliefs[1],religion.beliefs[2],"A belief unrelated to the religion"
+   ...beliefOptionsFor(religion)
   ],0),
   q(`${id}-beliefs-q2`,`${religion.name} · Beliefs 1(b) Short response`,topic,1,`Give one key term or teaching connected with ${religion.beliefs[1]}.`,"Award one mark for an accurate key term, concept or brief definition."),
   q(`${id}-beliefs-q3`,`${religion.name} · Beliefs 1(c) Influence`,topic,4,`Explain two ways in which ${religion.beliefs[0]} influences the lives of believers.`,"Explain two distinct influences, each supported by accurate religious knowledge. Develop the link between the belief and its effect on believers."),
   q(`${id}-beliefs-q4`,`${religion.name} · Beliefs 1(d) Sources of authority`,topic,6,`Explain two ${religion.name} beliefs about ${religion.beliefs[2]}. Refer to a relevant source of wisdom or authority in your answer.`,"Explain two beliefs with accurate detail. Name a relevant source of wisdom or authority and explain how it supports at least one point. Merely naming a source is insufficient."),
   q(`${id}-beliefs-q5`,`${religion.name} · Beliefs 1(e) Evaluation`,topic,15,`\u2018${religion.beliefs[3]} is the most important belief for ${religion.name} believers.’ Evaluate this statement. In your answer you should: refer to ${religion.name} teaching; give reasoned arguments to support this statement; give reasoned arguments to support a different point of view; reach a justified conclusion.`,"12 marks for AO2 evaluation plus up to 3 SPaG marks. Develop a balanced argument using accurate teachings, sources of authority and contrasting viewpoints. Reach a reasoned conclusion.",undefined,undefined,3),
   q(`${id}-practices-q1`,`${religion.name} · Practices 2(a) Multiple choice`,topic,1,`Which practice is most closely connected with ${religion.practices[0]}?`,`Choose the accurate practice. ${religion.practiceSource}`,[
-   religion.practices[0],religion.practices[1],religion.practices[2],"A practice unrelated to the religion"
+   ...practiceOptionsFor(religion)
   ],0),
   q(`${id}-practices-q2`,`${religion.name} · Practices 2(b) Short response`,topic,1,`Name one ${religion.name} practice connected with ${religion.practices[1]}.`,"Award one mark for an accurate practice or brief description."),
   q(`${id}-practices-q3`,`${religion.name} · Practices 2(c) Differences`,topic,4,`Explain two differences between ${religion.name} practices in different communities or traditions.`,"Explain two accurate differences, making the contrast clear and supporting each with relevant knowledge. Accept valid differences within the religion."),
@@ -81,7 +120,7 @@ function themeRoute(theme:Theme,routeId:string,recordSpag:boolean):OriginalMockQ
  const topic=`Thematic studies · Theme ${theme.code}: ${theme.name}`;
  return [
   q(`${id}-q1`,`Theme ${theme.code} · 1(a) Multiple choice`,topic,1,`Which statement best represents a religious or non-religious view about ${theme.focus}?`,`Select the most accurate statement. ${theme.sources}`,[
-   theme.beliefs[0],theme.beliefs[1],theme.beliefs[2],"A statement unrelated to the theme"
+   ...themeOptionsFor(theme)
   ],0),
   q(`${id}-q2`,`Theme ${theme.code} · 1(b) Short response`,topic,1,`Give one key term or teaching connected with ${theme.beliefs[0]}.`,"Award one mark for an accurate key term, concept or brief definition."),
   q(`${id}-q3`,`Theme ${theme.code} · 1(c) Similarity or difference`,topic,4,`Explain one similarity or difference between religious views about ${theme.beliefs[1]}.`,"Make the similarity or difference clear and support it with accurate examples from relevant religious or non-religious viewpoints."),
