@@ -82,7 +82,7 @@ describe("AQA GCSE History 8145 full mock papers", () => {
       const ids = paper.questions.map(question => question.id);
       expect(new Set(ids).size).toBe(ids.length);
       expect(paper.questions.every(question => question.prompt.trim().length > 0 && question.guidance.trim().length > 20)).toBe(true);
-      expect(paper.sourceMaterial?.every(source => source.text.includes("original") || source.text.includes("constructed"))).toBe(true);
+      expect(paper.sourceMaterial?.every(source => source.text.includes("independently written") || source.text.includes("constructed"))).toBe(true);
     }
   });
 
