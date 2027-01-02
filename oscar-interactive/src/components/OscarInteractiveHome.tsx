@@ -82,7 +82,7 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
   return (
     <a
       href={project.url}
-      aria-label={`${project.simulator ? "Start exam paper practice" : homeText(content, project.race ? "raceCta" : "triviaCta", project.cta)} — open ${homeText(content, project.simulator ? "simulatorTitle" : project.race ? "raceTitle" : "triviaTitle", project.title)}`}
+      aria-label={`${project.simulator ? "Practise exam papers" : homeText(content, project.race ? "raceCta" : "triviaCta", project.cta)} — open ${project.simulator ? "Exam Paper Practice" : homeText(content, project.race ? "raceTitle" : "triviaTitle", project.title)}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-[#E4E1D8] bg-white shadow-[0_1px_3px_rgba(23,24,28,0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-[#D8D3C6] hover:shadow-[0_12px_32px_rgba(23,24,28,0.10)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17181C]"
     >
       <span
@@ -137,12 +137,12 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
           <img src={project.image} alt={homeText(content, project.race ? "raceAlt" : project.finance ? "bankAlt" : "triviaAlt", project.imageAlt)} className="mx-auto h-44 w-auto object-contain py-4 transition duration-200 group-hover:scale-[1.02]" />
         )}
         <span className={`absolute left-4 top-4 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-widest ${project.finance ? "bg-black/45 text-[#F4C453]" : "bg-black/45 text-[#F4C453]"}`}>
-          {homeText(content, project.simulator ? "simulatorKind" : project.race ? "raceKind" : project.finance ? "bankKind" : "triviaKind", project.kind)}
+          {project.simulator ? "Education · Full exam papers" : project.race ? "Education · Multiple-choice revision game" : homeText(content, "triviaKind", project.kind)}
         </span>
       </span>
       <span className="flex flex-1 flex-col p-6">
-        <span className="block text-xl font-bold tracking-tight text-[#17181C]">{homeText(content, project.simulator ? "simulatorTitle" : project.race ? "raceTitle" : "triviaTitle", project.title)}</span>
-        <span className="mt-2 block flex-1 leading-relaxed text-[#4B4E57]">{homeText(content, project.simulator ? "simulatorSummary" : project.race ? "raceSummary" : "triviaSummary", project.summary)}</span>
+        <span className="block text-xl font-bold tracking-tight text-[#17181C]">{project.simulator ? "Exam Paper Practice" : homeText(content, project.race ? "raceTitle" : "triviaTitle", project.title)}</span>
+        <span className="mt-2 block flex-1 leading-relaxed text-[#4B4E57]">{project.simulator ? project.summary : homeText(content, project.race ? "raceSummary" : "triviaSummary", project.summary)}</span>
         <span className="mt-4 flex flex-wrap gap-1.5" aria-label={`${project.simulator ? "Exam Paper Practice" : homeText(content, project.race ? "raceTitle" : "triviaTitle", project.title)} highlights`}>
           {homeList(content, project.simulator ? "simulatorChips" : project.race ? "raceChips" : "triviaChips", project.chips).map((chip) => (
             <span key={chip} className="rounded-full bg-[#F1EFE8] px-2.5 py-1 text-xs font-medium text-[#5C5F66]">
@@ -152,7 +152,7 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
         </span>
         <span className={`mt-6 inline-flex items-center gap-1.5 font-semibold ${project.finance ? "text-[#8A5E0B]" : "text-[#8A5E0B]"}`}>
           {project.finance ? <TrendingUp className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
-          {homeText(content, project.simulator ? "simulatorCta" : project.race ? "raceCta" : "triviaCta", project.cta)}
+          {project.simulator ? "Practise exam papers" : homeText(content, project.race ? "raceCta" : "triviaCta", project.cta)}
           <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
         </span>
       </span>
