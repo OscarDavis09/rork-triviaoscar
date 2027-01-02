@@ -31,6 +31,7 @@ import { OCR_ALEVEL_ENGLISH_FULL_MOCKS } from "./ocr-alevel-english-mocks";
 import { OCR_ALEVEL_BUSINESS_FULL_MOCKS } from "./ocr-alevel-business-h431-mocks";
 import { OCR_ALEVEL_ECONOMICS_FULL_MOCKS } from "./ocr-alevel-economics-h460-mocks";
 import { OCR_ALEVEL_GEOGRAPHY_FULL_MOCKS } from "./ocr-alevel-geography-h481-mocks";
+import { OCR_ALEVEL_COMPUTER_SCIENCE_H446_MOCKS } from "./ocr-alevel-computer-science-h446-mocks";
 import { WJEC_ALEVEL_MATHEMATICS_FULL_MOCKS } from "./wjec-alevel-maths-1300qs-mocks";
 import { WJEC_ALEVEL_BUSINESS_MOCKS } from "./wjec-alevel-business-mocks";
 import { WJEC_ALEVEL_SOCIOLOGY_MOCKS } from "./wjec-alevel-sociology-1200qs-mocks";
@@ -84,6 +85,7 @@ export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalM
     "English Literature": OCR_ALEVEL_ENGLISH_FULL_MOCKS.filter(paper => paper.subject === "English Literature"),
     Business: OCR_ALEVEL_BUSINESS_FULL_MOCKS,
     Geography: OCR_ALEVEL_GEOGRAPHY_FULL_MOCKS,
+    "Computer Science": OCR_ALEVEL_COMPUTER_SCIENCE_H446_MOCKS,
   },
   WJEC: {
     Mathematics: WJEC_ALEVEL_MATHEMATICS_FULL_MOCKS,
