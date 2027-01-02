@@ -582,7 +582,7 @@ export default function ExamSimulator() {
                 )}
                 {tierMatchedFullMockBlueprints.length > 0 && (
                   <div className="mb-5">
-                    <div className="mb-3 flex flex-wrap items-center gap-2"><span className="rounded-full bg-[#173B5E] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Full mock exams</span><span className="text-xs text-[#54738E]">Original · {board} {level} {subject} · Specification-aligned · Mixed difficulty</span></div>
+                    <div className="mb-3 flex flex-wrap items-center gap-2"><span className="rounded-full bg-[#173B5E] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">Full mock exams</span><span className="text-xs text-[#54738E]">Original · {board} {level} {subject} · Specification-aligned · {level === "GCSE" && usesGcseTier(subject) ? `${selectedTier} tier` : "Mixed difficulty"}</span></div>
                     <div className="grid gap-4 sm:grid-cols-2">
                       {tierMatchedFullMockBlueprints.map(blueprint => (
                         <article key={blueprint.id} className="rounded-2xl border-2 border-[#315D80] bg-[#F5F9FC] p-5">
