@@ -28,15 +28,15 @@ describe("OCR A-level History A H505 mocks",()=>{
       expect(new Set(texts.map(s=>s.text)).size).toBe(4);
       for(const source of texts){
         expect(source.text).toContain("Original constructed practice source");
-        expect(source.text).toContain(paper.title.split(" · ").slice(-1)[0].split(" ").slice(0,2).join(" "));
-        expect(source.text.split(/\\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(80);
+        expect(source.text).toContain(paper.topics[0]);
+        expect(source.text.split(/\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(80);
       }
     }
     for(const paper of OCR_ALEVEL_HISTORY_H505_GROUP_3_MOCKS){
       expect(paper.sourceMaterial).toHaveLength(2);
       for(const source of paper.sourceMaterial??[]){
         expect(source.text).toContain("Original constructed interpretation");
-        expect(source.text.split(/\\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(75);
+        expect(source.text.split(/\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(75);
       }
     }
   });
