@@ -30,13 +30,13 @@ import { readJsonSafely, writeJsonSafely } from "@/lib/exam-simulator-storage";
 
 type Level = "GCSE" | "A-level";
 type Board = "AQA" | "Pearson Edexcel" | "OCR" | "WJEC" | "Eduqas" | "CCEA";
-type Subject = "Mathematics" | "English Language" | "English Literature" | "Biology" | "Chemistry" | "Physics" | "Business" | "Economics" | "Geography" | "History" | "Computer Science" | "Psychology" | "Sociology" | "Religious Studies";
+type Subject = "Mathematics" | "Combined Science" | "English Language" | "English Literature" | "Biology" | "Chemistry" | "Physics" | "Business" | "Economics" | "Geography" | "History" | "Computer Science" | "Psychology" | "Sociology" | "Religious Studies";
 type Question = { id: string; title: string; prompt: string; marks: number; spagMarks?: number; guidance: string; keywords: string[]; type: "short" | "long" | "calculation" | "mcq"; options?: [string, string, string, string]; correctAnswerIndex?: number; topic?: string; difficulty?: string; specificationCode?: string; specificationReference?: string; learningObjective?: string };
 type Paper = { id: string; level: Level; board: Board; subject: Subject; tier: string; title: string; duration: number; questions: Question[]; format?: "board-bank-mcq" | "general-sampler" | "full-mock"; paperNumber?: number; specificationCode?: string; topics?: string[]; questionTypes?: string[]; calculatorAllowed?: boolean; sourceMaterial?: { title: string; text: string }[] };
 
 const BOARDS: Board[] = ["AQA", "Pearson Edexcel", "OCR", "WJEC", "Eduqas", "CCEA"];
-const SUBJECTS: Subject[] = ["Mathematics", "English Language", "English Literature", "Biology", "Chemistry", "Physics", "Business", "Economics", "Geography", "History", "Computer Science", "Psychology", "Sociology", "Religious Studies"];
-const GCSE_TIER_SUBJECTS: Subject[] = ["Mathematics"];
+const SUBJECTS: Subject[] = ["Mathematics", "Combined Science", "English Language", "English Literature", "Biology", "Chemistry", "Physics", "Business", "Economics", "Geography", "History", "Computer Science", "Psychology", "Sociology", "Religious Studies"];
+const GCSE_TIER_SUBJECTS: Subject[] = ["Mathematics", "Biology", "Chemistry", "Physics", "Combined Science"];
 function usesGcseTier(subject: Subject) { return GCSE_TIER_SUBJECTS.includes(subject); }
 const QUESTION_SETS: Record<Subject, { gcse: Question[]; alevel: Question[] }> = {
   Mathematics: {
