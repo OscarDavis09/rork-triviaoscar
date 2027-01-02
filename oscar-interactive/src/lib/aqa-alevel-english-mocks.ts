@@ -94,6 +94,31 @@ const literatureAPaper2 = buildEnglishPaper(
   ],
 );
 
+const literatureBPaper1 = buildEnglishPaper(
+  "English Literature", "7717", 1, "Literary Genres · Aspects of Tragedy or Comedy", 150, 75,
+  ["Literary genres", "Shakespeare", "Tragedy or comedy", "Comparative study"],
+  [
+    { title:"Section A · Shakespeare passage", topic:"Shakespeare", type:"long", marks:25, prompt:"With close reference to a passage from your studied Shakespeare play, analyse how the dramatist presents the relationship between power and personal responsibility. Consider dramatic methods and connect the passage to the play as a whole.", guidance:"Reward close analysis of dramatic form, language and structure; precise references to the studied play; understanding of genre; a coherent critical argument; relevant contextual interpretation. This is a closed-book assessment: quotations should be accurate where used. Up to 25." },
+    { title:"Section B · Shakespeare essay", topic:"Shakespeare", type:"long", marks:25, prompt:"Explore how your studied Shakespeare play presents the consequences of challenging or defending established social order. Develop an argument using detailed textual references and analysis of dramatic methods.", guidance:"Assess detailed knowledge of the set play; analysis of dramatic methods; understanding of genre and relevant context; a sustained argument and precise references. Up to 25." },
+    { title:"Section C · Linking texts", topic:"Comparative study", type:"long", marks:25, prompt:"Compare how two texts you have studied present the conflict between individual ambition and moral responsibility. Make connections between the texts and consider how each writer's methods and contexts shape meaning.", guidance:"Reward a developed comparative argument; detailed knowledge of both texts; analysis of form, structure and language; contextual understanding; precise evidence and meaningful connections. Up to 25." },
+  ],
+  [],
+);
+
+const literatureBPaper2 = buildEnglishPaper(
+  "English Literature", "7717", 2, "Texts and Genres · Crime Writing or Political and Social Protest Writing", 180, 75,
+  ["Texts and genres", "Crime writing or political and social protest writing", "Unseen passage", "Comparative study"],
+  [
+    { title:"Section A · Unseen passage", topic:"Unseen prose", type:"long", marks:25, prompt:"Read the original unseen passage in Source A. Analyse how the writer presents an individual confronting an unjust system. Consider narrative perspective, characterisation, setting, language and structure, and connect your interpretation to the relevant literary genre.", guidance:"Credit close analysis of narrative methods, genre conventions, characterisation, setting, structure and language; precise references; interpretation of how methods shape meaning; a coherent argument. Up to 25." },
+    { title:"Section B · Set text essay", topic:"Texts and genres", type:"long", marks:25, prompt:"Explore how a writer you have studied presents the relationship between authority and resistance. Analyse the writer's methods and consider how the text engages with its literary and historical context.", guidance:"Reward detailed knowledge of the chosen set text; analysis of methods; understanding of genre; relevant context; sustained critical argument and precise references. Up to 25." },
+    { title:"Section C · Connecting texts", topic:"Comparative study", type:"long", marks:25, prompt:"Compare how two texts you have studied represent people who challenge the values of their society. Develop connections between the texts, considering genre, methods and context.", guidance:"Assess a developed comparative argument; detailed knowledge of both texts; analysis of methods and genre; relevant contextual understanding; precise evidence and a clear judgement. Up to 25." },
+  ],
+  [
+    { title:"Source A · Original unseen prose passage", text:"The notice had been pinned to the door before dawn. By lunchtime, everyone in the square had read it, although nobody admitted to stopping. It announced that the old workshops would close, that the families living above them must leave, and that the land had already been promised to a company whose name appeared in letters larger than the rest.\n\nElias stood beside the fountain and watched the paper lift at one corner in the wind. He had worked in the workshops since he was sixteen. The official words made the decision sound orderly, almost generous. They did not mention the locked gates, the missing wages or the winter when the roof fell in and the owners sent no help.\n\nA child came forward with a piece of chalk and drew a line across the bottom of the notice. It was crooked and pale, but people began to gather around it. For the first time that day, the square was no longer quiet." },
+  ],
+);
+
 export const AQA_ALEVEL_ENGLISH_FULL_MOCKS: OriginalMockBlueprint[] = [
   languagePaper1, languagePaper2, literatureAPaper1, literatureAPaper2,
+  literatureBPaper1, literatureBPaper2,
 ];
