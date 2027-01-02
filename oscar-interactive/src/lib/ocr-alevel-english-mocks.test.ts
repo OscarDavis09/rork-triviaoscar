@@ -63,6 +63,7 @@ describe("OCR A-level English Language H470 and English Literature H472 full moc
     const language2 = OCR_ALEVEL_ENGLISH_FULL_MOCKS.find(paper => paper.specificationCode === "H470" && paper.paperNumber === 2)!;
     const historical = language2.sourceMaterial?.find(source => source.title.includes("historical-style"));
     expect(historical?.text).toContain("not an authentic archival document");
+    expect(language2.sourceMaterial?.[0].text).toContain("Broad IPA transcription");
     const literature2 = OCR_ALEVEL_ENGLISH_FULL_MOCKS.find(paper => paper.specificationCode === "H472" && paper.paperNumber === 2)!;
     expect(literature2.sourceMaterial?.[0].text).toContain("independently written for examination practice");
   });
