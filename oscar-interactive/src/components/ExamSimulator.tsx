@@ -5,6 +5,7 @@ import { buildExamResultCsv } from "@/lib/exam-simulator-export";
 import { countWords, getRemainingExamSeconds, getWrittenAssessmentStatus, markExamPaper, markExamQuestion } from "@/lib/exam-simulator-marking";
 import { GCSE_FULL_MOCKS_BY_BOARD, type OriginalMockBlueprint } from "@/lib/exam-simulator-mock-papers";
 import { AQA_ALEVEL_MATHEMATICS_FULL_MOCKS } from "@/lib/aqa-alevel-maths-7357-mocks";
+import { AQA_ALEVEL_SCIENCE_FULL_MOCKS } from "@/lib/aqa-alevel-science-mocks";
 import { getMockBlueprintMaximumMarks, getMockBlueprintQuestionCount, selectMockBlueprintQuestions } from "@/lib/exam-simulator-mock-selection";
 import { readJsonSafely, writeJsonSafely } from "@/lib/exam-simulator-storage";
 
@@ -327,7 +328,7 @@ export default function ExamSimulator() {
   const selectedTier = level === "GCSE" && usesGcseTier(subject) ? tier : "Not applicable";
   const eligibleBankQuestionCount = verifiedBank ? verifiedBank.questions.filter((q) => selectedTier === "Not applicable" || q.tier === "Not applicable" || q.tier === selectedTier).length : 0;
   const availableBankPapers = Math.min(2, Math.floor(eligibleBankQuestionCount / 50));
-  const availableFullMockBlueprints = level === "GCSE" ? (GCSE_FULL_MOCKS_BY_BOARD[board]?.[subject] ?? []) : board === "AQA" && subject === "Mathematics" ? AQA_ALEVEL_MATHEMATICS_FULL_MOCKS : [];
+  const availableFullMockBlueprints = level === "GCSE" ? (GCSE_FULL_MOCKS_BY_BOARD[board]?.[subject] ?? []) : board === "AQA" && subject === "Mathematics" ? AQA_ALEVEL_MATHEMATICS_FULL_MOCKS : board === "AQA" ? AQA_ALEVEL_SCIENCE_FULL_MOCKS.filter(candidate => candidate.subject === subject) : [];
   const tierMatchedFullMockBlueprints = availableFullMockBlueprints.filter(candidate => candidate.tier === "Not applicable" || candidate.tier === selectedTier);
 
   function startBoardMockPaper(paperNumber: number, selections: Record<string, string[]> = {}) {
