@@ -388,6 +388,40 @@ describe("Pearson Edexcel GCSE Business 1BS0 original mock papers", () => {
   });
 });
 
+describe("OCR GCSE Mathematics J560 original mock papers", () => {
+  const papers = GCSE_FULL_MOCKS_BY_BOARD.OCR.Mathematics;
+
+  it("provides all three 90-minute, 100-mark papers at both tiers", () => {
+    expect(papers).toHaveLength(6);
+    for (const tier of ["Foundation", "Higher"] as const) {
+      const tierPapers = papers.filter(paper => paper.tier === tier);
+      expect(tierPapers.map(paper => paper.paperNumber)).toEqual([1, 2, 3]);
+      expect(tierPapers.every(paper => paper.durationMinutes === 90 && paper.maximumMarks === 100)).toBe(true);
+      expect(tierPapers.every(paper => paper.questions.length === 25)).toBe(true);
+      expect(tierPapers.every(paper => getMockBlueprintMaximumMarks(paper) === 100)).toBe(true);
+    }
+  });
+
+  it("uses the correct OCR component codes and calculator rules", () => {
+    for (const paper of papers) {
+      const componentNumber = paper.paperNumber + (paper.tier === "Higher" ? 3 : 0);
+      expect(paper.specificationCode).toBe("J560/0" + componentNumber);
+      expect(paper.calculatorAllowed).toBe(paper.paperNumber !== 2);
+      expect(paper.board).toBe("OCR");
+      expect(paper.tier).not.toBe("Not applicable");
+    }
+  });
+
+  it("includes written working and extended mathematical reasoning at each tier", () => {
+    for (const paper of papers) {
+      expect(paper.questions.every(question => question.type !== "mcq")).toBe(true);
+      expect(paper.questions.some(question => question.type === "calculation" && question.marks >= 4)).toBe(true);
+      expect(paper.questions.some(question => question.type === "long" && question.marks >= 6)).toBe(true);
+      expect(paper.questions.every(question => question.guidance.trim().length > 5)).toBe(true);
+    }
+  });
+});
+
 describe("OCR GCSE Business J204 original mock papers", () => {
   const papers = GCSE_FULL_MOCKS_BY_BOARD.OCR.Business;
 
