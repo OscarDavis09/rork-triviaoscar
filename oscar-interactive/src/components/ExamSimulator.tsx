@@ -30,13 +30,13 @@ import { readJsonSafely, writeJsonSafely } from "@/lib/exam-simulator-storage";
 
 type Level = "GCSE" | "A-level";
 type Board = "AQA" | "Pearson Edexcel" | "OCR" | "WJEC" | "Eduqas" | "CCEA";
-type Subject = "Mathematics" | "English Language" | "English Literature" | "Biology" | "Chemistry" | "Physics" | "Business" | "Economics" | "Geography" | "History" | "Computer Science" | "Psychology" | "Sociology" | "Religious Studies";
+type Subject = "Mathematics" | "Combined Science" | "English Language" | "English Literature" | "Biology" | "Chemistry" | "Physics" | "Business" | "Economics" | "Geography" | "History" | "Computer Science" | "Psychology" | "Sociology" | "Religious Studies";
 type Question = { id: string; title: string; prompt: string; marks: number; spagMarks?: number; guidance: string; keywords: string[]; type: "short" | "long" | "calculation" | "mcq"; options?: [string, string, string, string]; correctAnswerIndex?: number; topic?: string; difficulty?: string; specificationCode?: string; specificationReference?: string; learningObjective?: string };
 type Paper = { id: string; level: Level; board: Board; subject: Subject; tier: string; title: string; duration: number; questions: Question[]; format?: "board-bank-mcq" | "general-sampler" | "full-mock"; paperNumber?: number; specificationCode?: string; topics?: string[]; questionTypes?: string[]; calculatorAllowed?: boolean; sourceMaterial?: { title: string; text: string }[] };
 
 const BOARDS: Board[] = ["AQA", "Pearson Edexcel", "OCR", "WJEC", "Eduqas", "CCEA"];
-const SUBJECTS: Subject[] = ["Mathematics", "English Language", "English Literature", "Biology", "Chemistry", "Physics", "Business", "Economics", "Geography", "History", "Computer Science", "Psychology", "Sociology", "Religious Studies"];
-const GCSE_TIER_SUBJECTS: Subject[] = ["Mathematics"];
+const SUBJECTS: Subject[] = ["Mathematics", "Combined Science", "English Language", "English Literature", "Biology", "Chemistry", "Physics", "Business", "Economics", "Geography", "History", "Computer Science", "Psychology", "Sociology", "Religious Studies"];
+const GCSE_TIER_SUBJECTS: Subject[] = ["Mathematics", "Biology", "Chemistry", "Physics", "Combined Science"];
 function usesGcseTier(subject: Subject) { return GCSE_TIER_SUBJECTS.includes(subject); }
 const QUESTION_SETS: Record<Subject, { gcse: Question[]; alevel: Question[] }> = {
   Mathematics: {
@@ -86,6 +86,16 @@ const QUESTION_SETS: Record<Subject, { gcse: Question[]; alevel: Question[] }> =
       { id:"pa1", title:"Mechanics", prompt:"A particle starts from rest and accelerates uniformly at 2.5 m s⁻² for 8.0 s. Calculate its final speed and displacement.", marks:4, guidance:"Use v = u + at and s = ut + ½at² with consistent units.", keywords:["20","80","m/s","m"], type:"calculation" },
       { id:"pa2", title:"Electric fields", prompt:"Explain why the electric field strength between two oppositely charged parallel plates is approximately uniform away from the edges.", marks:3, guidance:"Discuss parallel, equally spaced field lines and constant force per unit positive charge.", keywords:["parallel","equally spaced","constant","force"], type:"long" },
       { id:"pa3", title:"Quantum physics", prompt:"Describe the photoelectric effect and explain why increasing light intensity does not increase the maximum kinetic energy of emitted electrons.", marks:5, guidance:"Explain photon energy hf, one-photon-one-electron interaction and the role of frequency rather than intensity.", keywords:["photon","frequency","work function","kinetic energy"], type:"long" },
+    ],
+  },
+  "Combined Science": {
+    gcse: [
+      { id:"combined-gcse-cells", title:"Cell biology", prompt:"Explain how a specialised cell is adapted to carry out its function, using a red blood cell or root hair cell as an example.", marks:4, guidance:"Award for relevant structural adaptations linked to function, such as biconcave shape, no nucleus and haemoglobin, or long extension and large surface area.", keywords:["adapted","function","surface area","haemoglobin","biconcave"], type:"long" },
+      { id:"combined-gcse-energy", title:"Energy transfers", prompt:"A device transfers 600 J of useful energy from 800 J supplied. Calculate its efficiency as a percentage and state where some wasted energy may be transferred.", marks:4, guidance:"Efficiency = 600/800 × 100 = 75%; wasted energy may be dissipated to surroundings by heating or sound.", keywords:["75","efficiency","heating","sound"], type:"calculation" },
+    ],
+    alevel: [
+      { id:"combined-alevel-homeostasis", title:"Homeostasis", prompt:"Explain how negative feedback helps maintain a stable internal environment, using blood glucose regulation as an example.", marks:6, guidance:"Explain deviation from set point, receptors/control centre, insulin or glucagon response, effector action and restoration towards normal level.", keywords:["negative feedback","insulin","glucagon","receptors","set point"], type:"long" },
+      { id:"combined-alevel-equilibrium", title:"Chemical equilibrium", prompt:"For a reversible exothermic reaction, explain how increasing temperature affects the equilibrium position and the relative amounts of reactants and products.", marks:5, guidance:"Equilibrium shifts in the endothermic direction to oppose the increase in temperature, reducing product yield for the forward exothermic reaction.", keywords:["endothermic","shift","temperature","yield"], type:"long" },
     ],
   },
   Business: {
