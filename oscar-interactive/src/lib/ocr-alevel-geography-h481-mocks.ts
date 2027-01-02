@@ -42,7 +42,7 @@ const paper2Questions = [
   {id:"ocr-alevel-geo-p2-q5",title:"Power and borders · Extended evaluation",topic:"Power and borders",type:"long" as const,marks:16,prompt:"Assess the extent to which external intervention improves outcomes for communities living in areas affected by conflict. (16 marks)",guidance:"Evaluate humanitarian aid, diplomacy, peacekeeping, sanctions, military intervention and reconstruction. Consider sovereignty, legitimacy, security, unintended consequences, local participation and long-term institution-building. Use relevant examples."},
 ];
 
-const paper3Questions = [
+const paper3BaseQuestions = [
   {id:"ocr-alevel-geo-p3-climate-q1",title:"Climate change · Data interpretation",topic:"Climate change",type:"short" as const,marks:3,prompt:"Resource E shows changes in atmospheric greenhouse-gas concentrations and global temperature. Identify one trend and explain its significance. (3 marks)",guidance:"CO₂ rises from 350 ppm to 420 ppm, the temperature anomaly rises from +0.8°C to +1.2°C and sea level rises by 9 cm. Identify one trend and link it to radiative forcing, the enhanced greenhouse effect or climate-system response; do not claim correlation alone proves causation."},
   {id:"ocr-alevel-geo-p3-disease-q1",title:"Disease dilemmas · Data interpretation",topic:"Disease dilemmas",type:"short" as const,marks:3,prompt:"Resource F compares disease incidence between two regions. Identify one spatial difference and suggest one possible explanation. (3 marks)",guidance:"Region A has 220 cases per 100,000 compared with 85 in Region B. Use the difference and explain a plausible factor such as sanitation (61% versus 89%), primary-care coverage (54% versus 82%), climate, vector ecology, mobility or inequality."},
   {id:"ocr-alevel-geo-p3-oceans-q1",title:"Exploring oceans · Data interpretation",topic:"Exploring oceans",type:"short" as const,marks:3,prompt:"Resource G shows a change in sea-surface temperature and coral condition. Identify one relationship and explain one possible implication. (3 marks)",guidance:"Sea-surface temperature rises by 0.8°C while live coral cover falls from 42% to 28%. Identify this relationship and link it to coral bleaching, species distribution or ecosystem resilience, while recognising other possible influences."},
@@ -73,9 +73,20 @@ const debateIds = [
   ["ocr-alevel-geo-p3-food-q1","ocr-alevel-geo-p3-food-q2","ocr-alevel-geo-p3-food-q3","ocr-alevel-geo-p3-food-q4"],
   ["ocr-alevel-geo-p3-hazards-q1","ocr-alevel-geo-p3-hazards-q2","ocr-alevel-geo-p3-hazards-q3","ocr-alevel-geo-p3-hazards-q4"],
 ];
-const debateQuestionSets = debateIds.flatMap((first, index) =>
-  debateIds.slice(index + 1).map(second => [...first, ...second])
+const debateCombinations = debateIds.flatMap((first, index) =>
+  debateIds.slice(index + 1).map((second, offset) => {
+    const combinationId = `${index}-${index + offset + 1}`;
+    const orderedBaseIds = [first[0], second[0], first[1], second[1], first[2], second[2], first[3], second[3]];
+    const questions = orderedBaseIds.map(baseId => {
+      const baseQuestion = paper3BaseQuestions.find(question => question.id === baseId)!;
+      return { ...baseQuestion, id: `${baseId}-pair-${combinationId}` };
+    });
+    return { questions, questionSet: questions.map(question => question.id) };
+  })
 );
+const paper3Questions = debateCombinations.flatMap(combination => combination.questions);
+const debateQuestionSets = debateCombinations.map(combination => combination.questionSet);
+const debateQuestionIds = debateQuestionSets.flat();
 
 export const OCR_ALEVEL_GEOGRAPHY_FULL_MOCKS: OriginalMockBlueprint[] = [
   {
@@ -159,7 +170,7 @@ export const OCR_ALEVEL_GEOGRAPHY_FULL_MOCKS: OriginalMockBlueprint[] = [
     optionalQuestionGroups:[{
       id:"ocr-h481-p3-two-debate-topics",title:"Choose two of the five geographical debates",
       requiredCount:8,
-      questionIds:debateIds.flat(),
+      questionIds:debateQuestionIds,
       questionSets:debateQuestionSets,
     }],
   },
