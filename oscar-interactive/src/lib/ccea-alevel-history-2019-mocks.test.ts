@@ -20,6 +20,16 @@ describe("CCEA GCE History 2019",()=>{
       expect(new Set(ids).size).toBe(ids.length);
     }
   });
+  it("provides substantial option-specific constructed sources and interpretations",()=>{
+    for(const paper of [...CCEA_ALEVEL_HISTORY_2019_AS1_MOCKS,...CCEA_ALEVEL_HISTORY_2019_A22_MOCKS]){
+      expect(paper.sourceMaterial?.length).toBeGreaterThanOrEqual(3);
+      for(const source of paper.sourceMaterial??[]){
+        expect(source.text).toContain("Original constructed");
+        expect(source.text).toContain(paper.topics[0]);
+        expect(source.text.split(/\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(75);
+      }
+    }
+  });
   it("matches AS 1's 10-mark short response, 20-mark source and 30-mark interpretations structure",()=>{
     for(const paper of CCEA_ALEVEL_HISTORY_2019_AS1_MOCKS){
       expect(paper.durationMinutes).toBe(90);
