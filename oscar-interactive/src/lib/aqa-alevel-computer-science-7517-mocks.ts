@@ -93,6 +93,9 @@ Function ReadRecords(path As String) As List(Of String)
     Return New List(Of String)()
 End Function`}
 ];
+function q(id:string,title:string,topic:string,marks:number,prompt:string,guidance:string,type:"short"|"long"|"calculation"="long"):OriginalMockQuestion{
+ return {id,title,topic,marks,prompt,guidance,type};
+}
 const commonPaper1:OriginalMockQuestion[]=[
  q("aqa-7517-p1-common-q1","Programming concepts","Fundamentals of programming",5,"Explain the difference between a parameter and an argument. Describe the purpose of local variables, global variables and scope. (5 marks)","Define each term accurately and explain how scope affects visibility and lifetime.","short"),
  q("aqa-7517-p1-common-q2","Data structures","Fundamentals of data structures",5,"Compare a stack and a queue. Give one suitable application for each. (5 marks)","Explain LIFO and FIFO, the relevant operations and one appropriate application of each.","short"),
