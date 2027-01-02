@@ -1,15 +1,98 @@
 import type { OriginalMockBlueprint, OriginalMockQuestion } from "./exam-simulator-mock-papers";
 const REF="https://www.aqa.org.uk/subjects/computer-science/a-level/computer-science-7517/specification/specification-at-a-glance";
-type Language={code:"A"|"B"|"D"|"E";name:"C#"|"Java"|"Python"|"VB.NET";snippets:[string,string,string,string];};
+type Language={code:"A"|"B"|"D"|"E";name:"C#"|"Java"|"Python"|"VB.NET";snippets:[string,string,string,string];skeleton:string;};
 const languages:Language[]=[
- {code:"A",name:"C#",snippets:["int CountValid(int[] values, int limit)","public static void MergeSort(int[] data, int left, int right)","Dictionary<string, int> frequencies = new Dictionary<string, int>();","using (StreamReader reader = new StreamReader(path))"]},
- {code:"B",name:"Java",snippets:["public static int countValid(int[] values, int limit)","public static void mergeSort(int[] data, int left, int right)","Map<String, Integer> frequencies = new HashMap<>();","try (BufferedReader reader = new BufferedReader(new FileReader(path)))"]},
- {code:"D",name:"Python",snippets:["def count_valid(values, limit):","def merge_sort(data):","frequencies = {}","with open(path, 'r') as reader:"]},
- {code:"E",name:"VB.NET",snippets:["Function CountValid(values As Integer(), limit As Integer) As Integer","Sub MergeSort(data As Integer(), left As Integer, right As Integer)","Dim frequencies As New Dictionary(Of String, Integer)()","Using reader As New StreamReader(path)"]}
-];
-function q(id:string,title:string,topic:string,marks:number,prompt:string,guidance:string,type:"short"|"long"|"calculation"="long"):OriginalMockQuestion{
- return {id,title,topic,marks,prompt,guidance,type};
+ {code:"A",name:"C#",snippets:["int CountValid(int[] values, int limit)","public static void MergeSort(int[] data, int left, int right)","Dictionary<string, int> frequencies = new Dictionary<string, int>();","using (StreamReader reader = new StreamReader(path))"],skeleton:`class Delivery
+{
+    public string Id { get; set; }
+    public int DistanceKm { get; set; }
+    public double WeightKg { get; set; }
+    public bool Priority { get; set; }
 }
+static int CountValid(int[] values, int limit)
+{
+    // TODO: validate and count values in the permitted range
+    return 0;
+}
+static void MergeSort(int[] data, int left, int right)
+{
+    // TODO: implement recursive merge sort
+}
+static Dictionary<string, int> BuildFrequency(string[] words)
+{
+    // TODO: normalise words and update their frequencies
+    return new Dictionary<string, int>();
+}
+static List<string> ReadRecords(string path)
+{
+    // TODO: read, validate and return records safely
+    return new List<string>();
+}`},
+ {code:"B",name:"Java",snippets:["public static int countValid(int[] values, int limit)","public static void mergeSort(int[] data, int left, int right)","Map<String, Integer> frequencies = new HashMap<>();","try (BufferedReader reader = new BufferedReader(new FileReader(path)))"],skeleton:`class Delivery {
+    String id;
+    int distanceKm;
+    double weightKg;
+    boolean priority;
+}
+static int countValid(int[] values, int limit) {
+    // TODO: validate and count values in the permitted range
+    return 0;
+}
+static void mergeSort(int[] data, int left, int right) {
+    // TODO: implement recursive merge sort
+}
+static Map<String, Integer> buildFrequency(String[] words) {
+    // TODO: normalise words and update their frequencies
+    return new HashMap<>();
+}
+static List<String> readRecords(String path) throws IOException {
+    // TODO: read, validate and return records safely
+    return new ArrayList<>();
+}`},
+ {code:"D",name:"Python",snippets:["def count_valid(values, limit):","def merge_sort(data):","frequencies = {}","with open(path, 'r') as reader:"],skeleton:`class Delivery:
+    def __init__(self, delivery_id, distance_km, weight_kg, priority):
+        self.id = delivery_id
+        self.distance_km = distance_km
+        self.weight_kg = weight_kg
+        self.priority = priority
+
+def count_valid(values, limit):
+    # TODO: validate and count values in the permitted range
+    return 0
+
+def merge_sort(data):
+    # TODO: implement recursive merge sort
+    return data
+
+def build_frequency(words):
+    # TODO: normalise words and update their frequencies
+    return {}
+
+def read_records(path):
+    # TODO: read, validate and return records safely
+    return []`},
+ {code:"E",name:"VB.NET",snippets:["Function CountValid(values As Integer(), limit As Integer) As Integer","Sub MergeSort(data As Integer(), left As Integer, right As Integer)","Dim frequencies As New Dictionary(Of String, Integer)()","Using reader As New StreamReader(path)"],skeleton:`Public Class Delivery
+    Public Property Id As String
+    Public Property DistanceKm As Integer
+    Public Property WeightKg As Double
+    Public Property Priority As Boolean
+End Class
+Function CountValid(values As Integer(), limit As Integer) As Integer
+    ' TODO: validate and count values in the permitted range
+    Return 0
+End Function
+Sub MergeSort(data As Integer(), left As Integer, right As Integer)
+    ' TODO: implement recursive merge sort
+End Sub
+Function BuildFrequency(words As String()) As Dictionary(Of String, Integer)
+    ' TODO: normalise words and update their frequencies
+    Return New Dictionary(Of String, Integer)()
+End Function
+Function ReadRecords(path As String) As List(Of String)
+    ' TODO: read, validate and return records safely
+    Return New List(Of String)()
+End Function`}
+];
 const commonPaper1:OriginalMockQuestion[]=[
  q("aqa-7517-p1-common-q1","Programming concepts","Fundamentals of programming",5,"Explain the difference between a parameter and an argument. Describe the purpose of local variables, global variables and scope. (5 marks)","Define each term accurately and explain how scope affects visibility and lifetime.","short"),
  q("aqa-7517-p1-common-q2","Data structures","Fundamentals of data structures",5,"Compare a stack and a queue. Give one suitable application for each. (5 marks)","Explain LIFO and FIFO, the relevant operations and one appropriate application of each.","short"),
@@ -27,10 +110,19 @@ function languageQuestions(language:Language):OriginalMockQuestion[]{
   q(id+"-q10","Programming task · File handling","Programming skills · "+language.name,10,"Using "+language.name+", write code to read a text file line by line, validate each record and handle file-not-found and malformed-data errors. Explain how resources are closed safely. (10 marks)","Award for safe file opening, line iteration, parsing, validation, exception handling and deterministic resource disposal. Use this as a starting point: "+language.snippets[3])
  ];
 }
-const paper1Routes=languages.map(language=>[...commonPaper1.map(question=>({...question,id:question.id+"-"+language.code})),...languageQuestions(language)]);
-const paper1:OriginalMockBlueprint={
- id:"aqa-alevel-computer-science-7517-paper-1",title:"Computer Science · 7517 Paper 1: On-screen programming and theory",qualification:"A-level",board:"AQA",subject:"Computer Science",specificationCode:"7517/1A–1E",specificationReferenceUrl:REF,paperNumber:1,tier:"Not applicable",durationMinutes:150,maximumMarks:100,calculatorAllowed:false,topics:["Fundamentals of programming","Fundamentals of data structures","Fundamentals of algorithms","Theory of computation","Systematic approach to problem solving"],questionTypes:["On-screen examination · 2 hours 30 minutes · 100 raw marks · 40% of A Level","Choose one programming language option: C#, Java, Python or VB.NET","Short questions plus programming tasks to write, adapt and extend programs in an Electronic Answer Document","The real examination provides preliminary material, a skeleton program and test data; this mock uses original language-specific programming tasks instead","Calculators are not permitted"],optionalQuestionGroups:[{id:"aqa-7517-paper-1-language",title:"Choose ONE programming language for Paper 1",requiredCount:10,questionIds:paper1Routes.flat().map(question=>question.id),questionSets:paper1Routes.map(route=>route.map(question=>question.id))}],sourceMaterial:languages.map(language=>({title:language.name+" · Programming option",text:"Original programming practice in "+language.name+". Skeleton prompts: "+language.snippets.join(" | ")})),questions:paper1Routes.flat()
-};
+function makePaper1(language:Language):OriginalMockBlueprint{
+ const questions=[...commonPaper1.map(question=>({...question,id:question.id+"-"+language.code})),...languageQuestions(language)];
+ return {
+  id:"aqa-alevel-computer-science-7517-paper-1-"+language.code.toLowerCase(),
+  title:"Computer Science · 7517 Paper 1 ("+language.name+") · On-screen programming and theory",
+  qualification:"A-level",board:"AQA",subject:"Computer Science",specificationCode:"7517/1"+language.code,specificationReferenceUrl:REF,paperNumber:1,tier:"Not applicable",durationMinutes:150,maximumMarks:100,calculatorAllowed:false,
+  topics:["Fundamentals of programming","Fundamentals of data structures","Fundamentals of algorithms","Theory of computation","Systematic approach to problem solving"],
+  questionTypes:["On-screen examination · 2 hours 30 minutes · 100 raw marks · 40% of A Level.","Programming language option: "+language.name+". This route contains only the selected language's skeleton program and tasks.","Short questions plus programming tasks to write, adapt and extend programs in an Electronic Answer Document.","The real examination provides AQA preliminary material, a skeleton program and where appropriate test data; this mock provides original practice material instead.","Calculators are not permitted."],
+  sourceMaterial:[{title:"Preliminary material · Parcel Route Optimiser",text:"A delivery company records parcel ID, distance in kilometres, weight in kilograms and whether the parcel is priority. The program validates records, calculates delivery statistics, sorts delivery data and reports word-frequency statistics from driver notes. The following original skeleton is for the "+language.name+" option only."},{title:"Skeleton program · "+language.name,text:language.skeleton},{title:"Test data · Parcel records",text:"Valid examples: P104, 12 km, 2.5 kg, standard; P105, 0 km, 0.2 kg, priority; P106, 85 km, 19.5 kg, standard. Boundary and invalid examples: negative distance; weight above 20 kg; missing ID; empty input; duplicate IDs; blank notes. Students should design additional normal, boundary and erroneous test cases."}],
+  questions
+ };
+}
+const paper1Routes=languages.map(makePaper1);
 const paper2Questions:OriginalMockQuestion[]=[
  q("aqa-7517-p2-q1","Number representation","Fundamentals of data representation",5,"Convert the denary number 173 to 8-bit binary and hexadecimal. Explain how two's complement represents negative integers. (5 marks)","Show accurate conversion (10101101 and AD) and explain sign representation, inversion and adding one for two's complement.","calculation"),
  q("aqa-7517-p2-q2","Floating point and data compression","Fundamentals of data representation",5,"Explain the trade-off between mantissa length and exponent length in a floating-point representation. Distinguish lossy and lossless compression. (5 marks)","Explain precision/range trade-offs and compare compression methods with suitable examples.","short"),
@@ -46,7 +138,7 @@ const paper2Questions:OriginalMockQuestion[]=[
 const paper2:OriginalMockBlueprint={
  id:"aqa-alevel-computer-science-7517-paper-2",title:"Computer Science · 7517 Paper 2: Computing principles",qualification:"A-level",board:"AQA",subject:"Computer Science",specificationCode:"7517/2",specificationReferenceUrl:REF,paperNumber:2,tier:"Not applicable",durationMinutes:150,maximumMarks:100,calculatorAllowed:false,topics:["Fundamentals of data representation","Fundamentals of computer systems","Fundamentals of computer organisation and architecture","Consequences of uses of computing","Fundamentals of communication and networking","Fundamentals of databases","Big Data","Fundamentals of functional programming"],questionTypes:["Written examination · 2 hours 30 minutes · 100 raw marks · 40% of A Level","Compulsory short-answer and extended-answer questions","Assesses subject content 4.5–4.12: data representation, systems, architecture, consequences, networks, databases, Big Data and functional programming","Calculators are not permitted"],sourceMaterial:[{title:"Paper 2 · Content coverage",text:"Number systems and data representation; computer systems and architecture; consequences of uses of computing; communication and networking; relational databases and SQL; Big Data; functional programming."}],questions:paper2Questions
 };
-export const AQA_ALEVEL_COMPUTER_SCIENCE_7517_MOCKS:OriginalMockBlueprint[]=[paper1,paper2];
+export const AQA_ALEVEL_COMPUTER_SCIENCE_7517_MOCKS:OriginalMockBlueprint[]=[...paper1Routes,paper2];
 export const AQA_ALEVEL_COMPUTER_SCIENCE_7517_COMPONENT_RULES={
  required:"Paper 1 and Paper 2 are each 2 hours 30 minutes, 100 raw marks and 40% of A Level.",
  paper1:"Paper 1 is an on-screen examination. Students select one programming language option: C#, Java, Python or VB.NET. AQA provides preliminary material, a skeleton program and where appropriate test data.",
