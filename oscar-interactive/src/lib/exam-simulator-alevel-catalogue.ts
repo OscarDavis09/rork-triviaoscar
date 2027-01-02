@@ -47,6 +47,7 @@ import { WJEC_ALEVEL_BIOLOGY_FULL_MOCK_UNITS } from "./wjec-alevel-biology-1400q
 import { WJEC_ALEVEL_CHEMISTRY_PHYSICS_UNITS } from "./wjec-alevel-chemistry-physics-1420-1410-mocks";
 import { WJEC_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS } from "./wjec-alevel-english-language-1700qs-mocks";
 import { WJEC_ALEVEL_ENGLISH_LITERATURE_FULL_MOCKS } from "./wjec-alevel-english-literature-1720qs-mocks";
+import { WJEC_ALEVEL_PSYCHOLOGY_1290_MOCKS } from "./wjec-alevel-psychology-1290-mocks";
 import { EDUQAS_ALEVEL_PHYSICS_FULL_MOCKS } from "./eduqas-alevel-physics-a420qs-mocks";
 import { EDUQAS_ALEVEL_CHEMISTRY_FULL_MOCKS } from "./eduqas-alevel-chemistry-a410qs-mocks";
 import { EDUQAS_ALEVEL_BIOLOGY_FULL_MOCKS } from "./eduqas-alevel-biology-a400qs-mocks";
@@ -112,6 +113,7 @@ export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalM
     "English Literature": WJEC_ALEVEL_ENGLISH_LITERATURE_FULL_MOCKS,
     Business: WJEC_ALEVEL_BUSINESS_MOCKS,
     Sociology: WJEC_ALEVEL_SOCIOLOGY_MOCKS,
+    Psychology: WJEC_ALEVEL_PSYCHOLOGY_1290_MOCKS,
   },
   Eduqas: {
     "Computer Science": EDUQAS_ALEVEL_COMPUTER_SCIENCE_A500QS_MOCKS,
