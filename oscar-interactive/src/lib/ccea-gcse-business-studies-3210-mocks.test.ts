@@ -12,7 +12,7 @@ describe("CCEA GCSE Business Studies 3210 written-unit mock papers",()=>{
  });
  it("contains three compulsory 30-mark case-study questions in each unit",()=>{
   expect(CCEA_GCSE_BUSINESS_STUDIES_MOCKS.every(p=>getMockBlueprintQuestionCount(p)===3)).toBe(true);
-  expect(CCEA_GCSE_BUSINESS_STUDIES_MOCKS.every(p=>p.questions.map(q=>q.marks)).toEqual([30,30,30])).toBe(true);
+  for(const p of CCEA_GCSE_BUSINESS_STUDIES_MOCKS) expect(p.questions.map(q=>q.marks)).toEqual([30,30,30]);
   expect(CCEA_GCSE_BUSINESS_STUDIES_MOCKS.flatMap(p=>p.questions).every(q=>q.prompt.trim().length>100&&q.guidance.trim().length>120)).toBe(true);
  });
  it("covers Unit 1 creating a business, marketing and operations",()=>{
