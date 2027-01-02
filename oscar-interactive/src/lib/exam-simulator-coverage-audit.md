@@ -25,7 +25,7 @@ This is an implementation inventory, not a claim that every specification in the
 | OCR | History A H505 (13 British, 24 non-British and 21 thematic options), Computer Science H446, Economics, Sociology, Mathematics A H240 and Mathematics B H640, Biology, Chemistry, Physics, English Language, English Literature, Business, Geography |
 | WJEC | History 1100QS (8 Unit 1, 8 Unit 2/4 and 10 Unit 3 options; Unit 5 NEA), Mathematics, Biology, Chemistry, Physics, English Language, English Literature, Business, Sociology |
 | Eduqas | Biology, Chemistry, Physics, English Language, Business, Sociology |
-| CCEA | Mathematics, Physics, Biology, Chemistry, Business, Economics |
+| CCEA | History 2019 (5 AS1, 6 AS2 options with all three two-question pairings, 5 A2 1 and 4 A2 2 options), Mathematics, Physics, Biology, Chemistry, Business, Economics |
 
 ## Highest-priority GCSE gaps
 
