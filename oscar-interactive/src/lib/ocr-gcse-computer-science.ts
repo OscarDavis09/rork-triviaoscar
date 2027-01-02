@@ -12,7 +12,7 @@ function buildPaper(paperNumber:1|2,items:Item[]):OriginalMockBlueprint{
   paperNumber,tier:"Not applicable",durationMinutes:90,maximumMarks:80,calculatorAllowed:false,
   topics:paperNumber===1?["Systems architecture","Memory and storage","Computer networks, connections and protocols","Network security","Systems software","Ethical, legal, cultural and environmental impacts"]:["Algorithms","Programming fundamentals","Producing robust programs","Boolean logic","Programming languages and IDEs"],
   questionTypes:["Multiple-choice","Short-answer","Trace tables","Binary and data representation","Pseudocode","Programming design, testing and refinement","Extended written response"],
-  questions:items.map((item,index)=>({...item,id:"ocr-cs-j277-p"+paperNumber+"-q"+String(index+1).padStart(2,"0"),title:(paperNumber===2&&index>=16?"Section B · Practical programming · ":"Question ")+String(index+1).padStart(2,"0")+(paperNumber===2&&index<11?" · Section A": "")})),
+  questions:items.map((item,index)=>({...item,id:"ocr-cs-j277-p"+paperNumber+"-q"+String(index+1).padStart(2,"0"),title:(paperNumber===2&&index>=16?"Section B · Practical programming · ":"Question ")+String(index+1).padStart(2,"0")+(paperNumber===2&&index<16?" · Section A": "")})),
  };
 }
 const m=(topic:string,prompt:string,options:[string,string,string,string],correctAnswerIndex:number):Item=>({topic,type:"mcq",marks:1,prompt,options,correctAnswerIndex,guidance:"Award one mark for the correct option."});
