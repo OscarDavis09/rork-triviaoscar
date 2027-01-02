@@ -64,7 +64,7 @@ describe("CCEA GCE History 2019",()=>{
     }
   });
   it("records the AS/A2 weightings and registers CCEA History",()=>{
-    expect(CCEA_ALEVEL_HISTORY_2019_RULES.required).toContain("one option from each");
+    expect(CCEA_ALEVEL_HISTORY_2019_RULES.required).toContain("One option from each");
     expect(CCEA_ALEVEL_HISTORY_2019_RULES.assessment.as1.weighting).toBe(20);
     expect(CCEA_ALEVEL_HISTORY_2019_RULES.assessment.as2.weighting).toBe(20);
     expect(CCEA_ALEVEL_HISTORY_2019_RULES.assessment.a21.weighting).toBe(20);
