@@ -29,12 +29,12 @@ describe("GCSE full mock catalogue integrity", () => {
     }
   });
 
-  it("exposes all three OCR GCSE Geography A J383 components", () => {
+  it("exposes all six OCR GCSE Geography A and B components", () => {
     const geography = GCSE_FULL_MOCKS_BY_BOARD.OCR?.Geography ?? [];
-    expect(geography).toHaveLength(3);
-    expect(geography.map(paper => paper.specificationCode)).toEqual(["J383", "J383", "J383"]);
-    expect(geography.map(paper => paper.maximumMarks)).toEqual([60, 60, 80]);
-    expect(geography.map(paper => paper.durationMinutes)).toEqual([60, 60, 90]);
+    expect(geography).toHaveLength(6);
+    expect(geography.map(paper => paper.specificationCode)).toEqual(["J383", "J383", "J383", "J384", "J384", "J384"]);
+    expect(geography.map(paper => paper.maximumMarks)).toEqual([60, 60, 80, 70, 70, 60]);
+    expect(geography.map(paper => paper.durationMinutes)).toEqual([60, 60, 90, 90, 90, 90]);
   });
 
   it("exposes all three CCEA GCSE Geography 3910 units", () => {
