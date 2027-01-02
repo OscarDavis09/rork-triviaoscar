@@ -43,10 +43,15 @@ describe("WJEC GCE Economics 2520/1520 full mocks",()=>{
   expect(u3.maximumMarks).toBe(80);
   expect(u3.questions.map(q=>q.marks)).toEqual([6,6,8,10,10,4,6,10,10,10]);
   expect(getMockBlueprintMaximumMarks(u3)).toBe(80);
-  expect(u3.questions).toHaveLength(10);\n  expect(u3.questions.slice(0,5).reduce((sum,q)=>sum+q.marks,0)).toBe(40);\n  expect(u3.questions.slice(5).reduce((sum,q)=>sum+q.marks,0)).toBe(40);\n  expect(u3.sourceMaterial).toHaveLength(2);
+  expect(u3.questions).toHaveLength(10);
+  expect(u3.questions.slice(0,5).reduce((sum,q)=>sum+q.marks,0)).toBe(40);
+  expect(u3.questions.slice(5).reduce((sum,q)=>sum+q.marks,0)).toBe(40);
+  expect(u3.sourceMaterial).toHaveLength(2);
   expect(u3.sourceMaterial?.[0].text).toContain("Case study 1");
   expect(u3.sourceMaterial?.[0].text).toContain("Case study 5");
-  expect(u3.sourceMaterial?.[1].text).toContain("Singapore");\n  expect(u3.sourceMaterial?.[1].text).toContain("CPTPP");\n  expect(u3.questions[9].prompt).toContain("tariff diagram");
+  expect(u3.sourceMaterial?.[1].text).toContain("Singapore");
+  expect(u3.sourceMaterial?.[1].text).toContain("CPTPP");
+  expect(u3.questions[9].prompt).toContain("tariff diagram");
  });
  it("checks the numerical working embedded in the Unit 3 practice guidance",()=>{
   const u3=WJEC_ALEVEL_ECONOMICS_2520_MOCKS[2];
