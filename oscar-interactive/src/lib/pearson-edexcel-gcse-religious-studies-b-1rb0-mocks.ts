@@ -37,21 +37,22 @@ function q(id:string,title:string,topic:string,marks:number,prompt:string,guidan
 function routeQuestions(paper:typeof papers[number],faith:Faith):OriginalMockQuestion[]{
  return paper.sections.flatMap((section,index)=>{
   const id="edx-1rb0-p"+paper.number+"-"+faith.code+"-s"+(index+1);
-  const extended=index<2?15:12;
+  const spag=index===0||index===2;
+  const extended=spag?15:12;
   const marks=[3,4,5,extended];
   const prompts=[
    "Outline three religious teachings or beliefs connected with "+section.focus+". (3 marks)",
    "Explain one religious teaching or practice connected with "+section.focus+" from the perspective of "+faith.name+". (4 marks)",
    "Explain two ways in which "+section.focus+" influences "+faith.name+" believers. (5 marks)",
-   "“"+section.focus+" is the most important issue for "+faith.name+" believers.” Evaluate this statement. Refer to sources of wisdom and authority and reach a justified conclusion. (12 marks"+(index<2?" plus 3 SPaG marks":"")+")"
+   "“"+section.focus+" is the most important issue for "+faith.name+" believers.” Evaluate this statement. Refer to sources of wisdom and authority and reach a justified conclusion. (12 marks"+(spag?" plus 3 SPaG marks":"")+")"
   ];
   const guidance=[
    "Award accurate, relevant knowledge and specialist terminology.",
    "Explain one relevant teaching or practice with clear development.",
    "Explain two distinct influences, supported with appropriate religious detail.",
-   "Evaluate the statement with a balanced argument, accurate sources of wisdom and authority, alternative viewpoints and a justified conclusion."+(index<2?" This extended response carries 3 SPaG marks, included in the 15-mark total.":"")
+   "Evaluate the statement with a balanced argument, accurate sources of wisdom and authority, alternative viewpoints and a justified conclusion."+(spag?" This extended response carries 3 SPaG marks, included in the 15-mark total.":"")
   ];
-  return ["a","b","c","d"].map((part,partIndex)=>q(id+"-"+part,"Question "+(index+1)+" · "+section.name+" · Part ("+part+")",section.name,marks[partIndex],prompts[partIndex],guidance[partIndex],partIndex===3&&index<2?3:undefined));
+  return ["a","b","c","d"].map((part,partIndex)=>q(id+"-"+part,"Question "+(index+1)+" · "+section.name+" · Part ("+part+")",section.name,marks[partIndex],prompts[partIndex],guidance[partIndex],partIndex===3&&spag?3:undefined));
  });
 }
 function buildPaper(paper:typeof papers[number]):OriginalMockBlueprint{
