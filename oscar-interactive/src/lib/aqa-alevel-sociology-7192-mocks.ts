@@ -81,7 +81,7 @@ export const AQA_ALEVEL_SOCIOLOGY_FULL_MOCKS: OriginalMockBlueprint[] = [
     specificationReferenceUrl:REF,paperNumber:3,tier:"Not applicable",
     durationMinutes:120,maximumMarks:80,calculatorAllowed:false,
     topics:["Crime and Deviance","Social order and social control","Crime statistics","Globalisation and crime","Green crime","Human rights and state crime","Theory and Methods","Sociological research"],
-    questionTypes:["Compulsory short-answer questions","Extended writing","Theory and Methods essay"],
+    questionTypes:["Crime and Deviance · short answer and item-based extended writing","Theory and Methods · free-standing and item-based extended writing"],
     sourceMaterial:[
       {title:"Item C · Recorded crime and victimisation",text:"A fictional research briefing compares police-recorded offences, victim surveys and self-report studies. It notes that the sources produce different estimates because not all offences are reported to police, recording practices change and respondents may not disclose offending. The briefing also considers how age, gender, social class and neighbourhood context may shape patterns of recorded crime and victimisation."},
       {title:"Item D · Official crime data",text:"A fictional police-force report shows recorded crime trends over five years. It explains that recording rules, reporting rates and enforcement priorities changed during the period, and warns that recorded offences do not include all criminal or harmful activity."},
