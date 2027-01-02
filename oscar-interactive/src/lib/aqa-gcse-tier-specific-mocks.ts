@@ -52,13 +52,33 @@ const mathsH2=qset("aqa-maths-h2",[
 ["Histograms","Statistics",10,"A class interval has width 12 and frequency 30. Calculate its frequency density and explain how frequency is represented by a histogram bar.","Density=30/12=2.5; bar area (density×class width) represents frequency.","calculation"]
 ]);
 
+const mathsF3=qset("aqa-maths-f3",[
+["Decimal arithmetic","Number",10,"A family buys 3 cinema tickets at £8.75 each and a snack costing £6.40. Calculate the total cost and the change from £40.","3×8.75=26.25; total 32.65; change £7.35. Award method and money notation.","calculation"],
+["Factors and multiples","Number",10,"Find the highest common factor and lowest common multiple of 18 and 30.","HCF 6; LCM 90. Show factor/multiple method.","calculation"],
+["Rearranging formulae","Algebra",10,"The formula C=5(F−32)/9 converts Fahrenheit to Celsius. Calculate C when F=77 and explain the order of operations.","C=5×45/9=25°C; subtract, multiply, divide.","calculation"],
+["Linear graphs","Algebra",10,"A taxi charges a fixed £3 plus £1.80 per mile. Write a formula for the cost C for m miles and calculate the cost for 7 miles.","C=3+1.8m; C=£15.60. Interpret intercept and gradient.","calculation"],
+["Scale drawings","Geometry and measures",10,"A map has scale 1:25 000. Two points are 6.4 cm apart on the map. Calculate the actual distance in kilometres.","6.4×25,000=160,000 cm=1.6 km.","calculation"],
+["Surface area","Geometry and measures",10,"A cuboid measures 5 cm by 4 cm by 3 cm. Calculate its volume and total surface area.","Volume 60 cm³; surface area 2(20+15+12)=94 cm².","calculation"],
+["Relative frequency","Probability",10,"A spinner is spun 200 times and lands on yellow 46 times. Estimate the probability of yellow and predict how many yellows in 500 spins.","Estimate 46/200=0.23; predicted 115. Credit interpretation as estimate.","calculation"],
+["Time series","Statistics",10,"A shop records weekly sales of 24, 28, 31, 29 and 38 units. Calculate the mean and describe the overall trend.","Mean 30; overall increasing trend despite a small fall in week 4.","calculation"]
+]);
+const mathsH3=qset("aqa-maths-h3",[
+["Surds and rationalising","Number",10,"Simplify (√50+√8)/√2 and rationalise 6/√3.","(5√2+2√2)/√2=7; 6/√3=2√3. Award equivalent exact forms.","calculation"],
+["Algebraic fractions","Algebra",10,"Simplify (x²−9)/(x²+5x+6), stating any excluded values of x.","Factor (x−3)(x+3)/((x+2)(x+3))=(x−3)/(x+2); x≠−2,−3.","calculation"],
+["Completing the square","Algebra",10,"Express x²−8x+5 in completed-square form and state its minimum value.","(x−4)²−11; minimum −11 at x=4.","calculation"],
+["Exponential growth","Ratio, proportion and rates of change",10,"A population of 2400 increases by 3.5% each year. Calculate the population after 4 years to the nearest whole number.","2400×1.035^4 ≈ 2752. Award multiplier method and rounding.","calculation"],
+["Circle geometry","Geometry and measures",10,"A chord subtends an angle of 38° at the circumference. Calculate the angle subtended by the same chord at the centre and explain the theorem used.","76°; angle at centre is twice angle at circumference standing on same arc.","calculation"],
+["3D trigonometry","Geometry and measures",10,"A cuboid is 8 cm by 6 cm by 5 cm. Calculate the angle between the space diagonal and the base plane.","Base diagonal 10 cm; tan θ=5/10; θ≈26.6°. Accept equivalent trig method.","calculation"],
+["Conditional probability","Probability",10,"In a group, 60% study French, 35% study Spanish and 20% study both. Calculate P(Spanish given French).","P(S|F)=0.20/0.60=1/3. Award conditional probability relation.","calculation"],
+["Normal distribution","Statistics",10,"A normally distributed variable has mean 50 and standard deviation 6. Estimate the proportion between 44 and 56 using the empirical rule.","Within one standard deviation of mean ≈68%. Explain symmetry and rule.","calculation"]
+]);
 const maths = [
  paper("Mathematics","8300",1,"Foundation",90,80,mathsTopics,mathsF1,false),
  paper("Mathematics","8300",2,"Foundation",90,80,mathsTopics,mathsF2,true),
- paper("Mathematics","8300",3,"Foundation",90,80,mathsTopics,mathsF1.map(x=>({...x,id:x.id.replace("f1","f3"),title:x.title+" · Paper 3 variant",prompt:x.prompt.replace("garden","playground")})),true),
+ paper("Mathematics","8300",3,"Foundation",90,80,mathsTopics,mathsF3,true),
  paper("Mathematics","8300",1,"Higher",90,80,mathsTopics,mathsH1,false),
  paper("Mathematics","8300",2,"Higher",90,80,mathsTopics,mathsH2,true),
- paper("Mathematics","8300",3,"Higher",90,80,mathsTopics,mathsH1.map(x=>({...x,id:x.id.replace("h1","h3"),title:x.title+" · Paper 3 variant",prompt:x.prompt.replace("consecutive integers","consecutive odd integers")})),true)
+ paper("Mathematics","8300",3,"Higher",90,80,mathsTopics,mathsH3,true)
 ];
 
 const science=(subject:"Biology"|"Chemistry"|"Physics",code:string,tier:"Foundation"|"Higher",paperNo:1|2):OriginalMockBlueprint=>{
