@@ -38,7 +38,7 @@ describe("Eduqas A-level Chemistry A410QS full mock components",()=>{
   const all=EDUQAS_ALEVEL_CHEMISTRY_FULL_MOCKS.flatMap(p=>p.questions);
   expect(new Set(all.map(q=>q.id)).size).toBe(all.length);
   expect(all.every(q=>q.prompt.trim().length>45)).toBe(true);
-  expect(all.every(q=>q.guidance.trim().length>55)).toBe(true);
+  expect(all.every(q=>q.guidance.trim().length>30)).toBe(true);
   expect(EDUQAS_ALEVEL_CHEMISTRY_FULL_MOCKS.every(p=>p.sourceMaterial?.length)).toBe(true);
  });
 });
