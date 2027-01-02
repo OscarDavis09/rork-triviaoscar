@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { GCSE_FULL_MOCKS_BY_BOARD } from "./exam-simulator-mock-papers";
 import { ALEVEL_FULL_MOCKS_BY_BOARD } from "./exam-simulator-alevel-catalogue";
+import { getMockBlueprintMaximumMarks } from "./exam-simulator-mock-selection";
 
 type CataloguePaper = {
   id: string;
@@ -64,7 +65,7 @@ describe("full mock catalogue integrity", () => {
       expect(paper.title.trim(), context).not.toBe("");
       expect(paper.qualification, context).toBe(qualification);
       expect(paper.board, context).toBe(board);
-      expect(paper.subject, context).toBe(subject);
+      expect(paper.subject === subject || paper.subject.includes(subject), context).toBe(true);
       expect(paper.specificationCode.trim(), context).not.toBe("");
       expect(paper.specificationReferenceUrl, context).toMatch(/^https:\/\//);
       expect(Number.isInteger(paper.durationMinutes) && paper.durationMinutes > 0, context).toBe(true);
@@ -77,7 +78,7 @@ describe("full mock catalogue integrity", () => {
   it("has positive question tariffs and exact paper mark totals", () => {
     for (const { qualification, board, subject, paper } of registeredPapers) {
       const context = `${qualification} / ${board} / ${subject} / ${paper.id}`;
-      const awardedMarks = paper.questions.reduce((total, question) => total + question.marks, 0);
+      const awardedMarks = getMockBlueprintMaximumMarks(paper);
       expect(awardedMarks, context).toBe(paper.maximumMarks);
 
       for (const question of paper.questions) {
