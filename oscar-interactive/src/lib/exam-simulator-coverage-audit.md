@@ -1,6 +1,6 @@
 # Exam Paper Practice — catalogue coverage and outstanding gaps
 
-Last audited: 2 January 2027 (updated for AQA, CCEA, OCR, WJEC, Eduqas Routes A/B and Short Course, and Pearson Edexcel Religious Studies A/B)  
+Last audited: 2 January 2027 (updated for GCSE Religious Studies across boards and OCR A-level Computer Science H446)  
 Scope: student-facing GCSE and A-level full mock catalogue in `exam-simulator-mock-papers.ts` and `exam-simulator-alevel-catalogue.ts`.
 
 This is an implementation inventory, not a claim that every specification in the UK is already represented. A subject being listed means at least one mock component is registered; it does **not** prove that every topic, tier, optional route, paper, practical assessment or assessment objective is complete. Each subject still needs specification-level content verification.
@@ -22,7 +22,7 @@ This is an implementation inventory, not a claim that every specification in the
 |---|---|
 | AQA | Mathematics, Psychology, Sociology, Biology, Chemistry, Physics, English Language, English Literature, Business, Economics, Geography, History 7042 (Components 1 and 2; Component 3 is NEA) |
 | Pearson Edexcel | Economics, Psychology, Mathematics, Biology, Chemistry, Physics, English Language, English Literature, Business, Geography |
-| OCR | Economics, Sociology, Mathematics A H240 and Mathematics B H640, Biology, Chemistry, Physics, English Language, English Literature, Business, Geography |
+| OCR | Computer Science H446, Economics, Sociology, Mathematics A H240 and Mathematics B H640, Biology, Chemistry, Physics, English Language, English Literature, Business, Geography |
 | WJEC | Mathematics, Biology, Chemistry, Physics, English Language, English Literature, Business, Sociology |
 | Eduqas | Biology, Chemistry, Physics, English Language, Business, Sociology |
 | CCEA | Mathematics, Physics, Biology, Chemistry, Business, Economics |
@@ -39,7 +39,7 @@ These are priorities for additional full-paper coverage, not an exhaustive list 
 
 ## Highest-priority A-level gaps
 
-1. **Computer Science** — notably OCR H446, plus other board specifications where offered.
+1. **Computer Science** — OCR H446 is now registered with both written papers; outstanding gaps include other board specifications where offered.
 2. **History, Politics and Religious Studies** — AQA A-level History 7042 written Components 1 and 2 are now registered across all 12 breadth and 20 depth options. History remains a gap for Pearson Edexcel, OCR, WJEC/Eduqas and CCEA; Politics and Religious Studies remain major cross-board gaps.
 3. **Further Mathematics** — especially Pearson Edexcel and AQA specifications; do not treat ordinary Mathematics as equivalent.
 4. **WJEC Economics and Psychology** — currently absent from the WJEC A-level catalogue.
