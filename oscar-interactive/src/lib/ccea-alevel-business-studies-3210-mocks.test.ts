@@ -21,7 +21,7 @@ describe("CCEA GCE A-level Business Studies 3210 mock units",()=>{
   const p=CCEA_ALEVEL_BUSINESS_MOCKS[2];
   expect(getMockBlueprintQuestionCount(p)).toBe(5);
   expect(p.questions.map(q=>q.marks)).toEqual([10,15,20,20,25]);
-  expect(p.questions.filter(q=>q.type==="calculation")).toHaveLength(2);
+  expect(p.questions.filter(q=>q.type==="calculation")).toHaveLength(3);
   expect(p.questions.find(q=>q.id==="ccea-bus-a21-q5")?.guidance).toContain("2.38 years");
   expect(p.questions.reduce((sum,q)=>sum+q.marks,0)).toBe(90);
  });
