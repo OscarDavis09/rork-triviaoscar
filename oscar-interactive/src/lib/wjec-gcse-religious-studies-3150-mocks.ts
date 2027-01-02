@@ -33,7 +33,7 @@ function unit1Route(primary:Tradition,secondary:Tradition,routeId:string):Origin
 function unit3Route(primary:Tradition,secondary:Tradition,routeId:string):OriginalMockQuestion[]{
  const id=`wjec-rs-3150-u3-${routeId}`;
  return [
-  q(id+"-q1","Stewardship · Objective response","Stewardship of the earth",2,"Which term describes the responsibility to care for the natural world? (2 marks)","Award 2 marks for stewardship.",["Stewardship","Akhirah","Nirvana","Covenant"],0),
+  q(id+"-q1","Stewardship · Objective response","Stewardship of the earth",2,"Which term describes the responsibility to care for the natural world? (2 marks)","Award 2 marks for identifying stewardship as responsible care for the natural world.",["Stewardship","Akhirah","Nirvana","Covenant"],0),
   q(id+"-q2","Human rights · Objective response","Human rights and freedom of expression",2,"Which of these is an example of freedom of religious expression? (2 marks)","Award 2 marks for recognising the right to manifest religious belief, within the law.",["Practising and expressing a religion within the law","Forcing another person to convert","Preventing all religious practice","Denying equal rights to other beliefs"],0),
   q(id+"-q3",primary.name+" · Stewardship","Stewardship of the earth",4,`Explain one ${primary.faith} teaching about humanity's relationship with the natural world. (4 marks)`,"Explain the teaching and its implications for human responsibility, using an appropriate source."),
   q(id+"-q4",secondary.name+" · Animal rights","Animal rights",4,`Explain one ${secondary.faith} teaching that may influence attitudes towards animals. (4 marks)`,"Explain a relevant teaching, such as ahimsa, compassion, stewardship, halal/kosher practice or seva, as appropriate."),
