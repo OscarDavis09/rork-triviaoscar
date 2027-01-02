@@ -23,7 +23,7 @@ describe("Eduqas A-level Chemistry A410QS full mock components",()=>{
   expect(p.questions.filter(q=>q.id.includes("-a"))).toHaveLength(5);
   expect(p.questions.filter(q=>q.id.includes("-a")).reduce((sum,q)=>sum+q.marks,0)).toBe(15);
   expect(p.questions.reduce((sum,q)=>sum+q.marks,0)).toBe(120);
-  for(const topic of ["Alkenes and mechanisms","Carbonyl compounds","Organic synthesis","Spectroscopy","Aromatic chemistry","Organic nitrogen compounds"]){
+  for(const topic of ["Alkanes and alkenes","Carbonyl compounds","Organic synthesis","Infrared spectroscopy","NMR and mass spectrometry","Aromatic chemistry","Organic nitrogen compounds"]){
    expect(p.topics).toContain(topic);
   }
  });
