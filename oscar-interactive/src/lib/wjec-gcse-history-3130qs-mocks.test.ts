@@ -53,7 +53,7 @@ describe("WJEC GCSE History 3130QS mocks",()=>{
       const ids=paper.questions.map(q=>q.id);
       expect(new Set(ids).size).toBe(ids.length);
       expect(paper.questions.every(q=>q.prompt.trim().length>25 && q.guidance.trim().length>20)).toBe(true);
-      expect(paper.sourceMaterial?.every(s=>s.text.includes("constructed"))).toBe(true);
+      expect(paper.sourceMaterial?.every(s=>s.text.includes("original practice material"))).toBe(true);
     }
   });
 });
