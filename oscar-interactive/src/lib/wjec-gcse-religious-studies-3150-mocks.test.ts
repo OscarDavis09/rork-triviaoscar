@@ -15,8 +15,8 @@ describe("WJEC GCSE Religious Studies 3150 written unit mocks",()=>{
       expect(paper.maximumMarks).toBe(60);
       expect(getMockBlueprintMaximumMarks(paper)).toBe(60);
     }
-    expect(unit1.specificationCode).toBe("3150U1");
-    expect(unit3.specificationCode).toBe("3150U3");
+    expect(unit1.specificationCode).toBe("WJEC-GCSE-RS-2025-UNIT-1");
+    expect(unit3.specificationCode).toBe("WJEC-GCSE-RS-2025-UNIT-3");
     expect(unit1.paperNumber).toBe(1);
     expect(unit3.paperNumber).toBe(3);
   });

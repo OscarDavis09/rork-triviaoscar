@@ -10,11 +10,11 @@ This is an implementation inventory, not a claim that every specification in the
 | Board | Registered subjects/specifications |
 |---|---|
 | AQA | Combined Science: Trilogy 8464 (six papers, Foundation and Higher), History 8145, Religious Studies A 8062, Religious Studies B 8063, Biology, Chemistry, Physics, Mathematics, English Language, English Literature, Business, Economics, Geography, Sociology, Psychology, Computer Science |
-| Pearson Edexcel | History 1HI0, Geography A, English Language, English Literature, Mathematics, Business, Biology, Chemistry, Physics |
+| Pearson Edexcel | History 1HI0, Geography A, Religious Studies A 1RA0, English Language, English Literature, Mathematics, Business, Biology, Chemistry, Physics |
 | OCR | Combined Science A Gateway J250 (six papers at Foundation and Higher), Combined Science B Twenty First Century J260 (four papers at each tier), Business, Economics J205, History A J410, Mathematics, Computer Science, English Language, English Literature, Biology A/B, Chemistry A/B, Physics A/B, Geography A/B, Religious Studies J625 and J125 Short Course |
 | CCEA | Mathematics, English Language (interim coverage), English Literature, Biology, Chemistry, Physics, Business, Geography, History 4010, Religious Studies 3150 (Units 1 and 3 written exams), Religious Studies 4610 |
 | Eduqas | Geography A C111QS, Geography B C112QS, Mathematics, English Language, English Literature, Business, Computer Science, Combined Science |
-| WJEC | Mathematics and Numeracy (Double Award), Geography 3140QS (Made for Wales), Biology, Chemistry, Physics, English Language and Literature, Business |
+| WJEC | Mathematics and Numeracy (Double Award), Geography 3140QS (Made for Wales), Biology, Chemistry, Physics, English Language and Literature, Business, Religious Studies (2025 written Units 1 and 3) |
 
 ## A-level catalogue currently registered
 
@@ -32,7 +32,7 @@ This is an implementation inventory, not a claim that every specification in the
 These are priorities for additional full-paper coverage, not an exhaustive list of every qualification each board offers.
 
 1. **Combined Science** — AQA Trilogy 8464 is now registered with all six papers at Foundation and Higher tier. Outstanding major gaps: AQA Synergy 8465 and Pearson Edexcel Combined Science. Separate Biology/Chemistry/Physics mocks do not replace combined-science papers: combined courses have their own specification mapping, practical coverage and paper structures.
-2. **History and Religious Studies** — AQA History 8145, Pearson Edexcel History 1HI0 and OCR History A J410 are registered. AQA Religious Studies A 8062 and Religious Studies B 8063 are now registered; Religious Studies remains a gap for Pearson Edexcel, OCR, CCEA, Eduqas and WJEC. History 4010 is now registered for CCEA; History remains a gap for Eduqas and WJEC.
+2. **History and Religious Studies** — AQA History 8145, Pearson Edexcel History 1HI0 and OCR History A J410 are registered. AQA Religious Studies A 8062 and Religious Studies B 8063 are now registered; Religious Studies A 1RA0 is now registered for Pearson Edexcel. Remaining GCSE written-paper gap: Pearson Edexcel Religious Studies B 1RB0. WJEC GCSE Religious Studies (teaching from 2025) has written Units 1 and 3 registered; Units 2 and 4 are NEA and must not be represented as timed written papers. OCR J625/J125, CCEA 4610 and Eduqas C120/C125 are registered; each still needs a topic-level content audit. History 4010 is now registered for CCEA; History remains a gap for Eduqas and WJEC.
 3. **Computer Science and Psychology variants** — OCR and Eduqas Computer Science are registered; Pearson Edexcel and CCEA Computer Science remain gaps, as do additional psychology specifications such as OCR J203 and other boards' relevant specifications.
 4. **WJEC/Eduqas and CCEA breadth** — extend beyond the currently registered core subjects into the relevant Geography/History/RS, languages, humanities and vocationally adjacent GCSE subjects where the board offers them.
 5. **English Language quality** — CCEA English Language is explicitly interim coverage and needs a full specification/assessment audit before it is described as complete.
