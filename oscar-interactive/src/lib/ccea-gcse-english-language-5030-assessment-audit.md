@@ -11,10 +11,10 @@ This is the interim specification for first teaching from September 2026. The Ex
 
 | Unit | Assessment mode | Weighting | Mock status |
 |---|---|---:|---|
-| Unit 1 — Writing for Purpose and Audience and Reading to Access Non-fiction and Media Texts (GEX11) | External written examination | 30% | Registered; 105 minutes, 120 marks |
+| Unit 1 — Writing for Purpose and Audience and Reading to Access Non-fiction and Media Texts (GEX11) | External written examination | 40% | Registered; 105 minutes, 120 marks |
 | Unit 2 — Speaking and Listening | Controlled assessment | 20% | Correctly excluded from timed written mocks; needs a separate oral-practice workflow |
-| Unit 3 — Personal or Creative Writing and Reading Literary and Non-fiction Texts (GEX31) | External written examination | 30% | Registered; 105 minutes, 120 marks |
-| Unit 4 — Spoken Language Study | Controlled assessment | 20% | Correctly excluded from timed written mocks; needs a separate oral/portfolio workflow |
+| Unit 3 — Personal or Creative Writing and Reading Literary and Non-fiction Texts (GEX31) | External written examination | 40% | Registered; 105 minutes, 120 marks |
+| — | No separate Unit 4 in the September 2026 interim specification | — | Do not import the legacy four-unit structure into the interim route |
 
 ## Unit 1 check
 
@@ -40,9 +40,9 @@ This is the interim specification for first teaching from September 2026. The Ex
 2. Confirm the 57/58-mark writing task assessment-objective split and the reading question assessment-objective split from the final mark guidance.
 3. Review source lengths, text genres, visual reconstructions, accessibility and suitability against sample assessment materials.
 4. Review the original constructed indicative guidance with a qualified English-language reviewer; it is not an official mark scheme.
-5. Build separate practice for Unit 2 Speaking and Listening and Unit 4 Spoken Language Study. Do not count either as a timed written mock or award a synthetic examiner mark.
+5. Build separate practice for Unit 2 Speaking and Listening. Do not count it as a timed written mock or award a synthetic examiner mark.
 6. Confirm catalogue display makes the interim specification and controlled-assessment exclusions clear to students.
 
 ## Status
 
-**Interim written-paper coverage is registered, not yet fully certified.** The qualification must not be labelled complete until the checks above and the oral/controlled-assessment practice design are finished.
+**Interim written-paper coverage is registered, not yet fully certified.** The September 2026 interim route has three units: Unit 1 (40%), Unit 2 Speaking and Listening (20%, controlled assessment) and Unit 3 (40%). Do not mix it with the legacy four-unit route, which had a separate Unit 3 spoken-language study and Unit 4 writing/reading exam. The qualification must not be labelled complete until the checks above and Unit 2 oral-practice design are finished.
