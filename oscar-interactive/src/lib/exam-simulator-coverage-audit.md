@@ -1,6 +1,6 @@
 # Exam Paper Practice — catalogue coverage and outstanding gaps
 
-Last audited: 2 January 2027 (updated for AQA, CCEA, OCR and WJEC Religious Studies) (updated after AQA Religious Studies B 8063 integration)  
+Last audited: 2 January 2027 (updated for AQA, CCEA, OCR, WJEC and Eduqas Religious Studies) (updated after AQA Religious Studies B 8063 integration)  
 Scope: student-facing GCSE and A-level full mock catalogue in `exam-simulator-mock-papers.ts` and `exam-simulator-alevel-catalogue.ts`.
 
 This is an implementation inventory, not a claim that every specification in the UK is already represented. A subject being listed means at least one mock component is registered; it does **not** prove that every topic, tier, optional route, paper, practical assessment or assessment objective is complete. Each subject still needs specification-level content verification.
