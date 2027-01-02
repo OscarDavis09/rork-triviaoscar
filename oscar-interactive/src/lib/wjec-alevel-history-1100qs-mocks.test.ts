@@ -58,7 +58,7 @@ describe("WJEC A-level History 1100QS",()=>{
       for(const source of paper.sourceMaterial??[]){
         expect(source.text).toContain("Original constructed");
         expect(source.text).toContain(paper.topics[0]);
-        expect(source.text.split(/\\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(75);
+        expect(source.text.split(/\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(75);
       }
     }
     for(const paper of WJEC_ALEVEL_HISTORY_1100QS_UNIT_4_MOCKS){
@@ -66,7 +66,7 @@ describe("WJEC A-level History 1100QS",()=>{
       for(const source of paper.sourceMaterial??[]){
         expect(source.text).toContain("Original constructed");
         expect(source.text).toContain(paper.topics[0]);
-        expect(source.text.split(/\\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(75);
+        expect(source.text.split(/\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(75);
       }
     }
   });
