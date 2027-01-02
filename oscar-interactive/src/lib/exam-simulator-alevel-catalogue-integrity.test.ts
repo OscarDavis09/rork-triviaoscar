@@ -107,6 +107,36 @@ describe("A-level full mock catalogue integrity and availability", () => {
     expect(geography.map(paper => paper.durationMinutes)).toEqual([150, 150]);
   });
 
+  it("exposes all three Pearson Edexcel A-level Geography 9GE0 written papers", () => {
+    const geography = ALEVEL_FULL_MOCKS_BY_BOARD["Pearson Edexcel"]?.Geography ?? [];
+    expect(geography).toHaveLength(3);
+    expect(geography.map(paper => paper.specificationCode)).toEqual(["9GE0", "9GE0", "9GE0"]);
+    expect(geography.map(paper => paper.maximumMarks)).toEqual([105, 105, 70]);
+    expect(geography.map(paper => paper.durationMinutes)).toEqual([135, 135, 135]);
+    expect(geography.map(paper => getMockBlueprintMaximumMarks(paper))).toEqual([105, 105, 70]);
+
+    const paper1Landscape = geography[0].optionalQuestionGroups?.[0];
+    expect(paper1Landscape?.questionSets?.map(set => set.map(id => geography[0].questions.find(q => q.id === id)?.marks))).toEqual([
+      [6, 6, 8, 20],
+      [6, 6, 8, 20],
+    ]);
+
+    const paper2Places = geography[1].optionalQuestionGroups?.[0];
+    const paper2GlobalDevelopment = geography[1].optionalQuestionGroups?.[1];
+    expect(paper2Places?.questionSets?.map(set => set.map(id => geography[1].questions.find(q => q.id === id)?.marks))).toEqual([
+      [3, 6, 6, 20],
+      [3, 6, 6, 20],
+    ]);
+    expect(paper2GlobalDevelopment?.questionSets?.map(set => set.map(id => geography[1].questions.find(q => q.id === id)?.marks))).toEqual([
+      [4, 6, 8, 20],
+      [4, 6, 8, 20],
+    ]);
+    expect(geography[2].questions.map(q => q.marks)).toEqual([4, 2, 2, 4, 8, 8, 18, 24]);
+    expect(geography[2].topics).toContain("Players");
+    expect(geography[2].topics).toContain("Attitudes and actions");
+    expect(geography[2].topics).toContain("Futures and uncertainties");
+  });
+
   it("exposes all three updated AQA A-level Psychology 7182 papers", () => {
     const psychology = ALEVEL_FULL_MOCKS_BY_BOARD.AQA?.Psychology ?? [];
     expect(psychology).toHaveLength(3);
