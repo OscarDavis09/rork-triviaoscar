@@ -20,6 +20,7 @@ describe("CCEA GCE Physics 1210 unit mocks", () => {
       expect(paper.qualification).toBe("A-level");
       expect(paper.subject).toBe("Physics");
       expect(paper.specificationCode).toBe("1210");
+      expect(paper.paperNumber).toBe(index + 1);
       expect(paper.title).toContain(expected[index].title);
       expect(paper.durationMinutes).toBe(expected[index].duration);
       expect(paper.maximumMarks).toBe(expected[index].marks);
