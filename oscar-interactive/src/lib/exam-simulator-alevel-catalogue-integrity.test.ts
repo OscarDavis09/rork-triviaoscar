@@ -137,6 +137,47 @@ describe("A-level full mock catalogue integrity and availability", () => {
     expect(geography[2].topics).toContain("Futures and uncertainties");
   });
 
+  it("exposes all three OCR A-level Geography H481 written papers and every optional route", () => {
+    const geography = ALEVEL_FULL_MOCKS_BY_BOARD.OCR?.Geography ?? [];
+    expect(geography).toHaveLength(3);
+    expect(geography.map(paper => paper.specificationCode)).toEqual(["H481", "H481", "H481"]);
+    expect(geography.map(paper => paper.maximumMarks)).toEqual([66, 66, 108]);
+    expect(geography.map(paper => paper.durationMinutes)).toEqual([90, 90, 150]);
+    expect(geography.map(paper => getMockBlueprintMaximumMarks(paper))).toEqual([66, 66, 108]);
+
+    const physical = geography[0];
+    const landscapeChoice = physical.optionalQuestionGroups?.[0];
+    expect(landscapeChoice?.requiredCount).toBe(5);
+    expect(landscapeChoice?.questionSets?.map(set => set.map(id => physical.questions.find(q => q.id === id)?.marks))).toEqual([
+      [8, 2, 4, 3, 16],
+      [8, 2, 4, 3, 16],
+      [8, 2, 4, 3, 16],
+    ]);
+    expect(physical.questions.filter(q => q.id.startsWith("ocr-alevel-geo-p1-q4")).map(q => q.marks)).toEqual([4, 3, 10, 16]);
+
+    const human = geography[1];
+    expect(human.questions.filter(q => q.id.startsWith("ocr-alevel-geo-p2-q1")).map(q => q.marks)).toEqual([3, 8, 6, 16]);
+    expect(human.optionalQuestionGroups?.[0].questionSets?.map(set => set.map(id => human.questions.find(q => q.id === id)?.marks))).toEqual([
+      [2, 3, 4, 8],
+      [2, 3, 4, 8],
+    ]);
+    expect(human.optionalQuestionGroups?.[1].questionSets?.map(set => set.map(id => human.questions.find(q => q.id === id)?.marks))).toEqual([
+      [16],
+      [16],
+    ]);
+
+    const debates = geography[2];
+    expect(debates.optionalQuestionGroups?.[0].questionSets).toHaveLength(10);
+    expect(debates.optionalQuestionGroups?.[0].requiredCount).toBe(8);
+    expect(debates.optionalQuestionGroups?.[0].questionSets?.every(set =>
+      set.length === 8 && set.reduce((sum, id) => sum + (debates.questions.find(q => q.id === id)?.marks ?? 0), 0) === 108
+    )).toBe(true);
+    for (const topic of ["Climate change", "Disease dilemmas", "Exploring oceans", "Future of food", "Hazardous Earth"]) {
+      expect(debates.questions.filter(q => q.topic === topic)).toHaveLength(4);
+    }
+    for (const paper of geography) expect(paper.questionTypes.join(" ")).toContain("Separate NEA");
+  });
+
   it("exposes all three updated AQA A-level Psychology 7182 papers", () => {
     const psychology = ALEVEL_FULL_MOCKS_BY_BOARD.AQA?.Psychology ?? [];
     expect(psychology).toHaveLength(3);
