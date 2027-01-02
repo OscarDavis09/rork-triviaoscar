@@ -388,6 +388,36 @@ describe("Pearson Edexcel GCSE Business 1BS0 original mock papers", () => {
   });
 });
 
+describe("OCR GCSE English Language J351 original mock papers", () => {
+  const papers = GCSE_FULL_MOCKS_BY_BOARD.OCR["English Language"];
+
+  it("provides both 2-hour, 80-mark written components", () => {
+    expect(papers).toHaveLength(2);
+    expect(papers.map(paper => paper.specificationCode)).toEqual(["J351/01", "J351/02"]);
+    for (const paper of papers) {
+      expect(paper.durationMinutes).toBe(120);
+      expect(paper.maximumMarks).toBe(80);
+      expect(getMockBlueprintMaximumMarks(paper)).toBe(80);
+      expect(paper.questions).toHaveLength(5);
+      expect(paper.questions.map(question => question.marks)).toEqual([4, 6, 12, 18, 40]);
+      expect(paper.sourceMaterial).toHaveLength(2);
+    }
+  });
+
+  it("uses the correct unseen text types and writing tasks for each component", () => {
+    expect(papers[0].sourceMaterial?.[0].title.toLowerCase()).toContain("19th century");
+    expect(papers[0].sourceMaterial?.[1].title.toLowerCase()).toContain("contemporary");
+    expect(papers[1].sourceMaterial?.every(source => source.title.toLowerCase().includes("contemporary"))).toBe(true);
+    expect(papers[0].questions[4].prompt.toLowerCase()).toContain("non-fiction");
+    expect(papers[1].questions[4].prompt.toLowerCase()).toContain("story");
+    for (const paper of papers) {
+      expect(paper.questions[4].guidance).toContain("AO5");
+      expect(paper.questions[4].guidance).toContain("AO6");
+      expect(paper.questions[4].type).toBe("long");
+    }
+  });
+});
+
 describe("OCR GCSE Computer Science J277 original mock papers", () => {
   const papers = GCSE_FULL_MOCKS_BY_BOARD.OCR["Computer Science"];
 
