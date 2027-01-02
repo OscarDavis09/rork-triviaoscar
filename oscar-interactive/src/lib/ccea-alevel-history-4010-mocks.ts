@@ -91,7 +91,7 @@ export const CCEA_ALEVEL_HISTORY_4010_A22_MOCKS=A22.map(makeA22);
 export const CCEA_ALEVEL_HISTORY_4010_MOCKS=[...CCEA_ALEVEL_HISTORY_4010_AS1_MOCKS,...CCEA_ALEVEL_HISTORY_4010_AS2_MOCKS,...CCEA_ALEVEL_HISTORY_4010_A21_MOCKS,...CCEA_ALEVEL_HISTORY_4010_A22_MOCKS];
 export const CCEA_ALEVEL_HISTORY_4010_RULES={
  qualificationCode:"4010",
- required:"One option from each of AS 1, AS 2, A2 1 and A2 2. AS units contribute 40% of the A-level; A2 units contribute 60%.",
+ required:"one option from each of AS 1, AS 2, A2 1 and A2 2. AS units contribute 40% of the A-level; A2 units contribute 60%.",
  assessment:{as1:{durationMinutes:90,maximumMarks:60,weighting:20},as2:{durationMinutes:90,maximumMarks:60,weighting:20},a21:{durationMinutes:75,maximumMarks:40,weighting:20},a22:{durationMinutes:150,maximumMarks:80,weighting:40}},
  as1Options:AS1.map(o=>({number:o.number,title:o.title,period:o.period})),
  as2Options:AS2.map(o=>({number:o.number,title:o.title,period:o.period})),
