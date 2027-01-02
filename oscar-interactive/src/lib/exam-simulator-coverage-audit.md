@@ -10,7 +10,7 @@ This is an implementation inventory, not a claim that every specification in the
 | Board | Registered subjects/specifications |
 |---|---|
 | AQA | Combined Science: Trilogy 8464 (six papers, Foundation and Higher), History 8145, Religious Studies A 8062, Religious Studies B 8063, Biology, Chemistry, Physics, Mathematics, English Language, English Literature, Business, Economics, Geography, Sociology, Psychology, Computer Science |
-| Pearson Edexcel | History 1HI0, Geography A, Religious Studies A 1RA0 and B 1RB0, English Language, English Literature, Mathematics, Business, Biology, Chemistry, Physics |
+| Pearson Edexcel | Combined Science 1SC0, History 1HI0, Geography A, Religious Studies A 1RA0 and B 1RB0, English Language, English Literature, Mathematics, Business, Biology, Chemistry, Physics |
 | OCR | Combined Science A Gateway J250 (six papers at Foundation and Higher), Combined Science B Twenty First Century J260 (four papers at each tier), Business, Economics J205, History A J410, Mathematics, Computer Science, English Language, English Literature, Biology A/B, Chemistry A/B, Physics A/B, Geography A/B, Religious Studies J625 and J125 Short Course |
 | CCEA | Mathematics, English Language (interim coverage), English Literature, Biology, Chemistry, Physics, Business, Geography, History 4010, Religious Studies 3150 (Units 1 and 3 written exams), Religious Studies 4610 |
 | Eduqas | Religious Studies C120 Route A, C120 Route B and C125 Short Course, Geography A C111QS, Geography B C112QS, Mathematics, English Language, English Literature, Business, Computer Science, Combined Science |
@@ -20,7 +20,7 @@ This is an implementation inventory, not a claim that every specification in the
 
 | Board | Registered subjects/specifications |
 |---|---|
-| AQA | Mathematics, Psychology, Sociology, Biology, Chemistry, Physics, English Language, English Literature, Business, Economics, Geography, History 7042 (11 breadth and 19 depth options; Component 3 is NEA), Religious Studies 7062 (both components; five faith options) |
+| AQA | Mathematics, Psychology, Sociology, Biology, Chemistry, Physics, English Language, English Literature, Business, Economics, Geography, History 7042 (11 breadth and 19 depth options; Component 3 is NEA), Religious Studies 7062 (both components; five faith options), Politics 7152 (all three papers) |
 | Pearson Edexcel | Economics, Psychology, Mathematics, Biology, Chemistry, Physics, English Language, English Literature, Business, Geography |
 | OCR | Computer Science H446, Economics, Sociology, Mathematics A H240 and Mathematics B H640, Biology, Chemistry, Physics, English Language, English Literature, Business, Geography |
 | WJEC | Mathematics, Biology, Chemistry, Physics, English Language, English Literature, Business, Sociology |
@@ -40,7 +40,7 @@ These are priorities for additional full-paper coverage, not an exhaustive list 
 ## Highest-priority A-level gaps
 
 1. **Computer Science** — AQA 7517, OCR H446 and Eduqas A500QS are now registered with both written papers; outstanding gaps include other board specifications where offered.
-2. **History, Politics and Religious Studies** — AQA A-level History 7042 written Components 1 and 2 are registered across all 11 breadth and 19 depth options. AQA Religious Studies 7062 is registered with both components and all five faith options. History remains a gap for Pearson Edexcel, OCR, WJEC/Eduqas and CCEA; Politics remains a major cross-board gap, and Religious Studies still needs wider board coverage.
+2. **History, Politics and Religious Studies** — AQA A-level History 7042 written Components 1 and 2 are registered across all 11 breadth and 19 depth options. AQA Religious Studies 7062 is registered with both components and all five faith options; AQA Politics 7152 is now registered with all three papers. History and Politics remain gaps for other awarding bodies; Religious Studies still needs wider A-level board coverage.
 3. **Further Mathematics** — especially Pearson Edexcel and AQA specifications; do not treat ordinary Mathematics as equivalent.
 4. **WJEC Economics and Psychology** — currently absent from the WJEC A-level catalogue.
 5. **Eduqas Geography, Economics and Mathematics** — Eduqas A-level Geography and Economics are important outstanding specifications.
