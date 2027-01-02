@@ -56,7 +56,7 @@ const PROJECTS: Project[] = [
   },
 ];
 
-const EXAM_REVISION_PROJECTS = PROJECTS.filter((project) => project.race).sort((a, b) => Number(a.simulator) - Number(b.simulator));
+const EXAM_REVISION_PROJECTS = PROJECTS.filter((project) => project.race).sort((a, b) => Number(Boolean(a.simulator)) - Number(Boolean(b.simulator)));
 const FUN_LEARNING_PROJECTS = PROJECTS.filter((project) => !project.race);
 
 type HomeCopy = Record<string, unknown>;
