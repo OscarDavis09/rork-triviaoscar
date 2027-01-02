@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getMockBlueprintMaximumMarks } from "./exam-simulator-mock-selection";
-import { A_LEVEL_FULL_MOCKS_BY_BOARD } from "./exam-simulator-alevel-catalogue";
+import { ALEVEL_FULL_MOCKS_BY_BOARD } from "./exam-simulator-alevel-catalogue";
 import { WJEC_ALEVEL_ECONOMICS_2520_MOCKS, WJEC_ALEVEL_ECONOMICS_2520_RULES } from "./wjec-alevel-economics-2520-mocks";
 
 describe("WJEC GCE Economics 2520/1520 full mocks",()=>{
