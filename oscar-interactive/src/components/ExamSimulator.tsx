@@ -12,6 +12,7 @@ import { PEARSON_ALEVEL_BIOLOGY_FULL_MOCKS } from "@/lib/pearson-alevel-biology-
 import { PEARSON_ALEVEL_CHEMISTRY_PHYSICS_FULL_MOCKS } from "@/lib/pearson-alevel-chemistry-physics-mocks";
 import { OCR_ALEVEL_MATHEMATICS_H240_FULL_MOCKS } from "@/lib/ocr-alevel-maths-h240-mocks";
 import { OCR_B_ALEVEL_MATHEMATICS_H640_FULL_MOCKS } from "@/lib/ocr-alevel-maths-h640-mocks";
+import { WJEC_ALEVEL_MATHEMATICS_FULL_MOCKS } from "@/lib/wjec-alevel-maths-1300qs-mocks";
 import { getMockBlueprintMaximumMarks, getMockBlueprintQuestionCount, selectMockBlueprintQuestions } from "@/lib/exam-simulator-mock-selection";
 import { readJsonSafely, writeJsonSafely } from "@/lib/exam-simulator-storage";
 
@@ -334,7 +335,7 @@ export default function ExamSimulator() {
   const selectedTier = level === "GCSE" && usesGcseTier(subject) ? tier : "Not applicable";
   const eligibleBankQuestionCount = verifiedBank ? verifiedBank.questions.filter((q) => selectedTier === "Not applicable" || q.tier === "Not applicable" || q.tier === selectedTier).length : 0;
   const availableBankPapers = Math.min(2, Math.floor(eligibleBankQuestionCount / 50));
-  const availableFullMockBlueprints = level === "GCSE" ? (GCSE_FULL_MOCKS_BY_BOARD[board]?.[subject] ?? []) : board === "Pearson Edexcel" && subject === "Mathematics" ? PEARSON_ALEVEL_MATHEMATICS_FULL_MOCKS : board === "Pearson Edexcel" && subject === "Biology" ? PEARSON_ALEVEL_BIOLOGY_FULL_MOCKS : board === "Pearson Edexcel" && (subject === "Chemistry" || subject === "Physics") ? PEARSON_ALEVEL_CHEMISTRY_PHYSICS_FULL_MOCKS.filter(candidate => candidate.subject === subject) : board === "OCR" && subject === "Mathematics" ? [...OCR_ALEVEL_MATHEMATICS_H240_FULL_MOCKS, ...OCR_B_ALEVEL_MATHEMATICS_H640_FULL_MOCKS] : board === "AQA" ? [...(subject === "Mathematics" ? AQA_ALEVEL_MATHEMATICS_FULL_MOCKS : []), ...AQA_ALEVEL_SCIENCE_FULL_MOCKS.filter(candidate => candidate.subject === subject), ...AQA_ALEVEL_ENGLISH_FULL_MOCKS.filter(candidate => candidate.subject === subject)] : [];
+  const availableFullMockBlueprints = level === "GCSE" ? (GCSE_FULL_MOCKS_BY_BOARD[board]?.[subject] ?? []) : board === "Pearson Edexcel" && subject === "Mathematics" ? PEARSON_ALEVEL_MATHEMATICS_FULL_MOCKS : board === "Pearson Edexcel" && subject === "Biology" ? PEARSON_ALEVEL_BIOLOGY_FULL_MOCKS : board === "Pearson Edexcel" && (subject === "Chemistry" || subject === "Physics") ? PEARSON_ALEVEL_CHEMISTRY_PHYSICS_FULL_MOCKS.filter(candidate => candidate.subject === subject) : board === "WJEC" && subject === "Mathematics" ? WJEC_ALEVEL_MATHEMATICS_FULL_MOCKS : board === "OCR" && subject === "Mathematics" ? [...OCR_ALEVEL_MATHEMATICS_H240_FULL_MOCKS, ...OCR_B_ALEVEL_MATHEMATICS_H640_FULL_MOCKS] : board === "AQA" ? [...(subject === "Mathematics" ? AQA_ALEVEL_MATHEMATICS_FULL_MOCKS : []), ...AQA_ALEVEL_SCIENCE_FULL_MOCKS.filter(candidate => candidate.subject === subject), ...AQA_ALEVEL_ENGLISH_FULL_MOCKS.filter(candidate => candidate.subject === subject)] : [];
   const tierMatchedFullMockBlueprints = availableFullMockBlueprints.filter(candidate => candidate.tier === "Not applicable" || candidate.tier === selectedTier);
 
   function startBoardMockPaper(blueprintId: string, selections: Record<string, string[]> = {}) {
