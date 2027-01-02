@@ -351,6 +351,44 @@ describe("Pearson Edexcel GCSE Mathematics 1MA1 original mock papers", () => {
   });
 });
 
+describe("Pearson Edexcel GCSE Physics 1PH0 original mock papers", () => {
+  const papers = PEARSON_EDX_GCSE_FULL_MOCKS.Physics;
+
+  it("provides both 105-minute, 100-mark papers at Foundation and Higher tier", () => {
+    expect(papers).toHaveLength(4);
+    for (const tier of ["Foundation", "Higher"] as const) {
+      const tierPapers = papers.filter(paper => paper.tier === tier);
+      expect(tierPapers.map(paper => paper.paperNumber)).toEqual([1, 2]);
+      for (const paper of tierPapers) {
+        expect(paper.durationMinutes).toBe(105);
+        expect(paper.maximumMarks).toBe(100);
+        expect(getMockBlueprintMaximumMarks(paper)).toBe(100);
+        expect(paper.questions).toHaveLength(10);
+        expect(paper.specificationCode).toBe("1PH0/" + paper.paperNumber + (tier === "Foundation" ? "F" : "H"));
+        expect(paper.calculatorAllowed).toBe(true);
+      }
+    }
+  });
+
+  it("covers the correct physics topics and includes calculations and extended responses", () => {
+    for (const paper of papers) {
+      if (paper.paperNumber === 1) {
+        expect(paper.topics).toContain("Topic 2 · Motion and forces");
+        expect(paper.topics).toContain("Topic 7 · Astronomy");
+      } else {
+        expect(paper.topics).toContain("Topic 10 · Electricity and circuits");
+        expect(paper.topics).toContain("Topic 15 · Forces and matter");
+      }
+      const types = new Set(paper.questions.map(question => question.type));
+      expect(types.has("mcq")).toBe(true);
+      expect(types.has("short")).toBe(true);
+      expect(types.has("calculation")).toBe(true);
+      expect(types.has("long")).toBe(true);
+      expect(paper.questions.every(question => question.guidance.trim().length > 10)).toBe(true);
+    }
+  });
+});
+
 describe("Pearson Edexcel GCSE Chemistry 1CH0 original mock papers", () => {
   const papers = PEARSON_EDX_GCSE_FULL_MOCKS.Chemistry;
 
