@@ -17,6 +17,7 @@ describe("Pearson Edexcel A-level Geography 9GE0 full mock papers", () => {
       expect(paper.calculatorAllowed).toBe(true);
       expect(getMockBlueprintMaximumMarks(paper)).toBe(expected[index].marks);
       expect(paper.sourceMaterial?.length).toBeGreaterThan(0);
+      expect(paper.questionTypes.join(" ")).toContain("Separate NEA");
     }
   });
 
