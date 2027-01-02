@@ -103,7 +103,7 @@ function makeC3(pair:readonly [string,string],growthContext?:string):OriginalMoc
  const questions=[...SECTION_A_TECTONIC.map(x=>({...x,id:id+"-"+x.id.split("-").slice(-1)[0]}))];
  const groups=[{id:id+"-section-a",title:"Section A · Choose ONE 38-mark Tectonic Hazards essay",requiredCount:1,questionIds:[] as string[],questionSets:[] as string[][]}];
  for(const theme of selected){
-  const options=theme.slug==="growth"?(theme.contexts?.find(x=>x.slug===growthContext)?.options??[]):(theme.options??[]);
+  const options=theme.slug==="growth"?(theme.contexts?.find(x=>x.slug===growthContext||x.name===growthContext)?.options??[]):(theme.options??[]);
   const questionIds:string[]=[];
   for(const option of options){
    const qid=id+"-"+theme.slug+"-"+option.slug;
