@@ -23,7 +23,7 @@ This is an implementation inventory, not a claim that every specification in the
 | AQA | Mathematics, Psychology, Sociology, Biology, Chemistry, Physics, English Language, English Literature, Business, Economics, Geography, History 7042 (11 breadth and 19 depth options; Component 3 is NEA), Religious Studies 7062 (both components; five faith options), Politics 7152 (all three papers) |
 | Pearson Edexcel | Economics, Psychology, Mathematics, Biology, Chemistry, Physics, English Language, English Literature, Business, Geography, Politics 9PL0 |
 | OCR | History A H505 (13 British, 24 non-British and 21 thematic options), Computer Science H446, Economics, Sociology, Mathematics A H240 and Mathematics B H640, Biology, Chemistry, Physics, English Language, English Literature, Business, Geography |
-| WJEC | Mathematics, Biology, Chemistry, Physics, English Language, English Literature, Business, Sociology |
+| WJEC | History 1100QS (8 Unit 1, 8 Unit 2/4 and 10 Unit 3 options; Unit 5 NEA), Mathematics, Biology, Chemistry, Physics, English Language, English Literature, Business, Sociology |
 | Eduqas | Biology, Chemistry, Physics, English Language, Business, Sociology |
 | CCEA | Mathematics, Physics, Biology, Chemistry, Business, Economics |
 
