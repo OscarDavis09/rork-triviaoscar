@@ -293,7 +293,7 @@ describe("AQA GCSE Psychology 8182 original mock papers", () => {
 describe("AQA GCSE full mock catalogue", () => {
   it("registers every original full mock exactly once", () => {
     const papers = Object.values(AQA_GCSE_FULL_MOCKS).flat();
-    expect(papers).toHaveLength(26);
+    expect(papers).toHaveLength(28);
     expect(new Set(papers.map(paper => paper.id)).size).toBe(papers.length);
     expect(papers.every(paper => paper.board === "AQA" && paper.qualification === "GCSE")).toBe(true);
     expect(papers.every(paper => getMockBlueprintMaximumMarks(paper) === paper.maximumMarks)).toBe(true);
