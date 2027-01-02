@@ -12,6 +12,7 @@ import { CCEA_ALEVEL_CHEMISTRY_MOCKS } from "./ccea-alevel-chemistry-mocks";
 import { CCEA_ALEVEL_ECONOMICS_MOCKS } from "./ccea-alevel-economics-4410-mocks";
 import { CCEA_ALEVEL_MATHEMATICS_MOCKS } from "./ccea-alevel-mathematics-2210-mocks";
 import { CCEA_ALEVEL_PHYSICS_MOCKS } from "./ccea-alevel-physics-1210-mocks";
+import { PEARSON_ALEVEL_ECONOMICS_FULL_MOCKS } from "./pearson-alevel-economics-9ec0-mocks";
 import { PEARSON_ALEVEL_MATHEMATICS_FULL_MOCKS } from "./pearson-alevel-maths-9ma0-mocks";
 import { PEARSON_ALEVEL_BIOLOGY_FULL_MOCKS } from "./pearson-alevel-biology-9bi0-mocks";
 import { PEARSON_ALEVEL_CHEMISTRY_PHYSICS_FULL_MOCKS } from "./pearson-alevel-chemistry-physics-mocks";
@@ -50,6 +51,7 @@ export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalM
     Economics: AQA_ALEVEL_ECONOMICS_FULL_MOCKS,
   },
   "Pearson Edexcel": {
+    Economics: PEARSON_ALEVEL_ECONOMICS_FULL_MOCKS,
     Mathematics: PEARSON_ALEVEL_MATHEMATICS_FULL_MOCKS,
     Biology: PEARSON_ALEVEL_BIOLOGY_FULL_MOCKS,
     Chemistry: PEARSON_ALEVEL_CHEMISTRY_PHYSICS_FULL_MOCKS.filter(paper => paper.subject === "Chemistry"),
