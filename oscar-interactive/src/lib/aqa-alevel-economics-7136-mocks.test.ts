@@ -45,6 +45,47 @@ describe("AQA A-level Economics 7136 original full mocks", () => {
     }
   });
 
+  it("pins the intended correct answer index for all 30 Paper 3 MCQs", () => {
+    const expected = [
+      "Resources are scarce relative to wants",
+      "The value of the next best alternative forgone",
+      "A change in the good's own price",
+      "−2.0",
+      "It rises",
+      "Substitutes",
+      "Shift supply to the right",
+      "Willingness to pay and the price actually paid",
+      "Third parties bear some costs not reflected in the market price",
+      "Non-rival and non-excludable",
+      "Consumers",
+      "Excess supply",
+      "The only buyer of labour",
+      "Output per worker or per hour worked",
+      "C + I + G + (X − M)",
+      "5",
+      "Aggregate demand rises faster than productive capacity",
+      "A mismatch between workers' skills and available jobs",
+      "Increase the cost of borrowing",
+      "Increasing government spending",
+      "Government-funded retraining programmes",
+      "Is adjusted for changes in the price level",
+      "Exports of goods",
+      "Its exports more expensive to overseas buyers",
+      "Opportunity costs",
+      "Export prices rise relative to import prices",
+      "Higher income inequality",
+      "Perfect income equality",
+      "External costs and benefits can be difficult to value accurately",
+      "A rightward shift of long-run aggregate supply",
+    ];
+    const mcqs=AQA_ALEVEL_ECONOMICS_FULL_MOCKS[2].questions.filter(question=>question.type==="mcq");
+    expect(mcqs).toHaveLength(30);
+    expect(mcqs.map(question=>question.options?.[question.correctAnswerIndex ?? -1])).toEqual(expected);
+    for(const question of mcqs){
+      expect(question.options?.[question.correctAnswerIndex ?? -1],question.id).toBeTruthy();
+    }
+  });
+
   it("uses unique paper and question identifiers and complete question guidance", () => {
     const ids = AQA_ALEVEL_ECONOMICS_FULL_MOCKS.map(paper => paper.id);
     expect(new Set(ids).size).toBe(ids.length);

@@ -37,6 +37,27 @@ describe("AQA A-level Psychology 7182 updated specification mocks", () => {
     for (const group of paper.optionalQuestionGroups ?? []) expect(group.questionIds).toHaveLength(3);
   });
 
+  it("pins the intended correct answer for every Psychology multiple-choice item", () => {
+    const expected: Record<string,string> = {
+      "aqa-psych-p1-a-mcq":"Normative social influence",
+      "aqa-psych-p1-b-mcq":"Visuo-spatial sketchpad",
+      "aqa-psych-p1-c-mcq":"A child uses a caregiver as a safe point from which to explore",
+      "aqa-psych-p1-d-mcq":"Cognitive",
+      "aqa-psych-p2-a-mcq":"Behaviourist",
+      "aqa-psych-p2-b-mcq":"Sympathetic branch",
+      "aqa-psych-p2-c1-mcq":"Ratio",
+      "aqa-psych-p2-c2-mcq":"Spearman's rho",
+      "aqa-psych-p3-a-mcq":"Interactionist approach",
+    };
+    const questions=AQA_ALEVEL_PSYCHOLOGY_FULL_MOCKS.flatMap(paper=>paper.questions);
+    for(const [id,answer] of Object.entries(expected)){
+      const question=questions.find(item=>item.id===id);
+      expect(question, id).toBeDefined();
+      expect(question?.options?.[question.correctAnswerIndex ?? -1], id).toBe(answer);
+    }
+    expect(questions.filter(question=>question.type==="mcq")).toHaveLength(Object.keys(expected).length);
+  });
+
   it("uses unique identifiers and complete guidance, including question-specific MCQ keys", () => {
     const ids = AQA_ALEVEL_PSYCHOLOGY_FULL_MOCKS.flatMap(paper=>paper.questions.map(question=>question.id));
     expect(new Set(ids).size).toBe(ids.length);
