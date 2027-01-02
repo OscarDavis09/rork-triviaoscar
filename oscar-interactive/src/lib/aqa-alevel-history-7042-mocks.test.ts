@@ -5,9 +5,9 @@ import { ALEVEL_FULL_MOCKS_BY_BOARD } from "./exam-simulator-alevel-catalogue";
 
 describe("AQA A-level History 7042 mock options",()=>{
   it("covers every published breadth and depth option",()=>{
-    expect(AQA_ALEVEL_HISTORY_7042_COMPONENT_1_MOCKS).toHaveLength(12);
-    expect(AQA_ALEVEL_HISTORY_7042_COMPONENT_2_MOCKS).toHaveLength(20);
-    expect(AQA_ALEVEL_HISTORY_FULL_MOCKS).toHaveLength(32);
+    expect(AQA_ALEVEL_HISTORY_7042_COMPONENT_1_MOCKS).toHaveLength(11);
+    expect(AQA_ALEVEL_HISTORY_7042_COMPONENT_2_MOCKS).toHaveLength(19);
+    expect(AQA_ALEVEL_HISTORY_FULL_MOCKS).toHaveLength(30);
     expect(AQA_ALEVEL_HISTORY_7042_RULES.component1Options.map(o=>o.code)).toEqual(["1A","1B","1C","1D","1E","1F","1G","1H","1J","1K","1L"]);
     expect(AQA_ALEVEL_HISTORY_7042_RULES.component2Options.map(o=>o.code)).toEqual(["2A","2B","2C","2D","2E","2F","2G","2H","2J","2K","2L","2M","2N","2O","2P","2Q","2R","2S","2T"]);
   });
