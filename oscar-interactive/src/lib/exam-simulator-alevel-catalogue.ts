@@ -7,6 +7,7 @@ import { AQA_ALEVEL_BUSINESS_FULL_MOCKS } from "./aqa-alevel-business-7132-mocks
 import { CCEA_ALEVEL_BUSINESS_MOCKS } from "./ccea-alevel-business-studies-3210-mocks";
 import { CCEA_ALEVEL_BIOLOGY_MOCKS } from "./ccea-alevel-biology-mocks";
 import { CCEA_ALEVEL_CHEMISTRY_MOCKS } from "./ccea-alevel-chemistry-mocks";
+import { CCEA_ALEVEL_ECONOMICS_MOCKS } from "./ccea-alevel-economics-4410-mocks";
 import { PEARSON_ALEVEL_MATHEMATICS_FULL_MOCKS } from "./pearson-alevel-maths-9ma0-mocks";
 import { PEARSON_ALEVEL_BIOLOGY_FULL_MOCKS } from "./pearson-alevel-biology-9bi0-mocks";
 import { PEARSON_ALEVEL_CHEMISTRY_PHYSICS_FULL_MOCKS } from "./pearson-alevel-chemistry-physics-mocks";
@@ -80,5 +81,6 @@ export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalM
     Biology: CCEA_ALEVEL_BIOLOGY_MOCKS,
     Chemistry: CCEA_ALEVEL_CHEMISTRY_MOCKS,
     Business: CCEA_ALEVEL_BUSINESS_MOCKS,
+    Economics: CCEA_ALEVEL_ECONOMICS_MOCKS,
   },
 };
