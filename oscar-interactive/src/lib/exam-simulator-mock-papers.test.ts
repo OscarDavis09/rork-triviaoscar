@@ -388,6 +388,38 @@ describe("Pearson Edexcel GCSE Business 1BS0 original mock papers", () => {
   });
 });
 
+describe("OCR GCSE Computer Science J277 original mock papers", () => {
+  const papers = GCSE_FULL_MOCKS_BY_BOARD.OCR["Computer Science"];
+
+  it("provides both 90-minute, 80-mark non-calculator components", () => {
+    expect(papers).toHaveLength(2);
+    expect(papers.map(paper => paper.specificationCode)).toEqual(["J277/01", "J277/02"]);
+    for (const paper of papers) {
+      expect(paper.durationMinutes).toBe(90);
+      expect(paper.maximumMarks).toBe(80);
+      expect(getMockBlueprintMaximumMarks(paper)).toBe(80);
+      expect(paper.calculatorAllowed).toBe(false);
+    }
+  });
+
+  it("includes the Paper 1 extended response and the Paper 2 50/30 section split", () => {
+    expect(papers[0].questions.some(question => question.type === "long" && question.marks === 8)).toBe(true);
+    const sectionA = papers[1].questions.slice(0, 16);
+    const sectionB = papers[1].questions.slice(16);
+    expect(sectionA.reduce((sum, question) => sum + question.marks, 0)).toBe(50);
+    expect(sectionB.reduce((sum, question) => sum + question.marks, 0)).toBe(30);
+    expect(sectionB.some(question => question.type === "long")).toBe(true);
+  });
+
+  it("covers computer systems and practical programming skills", () => {
+    expect(papers[0].topics).toContain("Systems architecture");
+    expect(papers[0].topics).toContain("Network security");
+    expect(papers[1].topics).toContain("Algorithms");
+    expect(papers[1].topics).toContain("Programming languages and IDEs");
+    expect(papers[1].questions.slice(16).some(question => question.prompt.toLowerCase().includes("pseudocode"))).toBe(true);
+  });
+});
+
 describe("OCR GCSE Mathematics J560 original mock papers", () => {
   const papers = GCSE_FULL_MOCKS_BY_BOARD.OCR.Mathematics;
 
