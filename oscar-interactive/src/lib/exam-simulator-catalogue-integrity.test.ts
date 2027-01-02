@@ -56,7 +56,7 @@ describe("full mock catalogue integrity", () => {
   it("has positive question tariffs and exact paper mark totals", () => {
     for (const { qualification, board, subject, paper } of registeredPapers) {
       const context = `${qualification} / ${board} / ${subject} / ${paper.id}`;
-      const awardedMarks = getMockBlueprintMaximumMarks(paper);
+      const awardedMarks = getMockBlueprintMaximumMarks(paper as unknown as OriginalMockBlueprint);
       expect(awardedMarks, context).toBe(paper.maximumMarks);
 
       for (const question of paper.questions) {
