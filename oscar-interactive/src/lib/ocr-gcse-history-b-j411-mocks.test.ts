@@ -47,7 +47,7 @@ describe("OCR GCSE History B J411 full mock papers",()=>{
       expect(selected?.reduce((sum,q)=>sum+q.marks,0)).toBe(50);
       expect(selected?.every(q=>q.marks===25 && q.spagMarks===5)).toBe(true);
     }
-    expect(component2.topics.some(topic=>topic.toLowerCase().includes("centre-approved local site"))).toBe(true);
+    expect(component2.topics.some(topic=>topic.toLowerCase().includes("centre-approved local historical site"))).toBe(true);
     expect(component2.sourceMaterial?.[0].text).toContain("No generic or invented site facts are supplied");
   });
 
