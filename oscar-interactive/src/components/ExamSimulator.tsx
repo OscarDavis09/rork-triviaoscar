@@ -422,7 +422,7 @@ export default function ExamSimulator() {
                       if (!question) return null;
                       const checked = selected.includes(id);
                       return <label key={id} className={"flex cursor-pointer items-start gap-3 rounded-lg border p-3 " + (checked ? "border-[#527DA0] bg-[#EEF5FA]" : "border-[#E1E6ED] bg-white")}>
-                        <input type="checkbox" className="mt-1" checked={checked} disabled={!checked && selected.length >= group.requiredCount} onChange={event => setOptionalSelections(previous => ({ ...previous, [group.id]: event.target.checked ? [...selected, id] : selected.filter(value => value !== id) }))}/>
+                        <input type="checkbox" className="mt-1" checked={checked} disabled={!checked && selected.length >= group.requiredCount} onChange={event => { const checked = event.target.checked; setOptionalSelections(previous => { const current = previous[group.id] ?? []; return { ...previous, [group.id]: checked ? [...current, id] : current.filter(value => value !== id) }; }); }}/>
                         <span className="min-w-0">
                           <span className="block text-sm font-semibold text-[#182230]">{question.title} · {question.marks} marks</span>
                           <span className="mt-1 block text-sm leading-6 text-[#526579]">{question.prompt}</span>
