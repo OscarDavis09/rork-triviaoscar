@@ -32,7 +32,7 @@ describe("WJEC GCSE Religious Studies 3150 written unit mocks",()=>{
       }
     }
     expect(WJEC_GCSE_RELIGIOUS_STUDIES_3150_UNIT_RULES.permittedReligionPairs).toHaveLength(6);
-    expect(WJEC_GCSE_RELIGIOUS_STUDIES_3150_UNIT_RULES.rule).toContain("consistently across all Units");
+    expect(WJEC_GCSE_RELIGIOUS_STUDIES_3150_UNIT_RULES.rule).toContain("consistently across Units 1–4");
   });
   it("covers the correct Unit 1 and Unit 3 content areas and question mix",()=>{
     expect(unit1.topics).toContain("Nature of belief");
