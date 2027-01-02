@@ -13,6 +13,7 @@ import { CCEA_GCSE_ENGLISH_LANGUAGE_INTERIM_MOCKS } from "./ccea-gcse-english-la
 import { CCEA_GCSE_ENGLISH_LITERATURE_MOCKS } from "./ccea-gcse-english-literature-5110-mocks";
 import { CCEA_GCSE_BIOLOGY_MOCKS } from "./ccea-gcse-biology-1010-mocks";
 import { CCEA_GCSE_CHEMISTRY_MOCKS } from "./ccea-gcse-chemistry-1110-mocks";
+import { CCEA_GCSE_PHYSICS_MOCKS } from "./ccea-gcse-physics-1210-mocks";
 
 export type OriginalMockQuestion = {
   id: string;
@@ -750,5 +751,5 @@ export const GCSE_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalMoc
   AQA: AQA_GCSE_FULL_MOCKS,
   "Pearson Edexcel": PEARSON_EDX_GCSE_FULL_MOCKS,
   OCR: { Business: OCR_GCSE_BUSINESS_FULL_MOCKS, Mathematics: OCR_GCSE_MATHS_FULL_MOCKS, "Computer Science": OCR_GCSE_COMPUTER_SCIENCE_FULL_MOCKS, "English Language": OCR_GCSE_ENGLISH_LANGUAGE_FULL_MOCKS },
-  CCEA: { Mathematics: CCEA_GCSE_MATHEMATICS_MOCKS, "English Language": CCEA_GCSE_ENGLISH_LANGUAGE_INTERIM_MOCKS, "English Literature": CCEA_GCSE_ENGLISH_LITERATURE_MOCKS, Biology: CCEA_GCSE_BIOLOGY_MOCKS, Chemistry: CCEA_GCSE_CHEMISTRY_MOCKS },
+  CCEA: { Mathematics: CCEA_GCSE_MATHEMATICS_MOCKS, "English Language": CCEA_GCSE_ENGLISH_LANGUAGE_INTERIM_MOCKS, "English Literature": CCEA_GCSE_ENGLISH_LITERATURE_MOCKS, Biology: CCEA_GCSE_BIOLOGY_MOCKS, Chemistry: CCEA_GCSE_CHEMISTRY_MOCKS, Physics: CCEA_GCSE_PHYSICS_MOCKS },
 };
