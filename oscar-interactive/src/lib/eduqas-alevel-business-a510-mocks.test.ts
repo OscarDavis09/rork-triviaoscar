@@ -11,7 +11,7 @@ describe("Eduqas A-level Business A510QS full mock components",()=>{
  });
  it("models Component 1 short-answer, quantitative and case-based data-response sections",()=>{
   const p=EDUQAS_ALEVEL_BUSINESS_FULL_MOCKS[0];
-  expect(getMockBlueprintQuestionCount(p)).toBe(9);
+  expect(getMockBlueprintQuestionCount(p)).toBe(10);
   expect(p.questions.reduce((s,q)=>s+q.marks,0)).toBe(80);
   expect(p.questions.find(q=>q.id==="eduqas-bus-c1-q3")?.guidance).toContain("£7,750");
   expect(p.sourceMaterial?.[0].text).toContain("fictional");
