@@ -30,9 +30,12 @@ describe("CCEA GCSE Geography 3910 full mock units", () => {
 
   it("matches the seven-question, 40-mark fieldwork unit", () => {
     const paper=CCEA_GCSE_GEOGRAPHY_MOCKS[2];
-    expect(paper.questions.map(q=>q.marks)).toEqual([4,6,6,8,6,6,4]);
+    expect(paper.questions.map(q=>q.marks)).toEqual([4,4,6,6,4,4,4,8]);
     expect(paper.questions.reduce((s,q)=>s+q.marks,0)).toBe(40);
-    expect(paper.sourceMaterial?.some(source=>source.title.includes("Results"))).toBe(true);
+    expect(paper.sourceMaterial?.some(source=>source.title.includes("Physical results"))).toBe(true);
+    expect(paper.sourceMaterial?.some(source=>source.title.includes("Human investigation"))).toBe(true);
+    expect(paper.questions.filter(q=>q.topic==="Physical fieldwork")).toHaveLength(4);
+    expect(paper.questions.filter(q=>q.topic==="Human fieldwork")).toHaveLength(4);
   });
 
   it("pins the exact calculations in the fieldwork and data questions", () => {
@@ -47,6 +50,8 @@ describe("CCEA GCSE Geography 3910 full mock units", () => {
     expect(guidance("ccea-ggeo-u2-development")).toContain("10%");
     expect(guidance("ccea-ggeo-u2-environment")).toContain("60%");
     expect(guidance("ccea-ggeo-u3-q3")).toContain("1.6 m³/s");
+    expect(guidance("ccea-ggeo-u3-q7")).toContain("80%");
+    expect(guidance("ccea-ggeo-u3-q8")).toContain("30-percentage-point difference");
   });
 
   it("uses unique question IDs and complete source-based guidance", () => {
