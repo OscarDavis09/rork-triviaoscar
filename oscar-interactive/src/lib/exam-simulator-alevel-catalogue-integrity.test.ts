@@ -83,6 +83,14 @@ describe("A-level full mock catalogue integrity and availability", () => {
     expect(economics.map(paper => paper.durationMinutes)).toEqual([120, 120, 120]);
   });
 
+  it("exposes both AQA A-level Geography 7037 written papers", () => {
+    const geography = ALEVEL_FULL_MOCKS_BY_BOARD.AQA?.Geography ?? [];
+    expect(geography).toHaveLength(2);
+    expect(geography.map(paper => paper.specificationCode)).toEqual(["7037", "7037"]);
+    expect(geography.map(paper => paper.maximumMarks)).toEqual([120, 120]);
+    expect(geography.map(paper => paper.durationMinutes)).toEqual([150, 150]);
+  });
+
   it("exposes all three updated AQA A-level Psychology 7182 papers", () => {
     const psychology = ALEVEL_FULL_MOCKS_BY_BOARD.AQA?.Psychology ?? [];
     expect(psychology).toHaveLength(3);
