@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { OCR_GCSE_RELIGIOUS_STUDIES_J625_MOCKS, OCR_GCSE_RELIGIOUS_STUDIES_J625_COMPONENT_GROUPS } from "./ocr-gcse-religious-studies-j625-mocks";
+import { OCR_GCSE_RELIGIOUS_STUDIES_J625_MOCKS, OCR_GCSE_RELIGIOUS_STUDIES_J625_COMPONENT_GROUPS, OCR_GCSE_RELIGIOUS_STUDIES_J125_SHORT_MOCKS } from "./ocr-gcse-religious-studies-j625-mocks";
 import { getMockBlueprintMaximumMarks } from "./exam-simulator-mock-selection";
 import { GCSE_FULL_MOCKS_BY_BOARD } from "./exam-simulator-mock-papers";
 
@@ -47,7 +47,25 @@ describe("OCR GCSE Religious Studies J625 component mocks",()=>{
       expect(paper.questions.some(q=>/Discuss/.test(q.prompt))).toBe(true);
     }
   });
+
+  it("matches the OCR J125 Short Course single-paper format and selectable Section A religions",()=>{
+    const [paper]=OCR_GCSE_RELIGIOUS_STUDIES_J125_SHORT_MOCKS;
+    expect(OCR_GCSE_RELIGIOUS_STUDIES_J125_SHORT_MOCKS).toHaveLength(1);
+    expect(paper.specificationCode).toBe("J125/01");
+    expect(paper.durationMinutes).toBe(120);
+    expect(paper.maximumMarks).toBe(126);
+    expect(getMockBlueprintMaximumMarks(paper)).toBe(126);
+    expect(paper.optionalQuestionGroups?.[0].requiredCount).toBe(10);
+    expect(paper.optionalQuestionGroups?.[0].questionSets).toHaveLength(3);
+    for(const ids of paper.optionalQuestionGroups?.[0].questionSets??[]){
+      const selected=paper.questions.filter(q=>!paper.optionalQuestionGroups?.[0].questionIds.includes(q.id)||ids.includes(q.id));
+      expect(selected.reduce((sum,q)=>sum+q.marks,0)).toBe(126);
+      expect(selected.filter(q=>q.topic==="Relationships and families"||q.topic==="Dialogue between religious and non-religious beliefs and attitudes").length).toBe(8);
+    }
+    expect(paper.questions.filter(q=>q.spagMarks===3)).toHaveLength(2);
+    expect(paper.topics).toEqual(["Beliefs and teachings","Relationships and families","Dialogue between religious and non-religious beliefs and attitudes"]);
+  });
   it("registers OCR Religious Studies in the GCSE mock catalogue",()=>{
-    expect(GCSE_FULL_MOCKS_BY_BOARD.OCR?.["Religious Studies"]).toEqual(OCR_GCSE_RELIGIOUS_STUDIES_J625_MOCKS);
+    expect(GCSE_FULL_MOCKS_BY_BOARD.OCR?.["Religious Studies"]).toEqual([...OCR_GCSE_RELIGIOUS_STUDIES_J625_MOCKS,...OCR_GCSE_RELIGIOUS_STUDIES_J125_SHORT_MOCKS]);
   });
 });
