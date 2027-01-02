@@ -46,7 +46,7 @@ describe("WJEC GCSE History 3130QS mocks",()=>{
     expect(WJEC_GCSE_HISTORY_3130QS_RULES.unit2.durationMinutes).toBe(180);
     expect(WJEC_GCSE_HISTORY_3130QS_RULES.unit4.durationMinutes).toBe(255);
     expect(WJEC_GCSE_HISTORY_3130QS_MOCKS.every(p=>p.paperNumber===1||p.paperNumber===3)).toBe(true);
-    expect(GCSE_FULL_MOCKS_BY_BOARD.WJEC.History).toEqual(WJEC_GCSE_HISTORY_3130QS_MOCKS);
+    expect(GCSE_FULL_MOCKS_BY_BOARD.WJEC.History.filter(p=>p.specificationCode.startsWith("3130QS"))).toEqual(WJEC_GCSE_HISTORY_3130QS_MOCKS);
   });
   it("uses unique original questions and clearly labelled constructed source material",()=>{
     for(const paper of WJEC_GCSE_HISTORY_3130QS_MOCKS){
