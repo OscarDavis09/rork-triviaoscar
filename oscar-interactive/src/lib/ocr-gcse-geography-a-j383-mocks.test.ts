@@ -32,10 +32,10 @@ describe("OCR GCSE Geography A J383 full mocks", () => {
 
   it("matches the 80-mark Geographical Skills paper and embeds fieldwork contexts", () => {
     const paper=OCR_GCSE_GEOGRAPHY_A_MOCKS[2];
-    expect(paper.questions.map(q=>q.marks)).toEqual([8,8,10,10,12,12,20]);
+    expect(paper.questions.map(q=>q.marks)).toEqual([8,8,10,10,12,12,10,10]);
     expect(paper.questions.reduce((s,q)=>s+q.marks,0)).toBe(80);
-    expect(paper.questions.filter(q=>q.topic==="Fieldwork assessment")).toHaveLength(3);
-    expect(paper.questions.find(q=>q.id==="ocr-ggeo-a-p3-q7")?.spagMarks).toBe(3);
+    expect(paper.questions.filter(q=>q.topic==="Fieldwork assessment")).toHaveLength(4);
+    expect(paper.questions.find(q=>q.id==="ocr-ggeo-a-p3-q8")?.spagMarks).toBe(3);
   });
 
   it("pins the exact map, statistics and data-processing answers", () => {
