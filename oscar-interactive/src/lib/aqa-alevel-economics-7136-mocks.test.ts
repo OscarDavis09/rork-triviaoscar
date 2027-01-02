@@ -45,6 +45,16 @@ describe("AQA A-level Economics 7136 original full mocks", () => {
     }
   });
 
+  it("pins the intended correct answer index for all 30 Paper 3 MCQs", () => {
+    const expected = [1,1,1,1,1,1,1,1,1,1,0,1,0,1,0,3,0,1,2,2,1,1,0,2,1,0,1,1,1,1];
+    const mcqs=AQA_ALEVEL_ECONOMICS_FULL_MOCKS[2].questions.filter(question=>question.type==="mcq");
+    expect(mcqs).toHaveLength(30);
+    expect(mcqs.map(question=>question.correctAnswerIndex)).toEqual(expected);
+    for(const question of mcqs){
+      expect(question.options?.[question.correctAnswerIndex ?? -1],question.id).toBeTruthy();
+    }
+  });
+
   it("uses unique paper and question identifiers and complete question guidance", () => {
     const ids = AQA_ALEVEL_ECONOMICS_FULL_MOCKS.map(paper => paper.id);
     expect(new Set(ids).size).toBe(ids.length);
