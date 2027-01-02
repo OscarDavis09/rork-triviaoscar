@@ -56,7 +56,7 @@ const PROJECTS: Project[] = [
   },
 ];
 
-const EXAM_REVISION_PROJECTS = PROJECTS.filter((project) => project.race);
+const EXAM_REVISION_PROJECTS = PROJECTS.filter((project) => project.race).sort((a, b) => Number(Boolean(a.simulator)) - Number(Boolean(b.simulator)));
 const FUN_LEARNING_PROJECTS = PROJECTS.filter((project) => !project.race);
 
 type HomeCopy = Record<string, unknown>;
@@ -164,7 +164,7 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <BrandMark content={content} />
           <nav aria-label="Main" className="flex items-center gap-1 text-sm font-medium">
-            <a href="#projects" className="rounded-full px-3 py-2 text-[#4B4E57] transition hover:bg-[#F1EFE8] hover:text-[#17181C]">{homeText(content, "navProjects", "Projects")}</a>
+            <a href="#projects" className="rounded-full px-3 py-2 text-[#4B4E57] transition hover:bg-[#F1EFE8] hover:text-[#17181C]">Study Hub</a>
             <a href="/about" className="rounded-full px-3 py-2 text-[#4B4E57] transition hover:bg-[#F1EFE8] hover:text-[#17181C]">{homeText(content, "navAbout", "About")}</a>
           </nav>
         </div>
@@ -174,29 +174,30 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
         <section className="mx-auto max-w-3xl pb-14 pt-16 text-center sm:pt-24">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8A5E0B]">{homeText(content, "heroEyebrow", "Interactive Education")}</p>
           <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight text-[#17181C] sm:text-6xl">
-            {homeText(content, "heroTitle", "Project Centre")}
+            Study Hub
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#5C5F66]">
-            {content?.homeHeroIntro ?? "Interactive Education brings together interactive games, learning experiences and independent projects. Explore each one below and jump straight in — no downloads or accounts needed."}
+            Your place to revise for exams, practise full exam papers and learn through games. Choose a study activity below and jump straight in.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-[#17181C] px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-[#2A2C33] active:translate-y-px">
-              {homeText(content, "browseButton", "Browse the projects")}<ArrowDown className="h-4 w-4" />
+              Browse the Study Hub<ArrowDown className="h-4 w-4" />
             </a>
           </div>
         </section>
 
         <section id="projects" className="scroll-mt-6 pb-16" aria-labelledby="projects-heading">
           <div className="border-t border-[#E4E1D8] pt-10">
-            <h2 id="projects-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">{homeText(content, "projectsHeading", "Study Hub")}</h2>
+            <h2 id="projects-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">Study Hub</h2>
             <p className="mt-1.5 text-[#5C5F66]">
-              {content?.homeProjectsIntro ?? "Choose a study tool below and jump straight in."}
+              Choose how you want to learn: prepare for exams or enjoy a quick learning game.
             </p>
           </div>
 
           <div className="mt-8">
             <h3 className="text-xl font-bold tracking-tight text-[#17181C] sm:text-2xl">Exam Revision</h3>
-            <div className="mt-4 grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <p className="mt-1.5 text-[#5C5F66]">Build exam knowledge with quick-fire multiple-choice races or full exam-paper practice.</p>
+            <div className="mt-5 grid items-stretch gap-5 sm:grid-cols-2">
               {EXAM_REVISION_PROJECTS.map((project) => (
                 <ProjectCard key={project.title} content={content} project={{ ...project, summary: project.simulator ? project.summary : content?.hubExamRaceSummary ?? project.summary }} />
               ))}
@@ -204,8 +205,9 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
           </div>
 
           <div className="mt-10">
-            <h3 className="text-xl font-bold tracking-tight text-[#17181C] sm:text-2xl">Fun Learning</h3>
-            <div className="mt-4 grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <h3 className="text-xl font-bold tracking-tight text-[#17181C] sm:text-2xl">Fun Learn</h3>
+            <p className="mt-1.5 text-[#5C5F66]">Learn something new through a fun, game-show-style trivia challenge.</p>
+            <div className="mt-5 grid items-stretch gap-5 sm:grid-cols-2">
               {FUN_LEARNING_PROJECTS.map((project) => (
                 <ProjectCard
                   key={project.title}
@@ -237,7 +239,7 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
             <a href="/about" className="transition hover:text-[#17181C]">About</a>
             <a href="/about#feedback" className="transition hover:text-[#17181C]">Feedback</a>
             <a href="/about#contact" className="transition hover:text-[#17181C]">Contact us</a>
-            <a href="#projects" className="inline-flex items-center gap-1.5 transition hover:text-[#17181C]">{homeText(content, "footerBack", "Back to the projects")}<ArrowRight className="h-4 w-4" /></a>
+            <a href="#projects" className="inline-flex items-center gap-1.5 transition hover:text-[#17181C]">Back to the Study Hub<ArrowRight className="h-4 w-4" /></a>
           </nav>
         </div>
       </footer>
