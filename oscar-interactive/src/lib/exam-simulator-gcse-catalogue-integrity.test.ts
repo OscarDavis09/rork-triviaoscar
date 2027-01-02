@@ -29,6 +29,14 @@ describe("GCSE full mock catalogue integrity", () => {
     }
   });
 
+  it("exposes all three Pearson Edexcel GCSE Geography A 1GA0 papers with 2026 timings", () => {
+    const geography = GCSE_FULL_MOCKS_BY_BOARD["Pearson Edexcel"]?.Geography ?? [];
+    expect(geography).toHaveLength(3);
+    expect(geography.map(paper => paper.specificationCode)).toEqual(["1GA0/01", "1GA0/02", "1GA0/03"]);
+    expect(geography.map(paper => paper.maximumMarks)).toEqual([94, 94, 64]);
+    expect(geography.map(paper => paper.durationMinutes)).toEqual([105, 90, 90]);
+  });
+
   it("has unique paper and question identifiers across the entire GCSE catalogue", () => {
     const paperIds = catalogue.map(({ paper }) => paper.id);
     expect(new Set(paperIds).size).toBe(paperIds.length);

@@ -745,7 +745,18 @@ describe("full mock catalogue integrity", () => {
         expect(options.every(Boolean), group.id).toBe(true);
         expect(options.every(question => question && !groupedQuestionIds.has(question.id)), group.id).toBe(true);
         for (const id of group.questionIds) groupedQuestionIds.add(id);
-        expect(new Set(options.map(question => question?.marks)).size, group.id).toBe(1);
+        if (group.questionSets?.length) {
+          const flattened = group.questionSets.flat();
+          expect(new Set(flattened).size, group.id).toBe(flattened.length);
+          expect(new Set(flattened), group.id).toEqual(new Set(group.questionIds));
+          const optionTariffs = group.questionSets.map(set => {
+            expect(set).toHaveLength(group.requiredCount);
+            return set.reduce((total, id) => total + (paper.questions.find(question => question.id === id)?.marks ?? 0), 0);
+          });
+          expect(new Set(optionTariffs).size, group.id).toBe(1);
+        } else {
+          expect(new Set(options.map(question => question?.marks)).size, group.id).toBe(1);
+        }
       }
     }
   });
