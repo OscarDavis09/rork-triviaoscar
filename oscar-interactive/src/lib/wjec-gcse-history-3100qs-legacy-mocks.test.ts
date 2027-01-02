@@ -25,6 +25,7 @@ describe("WJEC GCSE History legacy 3100QS mocks",()=>{
       expect(paper.maximumMarks).toBe(53);
       expect(paper.questions.map(q=>q.marks)).toEqual([4,6,12,12,19]);
       expect(paper.questions[4].spagMarks).toBe(3);
+      expect(paper.questions[4].marks - paper.questions[4].spagMarks!).toBe(16);
       expect(getMockBlueprintMaximumMarks(paper)).toBe(53);
       expect(paper.questions[0].prompt).toContain("Sources A and B");
       expect(paper.questions[1].prompt).toContain("Source C");
@@ -51,6 +52,7 @@ describe("WJEC GCSE History legacy 3100QS mocks",()=>{
       expect(paper.maximumMarks).toBe(64);
       expect(paper.questions.map(q=>q.marks)).toEqual([4,4,6,6,12,12,20]);
       expect(paper.questions[6].spagMarks).toBe(4);
+      expect(paper.questions[6].marks - paper.questions[6].spagMarks!).toBe(16);
       expect(getMockBlueprintMaximumMarks(paper)).toBe(64);
       expect(paper.sourceMaterial?.some(s=>s.title.includes("Historic site"))).toBe(true);
       expect(paper.questions[0].prompt).toContain("Complete the four statements");
