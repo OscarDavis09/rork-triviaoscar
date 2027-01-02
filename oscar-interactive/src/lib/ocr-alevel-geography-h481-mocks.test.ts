@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { OCR_ALEVEL_GEOGRAPHY_FULL_MOCKS } from "./ocr-alevel-geography-h481-mocks";
-import { getMockBlueprintMaximumMarks, getMockBlueprintQuestionCount } from "./exam-simulator-mock-selection";
+import { getMockBlueprintMaximumMarks, getMockBlueprintQuestionCount, selectMockBlueprintQuestions } from "./exam-simulator-mock-selection";
 
 describe("OCR A-level Geography H481 full mock papers", () => {
   it("contains the three written components with the correct marks and durations", () => {
@@ -58,6 +58,8 @@ describe("OCR A-level Geography H481 full mock papers", () => {
     const firstSet = group?.questionSets?.[0] ?? [];
     expect(firstSet.map(id => paper.questions.find(q => q.id === id)?.marks)).toEqual([3, 3, 6, 6, 12, 12, 33, 33]);
     expect(new Set(paper.questions.map(q => q.id)).size).toBe(80);
+    const selected = selectMockBlueprintQuestions(paper, { [group!.id]: firstSet });
+    expect(selected?.map(q => q.marks)).toEqual([3, 3, 6, 6, 12, 12, 33, 33]);
   });
 
   it("pins statistical calculation guidance and unique identifiers", () => {
