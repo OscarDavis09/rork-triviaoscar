@@ -1,5 +1,5 @@
 
-import { ArrowRight, ArrowDown, Gamepad2, Play, TrendingUp, Zap, Info } from "lucide-react";
+import { ArrowRight, ArrowDown, Play, Zap, Info } from "lucide-react";
 
 import type { SiteContentData } from "@/lib/content";
 
@@ -30,18 +30,6 @@ const PROJECTS: Project[] = [
     imageAlt: "Oscar the owl in a gold bow tie, presenting Oscar’s Trivia",
     url: TRIVIA_URL,
     cta: "Play Oscar’s Trivia",
-  },
-  {
-    title: "Small banks, big questions",
-    kind: "Finance · Research",
-    summary:
-      "An independent review of three small listed UK banks — Secure Trust, Metro and Arbuthnot — compared on margin, costs, capital and returns. Includes a Secure Trust deep dive, five recommendations, a what-if profitability tool and linked sources for every figure.",
-    chips: ["3 banks compared", "Secure Trust deep dive", "What-if tool", "Every figure sourced"],
-    image: "/images/owl_present.png",
-    imageAlt: "Bar charts comparing three UK banks on margin, costs and capital",
-    url: "/bank-review",
-    cta: "Read the review",
-    finance: true,
   },
   {
     title: "Exam Simulator",
@@ -94,7 +82,7 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
   return (
     <a
       href={project.url}
-      aria-label={`${homeText(content, project.simulator ? "simulatorCta" : project.race ? "raceCta" : project.finance ? "bankCta" : "triviaCta", project.cta)} — open ${homeText(content, project.simulator ? "simulatorTitle" : project.race ? "raceTitle" : project.finance ? "bankTitle" : "triviaTitle", project.title)}`}
+      aria-label={`${project.simulator ? "Start exam paper practice" : homeText(content, project.race ? "raceCta" : "triviaCta", project.cta)} — open ${homeText(content, project.simulator ? "simulatorTitle" : project.race ? "raceTitle" : "triviaTitle", project.title)}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-[#E4E1D8] bg-white shadow-[0_1px_3px_rgba(23,24,28,0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-[#D8D3C6] hover:shadow-[0_12px_32px_rgba(23,24,28,0.10)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17181C]"
     >
       <span
@@ -153,10 +141,10 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
         </span>
       </span>
       <span className="flex flex-1 flex-col p-6">
-        <span className="block text-xl font-bold tracking-tight text-[#17181C]">{homeText(content, project.race ? "raceTitle" : project.finance ? "bankTitle" : "triviaTitle", project.title)}</span>
-        <span className="mt-2 block flex-1 leading-relaxed text-[#4B4E57]">{homeText(content, project.simulator ? "simulatorSummary" : project.race ? "raceSummary" : project.finance ? "bankSummary" : "triviaSummary", project.summary)}</span>
-        <span className="mt-4 flex flex-wrap gap-1.5" aria-label={`${homeText(content, project.race ? "raceTitle" : project.finance ? "bankTitle" : "triviaTitle", project.title)} highlights`}>
-          {homeList(content, project.simulator ? "simulatorChips" : project.race ? "raceChips" : project.finance ? "bankChips" : "triviaChips", project.chips).map((chip) => (
+        <span className="block text-xl font-bold tracking-tight text-[#17181C]">{homeText(content, project.simulator ? "simulatorTitle" : project.race ? "raceTitle" : "triviaTitle", project.title)}</span>
+        <span className="mt-2 block flex-1 leading-relaxed text-[#4B4E57]">{homeText(content, project.simulator ? "simulatorSummary" : project.race ? "raceSummary" : "triviaSummary", project.summary)}</span>
+        <span className="mt-4 flex flex-wrap gap-1.5" aria-label={`${project.simulator ? "Exam Paper Practice" : homeText(content, project.race ? "raceTitle" : "triviaTitle", project.title)} highlights`}>
+          {homeList(content, project.simulator ? "simulatorChips" : project.race ? "raceChips" : "triviaChips", project.chips).map((chip) => (
             <span key={chip} className="rounded-full bg-[#F1EFE8] px-2.5 py-1 text-xs font-medium text-[#5C5F66]">
               {chip}
             </span>
@@ -164,7 +152,7 @@ function ProjectCard({ project, content }: { project: Project; content?: { homeC
         </span>
         <span className={`mt-6 inline-flex items-center gap-1.5 font-semibold ${project.finance ? "text-[#8A5E0B]" : "text-[#8A5E0B]"}`}>
           {project.finance ? <TrendingUp className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
-          {homeText(content, project.race ? "raceCta" : project.finance ? "bankCta" : "triviaCta", project.cta)}
+          {homeText(content, project.simulator ? "simulatorCta" : project.race ? "raceCta" : "triviaCta", project.cta)}
           <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
         </span>
       </span>
@@ -181,7 +169,7 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <BrandMark content={content} />
           <nav aria-label="Main" className="flex items-center gap-1 text-sm font-medium">
-            <a href="#projects" className="rounded-full px-3 py-2 text-[#4B4E57] transition hover:bg-[#F1EFE8] hover:text-[#17181C]">{homeText(content, "navProjects", "Projects")}</a>
+            <a href="#projects" className="rounded-full px-3 py-2 text-[#4B4E57] transition hover:bg-[#F1EFE8] hover:text-[#17181C]">Study Hub</a>
             <a href="/about" className="rounded-full px-3 py-2 text-[#4B4E57] transition hover:bg-[#F1EFE8] hover:text-[#17181C]">{homeText(content, "navAbout", "About")}</a>
           </nav>
         </div>
@@ -191,63 +179,55 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
         <section className="mx-auto max-w-3xl pb-14 pt-16 text-center sm:pt-24">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8A5E0B]">{homeText(content, "heroEyebrow", "Interactive Education")}</p>
           <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight text-[#17181C] sm:text-6xl">
-            {homeText(content, "heroTitle", "Project Centre")}
+            Study Hub
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#5C5F66]">
-            {content?.homeHeroIntro ?? "Interactive Education brings together interactive games, learning experiences and independent projects. Explore each one below and jump straight in — no downloads or accounts needed."}
+            {content?.homeHeroIntro ?? "Your place to revise for exams, practise full exam papers and learn through games. Choose a study activity below and jump straight in."}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-[#17181C] px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-[#2A2C33] active:translate-y-px">
-              {homeText(content, "browseButton", "Browse the projects")}<ArrowDown className="h-4 w-4" />
+              Browse the Study Hub<ArrowDown className="h-4 w-4" />
             </a>
           </div>
         </section>
 
         <section id="projects" className="scroll-mt-6 pb-16" aria-labelledby="projects-heading">
-          <div className="flex flex-wrap items-end justify-between gap-2 border-t border-[#E4E1D8] pt-10">
-            <div>
-              <h2 id="projects-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">{homeText(content, "projectsHeading", "Projects")}</h2>
-              <p className="mt-1.5 text-[#5C5F66]">
-                {content?.homeProjectsIntro ?? "A short summary on every box — press a box, or its button, to jump in."}
-              </p>
+          <div className="border-t border-[#E4E1D8] pt-10">
+            <h2 id="projects-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">Study Hub</h2>
+            <p className="mt-1.5 text-[#5C5F66]">Choose how you want to learn: prepare for exams or enjoy a quick learning game.</p>
+          </div>
+
+          <section className="mt-8" aria-labelledby="exam-revision-heading">
+            <h3 id="exam-revision-heading" className="text-xl font-bold tracking-tight text-[#17181C] sm:text-2xl">Exam Revision</h3>
+            <p className="mt-1.5 text-[#5C5F66]">Build exam knowledge with quick-fire multiple-choice races or full exam-paper practice.</p>
+            <div className="mt-5 grid items-stretch gap-5 sm:grid-cols-2">
+              {PROJECTS.filter((project) => project.race).map((project) => (
+                <ProjectCard
+                  key={project.title}
+                  content={content}
+                  project={{
+                    ...project,
+                    title: project.simulator ? "Exam Paper Practice" : project.title,
+                    kind: project.simulator ? "Education · Full exam papers" : "Education · Multiple-choice revision game",
+                    summary: project.simulator
+                      ? "Practise with original GCSE and A-level exam papers. Choose your exam board and subject, complete papers online, save your progress and review indicative feedback."
+                      : "A fast, Kahoot-style multiple-choice revision game. Choose GCSE or A-level, select a subject and race against 19 simulated rivals while learning from explanations after every question.",
+                    cta: project.simulator ? "Practise exam papers" : "Play Exam Race",
+                  }}
+                />
+              ))}
             </div>
-            <p className="text-sm font-medium text-[#8A8D94]">{homeText(content, "projectsAvailable", "4 available · more coming soon")}</p>
-          </div>
+          </section>
 
-          <div className="mt-6 grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {PROJECTS.map((project) => (
-              <ProjectCard
-                key={project.title}
-                content={content}
-                project={{
-                  ...project,
-                  summary:
-                    project.title === "Oscar’s Trivia"
-                      ? (content?.hubTriviaSummary ?? project.summary)
-                      : project.title === "Small banks, big questions"
-                        ? (content?.hubBankSummary ?? project.summary)
-                        : project.title === "Exam Race"
-                          ? (content?.hubExamRaceSummary ?? project.summary)
-                          : project.summary,
-                }}
-              />
-            ))}
-
-            <article className="flex flex-col items-start rounded-2xl border border-dashed border-[#CFCCC0] bg-white/60 p-6">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#F1EFE8] text-[#8A8D94]">
-                <Gamepad2 className="h-5 w-5" />
-              </span>
-              <h3 className="mt-4 text-xl font-bold tracking-tight text-[#17181C]">{homeText(content, "nextProjectTitle", "The next project")}</h3>
-              <p className="mt-2 flex-1 leading-relaxed text-[#5C5F66]">
-                {content?.comingSoonText ?? "Something new is in the works at Interactive Education. When it’s ready, it will get its own box right here — a short summary up top, and a button to jump straight in."}
-              </p>
-              <p className="mt-5">
-                <span className="inline-flex cursor-default items-center rounded-full bg-[#F1EFE8] px-3 py-1.5 text-sm font-medium text-[#8A8D94]" aria-disabled="true">
-                  {homeText(content, "comingSoonLabel", "Coming soon")}
-                </span>
-              </p>
-            </article>
-          </div>
+          <section className="mt-10" aria-labelledby="fun-learn-heading">
+            <h3 id="fun-learn-heading" className="text-xl font-bold tracking-tight text-[#17181C] sm:text-2xl">Fun Learn</h3>
+            <p className="mt-1.5 text-[#5C5F66]">Learn something new through a fun, game-show-style trivia challenge.</p>
+            <div className="mt-5 grid items-stretch gap-5 sm:grid-cols-2">
+              {PROJECTS.filter((project) => !project.race).map((project) => (
+                <ProjectCard key={project.title} content={content} project={project} />
+              ))}
+            </div>
+          </section>
         </section>
 
         <section id="about" className="scroll-mt-6 border-t border-[#E4E1D8] py-10" aria-labelledby="about-heading">
@@ -256,7 +236,7 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#F1EFE8] text-[#8A5E0B]"><Info className="h-5 w-5" /></span>
               <span>
                 <span id="about-heading" className="block text-xl font-bold tracking-tight text-[#17181C]">{homeText(content, "aboutHeading", "About Interactive Education")}</span>
-                <span className="mt-1 block text-sm leading-relaxed text-[#5C5F66]">Learn more about the projects, get in touch or share your feedback.</span>
+                <span className="mt-1 block text-sm leading-relaxed text-[#5C5F66]">Learn more about Interactive Education, get in touch or share your feedback.</span>
               </span>
             </span>
             <span className="inline-flex items-center gap-2 font-semibold text-[#8A5E0B] sm:shrink-0">Explore About, Contact & Feedback <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
@@ -266,12 +246,12 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
 
       <footer className="border-t border-[#E4E1D8] bg-white">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-[#8A8D94] sm:px-6">
-          <p>© {year} {homeText(content, "footerCopyright", "Interactive Education. All projects in one place.")}</p>
+          <p>© {year} {homeText(content, "footerCopyright", "Interactive Education · Your Study Hub.")}</p>
           <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2 font-medium text-[#4B4E57]">
             <a href="/about" className="transition hover:text-[#17181C]">About</a>
             <a href="/about#feedback" className="transition hover:text-[#17181C]">Feedback</a>
             <a href="/about#contact" className="transition hover:text-[#17181C]">Contact us</a>
-            <a href="#projects" className="inline-flex items-center gap-1.5 transition hover:text-[#17181C]">{homeText(content, "footerBack", "Back to the projects")}<ArrowRight className="h-4 w-4" /></a>
+            <a href="#projects" className="inline-flex items-center gap-1.5 transition hover:text-[#17181C]">{homeText(content, "footerBack", "Back to the Study Hub")}<ArrowRight className="h-4 w-4" /></a>
           </nav>
         </div>
       </footer>
