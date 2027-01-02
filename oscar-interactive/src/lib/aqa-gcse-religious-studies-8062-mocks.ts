@@ -97,7 +97,7 @@ for(let i=0;i<religions.length;i++){
  }
 }
 const religionRoutes=religionPairs.map((pair,index)=>{
- const routeId=`route-${String(index+1).padStart(2,"0")}`;
+ const routeId=`${routeType}-route-${String(index+1).padStart(2,"0")}`;
  return [...religionRoute(pair[0],routeId),...religionRoute(pair[1],routeId)];
 });
 const paper1:OriginalMockBlueprint={
