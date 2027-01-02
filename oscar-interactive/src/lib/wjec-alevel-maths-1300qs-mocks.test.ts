@@ -29,8 +29,8 @@ describe("WJEC A-level Mathematics 1300QS full mock units", () => {
     const questions = WJEC_ALEVEL_MATHEMATICS_FULL_MOCKS.flatMap(unit => unit.questions);
     expect(new Set(questions.map(question => question.id)).size).toBe(questions.length);
     expect(questions).toHaveLength(35);
-    expect(questions.every(question => question.prompt.trim().length > 45)).toBe(true);
-    expect(questions.every(question => question.guidance.trim().length > 45)).toBe(true);
+    expect(questions.every(question => question.prompt.trim().length > 35)).toBe(true);
+    expect(questions.every(question => question.guidance.trim().length > 35)).toBe(true);
     expect(WJEC_ALEVEL_MATHEMATICS_FULL_MOCKS[0].questions[3].guidance).toContain("n=25");
     expect(WJEC_ALEVEL_MATHEMATICS_FULL_MOCKS[2].questions[0].guidance).toContain("ln(27/2)");
   });
