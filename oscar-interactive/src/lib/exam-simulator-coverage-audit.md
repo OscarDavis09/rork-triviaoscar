@@ -1,6 +1,6 @@
 # Exam Paper Practice — catalogue coverage and outstanding gaps
 
-Last audited: 2 January 2027 (updated for Eduqas GCSE History C100QS and cross-board Religious Studies/Combined Science coverage)  
+Last audited: 2 January 2027 (updated for WJEC GCSE History 3130QS)  
 Scope: student-facing GCSE and A-level full mock catalogue in `exam-simulator-mock-papers.ts` and `exam-simulator-alevel-catalogue.ts`.
 
 This is an implementation inventory, not a claim that every specification in the UK is already represented. A subject being listed means at least one mock component is registered; it does **not** prove that every topic, tier, optional route, paper, practical assessment or assessment objective is complete. Each subject still needs specification-level content verification.
@@ -14,7 +14,7 @@ This is an implementation inventory, not a claim that every specification in the
 | OCR | Combined Science A Gateway J250 (six papers at Foundation and Higher), Combined Science B Twenty First Century J260 (four papers at each tier), Business, Economics J205, History A J410, Mathematics, Computer Science, English Language, English Literature, Biology A/B, Chemistry A/B, Physics A/B, Geography A/B, Religious Studies J625 and J125 Short Course |
 | CCEA | Mathematics, English Language (interim coverage), English Literature, Biology, Chemistry, Physics, Business, Geography, History 4010, Religious Studies 3150 (Units 1 and 3 written exams), Religious Studies 4610 |
 | Eduqas | History C100QS (four written papers), Religious Studies C120 Route A, C120 Route B and C125 Short Course, Geography A C111QS, Geography B C112QS, Mathematics, English Language, English Literature, Business, Computer Science, Combined Science |
-| WJEC | Mathematics and Numeracy (Double Award), Geography 3140QS (Made for Wales), Biology, Chemistry, Physics, English Language and Literature, Business, Religious Studies 3150 (2025 written Units 1 and 3) |
+| WJEC | History 3130QS (Made for Wales; written Units 1 and 3), Mathematics and Numeracy (Double Award), Geography 3140QS (Made for Wales), Biology, Chemistry, Physics, English Language and Literature, Business, Religious Studies 3150 (2025 written Units 1 and 3) |
 
 ## A-level catalogue currently registered
 
