@@ -20,14 +20,20 @@ describe("AQA A-level Geography 7037 written-paper mocks", () => {
 
   it("matches Paper 1's compulsory 36 marks plus 36- and 48-mark option bundles", () => {
     const paper=AQA_ALEVEL_GEOGRAPHY_FULL_MOCKS[0];
-    expect(paper.questions.slice(0,3).map(q=>q.marks)).toEqual([4,12,20]);
-    expect(paper.questions.slice(0,3).reduce((s,q)=>s+q.marks,0)).toBe(36);
+    expect(paper.questions.slice(0,4).map(q=>q.marks)).toEqual([4,6,6,20]);
+    expect(paper.questions.slice(0,4).reduce((s,q)=>s+q.marks,0)).toBe(36);
     const groups=paper.optionalQuestionGroups??[];
     expect(groups).toHaveLength(2);
     expect(groups[0].questionSets).toHaveLength(3);
     expect(groups[1].questionSets).toHaveLength(2);
-    for(const set of groups[0].questionSets??[]) expect(set.reduce((s,id)=>s+(paper.questions.find(q=>q.id===id)?.marks??0),0)).toBe(36);
-    for(const set of groups[1].questionSets??[]) expect(set.reduce((s,id)=>s+(paper.questions.find(q=>q.id===id)?.marks??0),0)).toBe(48);
+    for(const set of groups[0].questionSets??[]) {
+      expect(set.map(id=>paper.questions.find(q=>q.id===id)?.marks)).toEqual([4,6,6,20]);
+      expect(set.reduce((s,id)=>s+(paper.questions.find(q=>q.id===id)?.marks??0),0)).toBe(36);
+    }
+    for(const set of groups[1].questionSets??[]) {
+      expect(set.map(id=>paper.questions.find(q=>q.id===id)?.marks)).toEqual([1,1,1,1,6,9,9,20]);
+      expect(set.reduce((s,id)=>s+(paper.questions.find(q=>q.id===id)?.marks??0),0)).toBe(48);
+    }
     const selections:Record<string,string[]>={};
     for(const group of groups) selections[group.id]=group.questionSets?.[0]??[];
     expect(selectMockBlueprintQuestions(paper,selections)?.reduce((s,q)=>s+q.marks,0)).toBe(120);
@@ -36,11 +42,16 @@ describe("AQA A-level Geography 7037 written-paper mocks", () => {
 
   it("matches Paper 2's two compulsory 36-mark sections and 48-mark option bundle", () => {
     const paper=AQA_ALEVEL_GEOGRAPHY_FULL_MOCKS[1];
-    expect(paper.questions.slice(0,3).reduce((s,q)=>s+q.marks,0)).toBe(36);
-    expect(paper.questions.slice(3,6).reduce((s,q)=>s+q.marks,0)).toBe(36);
+    expect(paper.questions.slice(0,4).map(q=>q.marks)).toEqual([4,6,6,20]);
+    expect(paper.questions.slice(4,8).map(q=>q.marks)).toEqual([4,6,6,20]);
+    expect(paper.questions.slice(0,4).reduce((s,q)=>s+q.marks,0)).toBe(36);
+    expect(paper.questions.slice(4,8).reduce((s,q)=>s+q.marks,0)).toBe(36);
     const group=paper.optionalQuestionGroups?.[0];
     expect(group?.questionSets).toHaveLength(3);
-    for(const set of group?.questionSets??[]) expect(set.reduce((s,id)=>s+(paper.questions.find(q=>q.id===id)?.marks??0),0)).toBe(48);
+    for(const set of group?.questionSets??[]) {
+      expect(set.map(id=>paper.questions.find(q=>q.id===id)?.marks)).toEqual([1,1,1,1,6,9,9,20]);
+      expect(set.reduce((s,id)=>s+(paper.questions.find(q=>q.id===id)?.marks??0),0)).toBe(48);
+    }
     for(const set of group?.questionSets??[]){
       expect(selectMockBlueprintQuestions(paper,{[group?.id??""]:set})?.reduce((s,q)=>s+q.marks,0)).toBe(120);
     }
