@@ -150,6 +150,7 @@ describe("AQA GCSE Business 8132 original mock papers", () => {
       expect(paper.questions).toHaveLength(20);
       expect(paper.questions.reduce((sum, question) => sum + question.marks, 0)).toBe(90);
       expect(paper.sourceMaterial).toHaveLength(2);
+      expect(paper.sourceMaterial?.every(source => source.text.trim().split(/\s+/).length > 100)).toBe(true);
       expect(paper.questions.every(question => question.guidance.trim().length > 20)).toBe(true);
       for (const [section, expected] of [["Section A", 20], ["Section B", 34], ["Section C", 36]] as const) {
         expect(paper.questions.filter(question => question.title.startsWith(section)).reduce((sum, question) => sum + question.marks, 0)).toBe(expected);
