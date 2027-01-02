@@ -75,6 +75,71 @@ function buildThemesPaper(religion:Religion):OriginalMockBlueprint{
   questions
  };
 }
+
+const shortCourseReligions=religions.filter(religion=>["01","02","03"].includes(religion.code));
+const shortCourseThemes=[
+ {code:"B",name:"Relationships and families",focus:"relationships and family life"},
+ {code:"C",name:"Dialogue between religious and non-religious beliefs and attitudes",focus:"dialogue between religious and non-religious beliefs"}
+];
+function shortCourseReligionQuestions(religion:Religion,route:string):OriginalMockQuestion[]{
+ const id=`ocr-gcse-rs-j125-${route}-${religion.code}`;
+ const topic=religion.beliefs[0];
+ const marks=[3,3,6,6,15];
+ const prompts=[
+  `State one key teaching about ${topic} in ${religion.name}. (3 marks)`,
+  `Describe one way in which ${topic} influences ${religion.name} believers. (3 marks)`,
+  `Explain two ways in which ${topic} is understood in ${religion.name}. (6 marks)`,
+  `Explain why ${topic} is important for ${religion.name} individuals and communities. (6 marks)`,
+  `“${topic} is the most important aspect of ${religion.name} belief.” Discuss. (15 marks)`
+ ];
+ const guidance=[
+  "Award accurate religious knowledge.",
+  "Describe one clear influence with relevant detail.",
+  "Explain two distinct teachings or interpretations and support them with sources of wisdom and authority.",
+  "Develop a clear explanation of significance for belief, identity, worship or daily life.",
+  "Develop a balanced argument, use relevant sources of wisdom and authority, consider alternatives and reach a justified conclusion. This is one of the two extended responses carrying the short course's 6 SPaG marks."
+ ];
+ return marks.map((mark,part)=>question(`${id}-${String.fromCharCode(97+part)}`,`Section A · ${religion.name} · Part ${String.fromCharCode(97+part)}`,topic,mark,prompts[part],guidance[part],part===4?3:undefined));
+}
+const shortCourseRoutes:[string,string,OriginalMockQuestion[]][]=[];
+for(let a=0;a<shortCourseReligions.length;a++)for(let b=a+1;b<shortCourseReligions.length;b++){
+ const first=shortCourseReligions[a],second=shortCourseReligions[b];
+ const route=`${first.code}-${second.code}`;
+ shortCourseRoutes.push([first.name,second.name,[...shortCourseReligionQuestions(first,route),...shortCourseReligionQuestions(second,route)]]);
+}
+const shortCourseThemeQuestions:OriginalMockQuestion[]=[];
+shortCourseThemes.forEach((theme,index)=>{
+ const id=`ocr-gcse-rs-j125-theme-${theme.code.toLowerCase()}`;
+ const marks=[3,6,6,15];
+ const prompts=[
+  `State one religious or non-religious view about ${theme.focus}. (3 marks)`,
+  `Describe two different views about ${theme.focus}. (6 marks)`,
+  `Explain why ${theme.focus} is important for people with religious and non-religious beliefs. (6 marks)`,
+  `“Dialogue and understanding are the best ways to address disagreement about ${theme.focus}.” Discuss this statement. Use the perspective of one of the religions you selected in Section A and refer to non-religious views. (15 marks)`
+ ];
+ const guidance=[
+  "Award accurate knowledge of a relevant religious or non-religious viewpoint.",
+  "Describe two distinct views accurately, with relevant development.",
+  "Explain the significance of the issue for religious and non-religious people.",
+  "Develop a balanced argument, apply one of the selected religions' teachings and sources of authority, consider non-religious viewpoints and reach a justified conclusion."
+ ];
+ for(let part=0;part<4;part++)shortCourseThemeQuestions.push(question(`${id}-${String.fromCharCode(97+part)}`,`Section ${theme.code} · ${theme.name} · Part ${String.fromCharCode(97+part)}`,theme.name,marks[part],prompts[part],guidance[part]));
+});
+export const OCR_GCSE_RELIGIOUS_STUDIES_J125_SHORT_MOCKS:OriginalMockBlueprint[]=[{
+ id:"ocr-gcse-rs-j125-short-course",
+ title:"Religious Studies · Short Course: Beliefs, relationships and dialogue",
+ qualification:"GCSE",board:"OCR",subject:"Religious Studies",specificationCode:"J125/01",specificationReferenceUrl:REF,paperNumber:1,tier:"Not applicable",durationMinutes:120,maximumMarks:126,calculatorAllowed:false,
+ topics:["Beliefs and teachings","Relationships and families","Dialogue between religious and non-religious beliefs and attitudes"],
+ questionTypes:["OCR GCSE Short Course J125 · 2 hours · 126 marks · 100% of the Short Course","Section A: answer the beliefs and teachings questions for two religions selected from Christianity, Islam and Judaism (60 content marks plus 6 SPaG marks)","Section B: compulsory Relationships and families theme (30 marks)","Section C: compulsory Dialogue between religious and non-religious beliefs and attitudes theme (30 marks)","The Section A extended responses carry the 6 SPaG marks; use one of the two Section A religions as the perspective in Sections B and C"],
+ optionalQuestionGroups:[{id:"ocr-gcse-rs-j125-religion-pair",title:"Section A · Select two religions from Christianity, Islam and Judaism",requiredCount:10,questionIds:shortCourseRoutes.flatMap(route=>route[2].map(q=>q.id)),questionSets:shortCourseRoutes.map(route=>route[2].map(q=>q.id))}],
+ sourceMaterial:[
+  ...shortCourseReligions.map(religion=>({title:religion.name+" · Short Course sources",text:religion.sources})),
+  {title:"Section B · Relationships and families",text:"Original practice material on family, marriage, cohabitation, divorce, gender roles, equality and religious/non-religious viewpoints."},
+  {title:"Section C · Dialogue",text:"Original practice material on religious and non-religious beliefs, disagreement, dialogue, tolerance and pluralism."}
+ ],
+ questions:[...shortCourseRoutes.flatMap(route=>route[2]),...shortCourseThemeQuestions]
+}];
+
 export const OCR_GCSE_RELIGIOUS_STUDIES_J625_MOCKS:OriginalMockBlueprint[]=[
  ...religions.map(buildBeliefsPaper),
  ...religions.map(buildThemesPaper)
