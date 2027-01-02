@@ -1,0 +1,82 @@
+import type { OriginalMockBlueprint } from "./exam-simulator-mock-papers";
+import { AQA_ALEVEL_MATHEMATICS_FULL_MOCKS } from "./aqa-alevel-maths-7357-mocks";
+import { AQA_ALEVEL_SCIENCE_FULL_MOCKS } from "./aqa-alevel-science-mocks";
+import { AQA_ALEVEL_ENGLISH_FULL_MOCKS } from "./aqa-alevel-english-mocks";
+import { AQA_ALEVEL_BUSINESS_FULL_MOCKS } from "./aqa-alevel-business-7132-mocks";
+import { CCEA_ALEVEL_BUSINESS_MOCKS } from "./ccea-alevel-business-studies-3210-mocks";
+import { CCEA_ALEVEL_BIOLOGY_MOCKS } from "./ccea-alevel-biology-mocks";
+import { CCEA_ALEVEL_CHEMISTRY_MOCKS } from "./ccea-alevel-chemistry-mocks";
+import { PEARSON_ALEVEL_MATHEMATICS_FULL_MOCKS } from "./pearson-alevel-maths-9ma0-mocks";
+import { PEARSON_ALEVEL_BIOLOGY_FULL_MOCKS } from "./pearson-alevel-biology-9bi0-mocks";
+import { PEARSON_ALEVEL_CHEMISTRY_PHYSICS_FULL_MOCKS } from "./pearson-alevel-chemistry-physics-mocks";
+import { PEARSON_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS } from "./pearson-alevel-english-language-9en0-mocks";
+import { PEARSON_ALEVEL_ENGLISH_LITERATURE_FULL_MOCKS } from "./pearson-alevel-english-literature-9et0-mocks";
+import { PEARSON_ALEVEL_BUSINESS_FULL_MOCKS } from "./pearson-alevel-business-9bs0-mocks";
+import { OCR_ALEVEL_MATHEMATICS_H240_FULL_MOCKS } from "./ocr-alevel-maths-h240-mocks";
+import { OCR_B_ALEVEL_MATHEMATICS_H640_FULL_MOCKS } from "./ocr-alevel-maths-h640-mocks";
+import { OCR_ALEVEL_SCIENCE_FULL_MOCKS } from "./ocr-alevel-science-mocks";
+import { OCR_ALEVEL_ENGLISH_FULL_MOCKS } from "./ocr-alevel-english-mocks";
+import { OCR_ALEVEL_BUSINESS_FULL_MOCKS } from "./ocr-alevel-business-h431-mocks";
+import { WJEC_ALEVEL_MATHEMATICS_FULL_MOCKS } from "./wjec-alevel-maths-1300qs-mocks";
+import { WJEC_ALEVEL_BUSINESS_MOCKS } from "./wjec-alevel-business-mocks";
+import { WJEC_ALEVEL_BIOLOGY_FULL_MOCK_UNITS } from "./wjec-alevel-biology-1400qs-mocks";
+import { WJEC_ALEVEL_CHEMISTRY_PHYSICS_UNITS } from "./wjec-alevel-chemistry-physics-1420-1410-mocks";
+import { WJEC_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS } from "./wjec-alevel-english-language-1700qs-mocks";
+import { WJEC_ALEVEL_ENGLISH_LITERATURE_FULL_MOCKS } from "./wjec-alevel-english-literature-1720qs-mocks";
+import { EDUQAS_ALEVEL_PHYSICS_FULL_MOCKS } from "./eduqas-alevel-physics-a420qs-mocks";
+import { EDUQAS_ALEVEL_CHEMISTRY_FULL_MOCKS } from "./eduqas-alevel-chemistry-a410qs-mocks";
+import { EDUQAS_ALEVEL_BIOLOGY_FULL_MOCKS } from "./eduqas-alevel-biology-a400qs-mocks";
+import { EDUQAS_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS } from "./eduqas-alevel-english-language-a700qs-mocks";
+import { EDUQAS_ALEVEL_BUSINESS_FULL_MOCKS } from "./eduqas-alevel-business-a510-mocks";
+
+/** Single source of truth for A-level full-mock availability in Exam Paper Practice. */
+export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalMockBlueprint[]>> = {
+  AQA: {
+    Mathematics: AQA_ALEVEL_MATHEMATICS_FULL_MOCKS,
+    Biology: AQA_ALEVEL_SCIENCE_FULL_MOCKS.filter(paper => paper.subject === "Biology"),
+    Chemistry: AQA_ALEVEL_SCIENCE_FULL_MOCKS.filter(paper => paper.subject === "Chemistry"),
+    Physics: AQA_ALEVEL_SCIENCE_FULL_MOCKS.filter(paper => paper.subject === "Physics"),
+    "English Language": AQA_ALEVEL_ENGLISH_FULL_MOCKS.filter(paper => paper.subject === "English Language"),
+    "English Literature": AQA_ALEVEL_ENGLISH_FULL_MOCKS.filter(paper => paper.subject === "English Literature"),
+    Business: AQA_ALEVEL_BUSINESS_FULL_MOCKS,
+  },
+  "Pearson Edexcel": {
+    Mathematics: PEARSON_ALEVEL_MATHEMATICS_FULL_MOCKS,
+    Biology: PEARSON_ALEVEL_BIOLOGY_FULL_MOCKS,
+    Chemistry: PEARSON_ALEVEL_CHEMISTRY_PHYSICS_FULL_MOCKS.filter(paper => paper.subject === "Chemistry"),
+    Physics: PEARSON_ALEVEL_CHEMISTRY_PHYSICS_FULL_MOCKS.filter(paper => paper.subject === "Physics"),
+    "English Language": PEARSON_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS,
+    "English Literature": PEARSON_ALEVEL_ENGLISH_LITERATURE_FULL_MOCKS,
+    Business: PEARSON_ALEVEL_BUSINESS_FULL_MOCKS,
+  },
+  OCR: {
+    Mathematics: [...OCR_ALEVEL_MATHEMATICS_H240_FULL_MOCKS, ...OCR_B_ALEVEL_MATHEMATICS_H640_FULL_MOCKS],
+    Biology: OCR_ALEVEL_SCIENCE_FULL_MOCKS.filter(paper => paper.subject === "Biology"),
+    Chemistry: OCR_ALEVEL_SCIENCE_FULL_MOCKS.filter(paper => paper.subject === "Chemistry"),
+    Physics: OCR_ALEVEL_SCIENCE_FULL_MOCKS.filter(paper => paper.subject === "Physics"),
+    "English Language": OCR_ALEVEL_ENGLISH_FULL_MOCKS.filter(paper => paper.subject === "English Language"),
+    "English Literature": OCR_ALEVEL_ENGLISH_FULL_MOCKS.filter(paper => paper.subject === "English Literature"),
+    Business: OCR_ALEVEL_BUSINESS_FULL_MOCKS,
+  },
+  WJEC: {
+    Mathematics: WJEC_ALEVEL_MATHEMATICS_FULL_MOCKS,
+    Biology: WJEC_ALEVEL_BIOLOGY_FULL_MOCK_UNITS,
+    Chemistry: WJEC_ALEVEL_CHEMISTRY_PHYSICS_UNITS.filter(paper => paper.subject === "Chemistry"),
+    Physics: WJEC_ALEVEL_CHEMISTRY_PHYSICS_UNITS.filter(paper => paper.subject === "Physics"),
+    "English Language": WJEC_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS,
+    "English Literature": WJEC_ALEVEL_ENGLISH_LITERATURE_FULL_MOCKS,
+    Business: WJEC_ALEVEL_BUSINESS_MOCKS,
+  },
+  Eduqas: {
+    Biology: EDUQAS_ALEVEL_BIOLOGY_FULL_MOCKS,
+    Chemistry: EDUQAS_ALEVEL_CHEMISTRY_FULL_MOCKS,
+    Physics: EDUQAS_ALEVEL_PHYSICS_FULL_MOCKS,
+    "English Language": EDUQAS_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS,
+    Business: EDUQAS_ALEVEL_BUSINESS_FULL_MOCKS,
+  },
+  CCEA: {
+    Biology: CCEA_ALEVEL_BIOLOGY_MOCKS,
+    Chemistry: CCEA_ALEVEL_CHEMISTRY_MOCKS,
+    Business: CCEA_ALEVEL_BUSINESS_MOCKS,
+  },
+};

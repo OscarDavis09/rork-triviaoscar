@@ -4,35 +4,7 @@ import { buildExamSimulatorQuestionSet, getVerifiedExamSimulatorBank } from "@/l
 import { buildExamResultCsv } from "@/lib/exam-simulator-export";
 import { countWords, getRemainingExamSeconds, getWrittenAssessmentStatus, markExamPaper, markExamQuestion } from "@/lib/exam-simulator-marking";
 import { GCSE_FULL_MOCKS_BY_BOARD, type OriginalMockBlueprint } from "@/lib/exam-simulator-mock-papers";
-import { AQA_ALEVEL_MATHEMATICS_FULL_MOCKS } from "@/lib/aqa-alevel-maths-7357-mocks";
-import { AQA_ALEVEL_SCIENCE_FULL_MOCKS } from "@/lib/aqa-alevel-science-mocks";
-import { AQA_ALEVEL_ENGLISH_FULL_MOCKS } from "@/lib/aqa-alevel-english-mocks";
-import { AQA_ALEVEL_BUSINESS_FULL_MOCKS } from "@/lib/aqa-alevel-business-7132-mocks";
-import { CCEA_ALEVEL_BUSINESS_MOCKS } from "@/lib/ccea-alevel-business-studies-3210-mocks";
-import { CCEA_ALEVEL_BIOLOGY_MOCKS } from "@/lib/ccea-alevel-biology-mocks";
-import { CCEA_ALEVEL_CHEMISTRY_MOCKS } from "@/lib/ccea-alevel-chemistry-mocks";
-import { PEARSON_ALEVEL_MATHEMATICS_FULL_MOCKS } from "@/lib/pearson-alevel-maths-9ma0-mocks";
-import { PEARSON_ALEVEL_BIOLOGY_FULL_MOCKS } from "@/lib/pearson-alevel-biology-9bi0-mocks";
-import { PEARSON_ALEVEL_CHEMISTRY_PHYSICS_FULL_MOCKS } from "@/lib/pearson-alevel-chemistry-physics-mocks";
-import { PEARSON_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS } from "@/lib/pearson-alevel-english-language-9en0-mocks";
-import { PEARSON_ALEVEL_ENGLISH_LITERATURE_FULL_MOCKS } from "@/lib/pearson-alevel-english-literature-9et0-mocks";
-import { PEARSON_ALEVEL_BUSINESS_FULL_MOCKS } from "@/lib/pearson-alevel-business-9bs0-mocks";
-import { OCR_ALEVEL_MATHEMATICS_H240_FULL_MOCKS } from "@/lib/ocr-alevel-maths-h240-mocks";
-import { OCR_B_ALEVEL_MATHEMATICS_H640_FULL_MOCKS } from "@/lib/ocr-alevel-maths-h640-mocks";
-import { OCR_ALEVEL_SCIENCE_FULL_MOCKS } from "@/lib/ocr-alevel-science-mocks";
-import { OCR_ALEVEL_ENGLISH_FULL_MOCKS } from "@/lib/ocr-alevel-english-mocks";
-import { OCR_ALEVEL_BUSINESS_FULL_MOCKS } from "@/lib/ocr-alevel-business-h431-mocks";
-import { WJEC_ALEVEL_MATHEMATICS_FULL_MOCKS } from "@/lib/wjec-alevel-maths-1300qs-mocks";
-import { WJEC_ALEVEL_BUSINESS_MOCKS } from "@/lib/wjec-alevel-business-mocks";
-import { WJEC_ALEVEL_BIOLOGY_FULL_MOCK_UNITS } from "@/lib/wjec-alevel-biology-1400qs-mocks";
-import { WJEC_ALEVEL_CHEMISTRY_PHYSICS_UNITS } from "@/lib/wjec-alevel-chemistry-physics-1420-1410-mocks";
-import { WJEC_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS } from "@/lib/wjec-alevel-english-language-1700qs-mocks";
-import { WJEC_ALEVEL_ENGLISH_LITERATURE_FULL_MOCKS } from "@/lib/wjec-alevel-english-literature-1720qs-mocks";
-import { EDUQAS_ALEVEL_PHYSICS_FULL_MOCKS } from "@/lib/eduqas-alevel-physics-a420qs-mocks";
-import { EDUQAS_ALEVEL_CHEMISTRY_FULL_MOCKS } from "@/lib/eduqas-alevel-chemistry-a410qs-mocks";
-import { EDUQAS_ALEVEL_BIOLOGY_FULL_MOCKS } from "@/lib/eduqas-alevel-biology-a400qs-mocks";
-import { EDUQAS_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS } from "@/lib/eduqas-alevel-english-language-a700qs-mocks";
-import { EDUQAS_ALEVEL_BUSINESS_FULL_MOCKS } from "@/lib/eduqas-alevel-business-a510-mocks";
+import { ALEVEL_FULL_MOCKS_BY_BOARD } from "@/lib/exam-simulator-alevel-catalogue";
 import { getMockBlueprintMaximumMarks, getMockBlueprintQuestionCount, selectMockBlueprintQuestions } from "@/lib/exam-simulator-mock-selection";
 import { readJsonSafely, writeJsonSafely } from "@/lib/exam-simulator-storage";
 
@@ -365,7 +337,7 @@ export default function ExamSimulator() {
   const selectedTier = level === "GCSE" && usesGcseTier(subject) ? tier : "Not applicable";
   const eligibleBankQuestionCount = verifiedBank ? verifiedBank.questions.filter((q) => selectedTier === "Not applicable" || q.tier === "Not applicable" || q.tier === selectedTier).length : 0;
   const availableBankPapers = Math.min(2, Math.floor(eligibleBankQuestionCount / 50));
-  const availableFullMockBlueprints = level === "GCSE" ? (GCSE_FULL_MOCKS_BY_BOARD[board]?.[subject] ?? []) : board === "Pearson Edexcel" && subject === "Mathematics" ? PEARSON_ALEVEL_MATHEMATICS_FULL_MOCKS : board === "Pearson Edexcel" && subject === "Business" ? PEARSON_ALEVEL_BUSINESS_FULL_MOCKS : board === "Pearson Edexcel" && subject === "Biology" ? PEARSON_ALEVEL_BIOLOGY_FULL_MOCKS : board === "Pearson Edexcel" && (subject === "Chemistry" || subject === "Physics") ? PEARSON_ALEVEL_CHEMISTRY_PHYSICS_FULL_MOCKS.filter(candidate => candidate.subject === subject) : board === "Pearson Edexcel" && subject === "English Language" ? PEARSON_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS : board === "Pearson Edexcel" && subject === "English Literature" ? PEARSON_ALEVEL_ENGLISH_LITERATURE_FULL_MOCKS : board === "WJEC" && subject === "Mathematics" ? WJEC_ALEVEL_MATHEMATICS_FULL_MOCKS : board === "WJEC" && subject === "Business" ? WJEC_ALEVEL_BUSINESS_MOCKS : board === "WJEC" && subject === "Biology" ? WJEC_ALEVEL_BIOLOGY_FULL_MOCK_UNITS : board === "WJEC" && (subject === "Chemistry" || subject === "Physics") ? WJEC_ALEVEL_CHEMISTRY_PHYSICS_UNITS.filter(candidate => candidate.subject === subject) : board === "WJEC" && subject === "English Language" ? WJEC_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS : board === "WJEC" && subject === "English Literature" ? WJEC_ALEVEL_ENGLISH_LITERATURE_FULL_MOCKS : board === "OCR" && subject === "Mathematics" ? [...OCR_ALEVEL_MATHEMATICS_H240_FULL_MOCKS, ...OCR_B_ALEVEL_MATHEMATICS_H640_FULL_MOCKS] : board === "OCR" && subject === "Business" ? OCR_ALEVEL_BUSINESS_FULL_MOCKS : board === "OCR" ? [...OCR_ALEVEL_SCIENCE_FULL_MOCKS, ...OCR_ALEVEL_ENGLISH_FULL_MOCKS].filter(candidate => candidate.subject === subject) : board === "CCEA" && subject === "Business" ? CCEA_ALEVEL_BUSINESS_MOCKS : board === "CCEA" && subject === "Biology" ? CCEA_ALEVEL_BIOLOGY_MOCKS : board === "CCEA" && subject === "Chemistry" ? CCEA_ALEVEL_CHEMISTRY_MOCKS : board === "AQA" ? [...(subject === "Mathematics" ? AQA_ALEVEL_MATHEMATICS_FULL_MOCKS : []), ...(subject === "Business" ? AQA_ALEVEL_BUSINESS_FULL_MOCKS : []), ...AQA_ALEVEL_SCIENCE_FULL_MOCKS.filter(candidate => candidate.subject === subject), ...AQA_ALEVEL_ENGLISH_FULL_MOCKS.filter(candidate => candidate.subject === subject)] : board === "Eduqas" && subject === "Physics" ? EDUQAS_ALEVEL_PHYSICS_FULL_MOCKS : board === "Eduqas" && subject === "Chemistry" ? EDUQAS_ALEVEL_CHEMISTRY_FULL_MOCKS : board === "Eduqas" && subject === "Biology" ? EDUQAS_ALEVEL_BIOLOGY_FULL_MOCKS : board === "Eduqas" && subject === "English Language" ? EDUQAS_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS : board === "Eduqas" && subject === "Business" ? EDUQAS_ALEVEL_BUSINESS_FULL_MOCKS : [];
+  const availableFullMockBlueprints = level === "GCSE" ? (GCSE_FULL_MOCKS_BY_BOARD[board]?.[subject] ?? []) : (ALEVEL_FULL_MOCKS_BY_BOARD[board]?.[subject] ?? []);
   const tierMatchedFullMockBlueprints = availableFullMockBlueprints.filter(candidate => candidate.tier === "Not applicable" || candidate.tier === selectedTier);
 
   function startBoardMockPaper(blueprintId: string, selections: Record<string, string[]> = {}) {
