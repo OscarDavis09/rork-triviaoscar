@@ -23,6 +23,13 @@ describe("A-level full mock catalogue integrity and availability", () => {
     }
   });
 
+  it("exposes the complete AQA A-level Economics 7136 three-paper set", () => {
+    const economics = ALEVEL_FULL_MOCKS_BY_BOARD.AQA?.Economics ?? [];
+    expect(economics).toHaveLength(3);
+    expect(economics.map(paper => paper.specificationCode)).toEqual(["7136", "7136", "7136"]);
+    expect(economics.map(paper => paper.maximumMarks)).toEqual([80, 80, 80]);
+  });
+
   it("has no empty advertised board-subject collections or incorrect board mappings", () => {
     for (const [board, subjects] of Object.entries(ALEVEL_FULL_MOCKS_BY_BOARD)) {
       expect(Object.keys(subjects).length, board).toBeGreaterThan(0);
