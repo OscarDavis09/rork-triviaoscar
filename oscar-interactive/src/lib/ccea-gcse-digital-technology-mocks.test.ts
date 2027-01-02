@@ -6,7 +6,9 @@ describe("CCEA GCSE Digital Technology routes", () => {
   it("keeps the common core and the two route-specific written papers separate", () => {
     expect(CCEA_GCSE_DIGITAL_TECHNOLOGY_MULTIMEDIA_MOCKS.map(p => p.specificationCode)).toEqual(["2650/1","2650/2"]);
     expect(CCEA_GCSE_DIGITAL_TECHNOLOGY_PROGRAMMING_MOCKS.map(p => p.specificationCode)).toEqual(["2650/1","2650/4"]);
-    expect(CCEA_GCSE_DIGITAL_TECHNOLOGY_MULTIMEDIA_MOCKS[0]).toBe(CCEA_GCSE_DIGITAL_TECHNOLOGY_PROGRAMMING_MOCKS[0]);
+    expect(CCEA_GCSE_DIGITAL_TECHNOLOGY_MULTIMEDIA_MOCKS[0].subject).toBe("Digital Technology (Multimedia)");
+    expect(CCEA_GCSE_DIGITAL_TECHNOLOGY_PROGRAMMING_MOCKS[0].subject).toBe("Digital Technology (Programming)");
+    expect(CCEA_GCSE_DIGITAL_TECHNOLOGY_MULTIMEDIA_MOCKS[0].questions[0].id).not.toBe(CCEA_GCSE_DIGITAL_TECHNOLOGY_PROGRAMMING_MOCKS[0].questions[0].id);
   });
 
   it("matches written unit durations and marks", () => {
