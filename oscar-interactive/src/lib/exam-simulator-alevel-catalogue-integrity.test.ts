@@ -30,6 +30,13 @@ describe("A-level full mock catalogue integrity and availability", () => {
     expect(economics.map(paper => paper.maximumMarks)).toEqual([80, 80, 80]);
   });
 
+  it("exposes all four CCEA A-level Economics 4410 units", () => {
+    const economics = ALEVEL_FULL_MOCKS_BY_BOARD.CCEA?.Economics ?? [];
+    expect(economics).toHaveLength(4);
+    expect(economics.map(paper => paper.specificationCode)).toEqual(["4410", "4410", "4410", "4410"]);
+    expect(economics.map(paper => paper.maximumMarks)).toEqual([80, 80, 90, 90]);
+  });
+
   it("has no empty advertised board-subject collections or incorrect board mappings", () => {
     for (const [board, subjects] of Object.entries(ALEVEL_FULL_MOCKS_BY_BOARD)) {
       expect(Object.keys(subjects).length, board).toBeGreaterThan(0);
