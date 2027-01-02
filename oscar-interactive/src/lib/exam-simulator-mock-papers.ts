@@ -1,4 +1,5 @@
 import { AQA_GCSE_GEOGRAPHY_PAPER_1, AQA_GCSE_GEOGRAPHY_PAPER_2, AQA_GCSE_GEOGRAPHY_PAPER_3 } from "./exam-simulator-geography";
+import { AQA_GCSE_MATHEMATICS_TIER_MOCKS, AQA_GCSE_BIOLOGY_TIER_MOCKS, AQA_GCSE_CHEMISTRY_TIER_MOCKS, AQA_GCSE_PHYSICS_TIER_MOCKS } from "./aqa-gcse-tier-specific-mocks";
 import { AQA_GCSE_HISTORY_8145_MOCKS } from "./aqa-gcse-history-8145-mocks";
 import { AQA_GCSE_RELIGIOUS_STUDIES_8062_MOCKS } from "./aqa-gcse-religious-studies-8062-mocks";
 import { AQA_GCSE_RELIGIOUS_STUDIES_8063_MOCKS } from "./aqa-gcse-religious-studies-8063-mocks";
@@ -14,6 +15,8 @@ import { PEARSON_GCSE_COMBINED_SCIENCE_1SC0_MOCKS } from "./pearson-gcse-combine
 import { PEARSON_EDEXCEL_GCSE_HISTORY_1HI0_MOCKS } from "./pearson-edexcel-gcse-history-1hi0-mocks";
 import { PEARSON_EDEXCEL_GCSE_RELIGIOUS_STUDIES_A_1RA0_MOCKS } from "./pearson-edexcel-gcse-religious-studies-a-1ra0-mocks";
 import { PEARSON_EDEXCEL_GCSE_RELIGIOUS_STUDIES_B_1RB0_MOCKS } from "./pearson-edexcel-gcse-religious-studies-b-1rb0-mocks";
+import { PEARSON_GCSE_COMPUTER_SCIENCE_1CP2_MOCKS } from "./pearson-gcse-computer-science-1cp2-mocks";
+import { PEARSON_GCSE_PSYCHOLOGY_1PS0_MOCKS } from "./pearson-gcse-psychology-1ps0-mocks";
 import { PEARSON_EDX_GCSE_GEOGRAPHY_A_MOCKS } from "./pearson-edexcel-gcse-geography-a-1ga0-mocks";
 import { PEARSON_EDX_GCSE_ENGLISH_LITERATURE_FULL_MOCKS } from "./pearson-edexcel-gcse-english-literature-1et0-mocks";
 import { OCR_GCSE_HISTORY_A_J410_MOCKS } from "./ocr-gcse-history-a-j410-mocks";
@@ -23,6 +26,7 @@ import { OCR_GCSE_HISTORY_B_J411_MOCKS } from "./ocr-gcse-history-b-j411-mocks";
 import { OCR_GCSE_BUSINESS_FULL_MOCKS } from "./ocr-gcse-business";
 import { OCR_GCSE_MATHS_FULL_MOCKS } from "./ocr-gcse-maths";
 import { OCR_GCSE_COMPUTER_SCIENCE_FULL_MOCKS } from "./ocr-gcse-computer-science";
+import { OCR_GCSE_PSYCHOLOGY_J203_MOCKS } from "./ocr-gcse-psychology-j203-mocks";
 import { OCR_GCSE_ENGLISH_LANGUAGE_FULL_MOCKS } from "./ocr-gcse-english-language";
 import { OCR_GCSE_ENGLISH_LITERATURE_J352_FULL_MOCKS } from "./ocr-gcse-english-literature-j352-mocks";
 import { OCR_GCSE_BIOLOGY_A_MOCKS } from "./ocr-gcse-biology-a-j247-mocks";
@@ -39,11 +43,13 @@ import { OCR_GCSE_COMBINED_SCIENCE_B_J260_MOCKS } from "./ocr-gcse-combined-scie
 import { WJEC_GCSE_GEOGRAPHY_3140_MOCKS } from "./wjec-gcse-geography-3140-mocks";
 import { EDUQAS_GCSE_GEOGRAPHY_A_B_MOCKS } from "./eduqas-gcse-geography-a-b-mocks";
 import { EDUQAS_GCSE_HISTORY_C100QS_MOCKS } from "./eduqas-gcse-history-c100qs-mocks";
+import { EDUQAS_GCSE_SOCIOLOGY_C200QS_MOCKS } from "./eduqas-gcse-sociology-c200qs-mocks";
 import { EDUQAS_GCSE_RELIGIOUS_STUDIES_C120_ROUTE_A_MOCKS } from "./eduqas-gcse-religious-studies-c120-route-a-mocks";
 import { EDUQAS_GCSE_RELIGIOUS_STUDIES_C120_ROUTE_B_MOCKS } from "./eduqas-gcse-religious-studies-c120-route-b-mocks";
 import { EDUQAS_GCSE_RELIGIOUS_STUDIES_C125_SHORT_MOCKS } from "./eduqas-gcse-religious-studies-c125-short-course-mocks";
 import { CCEA_GCSE_MATHEMATICS_MOCKS } from "./ccea-gcse-mathematics-2210-mocks";
 import { CCEA_GCSE_ENGLISH_LANGUAGE_INTERIM_MOCKS } from "./ccea-gcse-english-language-interim-mocks";
+import { CCEA_GCSE_DIGITAL_TECHNOLOGY_MULTIMEDIA_MOCKS, CCEA_GCSE_DIGITAL_TECHNOLOGY_PROGRAMMING_MOCKS } from "./ccea-gcse-digital-technology-mocks";
 import { CCEA_GCSE_ENGLISH_LITERATURE_MOCKS } from "./ccea-gcse-english-literature-5110-mocks";
 import { CCEA_GCSE_BIOLOGY_MOCKS } from "./ccea-gcse-biology-1010-mocks";
 import { CCEA_GCSE_CHEMISTRY_MOCKS } from "./ccea-gcse-chemistry-1110-mocks";
@@ -67,6 +73,7 @@ import { WJEC_GCSE_BUSINESS_3160_MOCKS } from "./wjec-gcse-business-3160-mocks";
 import { WJEC_GCSE_RELIGIOUS_STUDIES_3150_MOCKS } from "./wjec-gcse-religious-studies-3150-mocks";
 import { WJEC_GCSE_HISTORY_3130QS_MOCKS } from "./wjec-gcse-history-3130qs-mocks";
 import { WJEC_GCSE_HISTORY_3100QS_MOCKS } from "./wjec-gcse-history-3100qs-legacy-mocks";
+import { WJEC_GCSE_COMPUTER_SCIENCE_3460QS_MOCKS } from "./wjec-gcse-computer-science-3460qs-mocks";
 
 export type OriginalMockQuestion = {
   id: string;
@@ -749,10 +756,10 @@ export const AQA_GCSE_COMPUTER_SCIENCE_PAPER_2: OriginalMockBlueprint = {
 export const AQA_GCSE_FULL_MOCKS: Record<string, OriginalMockBlueprint[]> = {
   "Combined Science": AQA_GCSE_COMBINED_SCIENCE_TRILOGY_MOCKS,
   "Combined Science: Synergy": AQA_GCSE_COMBINED_SCIENCE_SYNERGY_8465_MOCKS,
-  Biology: [AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2],
-  Chemistry: [AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2],
-  Physics: [AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2],
-  Mathematics: [AQA_GCSE_MATHEMATICS_PAPER_1, AQA_GCSE_MATHEMATICS_PAPER_2, AQA_GCSE_MATHEMATICS_PAPER_3],
+  Biology: AQA_GCSE_BIOLOGY_TIER_MOCKS,
+  Chemistry: AQA_GCSE_CHEMISTRY_TIER_MOCKS,
+  Physics: AQA_GCSE_PHYSICS_TIER_MOCKS,
+  Mathematics: AQA_GCSE_MATHEMATICS_TIER_MOCKS,
   "English Language": [AQA_GCSE_ENGLISH_LANGUAGE_PAPER_1, AQA_GCSE_ENGLISH_LANGUAGE_PAPER_2],
   "English Literature": AQA_GCSE_ENGLISH_LITERATURE_MOCKS,
   Business: [AQA_GCSE_BUSINESS_PAPER_1, AQA_GCSE_BUSINESS_PAPER_2],
@@ -812,13 +819,15 @@ export const PEARSON_EDX_GCSE_FULL_MOCKS: Record<string, OriginalMockBlueprint[]
   History: PEARSON_EDEXCEL_GCSE_HISTORY_1HI0_MOCKS,
   "Religious Studies A": PEARSON_EDEXCEL_GCSE_RELIGIOUS_STUDIES_A_1RA0_MOCKS,
   "Religious Studies B": PEARSON_EDEXCEL_GCSE_RELIGIOUS_STUDIES_B_1RB0_MOCKS,
+  "Computer Science": PEARSON_GCSE_COMPUTER_SCIENCE_1CP2_MOCKS,
+  Psychology: PEARSON_GCSE_PSYCHOLOGY_1PS0_MOCKS,
 };
 
 export const GCSE_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalMockBlueprint[]>> = {
   AQA: AQA_GCSE_FULL_MOCKS,
   "Pearson Edexcel": PEARSON_EDX_GCSE_FULL_MOCKS,
-  OCR: { "Religious Studies": [...OCR_GCSE_RELIGIOUS_STUDIES_J625_MOCKS, ...OCR_GCSE_RELIGIOUS_STUDIES_J125_SHORT_MOCKS], "History A": OCR_GCSE_HISTORY_A_J410_MOCKS, "History B": OCR_GCSE_HISTORY_B_J411_MOCKS, Business: OCR_GCSE_BUSINESS_FULL_MOCKS, Economics: OCR_GCSE_ECONOMICS_J205_MOCKS, "Combined Science A (Gateway)": OCR_GCSE_COMBINED_SCIENCE_A_J250_MOCKS, "Combined Science B (Twenty First Century)": OCR_GCSE_COMBINED_SCIENCE_B_J260_MOCKS, Mathematics: OCR_GCSE_MATHS_FULL_MOCKS, "Computer Science": OCR_GCSE_COMPUTER_SCIENCE_FULL_MOCKS, "English Language": OCR_GCSE_ENGLISH_LANGUAGE_FULL_MOCKS, "English Literature": OCR_GCSE_ENGLISH_LITERATURE_J352_FULL_MOCKS, Biology: [...OCR_GCSE_BIOLOGY_A_MOCKS, ...OCR_GCSE_BIOLOGY_B_MOCKS], Chemistry: [...OCR_GCSE_CHEMISTRY_A_MOCKS, ...OCR_GCSE_CHEMISTRY_B_MOCKS], Physics: [...OCR_GCSE_PHYSICS_A_MOCKS, ...OCR_GCSE_PHYSICS_B_MOCKS], Geography: [...OCR_GCSE_GEOGRAPHY_A_MOCKS, ...OCR_GCSE_GEOGRAPHY_B_MOCKS] },
-  CCEA: { Mathematics: CCEA_GCSE_MATHEMATICS_MOCKS, "English Language": CCEA_GCSE_ENGLISH_LANGUAGE_INTERIM_MOCKS, "English Literature": CCEA_GCSE_ENGLISH_LITERATURE_MOCKS, Biology: CCEA_GCSE_BIOLOGY_MOCKS, Chemistry: CCEA_GCSE_CHEMISTRY_MOCKS, Physics: CCEA_GCSE_PHYSICS_MOCKS, Business: CCEA_GCSE_BUSINESS_STUDIES_MOCKS, Geography: CCEA_GCSE_GEOGRAPHY_MOCKS, History: CCEA_GCSE_HISTORY_4010_MOCKS, "Religious Studies": CCEA_GCSE_RELIGIOUS_STUDIES_4610_MOCKS },
-  Eduqas: { History: EDUQAS_GCSE_HISTORY_C100QS_MOCKS, "Religious Studies": EDUQAS_GCSE_RELIGIOUS_STUDIES_C120_ROUTE_A_MOCKS, "Religious Studies Route B": EDUQAS_GCSE_RELIGIOUS_STUDIES_C120_ROUTE_B_MOCKS, "Religious Studies Short Course": EDUQAS_GCSE_RELIGIOUS_STUDIES_C125_SHORT_MOCKS, Geography: EDUQAS_GCSE_GEOGRAPHY_A_B_MOCKS, Mathematics: EDUQAS_GCSE_MATHEMATICS_MOCKS, "English Language": EDUQAS_GCSE_ENGLISH_LANGUAGE_MOCKS, "English Literature": EDUQAS_GCSE_ENGLISH_LITERATURE_MOCKS, Business: EDUQAS_GCSE_BUSINESS_MOCKS, "Computer Science": EDUQAS_GCSE_COMPUTER_SCIENCE_MOCKS, "Combined Science": EDUQAS_GCSE_COMBINED_SCIENCE_MOCKS },
-  WJEC: { History: [...WJEC_GCSE_HISTORY_3130QS_MOCKS, ...WJEC_GCSE_HISTORY_3100QS_MOCKS], "Mathematics and Numeracy (Double Award)": WJEC_GCSE_MATHEMATICS_NUMERACY_DOUBLE_AWARD_MOCKS, Geography: WJEC_GCSE_GEOGRAPHY_3140_MOCKS, Biology: WJEC_GCSE_BIOLOGY_MOCKS, Chemistry: WJEC_GCSE_CHEMISTRY_MOCKS, Physics: WJEC_GCSE_PHYSICS_MOCKS, "English Language": WJEC_GCSE_ENGLISH_LANGUAGE_LITERATURE_MOCKS, Business: WJEC_GCSE_BUSINESS_3160_MOCKS, "Religious Studies": WJEC_GCSE_RELIGIOUS_STUDIES_3150_MOCKS },
+  OCR: { "Religious Studies": [...OCR_GCSE_RELIGIOUS_STUDIES_J625_MOCKS, ...OCR_GCSE_RELIGIOUS_STUDIES_J125_SHORT_MOCKS], "History A": OCR_GCSE_HISTORY_A_J410_MOCKS, "History B": OCR_GCSE_HISTORY_B_J411_MOCKS, Business: OCR_GCSE_BUSINESS_FULL_MOCKS, Economics: OCR_GCSE_ECONOMICS_J205_MOCKS, "Combined Science A (Gateway)": OCR_GCSE_COMBINED_SCIENCE_A_J250_MOCKS, "Combined Science B (Twenty First Century)": OCR_GCSE_COMBINED_SCIENCE_B_J260_MOCKS, Mathematics: OCR_GCSE_MATHS_FULL_MOCKS, "Computer Science": OCR_GCSE_COMPUTER_SCIENCE_FULL_MOCKS, Psychology: OCR_GCSE_PSYCHOLOGY_J203_MOCKS, "English Language": OCR_GCSE_ENGLISH_LANGUAGE_FULL_MOCKS, "English Literature": OCR_GCSE_ENGLISH_LITERATURE_J352_FULL_MOCKS, Biology: [...OCR_GCSE_BIOLOGY_A_MOCKS, ...OCR_GCSE_BIOLOGY_B_MOCKS], Chemistry: [...OCR_GCSE_CHEMISTRY_A_MOCKS, ...OCR_GCSE_CHEMISTRY_B_MOCKS], Physics: [...OCR_GCSE_PHYSICS_A_MOCKS, ...OCR_GCSE_PHYSICS_B_MOCKS], Geography: [...OCR_GCSE_GEOGRAPHY_A_MOCKS, ...OCR_GCSE_GEOGRAPHY_B_MOCKS] },
+  CCEA: { Mathematics: CCEA_GCSE_MATHEMATICS_MOCKS, "Digital Technology (Multimedia)": CCEA_GCSE_DIGITAL_TECHNOLOGY_MULTIMEDIA_MOCKS, "Digital Technology (Programming)": CCEA_GCSE_DIGITAL_TECHNOLOGY_PROGRAMMING_MOCKS, "English Language": CCEA_GCSE_ENGLISH_LANGUAGE_INTERIM_MOCKS, "English Literature": CCEA_GCSE_ENGLISH_LITERATURE_MOCKS, Biology: CCEA_GCSE_BIOLOGY_MOCKS, Chemistry: CCEA_GCSE_CHEMISTRY_MOCKS, Physics: CCEA_GCSE_PHYSICS_MOCKS, Business: CCEA_GCSE_BUSINESS_STUDIES_MOCKS, Geography: CCEA_GCSE_GEOGRAPHY_MOCKS, History: CCEA_GCSE_HISTORY_4010_MOCKS, "Religious Studies": CCEA_GCSE_RELIGIOUS_STUDIES_4610_MOCKS },
+  Eduqas: { Sociology: EDUQAS_GCSE_SOCIOLOGY_C200QS_MOCKS, History: EDUQAS_GCSE_HISTORY_C100QS_MOCKS, "Religious Studies": EDUQAS_GCSE_RELIGIOUS_STUDIES_C120_ROUTE_A_MOCKS, "Religious Studies Route B": EDUQAS_GCSE_RELIGIOUS_STUDIES_C120_ROUTE_B_MOCKS, "Religious Studies Short Course": EDUQAS_GCSE_RELIGIOUS_STUDIES_C125_SHORT_MOCKS, Geography: EDUQAS_GCSE_GEOGRAPHY_A_B_MOCKS, Mathematics: EDUQAS_GCSE_MATHEMATICS_MOCKS, "English Language": EDUQAS_GCSE_ENGLISH_LANGUAGE_MOCKS, "English Literature": EDUQAS_GCSE_ENGLISH_LITERATURE_MOCKS, Business: EDUQAS_GCSE_BUSINESS_MOCKS, "Computer Science": EDUQAS_GCSE_COMPUTER_SCIENCE_MOCKS, "Combined Science": EDUQAS_GCSE_COMBINED_SCIENCE_MOCKS },
+  WJEC: { "Computer Science": WJEC_GCSE_COMPUTER_SCIENCE_3460QS_MOCKS, History: [...WJEC_GCSE_HISTORY_3130QS_MOCKS, ...WJEC_GCSE_HISTORY_3100QS_MOCKS], "Mathematics and Numeracy (Double Award)": WJEC_GCSE_MATHEMATICS_NUMERACY_DOUBLE_AWARD_MOCKS, Geography: WJEC_GCSE_GEOGRAPHY_3140_MOCKS, Biology: WJEC_GCSE_BIOLOGY_MOCKS, Chemistry: WJEC_GCSE_CHEMISTRY_MOCKS, Physics: WJEC_GCSE_PHYSICS_MOCKS, "English Language": WJEC_GCSE_ENGLISH_LANGUAGE_LITERATURE_MOCKS, Business: WJEC_GCSE_BUSINESS_3160_MOCKS, "Religious Studies": WJEC_GCSE_RELIGIOUS_STUDIES_3150_MOCKS },
 };

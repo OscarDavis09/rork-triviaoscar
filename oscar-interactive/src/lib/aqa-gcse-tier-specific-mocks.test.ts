@@ -1,0 +1,9 @@
+import {describe,it,expect} from "vitest";
+import {AQA_GCSE_MATHEMATICS_TIER_MOCKS,AQA_GCSE_BIOLOGY_TIER_MOCKS,AQA_GCSE_CHEMISTRY_TIER_MOCKS,AQA_GCSE_PHYSICS_TIER_MOCKS} from "./aqa-gcse-tier-specific-mocks";
+const all=[...AQA_GCSE_MATHEMATICS_TIER_MOCKS,...AQA_GCSE_BIOLOGY_TIER_MOCKS,...AQA_GCSE_CHEMISTRY_TIER_MOCKS,...AQA_GCSE_PHYSICS_TIER_MOCKS];
+describe("AQA GCSE Foundation and Higher separate mocks",()=>{
+ it("provides three 80-mark maths papers per tier with calculator rules",()=>{for(const tier of ["Foundation","Higher"]){const ps=AQA_GCSE_MATHEMATICS_TIER_MOCKS.filter(p=>p.tier===tier);expect(ps).toHaveLength(3);expect(ps.map(p=>p.maximumMarks)).toEqual([80,80,80]);expect(ps.map(p=>p.calculatorAllowed)).toEqual([false,true,true]);expect(ps.every(p=>p.durationMinutes===90)).toBe(true);}});
+ it("provides two 100-mark science papers per tier for each separate science",()=>{for(const ps of [AQA_GCSE_BIOLOGY_TIER_MOCKS,AQA_GCSE_CHEMISTRY_TIER_MOCKS,AQA_GCSE_PHYSICS_TIER_MOCKS])for(const tier of ["Foundation","Higher"]){const selected=ps.filter(p=>p.tier===tier);expect(selected).toHaveLength(2);expect(selected.map(p=>p.maximumMarks)).toEqual([100,100]);expect(selected.every(p=>p.durationMinutes===105)).toBe(true);}});
+ it("uses different tier-specific prompts, topics and question identifiers",()=>{for(const subject of ["Mathematics","Biology","Chemistry","Physics"]){const fs=all.filter(p=>p.subject===subject&&p.tier==="Foundation");const hs=all.filter(p=>p.subject===subject&&p.tier==="Higher");expect(fs.length).toBeGreaterThan(0);expect(hs.length).toBe(fs.length);for(let i=0;i<fs.length;i++){expect(fs[i].questions.map(q=>q.prompt)).not.toEqual(hs[i].questions.map(q=>q.prompt));expect(fs[i].id).not.toBe(hs[i].id);}}});
+ it("balances every paper's question tariff to its stated maximum",()=>{for(const p of all)expect(p.questions.reduce((s,q)=>s+q.marks,0)).toBe(p.maximumMarks);});
+});
