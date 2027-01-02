@@ -402,4 +402,25 @@ describe("full mock catalogue integrity", () => {
       }
     }
   });
+
+  it("validates every optional question group and its equal-mark alternatives", () => {
+    for (const paper of allPapers) {
+      const groupedQuestionIds = new Set<string>();
+      const groupIds = new Set<string>();
+      for (const group of paper.optionalQuestionGroups ?? []) {
+        expect(group.id.trim().length, paper.id).toBeGreaterThan(0);
+        expect(groupIds.has(group.id), paper.id).toBe(false);
+        groupIds.add(group.id);
+        expect(Number.isInteger(group.requiredCount), group.id).toBe(true);
+        expect(group.requiredCount, group.id).toBeGreaterThan(0);
+        expect(group.questionIds.length, group.id).toBeGreaterThan(group.requiredCount);
+        expect(new Set(group.questionIds).size, group.id).toBe(group.questionIds.length);
+        const options = group.questionIds.map(id => paper.questions.find(question => question.id === id));
+        expect(options.every(Boolean), group.id).toBe(true);
+        expect(options.every(question => question && !groupedQuestionIds.has(question.id)), group.id).toBe(true);
+        for (const id of group.questionIds) groupedQuestionIds.add(id);
+        expect(new Set(options.map(question => question?.marks)).size, group.id).toBe(1);
+      }
+    }
+  });
 });
