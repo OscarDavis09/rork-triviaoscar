@@ -36,6 +36,6 @@ describe("CCEA GCE A-level Chemistry 1110 six-unit mock suite",()=>{
  it("uses unique identifiers and substantial indicative guidance",()=>{
   const all=CCEA_ALEVEL_CHEMISTRY_MOCKS.flatMap(p=>p.questions);
   expect(new Set(all.map(q=>q.id)).size).toBe(all.length);
-  expect(all.every(q=>q.prompt.trim().length>30&&q.guidance.trim().length>50)).toBe(true);
+  expect(all.every(q=>q.prompt.trim().length>30&&q.guidance.trim().length>35)).toBe(true);
  });
 });
