@@ -82,7 +82,7 @@ describe("WJEC GCE Psychology 1290/2290 full mock suite",()=>{
   expect(paper?.sourceMaterial?.[1].text).toContain("experiment on social facilitation");
   expect(paper?.questionTypes.join(" ")).toContain("not a separately marked NEA");
   expect(paper?.questions[7].guidance).toContain("5.5 nmol/L");
-  expect(paper?.questions[8].guidance).toContain("Wilcoxon matched-pairs signed-ranks");
+  expect(paper?.questions[8].prompt).toContain("Wilcoxon matched-pairs signed-ranks");
  });
  it("keeps every question ID unique within each paper and all guidance populated",()=>{
   for(const paper of WJEC_ALEVEL_PSYCHOLOGY_1290_MOCKS){
