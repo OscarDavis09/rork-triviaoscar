@@ -332,8 +332,8 @@ export default function ExamSimulator() {
   const availableFullMockBlueprints = level === "GCSE" ? (GCSE_FULL_MOCKS_BY_BOARD[board]?.[subject] ?? []) : board === "AQA" ? [...(subject === "Mathematics" ? AQA_ALEVEL_MATHEMATICS_FULL_MOCKS : []), ...AQA_ALEVEL_SCIENCE_FULL_MOCKS.filter(candidate => candidate.subject === subject), ...AQA_ALEVEL_ENGLISH_FULL_MOCKS.filter(candidate => candidate.subject === subject)] : [];
   const tierMatchedFullMockBlueprints = availableFullMockBlueprints.filter(candidate => candidate.tier === "Not applicable" || candidate.tier === selectedTier);
 
-  function startBoardMockPaper(paperNumber: number, selections: Record<string, string[]> = {}) {
-    const blueprint = tierMatchedFullMockBlueprints.find(candidate => candidate.paperNumber === paperNumber);
+  function startBoardMockPaper(blueprintId: string, selections: Record<string, string[]> = {}) {
+    const blueprint = tierMatchedFullMockBlueprints.find(candidate => candidate.id === blueprintId);
     if (!blueprint) return;
     const selectedQuestions = selectMockBlueprintQuestions(blueprint, selections);
     if (!selectedQuestions) return;
@@ -353,7 +353,7 @@ export default function ExamSimulator() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function requestBoardMockPaper(paperNumber: number) {
+  function requestBoardMockPaper(blueprintId: string) {
     const blueprint = tierMatchedFullMockBlueprints.find(candidate => candidate.paperNumber === paperNumber);
     if (!blueprint) return;
     if (blueprint.optionalQuestionGroups?.length) {
@@ -361,7 +361,7 @@ export default function ExamSimulator() {
       setOptionalSelections({});
       return;
     }
-    startBoardMockPaper(paperNumber);
+    startBoardMockPaper(blueprintId);
   }
 
   function startPaper() {
@@ -487,7 +487,7 @@ export default function ExamSimulator() {
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
               <button type="button" onClick={() => setPendingMock(null)} className="rounded-xl border border-[#C9D5DF] px-4 py-2.5 text-sm font-semibold text-[#526579]">Cancel</button>
-              <button type="button" disabled={!pendingMock.optionalQuestionGroups?.every(group => (optionalSelections[group.id] ?? []).length === group.requiredCount)} onClick={() => { startBoardMockPaper(pendingMock.paperNumber, optionalSelections); setPendingMock(null); }} className="rounded-xl bg-[#173B5E] px-5 py-3 text-sm font-semibold text-white hover:bg-[#245477] disabled:cursor-not-allowed disabled:opacity-50">Start selected mock exam</button>
+              <button type="button" disabled={!pendingMock.optionalQuestionGroups?.every(group => (optionalSelections[group.id] ?? []).length === group.requiredCount)} onClick={() => { startBoardMockPaper(pendingMock.id, optionalSelections); setPendingMock(null); }} className="rounded-xl bg-[#173B5E] px-5 py-3 text-sm font-semibold text-white hover:bg-[#245477] disabled:cursor-not-allowed disabled:opacity-50">Start selected mock exam</button>
             </div>
           </section>
         </div>}
@@ -544,7 +544,7 @@ export default function ExamSimulator() {
                           <h3 className="text-lg font-semibold">{blueprint.title} · Full mock exam</h3>
                           <p className="mt-2 text-sm leading-6 text-[#526579]">A complete timed paper covering {blueprint.topics.join(", ").toLowerCase()}. {level === "A-level" ? board + " A-level " + subject + " " + blueprint.specificationCode + " · " + blueprint.durationMinutes + " minutes · " + blueprint.maximumMarks + " marks. " : subject === "Mathematics" ? (board === "OCR" ? "OCR GCSE Mathematics " + blueprint.specificationCode + " · " + blueprint.tier + " tier. " + (blueprint.calculatorAllowed ? "Calculator paper." : "Non-calculator paper.") + " 90 minutes, 100 marks." : board === "Pearson Edexcel" ? (blueprint.calculatorAllowed ? "Pearson Edexcel 1MA1 · calculator paper." : "Pearson Edexcel 1MA1 · non-calculator paper.") + " 90 minutes, 80 marks, " + blueprint.tier + " tier." : (blueprint.calculatorAllowed ? "Calculator permitted." : "Non-calculator paper.") + " Mixed-difficulty AQA practice, not a tier-specific replica.") : subject === "Physics" && board === "Pearson Edexcel" ? "Pearson Edexcel GCSE Physics 1PH0 · Foundation and Higher tiers. Two 105-minute, 100-mark papers with calculators permitted." : subject === "Chemistry" && board === "Pearson Edexcel" ? "Pearson Edexcel GCSE Chemistry 1CH0 · Foundation and Higher tiers. Two 105-minute, 100-mark papers with calculators permitted." : subject === "Biology" && board === "Pearson Edexcel" ? "Pearson Edexcel GCSE Biology 1BI0 · Foundation and Higher tiers. Two 105-minute, 100-mark papers with calculators permitted." : subject === "English Language" ? (board === "OCR" ? "OCR J351 · 2 hours, 80 marks. Two unseen texts, 40 marks of reading and 40 marks of original writing; Paper 1 is non-fiction and Paper 2 is prose fiction/creative writing." : "Includes original unseen reading sources, retrieval, language and structure analysis, evaluation and extended writing.") : subject === "Computer Science" && board === "OCR" ? "Two non-calculator papers: Computer systems (80 marks) and Computational thinking, algorithms and programming (80 marks). Paper 2 includes 50 marks of Section A and 30 marks of practical programming in Section B." : subject === "Business" ? (board === "OCR" ? "Two sections: 15 marks of multiple-choice questions and 65 marks of stimulus-based short, calculation, analysis and extended responses." : board === "Pearson Edexcel" ? "Three sections (35, 30 and 25 marks), with original source-booklet business contexts in Sections B and C." : "Three sections: multiple-choice and short answers, then two original case-study/data-response sections with calculations and extended evaluation.") : subject === "Economics" ? "Two sections: ten multiple-choice questions, calculations, short responses and extended data-response evaluation." : subject === "Sociology" ? "Two sections, each with two multiple-choice questions, short answers and extended 12-mark sociological evaluation." : subject === "Psychology" ? "Four 25-mark sections per paper, mixing multiple-choice, short answers, research scenarios and extended evaluation." : subject === "Computer Science" ? "Python programming and computational thinking in Paper 1; computing concepts, SQL, security and impacts in Paper 2." : subject === "Geography" ? "Three 90-minute papers covering physical, human and applied geography, with original resource material and the exam board's optional question routes." : "Includes multiple-choice, structured, calculation, practical-method and extended-response questions."}</p>
                           <div className="mt-4 grid grid-cols-3 gap-2 border-y border-[#DCE6EE] py-3 text-sm"><div><div className="text-xs text-[#8190A0]">Questions</div><strong>{getMockBlueprintQuestionCount(blueprint)}</strong></div><div><div className="text-xs text-[#8190A0]">Marks</div><strong>{getMockBlueprintMaximumMarks(blueprint)}</strong></div><div><div className="text-xs text-[#8190A0]">Time</div><strong>{blueprint.durationMinutes} min</strong></div></div>
-                          <button aria-label={"Start " + board + " " + level + " " + subject + " Paper " + blueprint.paperNumber + " mock exam"} onClick={() => requestBoardMockPaper(blueprint.paperNumber)} className="mt-4 w-full rounded-xl bg-[#173B5E] px-4 py-3 font-semibold text-white hover:bg-[#245477]">Start Paper {blueprint.paperNumber} mock <ArrowRight size={16} className="ml-1 inline"/></button>
+                          <button aria-label={"Start " + board + " " + level + " " + subject + " Paper " + blueprint.paperNumber + " mock exam"} onClick={() => requestBoardMockPaper(blueprint.id)} className="mt-4 w-full rounded-xl bg-[#173B5E] px-4 py-3 font-semibold text-white hover:bg-[#245477]">Start Paper {blueprint.paperNumber} mock <ArrowRight size={16} className="ml-1 inline"/></button>
                         </article>
                       ))}
                     </div>
