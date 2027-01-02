@@ -25,7 +25,7 @@ describe("WJEC GCE Economics 2520/1520 full mocks",()=>{
   expect(u1.durationMinutes).toBe(75);
   expect(u1.maximumMarks).toBe(55);
   expect(u1.questions).toHaveLength(19);
-  expect(u1.questions.slice(0,15).every(q=>q.type==="mcq" && q.marks===1 && q.options?.length===4 && q.correctAnswerIndex!==undefined)).toBe(true);
+  expect(u1.questions.slice(0,15).every(q=>q.type==="mcq" && q.marks===1 && q.options?.length===5 && q.correctAnswerIndex!==undefined)).toBe(true);
   expect(u1.questions.slice(15).map(q=>q.marks)).toEqual([4,12,10,14]);
   expect(getMockBlueprintMaximumMarks(u1)).toBe(55);
   const u2=WJEC_ALEVEL_ECONOMICS_2520_MOCKS[1];
