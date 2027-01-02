@@ -1,5 +1,5 @@
 
-import { ArrowRight, ArrowDown, Play, Zap, Info } from "lucide-react";
+import { ArrowRight, ArrowDown, Play, TrendingUp, Zap, Info } from "lucide-react";
 
 import type { SiteContentData } from "@/lib/content";
 
@@ -182,7 +182,7 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
             Study Hub
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#5C5F66]">
-            {content?.homeHeroIntro ?? "Your place to revise for exams, practise full exam papers and learn through games. Choose a study activity below and jump straight in."}
+            Your place to revise for exams, practise full exam papers and learn through games. Choose a study activity below and jump straight in.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-[#17181C] px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-[#2A2C33] active:translate-y-px">
@@ -246,7 +246,7 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
 
       <footer className="border-t border-[#E4E1D8] bg-white">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-[#8A8D94] sm:px-6">
-          <p>© {year} {homeText(content, "footerCopyright", "Interactive Education · Your Study Hub.")}</p>
+          <p>© {year} Interactive Education · Your Study Hub.</p>
           <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2 font-medium text-[#4B4E57]">
             <a href="/about" className="transition hover:text-[#17181C]">About</a>
             <a href="/about#feedback" className="transition hover:text-[#17181C]">Feedback</a>
