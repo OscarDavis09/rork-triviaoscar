@@ -39,7 +39,10 @@ export const WJEC_GCSE_HISTORY_3130QS_MOCKS:OriginalMockBlueprint[]=[buildPaper(
 export const WJEC_GCSE_HISTORY_3130QS_RULES={
  required:"All four units are compulsory. Units 1 and 3 are written examinations; Units 2 and 4 are NEA.",
  periodRule:"Across the selected options in Units 1, 2 and 3, learners must study one medieval, one early modern and one modern unit.",
- unit2Options:[["2.1","Medieval"],["2.2","Medieval"],["2.3","Early Modern"],["2.4","Early Modern"],["2.5","Modern"],["2.6","Modern"]],
+ unit1Eras:unit1Options.map(o=>[o.code,o.era] as const),
+ unit3Eras:unit3Options.map(o=>[o.code,o.era] as const),
+ unit2Options:[["2.1","Medieval"],["2.2","Medieval"],["2.3","Early Modern"],["2.4","Early Modern"],["2.5","Modern"],["2.6","Modern"]] as const,
+ permittedWrittenOptionPairs:unit1Options.flatMap(u1=>unit3Options.filter(u3=>u1.era!==u3.era).map(u3=>[u1.code,u3.code] as const)),
  unit4Rule:"Unit 4 is an NEA on a changing society and its topic must not overlap with the content of Units 1, 2 or 3.",
  sourceNote:"All source extracts in these mocks are original constructed practice sources, not historical primary-source quotations."
 } as const;
