@@ -21,7 +21,7 @@ describe("OCR GCSE English Literature J352 full component mocks",()=>{
    [modern!.id]:["ocr-j352-c1-modern-inspector-calls"],
    [novel!.id]:["ocr-j352-c1-novel-christmas-carol"]
   })?.map(q=>q.marks)).toEqual([40,40]);
-  expect(p.sourceMaterial?.filter(s=>s.title.includes("unseen")).length).toBe(6);
+  expect(p.sourceMaterial?.filter(s=>s.title.toLowerCase().includes("unseen")).length).toBe(6);
  });
  it("models Component 02 as one poetry cluster plus one Shakespeare play",()=>{
   const p=OCR_GCSE_ENGLISH_LITERATURE_J352_FULL_MOCKS[1];
