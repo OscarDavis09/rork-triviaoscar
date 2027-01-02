@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getMockBlueprintMaximumMarks } from "./exam-simulator-mock-selection";
+import { getMockBlueprintMaximumMarks, selectMockBlueprintQuestions } from "./exam-simulator-mock-selection";
 import { ALEVEL_FULL_MOCKS_BY_BOARD } from "./exam-simulator-alevel-catalogue";
 import { WJEC_ALEVEL_ECONOMICS_2520_MOCKS, WJEC_ALEVEL_ECONOMICS_2520_RULES } from "./wjec-alevel-economics-2520-mocks";
 
@@ -59,6 +59,19 @@ describe("WJEC GCE Economics 2520/1520 full mocks",()=>{
   expect(u4.optionalQuestionGroups?.every(g=>g.questionSets?.length===2 && g.questionSets.every(set=>set.length===2))).toBe(true);
   expect(getMockBlueprintMaximumMarks(u4)).toBe(90);
   expect(u4.sourceMaterial).toBeUndefined();
+ });
+ it("selects exactly one complete 30-mark question from each Unit 4 section",()=>{
+  const u4=WJEC_ALEVEL_ECONOMICS_2520_MOCKS[3];
+  for(const optionIndex of [0,1]){
+   const selections=Object.fromEntries((u4.optionalQuestionGroups??[]).map(group=>[group.id,group.questionSets?.[optionIndex]??[]]));
+   const selected=selectMockBlueprintQuestions(u4,selections);
+   expect(selected).not.toBeNull();
+   expect(selected).toHaveLength(6);
+   expect(selected?.reduce((sum,q)=>sum+q.marks,0)).toBe(90);
+   for(const group of u4.optionalQuestionGroups??[]){
+    expect(selected?.filter(q=>group.questionIds.includes(q.id))).toHaveLength(2);
+   }
+  }
  });
  it("keeps question identifiers unique and all question guidance populated",()=>{
   const questions=WJEC_ALEVEL_ECONOMICS_2520_MOCKS.flatMap(p=>p.questions);
