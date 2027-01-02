@@ -77,6 +77,7 @@ export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalM
     Business: EDUQAS_ALEVEL_BUSINESS_FULL_MOCKS,
   },
   CCEA: {
+    Mathematics: CCEA_ALEVEL_MATHEMATICS_MOCKS,
     Biology: CCEA_ALEVEL_BIOLOGY_MOCKS,
     Chemistry: CCEA_ALEVEL_CHEMISTRY_MOCKS,
     Business: CCEA_ALEVEL_BUSINESS_MOCKS,
