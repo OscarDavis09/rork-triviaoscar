@@ -334,7 +334,7 @@ describe("AQA GCSE Geography 8035 original mock papers", () => {
     expect(papers[1].optionalQuestionGroups?.[0].questionIds).toHaveLength(3);
     expect(papers[2].optionalQuestionGroups).toBeUndefined();
     expect(getMockBlueprintQuestionCount(papers[0])).toBe(15);
-    expect(getMockBlueprintQuestionCount(papers[1])).toBe(18);
+    expect(getMockBlueprintQuestionCount(papers[1])).toBe(19);
   });
 });
 
@@ -401,6 +401,21 @@ describe("full mock catalogue integrity", () => {
         expect(new Set(question.options).size, question.id).toBe(4);
       }
     }
+  });
+
+  it("keeps SPaG marks within question tariffs and matches Geography paper totals", () => {
+    for (const paper of AQA_GCSE_FULL_MOCKS.Geography) {
+      for (const question of paper.questions) {
+        if (question.spagMarks !== undefined) {
+          expect(Number.isInteger(question.spagMarks), question.id).toBe(true);
+          expect(question.spagMarks, question.id).toBeGreaterThan(0);
+          expect(question.spagMarks, question.id).toBeLessThan(question.marks);
+        }
+      }
+    }
+    expect(AQA_GCSE_FULL_MOCKS.Geography.map(paper =>
+      paper.questions.reduce((total, question) => total + (question.spagMarks ?? 0), 0)
+    )).toEqual([3, 3, 6]);
   });
 
   it("validates every optional question group and its equal-mark alternatives", () => {
