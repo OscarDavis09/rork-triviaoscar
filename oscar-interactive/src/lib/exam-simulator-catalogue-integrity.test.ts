@@ -3,29 +3,7 @@ import { GCSE_FULL_MOCKS_BY_BOARD } from "./exam-simulator-mock-papers";
 import { ALEVEL_FULL_MOCKS_BY_BOARD } from "./exam-simulator-alevel-catalogue";
 import { getMockBlueprintMaximumMarks } from "./exam-simulator-mock-selection";
 
-type CataloguePaper = {
-  id: string;
-  title: string;
-  qualification: "GCSE" | "A-level";
-  board: string;
-  subject: string;
-  specificationCode: string;
-  specificationReferenceUrl: string;
-  durationMinutes: number;
-  maximumMarks: number;
-  topics: string[];
-  questions: Array<{
-    id: string;
-    title: string;
-    prompt: string;
-    marks: number;
-    guidance: string;
-    type: "short" | "long" | "calculation" | "mcq";
-    options?: [string, string, string, string];
-    correctAnswerIndex?: number;
-    topic: string;
-  }>;
-};
+import type { OriginalMockBlueprint } from "./exam-simulator-mock-papers";
 
 const catalogues = [
   { qualification: "GCSE" as const, boards: GCSE_FULL_MOCKS_BY_BOARD },
@@ -39,7 +17,7 @@ const registeredPapers = catalogues.flatMap(({ qualification, boards }) =>
         qualification,
         board,
         subject,
-        paper: paper as CataloguePaper,
+        paper: paper as OriginalMockBlueprint,
       })),
     ),
   ),
