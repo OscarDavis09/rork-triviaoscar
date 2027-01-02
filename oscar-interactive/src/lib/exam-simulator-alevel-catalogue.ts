@@ -38,6 +38,7 @@ import { OCR_ALEVEL_GEOGRAPHY_FULL_MOCKS } from "./ocr-alevel-geography-h481-moc
 import { OCR_ALEVEL_COMPUTER_SCIENCE_H446_MOCKS } from "./ocr-alevel-computer-science-h446-mocks";
 import { OCR_ALEVEL_HISTORY_H505_MOCKS } from "./ocr-alevel-history-h505-mocks";
 import { WJEC_ALEVEL_MATHEMATICS_FULL_MOCKS } from "./wjec-alevel-maths-1300qs-mocks";
+import { WJEC_ALEVEL_HISTORY_1100QS_MOCKS } from "./wjec-alevel-history-1100qs-mocks";
 import { WJEC_ALEVEL_BUSINESS_MOCKS } from "./wjec-alevel-business-mocks";
 import { WJEC_ALEVEL_SOCIOLOGY_MOCKS } from "./wjec-alevel-sociology-1200qs-mocks";
 import { WJEC_ALEVEL_BIOLOGY_FULL_MOCK_UNITS } from "./wjec-alevel-biology-1400qs-mocks";
@@ -99,6 +100,7 @@ export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalM
     History: OCR_ALEVEL_HISTORY_H505_MOCKS,
   },
   WJEC: {
+    History: WJEC_ALEVEL_HISTORY_1100QS_MOCKS,
     Mathematics: WJEC_ALEVEL_MATHEMATICS_FULL_MOCKS,
     Biology: WJEC_ALEVEL_BIOLOGY_FULL_MOCK_UNITS,
     Chemistry: WJEC_ALEVEL_CHEMISTRY_PHYSICS_UNITS.filter(paper => paper.subject === "Chemistry"),
