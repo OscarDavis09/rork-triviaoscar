@@ -14,7 +14,7 @@ describe("Pearson Edexcel A-level English Language 9EN0 full written papers",()=
   const p=PEARSON_ALEVEL_ENGLISH_LANGUAGE_FULL_MOCKS[0];
   expect(p.questions.map(q=>q.marks)).toEqual([30,30]);
   expect(p.sourceMaterial).toHaveLength(4);
-  expect(p.sourceMaterial?.[2].text).toContain("historical-style");
+  expect(p.sourceMaterial?.[2].title).toContain("historical-style");
   expect(getMockBlueprintQuestionCount(p)).toBe(2);
  });
  it("models Paper 2 as one 45-mark unseen child-language analysis",()=>{
