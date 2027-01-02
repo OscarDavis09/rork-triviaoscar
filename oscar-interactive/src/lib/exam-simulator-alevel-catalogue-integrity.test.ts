@@ -51,6 +51,14 @@ describe("A-level full mock catalogue integrity and availability", () => {
     expect(physics.map(paper => paper.durationMinutes)).toEqual([105, 105, 60, 60, 120, 120, 60, 60]);
   });
 
+  it("exposes all three OCR A-level Sociology H580 papers", () => {
+    const sociology = ALEVEL_FULL_MOCKS_BY_BOARD.OCR?.Sociology ?? [];
+    expect(sociology).toHaveLength(3);
+    expect(sociology.map(paper => paper.specificationCode)).toEqual(["H580", "H580", "H580"]);
+    expect(sociology.map(paper => paper.maximumMarks)).toEqual([90, 105, 105]);
+    expect(sociology.map(paper => paper.durationMinutes)).toEqual([90, 135, 135]);
+  });
+
   it("exposes all three Pearson Edexcel A-level Psychology 9PS0 papers with current timings", () => {
     const psychology = ALEVEL_FULL_MOCKS_BY_BOARD["Pearson Edexcel"]?.Psychology ?? [];
     expect(psychology).toHaveLength(3);
