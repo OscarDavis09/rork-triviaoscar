@@ -1,6 +1,6 @@
 # Exam Paper Practice — catalogue coverage and outstanding gaps
 
-Last audited: 2 January 2027 (updated for AQA Religious Studies and CCEA History/Religious Studies additions) (updated after AQA Religious Studies B 8063 integration)  
+Last audited: 2 January 2027 (updated for AQA, CCEA and OCR Religious Studies additions) (updated after AQA Religious Studies B 8063 integration)  
 Scope: student-facing GCSE and A-level full mock catalogue in `exam-simulator-mock-papers.ts` and `exam-simulator-alevel-catalogue.ts`.
 
 This is an implementation inventory, not a claim that every specification in the UK is already represented. A subject being listed means at least one mock component is registered; it does **not** prove that every topic, tier, optional route, paper, practical assessment or assessment objective is complete. Each subject still needs specification-level content verification.
@@ -11,7 +11,7 @@ This is an implementation inventory, not a claim that every specification in the
 |---|---|
 | AQA | Combined Science: Trilogy 8464 (six papers, Foundation and Higher), History 8145, Religious Studies A 8062, Religious Studies B 8063, Biology, Chemistry, Physics, Mathematics, English Language, English Literature, Business, Economics, Geography, Sociology, Psychology, Computer Science |
 | Pearson Edexcel | History 1HI0, Geography A, English Language, English Literature, Mathematics, Business, Biology, Chemistry, Physics |
-| OCR | Combined Science A Gateway J250 (six papers at Foundation and Higher), Combined Science B Twenty First Century J260 (four papers at each tier), Business, Economics J205, History A J410, Mathematics, Computer Science, English Language, English Literature, Biology A/B, Chemistry A/B, Physics A/B, Geography A/B |
+| OCR | Combined Science A Gateway J250 (six papers at Foundation and Higher), Combined Science B Twenty First Century J260 (four papers at each tier), Business, Economics J205, History A J410, Mathematics, Computer Science, English Language, English Literature, Biology A/B, Chemistry A/B, Physics A/B, Geography A/B, Religious Studies J625 |
 | CCEA | Mathematics, English Language (interim coverage), English Literature, Biology, Chemistry, Physics, Business, Geography, History 4010, Religious Studies 4610 |
 | Eduqas | Geography A C111QS, Geography B C112QS, Mathematics, English Language, English Literature, Business, Computer Science, Combined Science |
 | WJEC | Mathematics and Numeracy (Double Award), Geography 3140QS (Made for Wales), Biology, Chemistry, Physics, English Language and Literature, Business |
