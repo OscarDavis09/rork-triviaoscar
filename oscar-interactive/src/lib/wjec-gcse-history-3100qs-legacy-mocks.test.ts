@@ -29,6 +29,7 @@ describe("WJEC GCSE History legacy 3100QS mocks",()=>{
       expect(paper.questions[0].prompt).toContain("Sources A and B");
       expect(paper.questions[1].prompt).toContain("Source C");
       expect(paper.questions[4].prompt).toContain("16 marks");
+      expect(paper.questions[4].prompt).toContain("interpretation");
     }
     for(const paper of WJEC_GCSE_HISTORY_3100QS_UNIT_2_MOCKS){
       expect(paper.paperNumber).toBe(2);
@@ -40,6 +41,7 @@ describe("WJEC GCSE History legacy 3100QS mocks",()=>{
       expect(paper.questions[0].prompt).toContain("Source A");
       expect(paper.questions[2].prompt).toContain("purpose of Source B");
       expect(paper.questions[3].prompt).toContain("Sources C and D");
+      expect(paper.questions[4].prompt).toContain("interpretation");
     }
   });
   it("matches the Unit 3 thematic tariff and includes the nominated Welsh historic site",()=>{
@@ -51,7 +53,10 @@ describe("WJEC GCSE History legacy 3100QS mocks",()=>{
       expect(paper.questions[6].spagMarks).toBe(4);
       expect(getMockBlueprintMaximumMarks(paper)).toBe(64);
       expect(paper.sourceMaterial?.some(s=>s.title.includes("Historic site"))).toBe(true);
+      expect(paper.questions[0].prompt).toContain("Complete the four statements");
+      expect(paper.questions[0].guidance).toContain("Suggested answers");
       expect(paper.questions[6].prompt).toContain("Welsh perspective");
+      expect(paper.questions[6].prompt).toContain("nominated historic site");
     }
     expect(WJEC_GCSE_HISTORY_3100QS_UNIT_1_MOCKS.map(p=>p.specificationCode)).toEqual(["3100UA0-1","3100UB0-1","3100UC0-1","3100UD0-1"]);
     expect(WJEC_GCSE_HISTORY_3100QS_UNIT_2_MOCKS.map(p=>p.specificationCode)).toEqual(["3100UE0-1","3100UF0-1","3100UG0-1","3100UH0-1"]);
