@@ -37,6 +37,13 @@ describe("A-level full mock catalogue integrity and availability", () => {
     expect(economics.map(paper => paper.maximumMarks)).toEqual([80, 80, 90, 90]);
   });
 
+  it("exposes all written and practical-data components of CCEA A-level Physics", () => {
+    const physics = ALEVEL_FULL_MOCKS_BY_BOARD.CCEA?.Physics ?? [];
+    expect(physics).toHaveLength(8);
+    expect(physics.map(paper => paper.maximumMarks)).toEqual([100, 100, 40, 50, 100, 100, 40, 50]);
+    expect(physics.map(paper => paper.durationMinutes)).toEqual([105, 105, 60, 60, 120, 120, 60, 60]);
+  });
+
   it("has no empty advertised board-subject collections or incorrect board mappings", () => {
     for (const [board, subjects] of Object.entries(ALEVEL_FULL_MOCKS_BY_BOARD)) {
       expect(Object.keys(subjects).length, board).toBeGreaterThan(0);
