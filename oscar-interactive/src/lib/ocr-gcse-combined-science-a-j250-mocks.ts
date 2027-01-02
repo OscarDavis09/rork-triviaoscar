@@ -113,7 +113,7 @@ function buildPaper(key:string,tier:"Foundation"|"Higher",paperNumber:number):Or
   return {
     id:`ocr-gcse-combined-science-j250-${key}-${tier.toLowerCase()}`,
     title:`Combined Science A · ${info.title} · ${tier} tier`,
-    qualification:"GCSE",board:"OCR",subject:"Combined Science",specificationCode:SPEC,
+    qualification:"GCSE",board:"OCR",subject:"Combined Science A (Gateway)",specificationCode:SPEC,
     specificationReferenceUrl:REF,paperNumber,tier,durationMinutes:70,maximumMarks:60,calculatorAllowed:true,
     topics:topics[key],
     questionTypes:["Section A · Multiple choice · 10 marks","Section B · Structured short-answer, practical, mathematical and extended response · 50 marks","Original practice layout · 60 marks · 1 hour 10 minutes"],
