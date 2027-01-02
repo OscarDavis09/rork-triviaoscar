@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getMockBlueprintMaximumMarks, selectMockBlueprintQuestions } from "./exam-simulator-mock-selection";
 import { ALEVEL_FULL_MOCKS_BY_BOARD } from "./exam-simulator-alevel-catalogue";
-import { WJEC_ALEVEL_HISTORY_1100QS_UNIT_1_MOCKS, WJEC_ALEVEL_HISTORY_1100QS_UNIT_2_MOCKS, WJEC_ALEVEL_HISTORY_1100QS_UNIT_3_MOCKS, WJEC_ALEVEL_HISTORY_1100QS_UNIT_4_MOCKS, WJEC_ALEVEL_HISTORY_1100QS_MOCKS, WJEC_ALEVEL_HISTORY_1100QS_RULES, WJEC_ALEVEL_HISTORY_1100QS_NEA, isValidWjecAlevelHistoryCombination } from "./wjec-alevel-history-1100qs-mocks";
+import { WJEC_ALEVEL_HISTORY_1100QS_UNIT_1_MOCKS, WJEC_ALEVEL_HISTORY_1100QS_UNIT_2_MOCKS, WJEC_ALEVEL_HISTORY_1100QS_UNIT_3_MOCKS, WJEC_ALEVEL_HISTORY_1100QS_UNIT_4_MOCKS, WJEC_ALEVEL_HISTORY_1100QS_MOCKS, WJEC_ALEVEL_HISTORY_1100QS_RULES, WJEC_ALEVEL_HISTORY_1100QS_NEA, isValidWjecAlevelHistoryCombination, getWjecAlevelHistoryChronologicalSpan } from "./wjec-alevel-history-1100qs-mocks";
 
 describe("WJEC A-level History 1100QS",()=>{
   it("registers all eight Unit 1, eight depth, ten Unit 3 and eight Unit 4 options",()=>{
@@ -76,6 +76,7 @@ describe("WJEC A-level History 1100QS",()=>{
       for(const [depth,unit3Options] of Object.entries(depths)){
         for(const unit3 of unit3Options){
           expect(isValidWjecAlevelHistoryCombination(Number(unit1),Number(depth),unit3)).toBe(true);
+          expect(getWjecAlevelHistoryChronologicalSpan(Number(unit1),Number(depth),unit3)).not.toBeNull();
           validCount++;
         }
       }
@@ -85,6 +86,9 @@ describe("WJEC A-level History 1100QS",()=>{
     expect(isValidWjecAlevelHistoryCombination(5,5,1)).toBe(false);
     expect(isValidWjecAlevelHistoryCombination(4,7,9)).toBe(false);
     expect(isValidWjecAlevelHistoryCombination(99,1,1)).toBe(false);
+    // The specification's published permitted-combination table is authoritative; its option title date ranges can yield a shorter nominal span for an expressly listed route.
+    expect(isValidWjecAlevelHistoryCombination(7,4,6)).toBe(true);
+    expect(getWjecAlevelHistoryChronologicalSpan(7,4,6)).toBe(159);
   });
   it("keeps Unit 2 and Unit 4 on the same depth option and keeps Unit 5 outside timed mocks",()=>{
     expect(WJEC_ALEVEL_HISTORY_1100QS_UNIT_2_MOCKS.map(p=>p.specificationCode.replace("1100U20",""))).toEqual(WJEC_ALEVEL_HISTORY_1100QS_UNIT_4_MOCKS.map(p=>p.specificationCode.replace("1100U40","")));
