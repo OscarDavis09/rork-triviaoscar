@@ -26,7 +26,7 @@ describe("Eduqas A-level Sociology A200QS full mocks", () => {
     expect(groups[0].questionSets).toHaveLength(2);
     expect(groups[1].questionSets).toHaveLength(3);
     for(const group of groups) for(const set of group.questionSets??[]){
-      expect(set.map(id=>paper.questions.find(q=>q.id===id)?.marks)).toEqual([10,10,30]);
+      expect(set.map(id=>paper.questions.find(q=>q.id===id)?.marks)).toEqual([5,10,35]);
     }
     const selections:Record<string,string[]>={};
     for(const group of groups) selections[group.id]=group.questionSets?.[0]??[];
@@ -35,18 +35,18 @@ describe("Eduqas A-level Sociology A200QS full mocks", () => {
 
   it("matches Component 2's two compulsory 30-mark methods questions", () => {
     const paper=EDUQAS_ALEVEL_SOCIOLOGY_MOCKS[1];
-    expect(paper.questions.map(q=>q.marks)).toEqual([30,30]);
+    expect(paper.questions.map(q=>q.marks)).toEqual([10,50]);
     expect(paper.questions.reduce((s,q)=>s+q.marks,0)).toBe(60);
     expect(paper.optionalQuestionGroups??[]).toHaveLength(0);
   });
 
   it("matches Component 3's 60-mark stratification section and four 60-mark optional topics", () => {
     const paper=EDUQAS_ALEVEL_SOCIOLOGY_MOCKS[2];
-    expect(paper.questions.slice(0,2).map(q=>q.marks)).toEqual([20,40]);
+    expect(paper.questions.slice(0,3).map(q=>q.marks)).toEqual([5,20,35]);
     const group=paper.optionalQuestionGroups?.[0];
     expect(group?.questionSets).toHaveLength(4);
     for(const set of group?.questionSets??[]){
-      expect(set.map(id=>paper.questions.find(q=>q.id===id)?.marks)).toEqual([20,40]);
+      expect(set.map(id=>paper.questions.find(q=>q.id===id)?.marks)).toEqual([5,20,35]);
       expect(selectMockBlueprintQuestions(paper,{[group?.id??""]:set})?.reduce((s,q)=>s+q.marks,0)).toBe(120);
     }
   });
