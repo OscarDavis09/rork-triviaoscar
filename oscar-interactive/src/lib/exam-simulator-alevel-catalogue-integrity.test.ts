@@ -58,6 +58,13 @@ describe("A-level full mock catalogue integrity and availability", () => {
     expect(psychology.map(paper => paper.durationMinutes)).toEqual([120, 120, 120]);
   });
 
+  it("exposes all three AQA A-level Sociology 7192 papers", () => {
+    const sociology = ALEVEL_FULL_MOCKS_BY_BOARD.AQA?.Sociology ?? [];
+    expect(sociology).toHaveLength(3);
+    expect(sociology.map(paper => paper.maximumMarks)).toEqual([80, 80, 80]);
+    expect(sociology.map(paper => paper.durationMinutes)).toEqual([120, 120, 120]);
+  });
+
   it("has no empty advertised board-subject collections or incorrect board mappings", () => {
     for (const [board, subjects] of Object.entries(ALEVEL_FULL_MOCKS_BY_BOARD)) {
       expect(Object.keys(subjects).length, board).toBeGreaterThan(0);
