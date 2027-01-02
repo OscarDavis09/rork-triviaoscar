@@ -12,7 +12,7 @@ describe("WJEC GCSE Computer Science 3460QS", () => {
   it("matches the 90-minute digital and 120-minute on-screen assessment formats", () => {
     expect(WJEC_GCSE_COMPUTER_SCIENCE_3460QS_MOCKS.map(p=>p.durationMinutes)).toEqual([90,120]);
     expect(WJEC_GCSE_COMPUTER_SCIENCE_3460QS_MOCKS[1].sourceMaterial?.[0].text).toContain("Python");
-    expect(WJEC_GCSE_COMPUTER_SCIENCE_3460QS_MOCKS[1].questionTypes.join(" ")).toContain("pre-released brief");
+    expect(WJEC_GCSE_COMPUTER_SCIENCE_3460QS_MOCKS[1].questionTypes.join(" ")).toContain("pre-release brief");
   });
   it("has correct question tariffs, unique IDs and meaningful guidance", () => {
     const all=WJEC_GCSE_COMPUTER_SCIENCE_3460QS_MOCKS.flatMap(p=>p.questions);
