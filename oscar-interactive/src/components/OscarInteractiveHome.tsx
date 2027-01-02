@@ -201,7 +201,7 @@ export default function OscarInteractiveHome({ content }: { content?: SiteConten
             <h3 id="exam-revision-heading" className="text-xl font-bold tracking-tight text-[#17181C] sm:text-2xl">Exam Revision</h3>
             <p className="mt-1.5 text-[#5C5F66]">Build exam knowledge with quick-fire multiple-choice races or full exam-paper practice.</p>
             <div className="mt-5 grid items-stretch gap-5 sm:grid-cols-2">
-              {PROJECTS.filter((project) => project.race).map((project) => (
+              {PROJECTS.filter((project) => project.race).sort((a, b) => Number(a.simulator) - Number(b.simulator)).map((project) => (
                 <ProjectCard
                   key={project.title}
                   content={content}
