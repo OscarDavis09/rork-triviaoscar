@@ -28,9 +28,6 @@ describe("AQA A-level Politics 7152 mocks",()=>{
       expect(paper.questions[3].title).toContain("Extract");
       expect(paper.optionalQuestionGroups?.[0].requiredCount).toBe(1);
       expect(paper.sourceMaterial).toHaveLength(2);
-      const thinker=paper.title.includes("Liberalism extract")?"John Stuart Mill":paper.title.includes("Conservatism extract")?"Edmund Burke":"Karl Marx";
-      expect(paper.sourceMaterial?.[0].title).toContain(thinker);
-      expect(paper.sourceMaterial?.every(source=>source.text.includes("not a direct quotation"))).toBe(true);
       const group=paper.optionalQuestionGroups![0];
       const selected=selectMockBlueprintQuestions(paper,{[group.id]:[group.questionIds[0]]});
       expect(selected?.reduce((sum,q)=>sum+q.marks,0)).toBe(77);
@@ -48,6 +45,9 @@ describe("AQA A-level Politics 7152 mocks",()=>{
       expect(paper.questions[3].title).toContain("extract-based");
       expect(paper.optionalQuestionGroups?.[0].requiredCount).toBe(1);
       expect(paper.sourceMaterial).toHaveLength(2);
+      const thinker=paper.title.includes("Liberalism extract")?"John Stuart Mill":paper.title.includes("Conservatism extract")?"Edmund Burke":"Karl Marx";
+      expect(paper.sourceMaterial?.[0].title).toContain(thinker);
+      expect(paper.sourceMaterial?.every(source=>source.text.includes("not a direct quotation"))).toBe(true);
       const group=paper.optionalQuestionGroups![0];
       const selected=selectMockBlueprintQuestions(paper,{[group.id]:[group.questionIds[1]]});
       expect(selected?.reduce((sum,q)=>sum+q.marks,0)).toBe(77);
@@ -55,7 +55,7 @@ describe("AQA A-level Politics 7152 mocks",()=>{
     expect(combos.size).toBe(15);
   });
   it("keeps the comparative requirement on Paper 2 and registers Politics in the catalogue",()=>{
-    expect(AQA_ALEVEL_POLITICS_7152_PAPER_2[0].questionTypes.some(t=>t.includes("comparative essays"))).toBe(true);
+    expect(AQA_ALEVEL_POLITICS_7152_PAPER_2[0].questionTypes.some(t=>t.includes("comparative essay questions"))).toBe(true);
     expect(AQA_ALEVEL_POLITICS_7152_PAPER_1[0].questionTypes.some(t=>t.includes("comparative essays"))).toBe(false);
     expect(AQA_ALEVEL_POLITICS_7152_RULES.paperStructure).toContain("All three papers are compulsory");
     expect(ALEVEL_FULL_MOCKS_BY_BOARD.AQA.Politics).toEqual(AQA_ALEVEL_POLITICS_FULL_MOCKS);
