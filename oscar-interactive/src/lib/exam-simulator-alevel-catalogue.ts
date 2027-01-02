@@ -16,6 +16,7 @@ import { CCEA_ALEVEL_BIOLOGY_MOCKS } from "./ccea-alevel-biology-mocks";
 import { CCEA_ALEVEL_CHEMISTRY_MOCKS } from "./ccea-alevel-chemistry-mocks";
 import { CCEA_ALEVEL_ECONOMICS_MOCKS } from "./ccea-alevel-economics-4410-mocks";
 import { CCEA_ALEVEL_MATHEMATICS_MOCKS } from "./ccea-alevel-mathematics-2210-mocks";
+import { CCEA_ALEVEL_HISTORY_2019_MOCKS } from "./ccea-alevel-history-2019-mocks";
 import { CCEA_ALEVEL_PHYSICS_MOCKS } from "./ccea-alevel-physics-1210-mocks";
 import { PEARSON_ALEVEL_ECONOMICS_FULL_MOCKS } from "./pearson-alevel-economics-9ec0-mocks";
 import { PEARSON_ALEVEL_PSYCHOLOGY_FULL_MOCKS } from "./pearson-alevel-psychology-9ps0-mocks";
@@ -120,6 +121,7 @@ export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalM
     Sociology: EDUQAS_ALEVEL_SOCIOLOGY_MOCKS,
   },
   CCEA: {
+    History: CCEA_ALEVEL_HISTORY_2019_MOCKS,
     Mathematics: CCEA_ALEVEL_MATHEMATICS_MOCKS,
     Physics: CCEA_ALEVEL_PHYSICS_MOCKS,
     Biology: CCEA_ALEVEL_BIOLOGY_MOCKS,
