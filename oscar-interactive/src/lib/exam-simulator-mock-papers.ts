@@ -5,6 +5,7 @@ import { PEARSON_EDX_GCSE_BUSINESS_FULL_MOCKS } from "./pearson-edexcel-gcse-bus
 import { PEARSON_EDX_GCSE_BIOLOGY_FULL_MOCKS } from "./pearson-edexcel-gcse-biology";
 import { PEARSON_EDX_GCSE_CHEMISTRY_FULL_MOCKS } from "./pearson-edexcel-gcse-chemistry";
 import { PEARSON_EDX_GCSE_PHYSICS_FULL_MOCKS } from "./pearson-edexcel-gcse-physics";
+import { PEARSON_EDX_GCSE_GEOGRAPHY_A_MOCKS } from "./pearson-edexcel-gcse-geography-a-1ga0-mocks";
 import { PEARSON_EDX_GCSE_ENGLISH_LITERATURE_FULL_MOCKS } from "./pearson-edexcel-gcse-english-literature-1et0-mocks";
 import { OCR_GCSE_BUSINESS_FULL_MOCKS } from "./ocr-gcse-business";
 import { OCR_GCSE_MATHS_FULL_MOCKS } from "./ocr-gcse-maths";
@@ -764,6 +765,7 @@ export const PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_2: OriginalMockBlueprint = 
  ]};
 
 export const PEARSON_EDX_GCSE_FULL_MOCKS: Record<string, OriginalMockBlueprint[]> = {
+  Geography: PEARSON_EDX_GCSE_GEOGRAPHY_A_MOCKS,
   "English Language": [PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_1, PEARSON_EDX_GCSE_ENGLISH_LANGUAGE_PAPER_2],
   "English Literature": PEARSON_EDX_GCSE_ENGLISH_LITERATURE_FULL_MOCKS,
   Mathematics: PEARSON_EDX_GCSE_MATHS_FULL_MOCKS,
