@@ -102,7 +102,7 @@ l("Algebra",4,"A rectangle has length x+4 and width x. Write an expression for i
 c("Geometry and measures",6,"A cylinder has radius 3 cm and height 10 cm. Calculate its volume using π=3.142.","πr²h=3.142×9×10=282.78 cm³."),
 l("Statistics",6,"The mean of 6 values is 15. Five values are 9, 12, 14, 18 and 20. Find the sixth value.","Total=90; known total=73; missing=17."),
 l("Ratio, proportion and rates of change",7,"A recipe uses 350 g of flour for 8 portions. The recipe is scaled to 14 portions. Calculate the flour required and explain the scale factor.","Scale factor 14/8=1.75; flour=350×1.75=612.5 g."),
-l("Algebra",7,"A phone contract costs £12 per month plus £0.08 per text. Another costs £17 per month with unlimited texts. For how many texts do the plans cost the same?","12+0.08n=17; 0.08n=5; n=62.5. At 63 texts, compare which plan is cheaper; equality occurs at 62.5 texts."),
+l("Algebra",7,"A phone contract costs £12 per month plus £0.10 per text. Another costs £17 per month with unlimited texts. For how many texts do the plans cost the same?","12+0.10n=17; 0.10n=5; n=50 texts."),
 c("Number",5,"A jacket costing £80 is reduced by 15%. Calculate the sale price.","80×0.85=£68."),
 l("Geometry and measures",5,"A regular hexagon has perimeter 54 cm. Find the length of one side.","54÷6=9 cm."),
 l("Probability",5,"A bag has 4 red and 6 blue counters. Two counters are drawn without replacement. Find the probability both are red.","4/10×3/9=12/90=2/15."),
