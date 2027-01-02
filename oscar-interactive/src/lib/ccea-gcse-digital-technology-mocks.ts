@@ -81,11 +81,22 @@ export const CCEA_GCSE_DIGITAL_TECHNOLOGY_UNIT_4: OriginalMockBlueprint = {
   ],
 };
 
+const makeRouteCore = (route: "multimedia" | "programming"): OriginalMockBlueprint => ({
+  ...CCEA_GCSE_DIGITAL_TECHNOLOGY_UNIT_1,
+  id: `ccea-gcse-digital-technology-2650-unit-1-${route}`,
+  subject: route === "multimedia" ? "Digital Technology (Multimedia)" : "Digital Technology (Programming)",
+  specificationCode: route === "multimedia" ? "2650/1 · Multimedia route" : "2650/1 · Programming route",
+  questions: CCEA_GCSE_DIGITAL_TECHNOLOGY_UNIT_1.questions.map(question => ({
+    ...question,
+    id: `${question.id}-${route}`,
+  })),
+});
+
 export const CCEA_GCSE_DIGITAL_TECHNOLOGY_MULTIMEDIA_MOCKS = [
-  CCEA_GCSE_DIGITAL_TECHNOLOGY_UNIT_1,
+  makeRouteCore("multimedia"),
   CCEA_GCSE_DIGITAL_TECHNOLOGY_UNIT_2,
 ];
 export const CCEA_GCSE_DIGITAL_TECHNOLOGY_PROGRAMMING_MOCKS = [
-  CCEA_GCSE_DIGITAL_TECHNOLOGY_UNIT_1,
+  makeRouteCore("programming"),
   CCEA_GCSE_DIGITAL_TECHNOLOGY_UNIT_4,
 ];
