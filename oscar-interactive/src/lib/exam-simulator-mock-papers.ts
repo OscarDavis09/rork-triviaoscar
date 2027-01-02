@@ -4,6 +4,7 @@ import { AQA_GCSE_RELIGIOUS_STUDIES_8062_MOCKS } from "./aqa-gcse-religious-stud
 import { AQA_GCSE_RELIGIOUS_STUDIES_8063_MOCKS } from "./aqa-gcse-religious-studies-8063-mocks";
 import { AQA_GCSE_ENGLISH_LITERATURE_MOCKS } from "./aqa-gcse-english-literature-8702-mocks";
 import { AQA_GCSE_COMBINED_SCIENCE_TRILOGY_MOCKS } from "./aqa-gcse-combined-science-trilogy-mocks";
+import { AQA_GCSE_COMBINED_SCIENCE_SYNERGY_8465_MOCKS } from "./aqa-gcse-combined-science-synergy-8465-mocks";
 import { PEARSON_EDX_GCSE_MATHS_FULL_MOCKS } from "./pearson-edexcel-gcse-maths";
 import { PEARSON_EDX_GCSE_BUSINESS_FULL_MOCKS } from "./pearson-edexcel-gcse-business";
 import { PEARSON_EDX_GCSE_BIOLOGY_FULL_MOCKS } from "./pearson-edexcel-gcse-biology";
@@ -744,6 +745,7 @@ export const AQA_GCSE_COMPUTER_SCIENCE_PAPER_2: OriginalMockBlueprint = {
 
 export const AQA_GCSE_FULL_MOCKS: Record<string, OriginalMockBlueprint[]> = {
   "Combined Science": AQA_GCSE_COMBINED_SCIENCE_TRILOGY_MOCKS,
+  "Combined Science: Synergy": AQA_GCSE_COMBINED_SCIENCE_SYNERGY_8465_MOCKS,
   Biology: [AQA_GCSE_BIOLOGY_PAPER_1, AQA_GCSE_BIOLOGY_PAPER_2],
   Chemistry: [AQA_GCSE_CHEMISTRY_PAPER_1, AQA_GCSE_CHEMISTRY_PAPER_2],
   Physics: [AQA_GCSE_PHYSICS_PAPER_1, AQA_GCSE_PHYSICS_PAPER_2],
