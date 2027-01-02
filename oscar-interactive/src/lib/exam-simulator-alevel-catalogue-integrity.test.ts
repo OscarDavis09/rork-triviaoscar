@@ -51,6 +51,14 @@ describe("A-level full mock catalogue integrity and availability", () => {
     expect(physics.map(paper => paper.durationMinutes)).toEqual([105, 105, 60, 60, 120, 120, 60, 60]);
   });
 
+  it("exposes all three Pearson Edexcel A-level Psychology 9PS0 papers with current timings", () => {
+    const psychology = ALEVEL_FULL_MOCKS_BY_BOARD["Pearson Edexcel"]?.Psychology ?? [];
+    expect(psychology).toHaveLength(3);
+    expect(psychology.map(paper => paper.specificationCode)).toEqual(["9PS0", "9PS0", "9PS0"]);
+    expect(psychology.map(paper => paper.maximumMarks)).toEqual([90, 90, 80]);
+    expect(psychology.map(paper => paper.durationMinutes)).toEqual([135, 135, 120]);
+  });
+
   it("exposes all three Pearson Edexcel A-level Economics A 9EC0 papers", () => {
     const economics = ALEVEL_FULL_MOCKS_BY_BOARD["Pearson Edexcel"]?.Economics ?? [];
     expect(economics).toHaveLength(3);
