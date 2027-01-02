@@ -91,13 +91,16 @@ const ALLOWED_UNIT3:Record<number,Record<number,number[]>>={
  7:{1:[1,3,4,5,6,7,8,9,10],2:[1,2,3,4,7,8,9,10],3:[1,2,3,4,7,8,9,10],4:[1,2,3,4,6,8,9,10]},
  8:{1:[1,3,4,5,6,7,8],2:[1,2,3,5,6,7,8],3:[1,2,3,4,5,7,8],4:[1,2,3,4,5,6]}
 };
+export function getWjecAlevelHistoryChronologicalSpan(unit1:number,depth:number,unit3:number):number|null{
+ const u1=U1.find(o=>o.number===unit1),d=DEPTH.find(o=>o.number===depth),u3=BREADTH.find(o=>o.number===unit3);
+ if(!u1||!d||!u3) return null;
+ return Math.max(u1.end,d.end,u3.end)-Math.min(u1.start,d.start,u3.start);
+}
 export function isValidWjecAlevelHistoryCombination(unit1:number,depth:number,unit3:number):boolean{
  const u1=U1.find(o=>o.number===unit1),d=DEPTH.find(o=>o.number===depth),u3=BREADTH.find(o=>o.number===unit3);
  if(!u1||!d||!u3) return false;
  if(u1.region===d.region) return false;
- if(!ALLOWED_UNIT3[unit1]?.[depth]?.includes(unit3)) return false;
- const span=Math.max(u1.end,d.end,u3.end)-Math.min(u1.start,d.start,u3.start);
- return span>=200;
+ return ALLOWED_UNIT3[unit1]?.[depth]?.includes(unit3) ?? false;
 }
 export const WJEC_ALEVEL_HISTORY_1100QS_RULES={
  required:"One Unit 1 period study, one Unit 2/4 depth study (the same option in both units), one Unit 3 breadth study and mandatory Unit 5 NEA.",
