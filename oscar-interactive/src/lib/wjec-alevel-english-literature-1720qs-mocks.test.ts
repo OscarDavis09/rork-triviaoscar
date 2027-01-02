@@ -32,7 +32,7 @@ describe("WJEC A-level English Literature 1720QS A2 written units",()=>{
   expect(group?.questionIds).toHaveLength(3);
   expect(p.sourceMaterial).toHaveLength(4);
   expect(p.sourceMaterial?.[0].text).toContain("The Last Orchard");
-  expect(selectMockBlueprintQuestions(p,{[group!.id]:["wjec-1720u3-unseen-square"]})).toHaveLength(2);
+  expect(selectMockBlueprintQuestions(p,{[p.optionalQuestionGroups![0].id]:["wjec-1720u3-chaucer"],[group!.id]:["wjec-1720u3-unseen-square"]})).toHaveLength(2);
  });
  it("requires the same Shakespeare play for the extract and whole-play essay on Unit 4",()=>{
   const p=WJEC_ALEVEL_ENGLISH_LITERATURE_FULL_MOCKS[1];
@@ -41,7 +41,7 @@ describe("WJEC A-level English Literature 1720QS A2 written units",()=>{
   expect(group?.questionIds).toHaveLength(5);
   expect(p.questions.every(q=>q.marks===120)).toBe(true);
   expect(p.questions.every(q=>q.prompt.includes("Section A (45 marks)")&&q.prompt.includes("Section B (75 marks)"))).toBe(true);
-  expect(p.questions.every(q=>q.prompt.includes("same play")||q.prompt.includes("same Shakespeare play"))).toBe(true);
+  expect(p.questions.every(q=>q.guidance.includes("same play must be used"))).toBe(true);
   expect(getMockBlueprintQuestionCount(p)).toBe(1);
   expect(selectMockBlueprintQuestions(p,{[group!.id]:["wjec-1720u4-hamlet"]})?.[0].marks).toBe(120);
  });
