@@ -8,6 +8,7 @@ import { AQA_ALEVEL_ENGLISH_FULL_MOCKS } from "./aqa-alevel-english-mocks";
 import { AQA_ALEVEL_BUSINESS_FULL_MOCKS } from "./aqa-alevel-business-7132-mocks";
 import { AQA_ALEVEL_GEOGRAPHY_FULL_MOCKS } from "./aqa-alevel-geography-7037-mocks";
 import { AQA_ALEVEL_HISTORY_FULL_MOCKS } from "./aqa-alevel-history-7042-mocks";
+import { AQA_ALEVEL_COMPUTER_SCIENCE_7517_MOCKS } from "./aqa-alevel-computer-science-7517-mocks";
 import { CCEA_ALEVEL_BUSINESS_MOCKS } from "./ccea-alevel-business-studies-3210-mocks";
 import { CCEA_ALEVEL_BIOLOGY_MOCKS } from "./ccea-alevel-biology-mocks";
 import { CCEA_ALEVEL_CHEMISTRY_MOCKS } from "./ccea-alevel-chemistry-mocks";
@@ -49,6 +50,7 @@ import { EDUQAS_ALEVEL_SOCIOLOGY_MOCKS } from "./eduqas-alevel-sociology-a200qs-
 export const ALEVEL_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalMockBlueprint[]>> = {
   AQA: {
     Mathematics: AQA_ALEVEL_MATHEMATICS_FULL_MOCKS,
+    "Computer Science": AQA_ALEVEL_COMPUTER_SCIENCE_7517_MOCKS,
     Psychology: AQA_ALEVEL_PSYCHOLOGY_FULL_MOCKS,
     Sociology: AQA_ALEVEL_SOCIOLOGY_FULL_MOCKS,
     Biology: AQA_ALEVEL_SCIENCE_FULL_MOCKS.filter(paper => paper.subject === "Biology"),
