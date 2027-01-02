@@ -28,7 +28,7 @@ const themes:Theme[]=[
 ];
 
 function q(id:string,title:string,topic:string,marks:number,prompt:string,guidance:string,options?:[string,string,string,string],correctAnswerIndex?:number,spagMarks?:number):OriginalMockQuestion{
- return {id,title,topic,marks,prompt,guidance,type:options?"mcq":"long",...(options?{options,correctAnswerIndex}:{}),...(spagMarks?{spagMarks}:{})};
+ return {id,title,topic,marks,prompt,guidance,type:options?"mcq":marks>=12?"long":"short",...(options?{options,correctAnswerIndex}:{}),...(spagMarks?{spagMarks}:{})};
 }
 
 function beliefOptionsFor(religion:Religion):[string,string,string,string] {
