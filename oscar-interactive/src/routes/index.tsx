@@ -13,7 +13,7 @@ function structuredData(siteOrigin: string) {
       "@type": "Organization",
       name: "Interactive Education",
       description:
-        "Interactive Education is the home of Oscar's digital experiences and interactive projects. Every project is listed here with a brief summary and a Play button, starting with Oscar’s Trivia.",
+        "Interactive Education brings together exam revision and fun learning activities in one Study Hub.",
       logo: absolute("/icon.png"),
     },
     {
@@ -21,12 +21,12 @@ function structuredData(siteOrigin: string) {
       name: "Interactive Education",
       url: absolute("/"),
       description:
-        "The main website for Interactive Education: every project listed in its own box with a brief summary and a Play button, starting with Oscar’s Trivia.",
+        "The Study Hub for GCSE and A-level exam revision, full exam-paper practice and fun learning games.",
       publisher: { "@type": "Organization", name: "Interactive Education" },
     },
     {
       "@type": "ItemList",
-      name: "Interactive Education games",
+      name: "Interactive Education Study Hub",
       itemListElement: [
         {
           "@type": "ListItem",
@@ -63,11 +63,11 @@ function structuredData(siteOrigin: string) {
 export const Route = createFileRoute("/")({
   head: (ctx) => ({
     meta: seo(ctx, {
-      title: "Interactive Education — Project Centre: games and experiments",
+      title: "Study Hub — Exam Revision and Fun Learning | Interactive Education",
       description:
-        "Interactive Education is the home of Oscar's digital experiences and interactive projects. Every project has its own box — pick one and press play.",
+        "Explore the Interactive Education Study Hub for GCSE and A-level exam revision, full exam-paper practice and fun learning games.",
       image: "/og-image.jpg",
-      imageAlt: "Interactive Education — home of Oscar's digital experiences and interactive projects",
+      imageAlt: "Interactive Education Study Hub — exam revision and fun learning",
     }).meta,
     scripts: [{ type: "application/ld+json", children: JSON.stringify(structuredData(ctx.loaderData?.siteOrigin ?? "https://interactiveeducation.org")) }],
   }),
