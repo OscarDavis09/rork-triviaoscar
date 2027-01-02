@@ -76,7 +76,7 @@ export type OriginalMockQuestion = {
   spagMarks?: number;
   guidance: string;
   type: "short" | "long" | "calculation" | "mcq";
-  options?: [string, string, string, string];
+  options?: [string, string, string, string] | [string, string, string, string, string];
   correctAnswerIndex?: number;
   topic: string;
 };
