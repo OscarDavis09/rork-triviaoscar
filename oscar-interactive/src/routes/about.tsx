@@ -12,7 +12,7 @@ export const Route = createFileRoute("/about")({
   head: (ctx) => ({
     meta: seo(ctx, {
       title: "About, Contact & Feedback — Interactive Education",
-      description: "Learn about Interactive Education, contact the creator or share feedback on the projects.",
+      description: "Learn about the Study Hub, explore exam revision and full exam-paper practice, contact the creator or share feedback.",
     }).meta,
   }),
   loader: async () => ({ content: await getContent() }),
@@ -196,8 +196,8 @@ function AboutContent({ content }: { content?: SiteContentData }) {
         </section>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#E4E1D8] pt-7">
-          <p className="text-sm text-[#8A8D94]">Interactive Education · Independent projects, built to explore.</p>
-          <Link to="/" className="inline-flex items-center gap-2 font-semibold text-[#8A5E0B] hover:text-[#17181C]">Back to all projects <ArrowRight className="h-4 w-4" /></Link>
+          <p className="text-sm text-[#8A8D94]">Interactive Education · Your Study Hub.</p>
+          <Link to="/" className="inline-flex items-center gap-2 font-semibold text-[#8A5E0B] hover:text-[#17181C]">Back to Study Hub <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </main>
     </div>
