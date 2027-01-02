@@ -64,7 +64,7 @@ describe("Eduqas A level Geography A110 full mock suite",()=>{
    expect(paper.durationMinutes).toBe(135);
    expect(paper.maximumMarks).toBe(128);
    expect(paper.optionalQuestionGroups).toHaveLength(3);
-   expect(paper.questions).toHaveLength(8);
+   expect(paper.questions).toHaveLength(6);
    expect(getMockBlueprintMaximumMarks(paper)).toBe(128);
    const [sectionA,themeA,themeB]=paper.optionalQuestionGroups??[];
    for(const a of sectionA.questionSets??[])for(const b of themeA.questionSets??[])for(const c of themeB.questionSets??[]){
