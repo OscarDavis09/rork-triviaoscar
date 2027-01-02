@@ -11,6 +11,7 @@ import { PEARSON_EDX_GCSE_CHEMISTRY_FULL_MOCKS } from "./pearson-edexcel-gcse-ch
 import { PEARSON_EDX_GCSE_PHYSICS_FULL_MOCKS } from "./pearson-edexcel-gcse-physics";
 import { PEARSON_GCSE_COMBINED_SCIENCE_1SC0_MOCKS } from "./pearson-gcse-combined-science-1sc0-mocks";
 import { PEARSON_EDEXCEL_GCSE_HISTORY_1HI0_MOCKS } from "./pearson-edexcel-gcse-history-1hi0-mocks";
+import { PEARSON_EDEXCEL_GCSE_RELIGIOUS_STUDIES_A_1RA0_MOCKS } from "./pearson-edexcel-gcse-religious-studies-a-1ra0-mocks";
 import { PEARSON_EDX_GCSE_GEOGRAPHY_A_MOCKS } from "./pearson-edexcel-gcse-geography-a-1ga0-mocks";
 import { PEARSON_EDX_GCSE_ENGLISH_LITERATURE_FULL_MOCKS } from "./pearson-edexcel-gcse-english-literature-1et0-mocks";
 import { OCR_GCSE_HISTORY_A_J410_MOCKS } from "./ocr-gcse-history-a-j410-mocks";
@@ -803,6 +804,7 @@ export const PEARSON_EDX_GCSE_FULL_MOCKS: Record<string, OriginalMockBlueprint[]
   Chemistry: PEARSON_EDX_GCSE_CHEMISTRY_FULL_MOCKS,
   Physics: PEARSON_EDX_GCSE_PHYSICS_FULL_MOCKS,
   History: PEARSON_EDEXCEL_GCSE_HISTORY_1HI0_MOCKS,
+  "Religious Studies A": PEARSON_EDEXCEL_GCSE_RELIGIOUS_STUDIES_A_1RA0_MOCKS,
 };
 
 export const GCSE_FULL_MOCKS_BY_BOARD: Record<string, Record<string, OriginalMockBlueprint[]>> = {
