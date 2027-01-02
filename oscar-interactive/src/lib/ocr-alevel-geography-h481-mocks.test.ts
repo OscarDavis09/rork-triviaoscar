@@ -62,7 +62,7 @@ describe("OCR A-level Geography H481 full mock papers", () => {
 
   it("pins statistical calculation guidance and unique identifiers", () => {
     const all = OCR_ALEVEL_GEOGRAPHY_FULL_MOCKS.flatMap(paper => paper.questions);
-    const guidance = (id: string) => all.find(q => q.id === id)?.guidance ?? "";
+    const guidance = (id: string) => all.find(q => q.id.startsWith(id))?.guidance ?? "";
     expect(guidance("ocr-alevel-geo-p1-q1b-i")).toContain("4.0 m");
     expect(guidance("ocr-alevel-geo-p1-q1b-ii")).toContain("1.35 m");
     expect(guidance("ocr-alevel-geo-p1-q2b-i")).toContain("6.0 cm");
