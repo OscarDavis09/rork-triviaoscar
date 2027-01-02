@@ -2,11 +2,11 @@ import type { OriginalMockBlueprint, OriginalMockQuestion } from "./exam-simulat
 
 type Draft = Omit<OriginalMockQuestion, "id" | "title"> & { title: string };
 
-function buildUnit(number: number, title: string, duration: number, marks: number, topics: string[], questions: Draft[], sourceMaterial?: { title: string; text: string }[]): OriginalMockBlueprint {
+function buildUnit(number: number, title: string, duration: number, marks: number, topics: string[], questions: Draft[], sourceMaterial?: { title: string; text: string }[], idSuffix = ""): OriginalMockBlueprint {
   const total = questions.reduce((sum, question) => sum + question.marks, 0);
   if (total !== marks) throw new Error(`WJEC Biology 1400QS Unit ${number}: ${total} marks, expected ${marks}`);
   return {
-    id: `wjec-alevel-1400qs-unit-${number}`,
+    id: `wjec-alevel-1400qs-unit-${number}${idSuffix ? `-${idSuffix}` : ""}`,
     title,
     qualification: "A-level",
     board: "WJEC",
@@ -22,7 +22,7 @@ function buildUnit(number: number, title: string, duration: number, marks: numbe
     ...(sourceMaterial ? { sourceMaterial } : {}),
     questions: questions.map((question, index) => ({
       ...question,
-      id: `wjec-1400qs-u${number}-q${String(index + 1).padStart(2, "0")}`,
+      id: `wjec-1400qs-u${number}${idSuffix ? `-${idSuffix}` : ""}-q${String(index + 1).padStart(2, "0")}`,
     })),
   };
 }
@@ -62,14 +62,25 @@ const unit4 = buildUnit(4, "Variation, Inheritance and Options", 120, 90,
     { title:"Section B · 4. Option question · Choose ONE", topic:"Option topics", type:"long", marks:20, prompt:"Choose ONE option and answer the corresponding task. (A) Immunology and Disease: explain how vaccination generates immunological memory and evaluate one challenge in controlling an emerging infectious disease. OR (B) Human Musculoskeletal Anatomy: explain how antagonistic muscle pairs produce movement at a synovial joint and how training can affect performance. OR (C) Neurobiology and Behaviour: explain how sensory receptors transduce a stimulus and how neural circuits can influence behaviour.", guidance:"Award up to 20 for the selected option only. Immunology: antigen presentation, clonal selection, plasma/memory cells, antibodies and population-level limitations. Musculoskeletal: tendons, joints, antagonistic contraction, sliding filament mechanism and adaptation. Neurobiology: receptor potentials, action potentials, synapses, integration and behaviour evidence. Credit accurate, developed application; do not penalise candidates for not answering unselected options." },
   ]);
 
-const unit5 = buildUnit(5, "Practical Examination", 120, 50,
-  ["Experimental task", "Practical analysis", "Experimental design", "Data processing", "Evaluation"],
+const unit5Experimental = buildUnit(5, "Practical Examination · Experimental Task", 120, 20,
+  ["Experimental task", "Practical skills", "Experimental design"],
   [
-    { title:"Task 1 · Experimental investigation", topic:"Experimental task", type:"long", marks:20, prompt:"Plan and carry out, on paper, an investigation into the effect of temperature on the activity of an enzyme. Specify the independent, dependent and control variables, apparatus, method, repeats, safety and how results should be presented.", guidance:"Credit suitable enzyme/substrate system; water baths and calibrated thermometer; pH and concentration controls; initial-rate measurement; repeats and means; graph with units; enzyme denaturation interpretation; safety and valid experimental design. Up to 20." },
-    { title:"Task 2 · Practical analysis", topic:"Practical analysis", type:"calculation", marks:30, prompt:"Use Source A to calculate the mean rate for each temperature, identify the optimum temperature, calculate the percentage change between 20 °C and 30 °C, and evaluate the reliability and validity of the investigation. Suggest two improvements.", guidance:"Credit correct means from supplied repeats; optimum at 30 °C; percentage change using stated denominator; interpretation of spread and anomalies; reliability versus validity; improvements such as more repeats, tighter temperature control, pH control, calibrated equipment and initial-rate sampling. Up to 30." },
+    { title:"Experimental task · Enzyme investigation", topic:"Experimental task", type:"long", marks:20, prompt:"A practical investigation is designed to determine how temperature affects the activity of an enzyme. Set out a safe and valid experimental procedure using suitable apparatus. Identify variables, controls, repeats and the measurements required, and explain how the results should be processed.", guidance:"Credit appropriate enzyme/substrate system; temperature-controlled water baths; calibrated thermometer; fixed pH, concentrations and volumes; equilibration; timed sampling and suitable rate measurement; repeats; mean and graph; safety and practical competence. Up to 20." },
+  ],
+  undefined,
+  "experimental",
+);
+
+const unit5Analysis = buildUnit(5, "Practical Examination · Practical Analysis Task", 60, 30,
+  ["Practical analysis", "Data processing", "Evaluation", "Microscope skills"],
+  [
+    { title:"Practical analysis · Enzyme data", topic:"Practical analysis", type:"calculation", marks:30, prompt:"Use Source A to calculate the mean rate at each temperature, identify the optimum temperature, calculate the percentage increase in activity from 10 °C to 30 °C, and evaluate the reliability and validity of the investigation. Suggest two improvements.", guidance:"Credit means 12, 28 and 46 units min⁻¹ for 10, 20 and 30 °C; optimum at 30 °C; percentage increase=(46−12)/12×100≈283%; discuss spread, repeats, controls and validity; improvements such as more repeats, tighter temperature/pH control and calibrated equipment. Up to 30." },
   ],
   [
     { title:"Source A · Enzyme practical results", text:"Initial rate of product formation (arbitrary units per minute), three repeats at each temperature: 10 °C: 11, 12, 13; 20 °C: 26, 28, 30; 30 °C: 43, 46, 49; 40 °C: 29, 31, 33. pH and substrate concentration were kept constant. These original illustrative results are supplied for practice." },
-  ]);
+  ],
+  "analysis",
+);
 
-export const WJEC_ALEVEL_BIOLOGY_FULL_MOCK_UNITS: OriginalMockBlueprint[] = [unit1, unit2, unit3, unit4, unit5];
+
+export const WJEC_ALEVEL_BIOLOGY_FULL_MOCK_UNITS: OriginalMockBlueprint[] = [unit1, unit2, unit3, unit4, unit5Experimental, unit5Analysis];
