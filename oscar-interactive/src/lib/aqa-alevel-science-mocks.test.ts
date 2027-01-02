@@ -14,7 +14,7 @@ describe("AQA A-level science full mock papers", () => {
     const expected: Record<string, number[]> = {
       Biology: [91, 91, 78],
       Chemistry: [105, 105, 90],
-      Physics: [85, 85, 85],
+      Physics: [85, 85, 80],
     };
     for (const paper of AQA_ALEVEL_SCIENCE_FULL_MOCKS) {
       expect(paper.qualification).toBe("A-level");
@@ -28,9 +28,17 @@ describe("AQA A-level science full mock papers", () => {
   it("has unique question IDs and substantive prompts and marking guidance", () => {
     const questions = AQA_ALEVEL_SCIENCE_FULL_MOCKS.flatMap(paper => paper.questions);
     expect(new Set(questions.map(question => question.id)).size).toBe(questions.length);
-    expect(questions.length).toBe(36);
+    expect(questions.length).toBe(35);
     expect(questions.every(question => question.prompt.trim().length > 80)).toBe(true);
     expect(questions.every(question => question.guidance.trim().length > 80)).toBe(true);
+  });
+
+  it("preserves the AQA Physics Paper 3 practical/data-analysis and option split", () => {
+    const paper = AQA_ALEVEL_SCIENCE_FULL_MOCKS.find(item => item.subject === "Physics" && item.paperNumber === 3)!;
+    expect(paper.maximumMarks).toBe(80);
+    expect(paper.questions[0].marks + paper.questions[1].marks).toBe(45);
+    expect(paper.questions[2].marks).toBe(35);
+    expect(paper.questions[2].topic).toContain("option");
   });
 
   it("includes practical/data-analysis assessment and extended responses", () => {
