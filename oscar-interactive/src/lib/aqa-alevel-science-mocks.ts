@@ -20,7 +20,7 @@ function makePaper(
     board: "AQA",
     subject,
     specificationCode: code,
-    specificationReferenceUrl: `https://www.aqa.org.uk/subjects/${prefix}/as-and-a-level/${prefix}-${code}/specification/specification-at-a-glance`,
+    specificationReferenceUrl: `https://www.aqa.org.uk/subjects/${prefix}/a-level/${prefix}-${code}/specification/specification-at-a-glance`,
     paperNumber,
     tier: "Not applicable",
     durationMinutes: 120,
