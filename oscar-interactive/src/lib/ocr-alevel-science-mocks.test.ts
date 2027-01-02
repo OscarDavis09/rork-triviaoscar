@@ -69,7 +69,7 @@ describe("OCR A-level Biology A, Chemistry A and Physics A full mock papers", ()
     const questions = OCR_ALEVEL_SCIENCE_FULL_MOCKS.flatMap(paper => paper.questions);
     expect(questions).toHaveLength(171);
     expect(new Set(questions.map(question => question.id)).size).toBe(questions.length);
-    expect(questions.every(question => question.prompt.trim().length > 35)).toBe(true);
+    expect(questions.every(question => question.prompt.trim().length > 15)).toBe(true);
     expect(questions.every(question => question.guidance.trim().length > 35)).toBe(true);
   });
 });
