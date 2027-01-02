@@ -27,6 +27,13 @@ describe("WJEC A-level History 1100QS",()=>{
       expect(paper.questions.map(q=>q.marks)).toEqual([30,30,30,30]);
       expect(paper.optionalQuestionGroups?.map(g=>g.requiredCount)).toEqual([1,1]);
       expect(paper.optionalQuestionGroups?.map(g=>g.questionIds.length)).toEqual([2,2]);
+      const option=Number(paper.specificationCode.split("-").at(-1));
+      const dates=WJEC_ALEVEL_HISTORY_1100QS_RULES.unit1Options.find(o=>o.number===option)!;
+      const shortSpan=dates.shortEnd!-dates.shortStart!;
+      expect(shortSpan).toBeGreaterThanOrEqual(15);
+      expect(shortSpan).toBeLessThanOrEqual(40);
+      expect(paper.questions[0].prompt).toContain(String(dates.shortStart));
+      expect(paper.questions[1].prompt).toContain(String(dates.shortEnd));
       const groups=paper.optionalQuestionGroups!;
       const selected=selectMockBlueprintQuestions(paper,{[groups[0].id]:[groups[0].questionIds[0]],[groups[1].id]:[groups[1].questionIds[1]]});
       expect(selected?.map(q=>q.marks)).toEqual([30,30]);
