@@ -61,11 +61,9 @@ function AboutContent({ content }: { content?: SiteContentData }) {
     }
   }
 
-  const aboutPara1 = content?.aboutPara1 ?? "Interactive Education is an independent project creating short games and interactive experiences for the web. This page is the one place to find them all: every project gets its own box above, with a brief summary and a button to jump in.";
-  const aboutPara2Before = content?.aboutPara2Before ?? "Everything runs in your browser on a phone, tablet or computer — no downloads, no accounts and no fuss. The first project in the collection is";
-  const aboutPara2After = content?.aboutPara2After ?? ", a timed trivia game hosted by Oscar the owl, and new projects will join it here as they are ready. Bookmark interactiveeducation.org and you’ll always know where to find what’s new.";
-  const aboutBankBefore = content?.aboutBankBefore ?? "Interactive Education is not only games. It also publishes independent research — most recently";
-  const aboutBankAfter = content?.aboutBankAfter ?? ", a close look at three small listed UK banks — Secure Trust, Metro and Arbuthnot — compared on margin, costs, capital and returns, with a source linked for every figure. It is analysis of published information, not financial advice, and it sits in its own box above like everything else here.";
+  const aboutPara1 = "Interactive Education brings together exam revision and fun learning activities in one Study Hub. Choose a quick multiple-choice revision game, practise full GCSE and A-level exam papers, or enjoy a trivia challenge.";
+  const aboutPara2Before = "Everything runs in your browser on a phone, tablet or computer — no downloads, no accounts and no fuss. For a fun break from revision, try";
+  const aboutPara2After = ", a timed trivia game hosted by Oscar the owl. Bookmark interactiveeducation.org to return to the Study Hub whenever you need it.";
   const raceTitle = (content?.homeCopy?.raceTitle as string) || "Exam Race";
   const raceDescription = content?.aboutRaceProject ?? "";
   const raceStartsWithTitle = raceDescription.toLowerCase().startsWith(raceTitle.toLowerCase());
@@ -79,7 +77,7 @@ function AboutContent({ content }: { content?: SiteContentData }) {
             <span className="text-[17px] font-bold tracking-tight">Interactive Education</span>
           </Link>
           <Link to="/" className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-[#4B4E57] transition hover:bg-[#F1EFE8] hover:text-[#17181C]">
-            <ArrowLeft className="h-4 w-4" /> Back to projects
+            <ArrowLeft className="h-4 w-4" /> Back to Study Hub
           </Link>
         </div>
       </header>
@@ -88,7 +86,7 @@ function AboutContent({ content }: { content?: SiteContentData }) {
         <section className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8A5E0B]">A little more about us</p>
           <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">About Interactive Education</h1>
-          <p className="mt-5 text-lg leading-relaxed text-[#5C5F66]">A home for independent projects, interactive learning and ideas worth exploring.</p>
+          <p className="mt-5 text-lg leading-relaxed text-[#5C5F66]">A place to revise, practise and learn through interactive games.</p>
         </section>
 
         <section id="about" className="mt-10 scroll-mt-8 rounded-2xl border border-[#E4E1D8] bg-white p-6 shadow-[0_1px_3px_rgba(23,24,28,0.04)] sm:p-9">
@@ -103,12 +101,12 @@ function AboutContent({ content }: { content?: SiteContentData }) {
               </p>
             </div>
             <div>
-              <h2 className="mb-2 text-xl font-bold tracking-tight text-[#17181C]">{content?.homeCopy?.bankTitle as string || "Small banks, big questions"}</h2>
-              <p>
-                {aboutBankBefore}{" "}
-                <Link to="/bank-review" className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">{content?.homeCopy?.aboutBankLink as string || "Small banks, big questions"}</Link>
-                {aboutBankAfter}
-              </p>
+              <h2 className="mb-2 text-xl font-bold tracking-tight text-[#17181C]">Exam Paper Practice</h2>
+              <p>Choose your GCSE or A-level qualification, exam board and subject, then complete original practice papers online. <Link to="/exam-simulator" className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">Practise exam papers</Link>.</p>
+            </div>
+            <div>
+              <h2 className="mb-2 text-xl font-bold tracking-tight text-[#17181C]">Exam Race</h2>
+              <p>Build your subject knowledge with a timed multiple-choice revision game, compete against simulated rivals and learn from the explanations. <Link to="/exam-race" className="font-semibold text-[#17181C] underline decoration-[#D8B45C] decoration-2 underline-offset-4 hover:decoration-[#8A5E0B]">Play Exam Race</Link>.</p>
             </div>
             {content?.aboutRaceProject?.trim() && (
               <div id="race-project" className="scroll-mt-8">
