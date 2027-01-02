@@ -30,8 +30,8 @@ describe("OCR GCSE Geography B J384 current-specification mock papers", () => {
       "Urban futures", "Dynamic development", "UK in the 21st century", "Resource reliance",
       "Human geography fieldwork", "Geographical skills",
     ]);
-    expect(OCR_GCSE_GEOGRAPHY_B_MOCKS[0].questions.filter(q => q.topic === "Physical geography fieldwork")).toHaveLength(1);
-    expect(OCR_GCSE_GEOGRAPHY_B_MOCKS[1].questions.filter(q => q.topic === "Human geography fieldwork")).toHaveLength(1);
+    expect(OCR_GCSE_GEOGRAPHY_B_MOCKS[0].questions.filter(q => q.topic === "Physical geography fieldwork")).toHaveLength(2);
+    expect(OCR_GCSE_GEOGRAPHY_B_MOCKS[1].questions.filter(q => q.topic === "Human geography fieldwork")).toHaveLength(2);
     for (const paper of OCR_GCSE_GEOGRAPHY_B_MOCKS.slice(0, 2)) {
       for (const topic of paper.topics.slice(0, 4)) {
         expect(paper.questions.some(question => question.topic === topic), topic).toBe(true);
@@ -44,7 +44,7 @@ describe("OCR GCSE Geography B J384 current-specification mock papers", () => {
 
   it("matches the 70-mark component structures and includes SPaG within each paper tariff", () => {
     for (const paper of OCR_GCSE_GEOGRAPHY_B_MOCKS.slice(0, 2)) {
-      expect(paper.questions.map(q => q.marks)).toEqual([1, 6, 8, 1, 6, 8, 1, 6, 8, 1, 6, 8, 10]);
+      expect(paper.questions.map(q => q.marks)).toEqual([1, 6, 8, 1, 6, 8, 1, 6, 8, 1, 6, 8, 6, 4]);
       expect(paper.questions.reduce((sum, q) => sum + q.marks, 0)).toBe(70);
       expect(paper.questions.filter(q => q.spagMarks === 3)).toHaveLength(1);
     }
